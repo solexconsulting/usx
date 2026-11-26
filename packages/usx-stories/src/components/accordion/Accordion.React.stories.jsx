@@ -28,17 +28,17 @@ const items1 = [
   {
     id: 'item-1',
     title: 'Accordion Item 1',
-    content: 'Content for accordion item 1.',
+    children: 'Content for accordion item 1.',
   },
   {
     id: 'item-2',
     title: 'Accordion Item 2',
-    content: 'Content for accordion item 2.',
+    children: 'Content for accordion item 2.',
   },
   {
     id: 'item-3',
     title: 'Accordion Item 3',
-    content: 'Content for accordion item 3.',
+    children: 'Content for accordion item 3.',
   },
 ];
 

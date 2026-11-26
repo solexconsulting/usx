@@ -1,24 +1,24 @@
 {
   "name": "accordion",
   "template": "accordion/accordion.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
     "id": "accordion-default",
     "items": [
       {
         "id": "accordion-default-item-1",
         "title": "Accordion Item 1",
-        "content": "Content for accordion item 1."
+        "children": "Content for accordion item 1."
       },
       {
         "id": "accordion-default-item-2",
         "title": "Accordion Item 2",
-        "content": "Content for accordion item 2."
+        "children": "Content for accordion item 2."
       },
       {
         "id": "accordion-default-item-3",
         "title": "Accordion Item 3",
-        "content": "Content for accordion item 3."
+        "children": "Content for accordion item 3."
       }
     ]
   },

@@ -15,5 +15,5 @@
     aria-labelledby="{{ id }}-heading"
     {% if not expanded %}hidden{% endif %}
 >
-    {% if children is not None %}{% if children is not True and children is not False %}{{ children }}{% endif %}{% elif content is not None and content is not True and content is not False %}{{ content }}{% endif %}
+    {% if children is not None and children is not True and children is not False %}{{ children }}{% endif %}
 </div>

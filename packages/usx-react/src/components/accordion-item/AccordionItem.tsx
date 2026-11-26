@@ -6,7 +6,6 @@ export type AccordionHeadingAs = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 export interface AccordionItemProps {
     title: React.ReactNode;
     id: string;
-    content?: React.ReactNode;
     children?: React.ReactNode;
     expanded?: boolean;
     headingClassName?: string;
@@ -18,7 +17,6 @@ export interface AccordionItemProps {
 export default function AccordionItem({
     title,
     id,
-    content,
     children,
     expanded = false,
     headingClassName,
@@ -47,7 +45,7 @@ export default function AccordionItem({
                 aria-labelledby={`${id}-heading`}
                 className={contentClasses}
                 hidden={!expanded}>
-                {children ?? content}
+                {children}
             </div>
         </>
     );

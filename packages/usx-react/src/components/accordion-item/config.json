@@ -1,14 +1,14 @@
 {
   "name": "accordion-item",
   "template": "accordion-item/accordion-item.django.html",
-  "version": 1,
+  "version": 2,
   "kind": "subcomponent",
   "parents": ["accordion"],
   "required": ["id", "title"],
   "default": {
     "id": "accordion-item-example",
     "title": "Accordion item",
-    "content": "Accordion item content."
+    "children": "Accordion item content."
   },
   "props": {
     "id": {
@@ -19,13 +19,9 @@
       "type": "slot",
       "description": "Content of the accordion heading button."
     },
-    "content": {
-      "type": "slot",
-      "description": "Content of the accordion panel. Ignored when children is provided."
-    },
     "children": {
       "type": "slot",
-      "description": "Content of the accordion panel. Takes precedence over content when provided."
+      "description": "Content of the accordion panel."
     },
     "expanded": {
       "type": "boolean",

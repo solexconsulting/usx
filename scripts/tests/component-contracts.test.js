@@ -237,11 +237,11 @@ test('Accordion items reference the AccordionItem contract', () => {
   assert.equal(accordion.props.items.items.component, 'accordion-item');
   assert.deepEqual(accordion.props.items.items.omit, ['headingAs', 'headingClassName', 'contentClassName']);
   assert.deepEqual(item.required, ['id', 'title']);
-  for (const prop of ['id', 'title', 'content', 'children', 'expanded', 'headingAs', 'headingClassName', 'contentClassName', 'handleToggle']) {
+  for (const prop of ['id', 'title', 'children', 'expanded', 'headingAs', 'headingClassName', 'contentClassName', 'handleToggle']) {
     assert.ok(item.props[prop], prop);
   }
   assert.equal(item.props.title.type, 'slot');
-  assert.equal(item.props.content.type, 'slot');
+  assert.equal(Object.hasOwn(item.props, 'content'), false);
   assert.equal(item.props.children.type, 'slot');
   assert.equal(item.props.handleToggle.renderers.django.supported, false);
   assert.equal(item.renderers.react.export, 'AccordionItem');

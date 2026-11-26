@@ -117,7 +117,7 @@ for (const lib of [esm, cjs]) {
   }
 
   const itemProps = {
-    id: 'item', title: 'Details', content: 'Item content', expanded: true, headingAs: 'h2',
+    id: 'item', title: 'Details', children: 'Item content', expanded: true, headingAs: 'h2',
     headingClassName: 'custom-heading', contentClassName: 'custom-content', handleToggle: onClick,
   };
   const item = render(lib.AccordionItem, itemProps);
@@ -129,7 +129,7 @@ for (const lib of [esm, cjs]) {
   assert.equal(itemTree.props.children[0].props.children.props.onClick, onClick);
   const accordion = render(lib.Accordion, {
     id: 'group', headingAs: 'h4', headingClassName: 'group-heading', contentClassName: 'group-content',
-    items: [{ title: 'First', content: 'First body' }, itemProps],
+    items: [{ title: 'First', children: 'First body' }, itemProps],
   });
   assert.ok(accordion.includes('id="group-0-heading"'));
   assert.ok(accordion.includes('aria-controls="group-0-content"'));
@@ -138,17 +138,14 @@ for (const lib of [esm, cjs]) {
   assert.ok(!accordion.includes('custom-heading'));
   assert.ok(!accordion.includes('custom-content'));
   for (const children of ['Child', '', false, 0]) {
-    const body = render(lib.AccordionItem, { id: 'item', title: 'Title', content: 'Fallback', children });
-    assert.ok(!body.includes('Fallback'));
+    const body = render(lib.AccordionItem, { id: 'item', title: 'Title', children });
     if (children === 0) assert.ok(body.includes('>0</div>'));
     if (children === 'Child') assert.ok(body.includes('>Child</div>'));
   }
-  assert.ok(render(lib.AccordionItem, { id: 'item', title: 'Title', content: 'Fallback', children: null }).includes('Fallback'));
   const nestedChildren = render(lib.Accordion, {
-    id: 'group', items: [{ id: 'nested', title: 'Title', content: 'Fallback', children: React.createElement('p', null, 'Child') }],
+    id: 'group', items: [{ id: 'nested', title: 'Title', children: React.createElement('p', null, 'Child') }],
   });
   assert.ok(nestedChildren.includes('<p>Child</p>'));
-  assert.ok(!nestedChildren.includes('Fallback'));
 
   const section = render(lib.Section, {
     id: 'program-details',

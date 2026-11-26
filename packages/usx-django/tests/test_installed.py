@@ -99,7 +99,7 @@ class InstalledPackageTests(SimpleTestCase):
         self.assertEqual(manifest["accordion"]["props"]["items"]["items"]["component"], "accordion-item")
         self.assertIn("accordion_item", register.tags)
         html = render_component("accordion-item", {
-            "id": "item", "title": "Title", "content": "Content", "expanded": True, "headingAs": "h2",
+            "id": "item", "title": "Title", "children": "Content", "expanded": True, "headingAs": "h2",
         })
         self.assertIn('<h2 id="item-heading"', html)
         self.assertIn('aria-controls="item-content"', html)
@@ -108,7 +108,7 @@ class InstalledPackageTests(SimpleTestCase):
         html = render_component("accordion", {
             "id": "group", "headingAs": "h4", "headingClassName": "group-heading",
             "contentClassName": "group-content",
-            "items": [{"title": "Title", "content": "Content", "headingAs": "h2",
+            "items": [{"title": "Title", "children": "Content", "headingAs": "h2",
                        "headingClassName": "item-heading", "contentClassName": "item-content"}],
         })
         self.assertIn('<h4 id="group-0-heading" class="usa-accordion__heading group-heading">', html)
@@ -117,22 +117,20 @@ class InstalledPackageTests(SimpleTestCase):
         self.assertNotIn("item-heading", html)
         self.assertNotIn("item-content", html)
         html = Template(
-            '{% load usx_components %}{% accordion_item id="tag-item" title="Title" content=content %}'
-            '{% endaccordion_item %}'
+            '{% load usx_components %}{% accordion_item id="tag-item" title="Title" %}'
+            '{{ content }}{% endaccordion_item %}'
         ).render(Context({"content": "<unsafe> & text"}))
         self.assertIn('id="tag-item-heading"', html)
         self.assertIn("&lt;unsafe&gt; &amp; text", html)
         html = Template(
-            '{% load usx_components %}{% accordion_item id="tag-item" title="Title" content="Fallback" %}'
+            '{% load usx_components %}{% accordion_item id="tag-item" title="Title" %}'
             '<p>{{ value }}</p>{% endaccordion_item %}'
         ).render(Context({"value": "<safe> & text"}))
         self.assertInHTML("<p>&lt;safe&gt; &amp; text</p>", html)
-        self.assertNotIn("Fallback", html)
         html = render_component("accordion", {
-            "id": "group", "items": [{"title": "Title", "content": "Fallback", "children": "Child"}],
+            "id": "group", "items": [{"title": "Title", "children": "Child"}],
         })
         self.assertIn("Child", html)
-        self.assertNotIn("Fallback", html)
 
     def test_page_title_and_eyebrow(self):
         html = render_component("page", {

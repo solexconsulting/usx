@@ -43,7 +43,7 @@ export const componentContracts = {
   "components": {
     "accordion": {
       "component": "accordion",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "subcomponents": [
         "accordion-item"
@@ -141,17 +141,17 @@ export const componentContracts = {
             {
               "id": "accordion-default-item-1",
               "title": "Accordion Item 1",
-              "content": "Content for accordion item 1."
+              "children": "Content for accordion item 1."
             },
             {
               "id": "accordion-default-item-2",
               "title": "Accordion Item 2",
-              "content": "Content for accordion item 2."
+              "children": "Content for accordion item 2."
             },
             {
               "id": "accordion-default-item-3",
               "title": "Accordion Item 3",
-              "content": "Content for accordion item 3."
+              "children": "Content for accordion item 3."
             }
           ]
         }
@@ -159,7 +159,7 @@ export const componentContracts = {
     },
     "accordion-item": {
       "component": "accordion-item",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "accordion"
@@ -177,13 +177,9 @@ export const componentContracts = {
           "type": "slot",
           "description": "Content of the accordion heading button."
         },
-        "content": {
-          "type": "slot",
-          "description": "Content of the accordion panel. Ignored when children is provided."
-        },
         "children": {
           "type": "slot",
-          "description": "Content of the accordion panel. Takes precedence over content when provided."
+          "description": "Content of the accordion panel."
         },
         "expanded": {
           "type": "boolean",
@@ -240,7 +236,7 @@ export const componentContracts = {
         "default": {
           "id": "accordion-item-example",
           "title": "Accordion item",
-          "content": "Accordion item content."
+          "children": "Accordion item content."
         }
       }
     },
