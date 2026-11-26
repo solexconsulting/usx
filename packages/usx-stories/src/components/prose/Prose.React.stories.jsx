@@ -12,50 +12,35 @@ export default {
   excludeStories: ['storyDefs'],
 };
 
-const SmallHTMLString = `
+const proseContent = (
+  <>
     <h1>Page Heading</h1>
-    <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
     <ul>
       <li>Donec a semper dui:
-          <ol>
-              <li>Donec suscipit auctor dui, sed efficitur ligula:
-                  <ul>
-                      <li>Donec a semper dui.</li>
-                  </ul>
-              </li>
-          </ol>
+        <ol>
+          <li>Donec suscipit auctor dui, sed efficitur ligula:
+            <ul><li>Donec a semper dui.</li></ul>
+          </li>
+        </ol>
       </li>
     </ul>
-
     <table>
-      <thead>
-          <tr>
-              <th>Column 1</th>
-              <th>Column 2</th>
-          </tr>
-      </thead>
+      <thead><tr><th>Column 1</th><th>Column 2</th></tr></thead>
       <tbody>
-          <tr>
-              <td>Row 1, Cell 1</td>
-              <td>Row 1, Cell 2</td>
-          </tr>
-          <tr>
-              <td>Row 2, Cell 1</td>
-              <td>Row 2, Cell 2</td>
-          </tr>
+        <tr><td>Row 1, Cell 1</td><td>Row 1, Cell 2</td></tr>
+        <tr><td>Row 2, Cell 1</td><td>Row 2, Cell 2</td></tr>
       </tbody>
-  </table>
-`;
-
+    </table>
+  </>
+);
 
 export const storyDefs = {
-  Default: config.default,
-  ProseWithDiv: { content: SmallHTMLString, as: 'div' },
-  ProseWithArticle: { content: SmallHTMLString, as: 'article' },
-  ProseWithSection: { content: SmallHTMLString, as: 'section' },
-  ProseWithMain: { content: SmallHTMLString, as: 'main' },
+  Default: { ...config.default, children: proseContent },
+  ProseWithDiv: { children: proseContent, as: 'div' },
+  ProseWithArticle: { children: proseContent, as: 'article' },
+  ProseWithSection: { children: proseContent, as: 'section' },
+  ProseWithMain: { children: proseContent, as: 'main' },
 };
 
 export const Default = { args: storyDefs.Default };

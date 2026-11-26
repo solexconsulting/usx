@@ -201,7 +201,7 @@ test('content slots preserve the distinction from string-only renderer inputs', 
   })) {
     for (const prop of props) assert.equal(manifest.components[component].props[prop].type, 'slot', `${component}.${prop}`);
   }
-  assert.equal(manifest.components.prose.props.content.type, 'string');
+  assert.equal(Object.hasOwn(manifest.components.prose.props, 'content'), false);
   assert.equal(manifest.components['in-page-nav'].props.content.type, 'string');
   assert.deepEqual(manifest.components['text-area'].props.error.type, ['string', 'boolean']);
   assert.equal(manifest.components['in-page-nav'].props.children.renderers?.django?.supported, undefined);

@@ -513,6 +513,10 @@ class ReactParityTests(SimpleTestCase):
         self.assertNotIn('usa-label', html)
         self.assertNotIn('usa-sr-only', html)
 
+    def test_prose_children_render_html_fragments(self):
+        html = render_component('prose', {'children': '<strong>Help</strong>'})
+        self.assertInHTML('<strong>Help</strong>', html)
+
 class QuoteAttributionPropsTests(SimpleTestCase):
     def test_attribution_props_in_all_layouts(self):
         for layout in ({}, {"calloutProps": {"orientation": "vertical"}}):

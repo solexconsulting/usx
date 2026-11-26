@@ -10065,7 +10065,7 @@ export const componentContracts = {
     },
     "prose": {
       "component": "prose",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -10080,11 +10080,6 @@ export const componentContracts = {
           "default": "div",
           "description": "The HTML element to use as the container for the prose content"
         },
-        "content": {
-          "type": "string",
-          "default": "",
-          "description": "The HTML content to be rendered inside the prose component"
-        },
         "className": {
           "type": "string",
           "default": "",
@@ -10092,7 +10087,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Composed body content. Omit content when supplying children in React."
+          "description": "Body content. Use JSX in React or a trusted HTML fragment in Django."
         }
       },
       "renderers": {
@@ -10111,8 +10106,8 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "content": "\n    <h1>Page Heading</h1>\n    <p>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur\n        ligula. Donec a semper <a href=\"#\">dui</a> lorem <a class=\"usx-no-visited\" href=\"#somethingelse\">another link</a>, and <a class=\"usa-link usx-link usa-link--external\" href=\"https://google.com\">a third link</a>.\n    </p>\n    <h2>Section Heading</h2>\n    <h3>Section of the page</h3>\n    <p>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur\n        ligula. Donec a semper dui. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur\n        ligula. Donec a semper dui.\n    </p>\n    <h4>Subsection of the page</h4>\n    <p>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur\n        ligula. Donec a semper dui. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n    </p>\n    <h5>Subsection of the page</h5>\n    <p>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur ligula.\n    </p>\n    <ul>\n        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n        <li>Donec suscipit auctor dui, sed efficitur ligula.</li>\n        <li>Donec a semper dui:\n            <ol>\n                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n                <li>Donec suscipit auctor dui, sed efficitur ligula:\n                    <ul>\n                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n                        <li>Donec suscipit auctor dui, sed efficitur ligula.</li>\n                        <li>Donec a semper dui.</li>\n                    </ul>\n                </li>\n                <li>Donec a semper dui.</li>\n            </ol>\n        </li>\n    </ul>\n    <p>\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec suscipit auctor dui, sed efficitur\n        ligula. Donec a semper dui.\n    </p>\n    <ol>\n        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n        <li>Donec suscipit auctor dui, sed efficitur ligula.</li>\n        <li>Donec a semper dui:\n            <ul>\n                <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n                <li>Donec suscipit auctor dui, sed efficitur ligula:\n                    <ol>\n                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>\n                        <li>Donec suscipit auctor dui, sed efficitur ligula.</li>\n                        <li>Donec a semper dui.</li>\n                    </ol>\n                </li>\n                <li>Donec a semper dui.</li>\n            </ul>\n        </li>\n    </ol>\n    <table>\n        <caption>\n            Table caption\n        </caption>\n        <thead>\n            <tr>\n                <th>Column 1</th>\n                <th>Column 2</th>\n                <th>Column 3</th>\n            </tr>\n        </thead>\n        <tbody>\n            <tr>\n                <td>Row 1, Cell 1</td>\n                <td>Row 1, Cell 2</td>\n                <td>Row 1, Cell 3</td>\n            </tr>\n            <tr>\n                <td>Row 2, Cell 1</td>\n                <td>Row 2, Cell 2</td>\n                <td>Row 2, Cell 3</td>\n            </tr>\n            <tr>\n                <td>Row 3, Cell 1</td>\n                <td>Row 3, Cell 2</td>\n                <td>Row 3, Cell 3</td>\n            </tr>\n        </tbody>\n    </table>\n",
-          "as": "div"
+          "as": "div",
+          "children": "Prose content."
         }
       }
     },

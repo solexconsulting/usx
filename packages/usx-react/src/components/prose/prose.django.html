@@ -1,35 +1,19 @@
 {% if as == "article" %}
     <article class="usa-prose usx-prose {{ className }}">
-        {% if content %}
-            {{ content|safe }}
-        {% else %}
-            {{ children }}
-        {% endif %}
+        {% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}
     </article>
 
 {% elif as == "section" %}
     <section class="usa-prose usx-prose {{ className }}">
-        {% if content %}
-            {{ content|safe }}
-        {% else %}
-            {{ children }}
-        {% endif %}
+        {% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}
     </section>
 
 {% elif as == "main" %}
     <main class="usa-prose usx-prose {{ className }}">
-        {% if content %}
-            {{ content|safe }}
-        {% else %}
-            {{ children }}
-        {% endif %}
+        {% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}
     </main>
 {% else %}
     <div class="usa-prose usx-prose {{ className }}">
-        {% if content %}
-            {{ content|safe }}
-        {% else %}
-            {{ children }}
-        {% endif %}
+        {% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}
     </div>
 {% endif %}
