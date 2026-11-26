@@ -20,7 +20,7 @@ const checkSkipnav = (def) => async (link) => {
   const target = link.ownerDocument.getElementById(id);
   await expect(target).toBeTruthy();
 
-  if (def.content || def.children)
+  if (def.children)
     await expect(link.querySelector('strong')).toHaveTextContent('main content');
   else await expect(link).toHaveTextContent('Skip to main content');
 

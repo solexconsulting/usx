@@ -4,7 +4,6 @@ import ClassNames from 'classnames';
 export type SkipnavProps = {
   target?: string;
   href?: string;
-  content?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>;
@@ -24,7 +23,6 @@ function normalizeHref({ href, target }: { href?: string; target?: string }) {
 const Skipnav: React.FC<SkipnavProps> = ({
   target,
   href,
-  content,
   children = null,
   className = '',
   ...props
@@ -33,7 +31,7 @@ const Skipnav: React.FC<SkipnavProps> = ({
   const finalHref = normalizeHref({ href, target });
   return (
     <a className={classes} href={finalHref} {...props}>
-      {children || content || 'Skip to main content'}
+      {children || 'Skip to main content'}
     </a>
   );
 };

@@ -15,13 +15,9 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
-  CustomContent: {
+  CustomChildren: {
     target: 'custom-target-2',
-    content: <span className="text-accent-cool-dark">Skip to <strong>main content</strong></span>,
-  },
-  WithChildren: {
-    target: 'custom-target-3',
-    children: <span className="text-secondary">Skip to <strong>main content</strong> with children</span>,
+    children: <span className="text-accent-cool-dark">Skip to <strong>main content</strong></span>,
   },
 };
 
@@ -48,14 +44,8 @@ export const Default = {
     renderWithTarget(<Skipnav {...args}>{args.children}</Skipnav>, 'custom-target-1'),
 };
 
-export const CustomContent = {
-  args: storyDefs.CustomContent,
+export const CustomChildren = {
+  args: storyDefs.CustomChildren,
   render: (args) =>
     renderWithTarget(<Skipnav {...args}>{args.children}</Skipnav>, 'custom-target-2'),
-};
-
-export const WithChildren = {
-  args: storyDefs.WithChildren,
-  render: (args) =>
-    renderWithTarget(<Skipnav {...args}>{args.children}</Skipnav>, 'custom-target-3'),
 };

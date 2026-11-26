@@ -19,5 +19,4 @@ const createTargetStory = (args, targetId) => {
 };
 
 export const Default = createTargetStory(storyDefs.Default, 'custom-target-1');
-export const CustomContent = createTargetStory(storyDefs.CustomContent, 'custom-target-2');
-export const WithChildren = createTargetStory(storyDefs.WithChildren, 'custom-target-3');
+export const CustomChildren = createTargetStory(storyDefs.CustomChildren, 'custom-target-2');

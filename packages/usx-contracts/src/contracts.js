@@ -10903,7 +10903,7 @@ export const componentContracts = {
     },
     "skipnav": {
       "component": "skipnav",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -10916,14 +10916,10 @@ export const componentContracts = {
           "type": "string",
           "description": "Full href for the skip link (overrides `target`/`skipTo`). Useful if you need to link to a different page or a non-anchor URL."
         },
-        "content": {
-          "type": "slot",
-          "default": "Skip to main content",
-          "description": "Text content for the skipnav link"
-        },
         "children": {
           "type": "slot",
-          "description": "Custom content for the skipnav link. If provided, this will override the `content` prop."
+          "default": "Skip to main content",
+          "description": "Content of the skip link."
         },
         "className": {
           "type": "string",
