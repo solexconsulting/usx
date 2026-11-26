@@ -8,6 +8,8 @@ test('protectWhitespace marks only whitespace-sensitive elements', () => {
     '<div><!-- prettier-ignore --><p class="a usx-details__text">x</p><p class="b">y</p></div>'
   );
   assert.equal(protectWhitespace('<p>plain</p>'), '<p>plain</p>');
+  const block = '<div class="usx-details__text"><ul><li>Item</li></ul></div>';
+  assert.equal(protectWhitespace(block), block);
 });
 
 test('formatHtml formats valid markup', async () => {

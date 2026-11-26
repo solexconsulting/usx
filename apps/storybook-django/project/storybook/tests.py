@@ -95,6 +95,15 @@ class TemplateWorkbenchTests(SimpleTestCase):
         self.assertIn('&lt;em&gt;Services&lt;/em&gt; &amp; more', html)
         self.assertIn('&lt;b&gt;Category&lt;/b&gt;', html)
 
+    def test_text_fragment_preserves_exact_whitespace(self):
+        value = 'First line\n\n  <reference> & <year>'
+        html, _ = render_story_tree({
+            '__usxNode': 'component', 'name': 'details',
+            'props': {'summaryProps': {'children': 'Reference'}, 'open': True},
+            'children': {'__usxNode': 'fragment', 'children': {'__usxNode': 'text', 'value': value}},
+        })
+        self.assertIn('First line\n\n  &lt;reference&gt; &amp; &lt;year&gt;', html)
+
     def test_unsafe_template_tags_and_large_input_are_rejected(self):
         for source in ('{% include "secrets.txt" %}', '{% load static %}',
                        '{% for item in items %}{{ item }}{% endfor %}'):

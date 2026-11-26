@@ -44,6 +44,12 @@ class StoryTemplate:
 
     def content(self, node):
         rendered = self.compile(node)
+        # Indentation becomes visible inside components that preserve text whitespace.
+        if (
+            isinstance(node, dict) and node.get('__usxNode') == 'fragment'
+            and isinstance(node.get('children'), dict) and node['children'].get('__usxNode') == 'text'
+        ):
+            return rendered
         if isinstance(node, (list, dict)) and rendered and not (
             isinstance(node, dict) and node.get('__usxNode') in ('text', 'html')
         ):
