@@ -140,10 +140,9 @@ export const ClickableQuote = {
           primary: 'John Doe',
           secondary: 'Under Secretary for the Department of Magic and Mystical Affairs',
         }}
-        content={
-          'We found this wand shop that had the best wands, and we were like, "We have to go here!" So we went there.'
-        }
-      />
+      >
+        We found this wand shop that had the best wands, and we were like, "We have to go here!" So we went there.
+      </Quote>
       <div className="display-flex flex-align-center margin-top-2">
         <Clickable.BgColorChange className="usx-circle bg-black text-white display-flex flex-align-center flex-justify-center width-4 height-4">
           <Icon name="arrow_forward" size={3} />

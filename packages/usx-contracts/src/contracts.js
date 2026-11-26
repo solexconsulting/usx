@@ -1090,7 +1090,7 @@ export const componentContracts = {
     },
     "callout": {
       "component": "callout",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -1132,11 +1132,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Body content. Takes precedence over content when supplied."
-        },
-        "content": {
-          "type": "slot",
-          "description": "Fallback body content, ignored when children is supplied."
+          "description": "Body content."
         },
         "backgroundColor": {
           "type": "string",
@@ -1178,7 +1174,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "content": "Related information goes here."
+          "children": "Related information goes here."
         }
       }
     },
@@ -10122,7 +10118,7 @@ export const componentContracts = {
     },
     "quote": {
       "component": "quote",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -10136,8 +10132,7 @@ export const componentContracts = {
           "component": "callout",
           "omit": [
             "as",
-            "children",
-            "content"
+            "children"
           ]
         },
         "attributionProps": {
@@ -10147,11 +10142,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Quotation content. Takes precedence over content when supplied."
-        },
-        "content": {
-          "type": "slot",
-          "description": "Fallback quotation content."
+          "description": "Quotation content."
         },
         "sourceLinkProps": {
           "type": "object",
@@ -10186,7 +10177,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "content": "The time is always right to do what is right."
+          "children": "The time is always right to do what is right."
         }
       }
     },

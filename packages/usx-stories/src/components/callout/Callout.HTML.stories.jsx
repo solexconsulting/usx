@@ -36,10 +36,7 @@ const checkCallout = (def) => async (callout) => {
   }
   if (def.className) await expect(callout).toHaveClass(...def.className.split(' '));
 
-  // Children replace the content text entirely, even when they are empty.
-  if (def.children === undefined) await expect(callout.textContent.trim()).toBe(def.content);
-  else await expect(callout).not.toHaveTextContent(def.content ?? '\u0000');
-  if (def.children === '') await expect(callout.childNodes).toHaveLength(0);
+  if (typeof def.children === 'string') await expect(callout.textContent.trim()).toBe(def.children);
 };
 
 const checks = Object.fromEntries(
@@ -52,9 +49,9 @@ checks.Section = async (callout) => {
     'Related information in a semantic section.'
   );
 };
-checks['Children Override'] = async (callout) => {
-  await checkCallout(storyDefs.ChildrenOverride)(callout);
-  await expect(callout.querySelector('strong')).toHaveTextContent('Children win.');
+checks['Rich Content'] = async (callout) => {
+  await checkCallout(storyDefs.RichContent)(callout);
+  await expect(callout.querySelector('strong')).toHaveTextContent('Rich content');
   await expect(callout.querySelector('a')).toHaveAttribute('href', '#details');
 };
 

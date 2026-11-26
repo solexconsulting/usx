@@ -8,27 +8,27 @@ export const storyDefs = {
   ThinHorizontal: {
     big: false,
     strokeColor: 'info',
-    content: 'A horizontal callout with a thinner left border.',
+    children: 'A horizontal callout with a thinner left border.',
   },
-  Vertical: { orientation: 'vertical', content: 'A vertical callout with its default top border.' },
+  Vertical: { orientation: 'vertical', children: 'A vertical callout with its default top border.' },
   BigVertical: {
     orientation: 'vertical',
     big: true,
     strokeColor: 'info',
-    content: 'A vertical callout with a thicker top border.',
+    children: 'A vertical callout with a thicker top border.',
   },
   Colors: {
     strokeColor: 'primary',
     backgroundColor: 'base-lightest',
     textColor: 'primary',
     className: 'padding-y-2 padding-right-2',
-    content: 'Independent border, background, text, and spacing styles.',
+    children: 'Independent border, background, text, and spacing styles.',
   },
-  IndentSM: { indent: 'sm', content: 'Indent: sm.' },
-  IndentMD: { indent: 'md', content: 'Indent: md.' },
-  IndentLG: { indent: 'lg', content: 'Indent: lg.' },
-  IndentXL: { indent: 'xl', content: 'Indent: xl.' },
-  Dedent: { dedent: true, content: 'Pulled left beyond the normal content edge.' },
+  IndentSM: { indent: 'sm', children: 'Indent: sm.' },
+  IndentMD: { indent: 'md', children: 'Indent: md.' },
+  IndentLG: { indent: 'lg', children: 'Indent: lg.' },
+  IndentXL: { indent: 'xl', children: 'Indent: xl.' },
+  Dedent: { dedent: true, children: 'Pulled left beyond the normal content edge.' },
   Section: {
     as: 'section',
     children: (
@@ -38,23 +38,17 @@ export const storyDefs = {
       </>
     ),
   },
-  Aside: { as: 'aside', content: 'Supplementary information in an aside.' },
-  ChildrenOverride: {
-    content: 'This fallback must not appear.',
+  Aside: { as: 'aside', children: 'Supplementary information in an aside.' },
+  RichContent: {
     children: (
       <p>
-        <strong>Children win.</strong> Rich content can include{' '}
+        <strong>Rich content</strong> can include{' '}
         <a className="usa-link usx-link usa-link--external" href="#details">
           links
         </a>{' '}
         and emphasis.
       </p>
     ),
-  },
-  EmptyChildren: {
-    children: '',
-    content: 'This fallback must not appear.',
-    className: 'padding-y-2',
   },
 };
 
@@ -85,5 +79,4 @@ export const IndentXL = { args: storyDefs.IndentXL };
 export const Dedent = { args: storyDefs.Dedent };
 export const Section = { args: storyDefs.Section };
 export const Aside = { args: storyDefs.Aside };
-export const ChildrenOverride = { args: storyDefs.ChildrenOverride };
-export const EmptyChildren = { args: storyDefs.EmptyChildren };
+export const RichContent = { args: storyDefs.RichContent };

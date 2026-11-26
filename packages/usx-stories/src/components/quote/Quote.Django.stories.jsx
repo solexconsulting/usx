@@ -21,6 +21,5 @@ export const WithSource = createStory(storyDefs.WithSource);
 export const WithAvatarAndSource = createStory(storyDefs.WithAvatarAndSource);
 export const SourceTitleOnly = createStory(storyDefs.SourceTitleOnly);
 export const SourceLinkOnly = createStory(storyDefs.SourceLinkOnly);
-export const ChildrenOverride = createStory(storyDefs.ChildrenOverride);
-export const EmptyChildren = createStory(storyDefs.EmptyChildren);
+export const RichContent = createStory(storyDefs.RichContent);
 export const CustomAttribution = createStory(storyDefs.CustomAttribution);

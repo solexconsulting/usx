@@ -49,11 +49,11 @@ console.log('PASS: Quote forwards Attribution props in ESM and CommonJS');
 for (const library of [esm, cjs]) {
   assert.equal(library.Block, undefined);
   const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
-  const paragraph = render(library.Callout, { as: 'p', content: 'Supporting information' });
+  const paragraph = render(library.Callout, { as: 'p', children: 'Supporting information' });
   assert.ok(paragraph.startsWith('<p class="usx-callout'));
   assert.ok(paragraph.endsWith('>Supporting information</p>'));
-  const plain = render(library.Callout, { content: 'Fallback' });
-  assert.ok(plain.includes('Fallback'));
+  const plain = render(library.Callout, { children: 'Supporting information' });
+  assert.ok(plain.includes('Supporting information'));
   assert.ok(!plain.includes('border-'));
   const styled = render(library.Callout, {
     orientation: 'vertical',
@@ -64,7 +64,6 @@ for (const library of [esm, cjs]) {
     dedent: true,
     big: true,
     className: 'custom',
-    content: 'Ignored',
     children: 'Preferred',
     as: 'aside',
   });
@@ -82,10 +81,8 @@ for (const library of [esm, cjs]) {
   ]) {
     assert.ok(styled.includes(value), value);
   }
-  assert.ok(!styled.includes('Ignored'));
-  assert.ok(!render(library.Callout, { children: '', content: 'Ignored' }).includes('Ignored'));
   const quote = render(library.Quote, {
-    content: 'Quoted words',
+    children: 'Quoted words',
     sourceLinkProps: { href: 'https://example.com/work' },
     sourceTitle: 'Published work',
     attributionProps: { primary: 'Author' },
@@ -106,7 +103,7 @@ for (const library of [esm, cjs]) {
   const classes = render(library.Quote, {
     className: 'outer-class',
     calloutProps: { className: 'inner-class' },
-    content: 'Words',
+    children: 'Words',
   });
   assert.ok(classes.startsWith('<div class="usx-quote outer-class"'));
   assert.ok(classes.includes('inner-class'));
@@ -114,16 +111,12 @@ for (const library of [esm, cjs]) {
 console.log('PASS: Callout composition and Quote semantics');
 
 for (const library of [esm, cjs]) {
-  for (const body of [
-    { content: 'Quoted words' },
-    { children: 'Quoted words', content: 'Ignored' },
-  ]) {
+  for (const body of [{ children: 'Quoted words' }]) {
     const vertical = renderToStaticMarkup(
       React.createElement(library.Quote, { ...body, calloutProps: { orientation: 'vertical' } })
     );
     assert.ok(vertical.includes('❝Quoted words❞'));
     assert.ok(!vertical.includes('usx-quote__icon'));
-    assert.ok(!vertical.includes('Ignored'));
     const horizontal = renderToStaticMarkup(React.createElement(library.Quote, body));
     assert.ok(horizontal.includes('usx-quote__icon'));
     assert.ok(!horizontal.includes('❝'));
@@ -135,7 +128,7 @@ for (const library of [esm, cjs]) {
   for (const orientation of ['horizontal', 'vertical']) {
     const tree = library.Quote({
       calloutProps: { orientation },
-      content: 'Words',
+      children: 'Words',
       attributionProps: { primary: 'Author' },
     });
     assert.equal(tree.type, 'div');
@@ -154,7 +147,7 @@ console.log('PASS: Icon sits outside Callout; quotation and attribution sit insi
 
 for (const library of [esm, cjs]) {
   const render = (props) =>
-    renderToStaticMarkup(React.createElement(library.Quote, { content: 'Words', ...props }));
+    renderToStaticMarkup(React.createElement(library.Quote, { children: 'Words', ...props }));
   const onClick = () => {};
   const sourceLinkProps = {
     href: '/source',

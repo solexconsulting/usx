@@ -13,23 +13,22 @@ const avatarAttribution = {
     "shape": "circle"
   },
 };
-const content = 'The time is always right to do what is right.';
+const quoteText = 'The time is always right to do what is right.';
 const sourceLinkProps = { href: 'https://example.com/report', external: true };
 const sourceLinkPropsWMargin = { href: 'https://example.com/report', external: true, className: 'margin-top-1' };
 
 export const storyDefs = {
   Default: config.default,
-  WithAttribution: { content, blockquoteClassName: 'font-serif-lg text-italic', attributionProps, calloutProps: { strokeColor: 'info' } },
-  WithAvatar: { content, blockquoteClassName: 'font-serif-lg text-italic', attributionProps: avatarAttribution, calloutProps: { strokeColor: 'info' } },
-  Vertical: { content, blockquoteClassName: 'font-serif-lg', calloutProps: { orientation: 'vertical', strokeColor: 'info' }, attributionProps: avatarAttribution },
-  WithCalloutProps: { content, calloutProps: { big: false, strokeColor: 'primary', backgroundColor: 'base-lightest', textColor: 'primary', indent: 'sm', className: 'padding-y-2 padding-right-2' }, attributionProps },
-  WithSource: { content, sourceLinkProps, sourceTitle: 'Service research report' },
-  WithAvatarAndSource: { content, sourceLinkProps: sourceLinkPropsWMargin, sourceTitle: 'Service research report', blockquoteClassName: 'font-serif-lg', attributionProps: avatarAttribution, calloutProps: { orientation: 'vertical', big: true, strokeColor: 'info' } },
-  SourceTitleOnly: { content, sourceTitle: 'Service research report' },
-  SourceLinkOnly: { content, sourceLinkProps: sourceLinkPropsWMargin },
-  ChildrenOverride: { content: 'This fallback must not appear.', children: <p><strong>Listen first.</strong> Then design around what people need.</p>, calloutProps: { orientation: 'vertical' }, attributionProps },
-  EmptyChildren: { children: '', content: 'This fallback must not appear.', attributionProps },
-  CustomAttribution: { content, attributionProps: { children: <span>Prepared by the <strong>Service research team</strong></span> } },
+  WithAttribution: { children: quoteText, blockquoteClassName: 'font-serif-lg text-italic', attributionProps, calloutProps: { strokeColor: 'info' } },
+  WithAvatar: { children: quoteText, blockquoteClassName: 'font-serif-lg text-italic', attributionProps: avatarAttribution, calloutProps: { strokeColor: 'info' } },
+  Vertical: { children: quoteText, blockquoteClassName: 'font-serif-lg', calloutProps: { orientation: 'vertical', strokeColor: 'info' }, attributionProps: avatarAttribution },
+  WithCalloutProps: { children: quoteText, calloutProps: { big: false, strokeColor: 'primary', backgroundColor: 'base-lightest', textColor: 'primary', indent: 'sm', className: 'padding-y-2 padding-right-2' }, attributionProps },
+  WithSource: { children: quoteText, sourceLinkProps, sourceTitle: 'Service research report' },
+  WithAvatarAndSource: { children: quoteText, sourceLinkProps: sourceLinkPropsWMargin, sourceTitle: 'Service research report', blockquoteClassName: 'font-serif-lg', attributionProps: avatarAttribution, calloutProps: { orientation: 'vertical', big: true, strokeColor: 'info' } },
+  SourceTitleOnly: { children: quoteText, sourceTitle: 'Service research report' },
+  SourceLinkOnly: { children: quoteText, sourceLinkProps: sourceLinkPropsWMargin },
+  RichContent: { children: <p><strong>Listen first.</strong> Then design around what people need.</p>, calloutProps: { orientation: 'vertical' }, attributionProps },
+  CustomAttribution: { children: quoteText, attributionProps: { children: <span>Prepared by the <strong>Service research team</strong></span> } },
 };
 
 export default {
@@ -50,6 +49,5 @@ export const WithSource = { args: storyDefs.WithSource };
 export const WithAvatarAndSource = { args: storyDefs.WithAvatarAndSource };
 export const SourceTitleOnly = { args: storyDefs.SourceTitleOnly };
 export const SourceLinkOnly = { args: storyDefs.SourceLinkOnly };
-export const ChildrenOverride = { args: storyDefs.ChildrenOverride };
-export const EmptyChildren = { args: storyDefs.EmptyChildren };
+export const RichContent = { args: storyDefs.RichContent };
 export const CustomAttribution = { args: storyDefs.CustomAttribution };

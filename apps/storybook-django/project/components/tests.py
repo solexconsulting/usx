@@ -598,41 +598,37 @@ class ChildComponentPropsTests(SimpleTestCase):
 
 class CalloutQuoteTests(SimpleTestCase):
     def test_paragraph_callout(self):
-        html = render_component("callout", {"as": "p", "content": "Supporting information"})
+        html = render_component("callout", {"as": "p", "children": "Supporting information"})
         root = fromstring(html.strip())
         self.assertEqual(root.tag, "p")
         self.assertIn("usx-callout", root.attrib["class"].split())
         self.assertEqual(root.text.strip(), "Supporting information")
 
-    def test_callout_props_and_content_precedence(self):
-        plain = render_component("callout", {"content": "Fallback"})
-        self.assertIn("Fallback", plain)
+    def test_callout_props_and_children(self):
+        plain = render_component("callout", {"children": "Supporting information"})
+        self.assertIn("Supporting information", plain)
         self.assertNotIn("border-", plain)
         html = render_component("callout", {
             "orientation": "vertical", "as": "aside", "strokeColor": "info",
             "backgroundColor": "base-lightest", "textColor": "primary",
             "indent": "md", "dedent": True, "big": True,
-            "children": "Preferred", "content": "Ignored",
+            "children": "Preferred",
         })
         for text in ("<aside", "usx-callout--vertical", "border-info", "bg-base-lightest",
                      "text-primary", "usx-callout--indent-md", "usx-callout--dedent",
                      "usx-callout--big", "Preferred"):
             self.assertIn(text, html)
-        self.assertNotIn("Ignored", html)
-        self.assertNotIn("Ignored", render_component("callout", {"children": "", "content": "Ignored"}))
 
-    def test_content_fallback_in_template_tags(self):
+    def test_children_in_template_tags(self):
         for name in ("callout", "quote"):
             template = Template("{% load usx_components %}{% " + name + " props=props %}{% end" + name + " %}")
-            self.assertIn("Fallback", template.render(Context({"props": {"content": "Fallback"}})))
-            self.assertNotIn("Ignored", template.render(Context({"props": {"children": "", "content": "Ignored"}})))
-            template = Template("{% load usx_components %}{% " + name + " content='Ignored' %}Preferred{% end" + name + " %}")
+            self.assertIn("Body", template.render(Context({"props": {"children": "Body"}})))
+            template = Template("{% load usx_components %}{% " + name + " %}Preferred{% end" + name + " %}")
             self.assertIn("Preferred", template.render(Context({})))
-            self.assertNotIn("Ignored", template.render(Context({})))
 
     def test_quote_semantics(self):
         html = render_component("quote", {
-            "content": "Quoted words", "sourceLinkProps": {"href": "https://example.com/work"},
+            "children": "Quoted words", "sourceLinkProps": {"href": "https://example.com/work"},
             "sourceTitle": "Published work", "attributionProps": {"primary": "Author"},
         })
         self.assertIn('<blockquote', html)
@@ -643,11 +639,10 @@ class CalloutQuoteTests(SimpleTestCase):
 
 
     def test_vertical_quote_marks(self):
-        for body in ({"content": "Quoted words"}, {"children": "Quoted words", "content": "Ignored"}):
+        for body in ({"children": "Quoted words"},):
             vertical = render_component("quote", {**body, "calloutProps": {"orientation": "vertical"}})
             self.assertIn("❝Quoted words❞", vertical)
             self.assertNotIn("usx-quote__icon", vertical)
-            self.assertNotIn("Ignored", vertical)
             horizontal = render_component("quote", body)
             self.assertIn("usx-quote__icon", horizontal)
             self.assertNotIn("❝", horizontal)
@@ -674,7 +669,7 @@ class CalloutQuoteTests(SimpleTestCase):
         for orientation in ("horizontal", "vertical"):
             html = render_component("quote", {
                 "calloutProps": {"orientation": orientation},
-                "content": "Words", "attributionProps": {"primary": "Author"},
+                "children": "Words", "attributionProps": {"primary": "Author"},
             })
             parser = LayoutParser()
             parser.feed(html)
@@ -689,7 +684,7 @@ class CalloutQuoteTests(SimpleTestCase):
         html = render_component("quote", {
             "className": "outer-class",
             "calloutProps": {"className": "inner-class"},
-            "content": "Words",
+            "children": "Words",
         })
         divs = [attrs for tag, attrs in RenderedElements(html).elements if tag == "div"]
         for class_name in ("usx-quote", "outer-class"):
@@ -700,7 +695,7 @@ class CalloutQuoteTests(SimpleTestCase):
 
     def test_quote_source_link_props(self):
         html = render_component("quote", {
-            "content": "Words", "sourceTitle": "Source title",
+            "children": "Words", "sourceTitle": "Source title",
             "sourceLinkProps": {"href": "/source", "external": True,
                                 "className": "custom-source", "children": "Ignored"},
         })
@@ -709,7 +704,7 @@ class CalloutQuoteTests(SimpleTestCase):
             self.assertIn(value, html)
         self.assertNotIn("Ignored", html)
         self.assertNotIn("usx-quote__source", html)
-        plain = render_component("quote", {"content": "Words", "sourceTitle": "Unlinked title"})
+        plain = render_component("quote", {"children": "Words", "sourceTitle": "Unlinked title"})
         self.assertIn("<cite>Unlinked title</cite>", plain)
         self.assertNotIn("<a", plain)
         empty = render_component("quote", {"sourceTitle": "Title", "sourceLinkProps": {}})

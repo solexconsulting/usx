@@ -9,7 +9,6 @@ export interface CalloutProps extends Omit<React.HTMLAttributes<HTMLElement>, 'c
   big?: boolean;
   orientation?: 'horizontal' | 'vertical';
   children?: React.ReactNode;
-  content?: React.ReactNode;
   backgroundColor?: string;
   textColor?: string;
   as?: 'div' | 'section' | 'aside' | 'p';
@@ -23,7 +22,6 @@ export default function Callout({
   big,
   orientation = 'horizontal',
   children,
-  content,
   backgroundColor,
   textColor,
   as: Element = 'div',
@@ -44,7 +42,7 @@ export default function Callout({
       )}
       {...props}
     >
-      {children ?? content}
+      {children}
     </Element>
   );
 }

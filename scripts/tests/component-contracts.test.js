@@ -257,10 +257,10 @@ test('Callout replaces Block and Quote references its styling contract', () => {
     assert.equal(Object.hasOwn(callout.props, removed), false);
   }
   assert.equal(callout.props.children.type, 'slot');
-  assert.equal(callout.props.content.type, 'slot');
+  assert.equal(Object.hasOwn(callout.props, 'content'), false);
   assert.equal(Object.hasOwn(callout.props.strokeColor, 'default'), false);
   assert.equal(quote.props.calloutProps.component, 'callout');
-  assert.deepEqual(quote.props.calloutProps.omit, ['as', 'children', 'content']);
+  assert.deepEqual(quote.props.calloutProps.omit, ['as', 'children']);
 });
 
 test('Quote source links reference Link and receive their children from sourceTitle', () => {

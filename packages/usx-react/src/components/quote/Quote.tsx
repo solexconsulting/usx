@@ -7,10 +7,9 @@ import Link, { type LinkProps } from '../link/Link';
 
 export interface QuoteProps extends Omit<React.HTMLAttributes<HTMLElement>, 'content'> {
   className?: string;
-  calloutProps?: Omit<CalloutProps, 'as' | 'children' | 'content'>;
+  calloutProps?: Omit<CalloutProps, 'as' | 'children'>;
   attributionProps?: AttributionProps;
   children?: React.ReactNode;
-  content?: React.ReactNode;
   sourceLinkProps?: Omit<LinkProps, 'children'>;
   sourceTitle?: React.ReactNode;
   blockquoteClassName?: string;
@@ -20,7 +19,6 @@ export default function Quote({
   calloutProps,
   attributionProps,
   children,
-  content,
   sourceLinkProps,
   sourceTitle,
   className,
@@ -41,7 +39,7 @@ export default function Quote({
             cite={sourceLinkProps?.href}
           >
             {isVertical && '❝'}
-            {children ?? content}
+            {children}
             {isVertical && '❞'}
           </blockquote>
           {(attributionProps || sourceTitle) && (

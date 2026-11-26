@@ -1,9 +1,9 @@
 {
   "name": "quote",
   "template": "quote/quote.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
-    "content": "The time is always right to do what is right."
+    "children": "The time is always right to do what is right."
   },
   "props": {
     "className": {
@@ -16,8 +16,7 @@
       "component": "callout",
       "omit": [
         "as",
-        "children",
-        "content"
+        "children"
       ]
     },
     "attributionProps": {
@@ -27,11 +26,7 @@
     },
     "children": {
       "type": "slot",
-      "description": "Quotation content. Takes precedence over content when supplied."
-    },
-    "content": {
-      "type": "slot",
-      "description": "Fallback quotation content."
+      "description": "Quotation content."
     },
     "sourceLinkProps": {
       "type": "object",

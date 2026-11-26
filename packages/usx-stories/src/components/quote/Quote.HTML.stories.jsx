@@ -36,8 +36,8 @@ const checkQuote = (def) => async (quote) => {
   );
   if (def.blockquoteClassName)
     await expect(blockquote).toHaveClass(...def.blockquoteClassName.split(' '));
-  if (def.children === undefined) await expect(bare(blockquote.textContent)).toBe(def.content);
-  else await expect(blockquote).not.toHaveTextContent(def.content ?? '\u0000');
+  if (typeof def.children === 'string') await expect(bare(blockquote.textContent)).toBe(def.children);
+  else await expect(blockquote.querySelector('strong')).toHaveTextContent('Listen first.');
   if (def.sourceLinkProps)
     await expect(blockquote).toHaveAttribute('cite', def.sourceLinkProps.href);
   else await expect(blockquote).not.toHaveAttribute('cite');

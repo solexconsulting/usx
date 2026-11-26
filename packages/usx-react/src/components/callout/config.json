@@ -1,9 +1,9 @@
 {
   "name": "callout",
   "template": "callout/callout.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
-    "content": "Related information goes here."
+    "children": "Related information goes here."
   },
   "props": {
     "className": {
@@ -36,11 +36,7 @@
     },
     "children": {
       "type": "slot",
-      "description": "Body content. Takes precedence over content when supplied."
-    },
-    "content": {
-      "type": "slot",
-      "description": "Fallback body content, ignored when children is supplied."
+      "description": "Body content."
     },
     "backgroundColor": {
       "type": "string",
