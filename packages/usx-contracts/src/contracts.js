@@ -5329,7 +5329,7 @@ export const componentContracts = {
     },
     "container": {
       "component": "container",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -5540,7 +5540,6 @@ export const componentContracts = {
                 "gridRow",
                 "responsive",
                 "children",
-                "content",
                 "className",
                 "id",
                 "role",
@@ -5558,7 +5557,6 @@ export const componentContracts = {
                 "gridRow",
                 "responsive",
                 "children",
-                "content",
                 "className",
                 "id",
                 "role",
@@ -5576,7 +5574,6 @@ export const componentContracts = {
                 "gridRow",
                 "responsive",
                 "children",
-                "content",
                 "className",
                 "id",
                 "role",
@@ -5588,11 +5585,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Grouped content rendered directly, with no child wrappers or reordering. Takes precedence over content unless null or undefined."
-        },
-        "content": {
-          "type": "slot",
-          "description": "Fallback grouped content when children is null or undefined."
+          "description": "Grouped content rendered directly, with no child wrappers or reordering."
         },
         "className": {
           "type": "string",

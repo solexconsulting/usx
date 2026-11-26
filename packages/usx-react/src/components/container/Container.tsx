@@ -26,7 +26,6 @@ export interface ContainerProps extends ContainerLayout {
   gridRow?: boolean;
   responsive?: Partial<Record<'mobileLg' | 'tablet' | 'desktop', ContainerLayout>>;
   children?: React.ReactNode;
-  content?: React.ReactNode;
   className?: string;
   id?: string;
   role?: string;
@@ -75,7 +74,6 @@ export default function Container({
   float,
   responsive,
   children,
-  content,
   className = '',
   id,
   role,
@@ -102,7 +100,7 @@ export default function Container({
       aria-label={typeof ariaLabel === 'string' ? ariaLabel : undefined}
       aria-labelledby={typeof ariaLabelledby === 'string' ? ariaLabelledby : undefined}
     >
-      {children ?? content}
+      {children}
     </Element>
   );
 }

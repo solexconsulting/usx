@@ -224,8 +224,7 @@ at the repo root for the full, up-to-date list of implemented components.
 
 `Container` groups arbitrary content in one element. Its default `div` has only
 the passive `usx-container` hook: no padding, width, display override, or child
-wrappers. `children` takes precedence over `content` unless null or undefined;
-empty children and zero are preserved. It is available in React, Django, the
+wrappers. Empty children and zero are preserved. It is available in React, Django, the
 CMS contract, and the React/Django/HTML Storybook catalogs.
 
 ```jsx

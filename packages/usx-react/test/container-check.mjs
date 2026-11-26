@@ -10,10 +10,9 @@ for (const { Container } of [esm, cjs]) {
   const render = (props = {}, ...children) => renderToStaticMarkup(React.createElement(Container, props, ...children));
   assert.equal(render({}, 'First', React.createElement('button', null, 'Second')),
     '<div class="usx-container">First<button>Second</button></div>');
-  assert.equal(render({ content: 'Fallback' }), '<div class="usx-container">Fallback</div>');
+  assert.equal(render({ children: 'Content' }), '<div class="usx-container">Content</div>');
   for (const children of ['', false, 0]) {
-    const html = render({ children, content: 'Ignored' });
-    assert.ok(!html.includes('Ignored'));
+    const html = render({ children });
     if (children === 0) assert.ok(html.includes('>0</div>'));
   }
 

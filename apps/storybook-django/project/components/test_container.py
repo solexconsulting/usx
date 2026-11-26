@@ -43,7 +43,7 @@ class ContainerTests(SimpleTestCase):
                 self.assertEqual(root.attrib["class"].split(), ["usx-container", expected_class])
 
     def test_default_container_has_no_layout_classes(self):
-        root = fromstring(render_component("container", {"content": "<p>Content</p>"}))
+        root = fromstring(render_component("container", {"children": "<p>Content</p>"}))
         self.assertEqual(root.tag, "div")
         self.assertEqual(root.attrib, {"class": "usx-container"})
         self.assertEqual(root.find("p").text, "Content")
@@ -163,10 +163,10 @@ class ContainerTests(SimpleTestCase):
                 }))
                 self.assertEqual(root.attrib, {"class": "usx-container"})
 
-    def test_children_use_nullish_fallback(self):
-        for children, expected in ((None, "Fallback"), ("", None), (0, "0"), (False, None), ("Children", "Children")):
+    def test_children_preserve_scalar_values(self):
+        for children, expected in ((None, None), ("", None), (0, "0"), (False, None), ("Children", "Children")):
             with self.subTest(children=children):
-                root = fromstring(render_component("container", {"children": children, "content": "Fallback"}))
+                root = fromstring(render_component("container", {"children": children}))
                 self.assertEqual(root.text, expected)
 
     def test_direct_include_and_nested_block_tags(self):

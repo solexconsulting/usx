@@ -250,7 +250,7 @@ class InstalledPackageTests(SimpleTestCase):
             "display": "flex", "direction": "column", "ariaLabel": "Application actions",
             "responsive": {"mobileLg": {"gap": "2"}, "tablet": {"direction": "row"}},
         }
-        html = render_component("container", {**props, "content": "<p>Grouped content</p>"})
+        html = render_component("container", {**props, "children": "<p>Grouped content</p>"})
         self.assertIn("usx-container--direction-column", html)
         self.assertIn("mobile-lg:usx-container--gap-2", html)
         self.assertIn("tablet:usx-container--direction-row", html)
