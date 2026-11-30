@@ -1,5 +1,11 @@
 # @solexllc/usx-react
 
+## 3.0.0
+
+### Major Changes
+
+- [`2a2d102`](https://github.com/solexconsulting/usx/commit/2a2d1021a0a3ce661b4df61978d292c6b806717e) Thanks [@olsonap](https://github.com/olsonap)! - Move example-only content and IDs out of component prop defaults. Require host-provided IDs and accessible names where repeated defaults would create invalid or misleading markup, preserve the Identifier's standard required-link labels, and align Django and React omitted-prop behavior.
+
 ## 2.1.0
 
 ### Minor Changes
