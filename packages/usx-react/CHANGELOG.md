@@ -1,5 +1,20 @@
 # @solexllc/usx-react
 
+## 2.0.0
+
+### Major Changes
+
+- [`4836e6d`](https://github.com/solexconsulting/usx/commit/4836e6de5d61742723cf285e879200c20666f06d) Thanks [@olsonap](https://github.com/olsonap)! - Use `children` for selected component body content in place of duplicate `content`, `text`, `label`, and `value` props. Chat message bodies now use `children` and `formatText`; Drawer uses `trigger` for opener content. Add `textAs` to Alert and Details, `alertTextAs` to SiteAlert, and `descriptionAs` to Modal so hosts can choose a paragraph or div with the correct class or description ID. Update composed examples and renderer contracts to match.
+
+### Minor Changes
+
+- [`2ef9d88`](https://github.com/solexconsulting/usx/commit/2ef9d885db1a00085c71fe81a98fd6ace9f64ea7) Thanks [@olsonap](https://github.com/olsonap)! - Identify components and parent-dependent subcomponents in the contract. Subcomponents declare their parents, and the generated manifest lists each parent's subcomponents separately from ordinary component composition. Pagination Navigation, Step Options, and Summary now have their own contracts, exports, and stories.
+
+### Patch Changes
+
+- Updated dependencies [[`4836e6d`](https://github.com/solexconsulting/usx/commit/4836e6de5d61742723cf285e879200c20666f06d)]:
+  - @solexllc/usx@1.0.1
+
 ## 1.0.0
 
 ### Major Changes
