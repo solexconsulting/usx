@@ -3,6 +3,7 @@ import React from 'react';
 import classNames from 'classnames';
 
 export interface InPageNavProps extends React.HTMLAttributes<HTMLElement> {
+  id: string;
   extraAttributes?: Record<string, unknown>;
   headingElements?: string;
   mainContentSelector?: string | null;
@@ -22,7 +23,7 @@ export interface InPageNavProps extends React.HTMLAttributes<HTMLElement> {
 // (DatePicker, FileInput, RangeSlider) do — never `.on()`/`.off()`; see the
 // story decorators and Combobox.tsx for why.
 export default function InPageNav({
-  id = 'in-page-nav',
+  id,
   headingElements = 'h2 h3',
   mainContentSelector = null,
   titleAs = 'h4',

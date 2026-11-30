@@ -5,7 +5,7 @@ import TextArea from '../text-area/TextArea';
 
 export interface CharacterCountProps {
   extraAttributes?: Record<string, unknown>;
-  id?: string;
+  id: string;
   label?: React.ReactNode;
   max: number;
   hint?: string;
@@ -15,6 +15,7 @@ export interface CharacterCountProps {
   required?: boolean;
   screenReaderOnlyLabel?: boolean;
   placeholder?: string;
+  defaultValue?: string;
   textArea?: boolean;
   className?: string;
   [key: string]: unknown;
@@ -30,7 +31,7 @@ export default function CharacterCount({
   id,
   label = null,
   max,
-  hint = null,
+  hint = undefined,
   error = null,
   success = null,
   disabled = false,
@@ -43,7 +44,7 @@ export default function CharacterCount({
   defaultValue = '',
   ...props
 }: CharacterCountProps) {
-  const fieldId = id || `character-count-${Math.random().toString(36).substr(2, 9)}`;
+  const fieldId = id;
   const infoId = `${fieldId}-info`;
   const hintId = hint ? `${fieldId}-hint` : undefined;
   const errorId = error ? `${fieldId}-error` : undefined;
@@ -64,9 +65,9 @@ export default function CharacterCount({
     formGroup: true,
     className: 'usa-character-count__field',
     'aria-describedby': [infoId, hintId, errorId].filter(Boolean).join(' '),
-    defaultValue,
     ...props,
     ...extraAttributes,
+    defaultValue,
   };
 
   return (

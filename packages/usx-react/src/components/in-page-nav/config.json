@@ -1,7 +1,8 @@
 {
   "name": "in-page-nav",
   "template": "in-page-nav/in-page-nav.django.html",
-  "version": 4,
+  "version": 5,
+  "required": ["id"],
   "default": {
     "id": "in-page-nav-default"
   },
@@ -12,7 +13,6 @@
     },
     "id": {
       "type": "string",
-      "default": "in-page-nav",
       "description": "id for the aside element. The observed content container id is derived from this (<id>-content) unless mainContentSelector is set."
     },
     "headingElements": {

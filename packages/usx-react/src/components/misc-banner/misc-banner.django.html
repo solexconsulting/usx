@@ -8,7 +8,7 @@
     {% else %}
       {% if badgeText %}<strong class="usx-misc-banner__badge text-{{ color|default:'beta' }}">{{ badgeText }}</strong>{% endif %}
       <p class="usx-misc-banner__text">
-        {{ message|default:'Welcome to the beta website!' }}
+        {{ message }}
         {% if showLearnMore != False and casualLinkText %}
           <a class="usa-link usx-misc-banner__link" href="{{ casualLinkHref }}">{{ casualLinkText }}</a>
         {% endif %}

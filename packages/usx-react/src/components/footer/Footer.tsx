@@ -57,7 +57,7 @@ export function FooterNavColumn({ heading, links = [], className = '' }: FooterN
 export interface FooterSignUpProps {
   heading?: string;
   emailLabel?: string;
-  emailId?: string;
+  emailId: string;
   buttonText?: string;
   action?: string;
   onSubmit?: React.FormEventHandler<HTMLFormElement> | null;
@@ -66,7 +66,7 @@ export interface FooterSignUpProps {
 export function FooterSignUp({
   heading = 'Sign up',
   emailLabel = 'Your email address',
-  emailId = 'footer-email',
+  emailId,
   buttonText = 'Sign up',
   action = '',
   onSubmit = null,

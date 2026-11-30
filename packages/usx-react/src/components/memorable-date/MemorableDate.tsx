@@ -7,8 +7,8 @@ import Select from '../select/Select';
 import Input from '../input/Input';
 
 export interface MemorableDateProps {
-  id?: string;
-  legend?: React.ReactNode;
+  id: string;
+  legend: React.ReactNode;
   groupHint?: React.ReactNode;
   monthLabel?: React.ReactNode;
   dayLabel?: React.ReactNode;
@@ -51,8 +51,8 @@ const MONTH_OPTIONS = [
 ];
 
 export default function MemorableDate({
-  id = 'memorable-date',
-  legend = 'Date of Birth',
+  id,
+  legend,
   groupHint = 'Select a month. Enter 1 or 2 digits for the day and 4 digits for the year.',
   monthLabel = 'Month',
   dayLabel = 'Day',

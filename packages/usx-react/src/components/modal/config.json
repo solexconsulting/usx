@@ -1,7 +1,8 @@
 {
   "name": "modal",
   "template": "modal/modal.django.html",
-  "version": 3,
+  "version": 4,
+  "required": ["id", "heading"],
   "default": {
     "id": "example-modal-default",
     "heading": "Are you sure you want to continue?",
@@ -29,12 +30,10 @@
     "extraAttributes": { "type": "object", "description": "Additional attributes on the USWDS enhancement target." },
     "id": {
       "type": "string",
-      "default": "example-modal",
       "description": "Unique ID for the modal, used to link the trigger button and the modal panel via aria-controls and href."
     },
     "heading": {
       "type": "string",
-      "default": "Are you sure you want to continue?",
       "description": "The heading text displayed at the top of the modal."
     },
     "descriptionAs": {

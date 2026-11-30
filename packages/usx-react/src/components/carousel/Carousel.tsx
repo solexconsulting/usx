@@ -8,7 +8,7 @@ export interface CarouselSlide {
 
 export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
   slides?: CarouselSlide[];
-  ariaLabel?: string;
+  ariaLabel: string;
   showDots?: boolean;
   statusClassName?: string;
   children?: React.ReactNode;
@@ -25,7 +25,7 @@ function flattenChildren(children: React.ReactNode): React.ReactNode[] {
 
 export default function Carousel({
   slides = [],
-  ariaLabel = 'Featured content',
+  ariaLabel,
   showDots = true,
   statusClassName,
   children,

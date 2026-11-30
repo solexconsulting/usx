@@ -1,7 +1,7 @@
 {
   "name": "footer",
   "template": "footer/footer.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "variant": "big",
     "navColumns": [
@@ -200,7 +200,7 @@
     },
     "signUp": {
       "type": "object",
-      "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId?, buttonText?, action? }"
+      "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId, buttonText?, action? }. Supply a unique emailId for the input."
     },
     "branding": {
       "type": "object",

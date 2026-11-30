@@ -18,7 +18,7 @@ export interface LanguageSelectorProps {
   unstyled?: boolean;
   small?: boolean;
   label?: string;
-  id?: string;
+  id: string;
   navAriaLabel?: string;
   className?: string;
   onSelect?: ((language: LanguageOption, event: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void) | null;
@@ -155,7 +155,7 @@ export default function LanguageSelector({
   unstyled = false,
   small = false,
   label = 'Languages',
-  id = 'language-options',
+  id,
   navAriaLabel = 'Language selection',
   className = '',
   onSelect = null,

@@ -1,7 +1,8 @@
 {
   "name": "date-picker",
   "template": "date-picker/date-picker.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "appointment-date",
     "name": "appointment-date",
@@ -15,7 +16,6 @@
     },
     "id": {
       "type": "string",
-      "default": "appointment-date",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {
@@ -28,7 +28,6 @@
     },
     "hint": {
       "type": "slot",
-      "default": "mm/dd/yyyy",
       "description": "Hint text displayed below the label."
     },
     "error": {

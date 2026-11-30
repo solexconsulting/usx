@@ -98,7 +98,7 @@ function conversationItem(
 }
 
 export interface ChatDirectoryProps {
-  id?: string;
+  id: string;
   selectable?: boolean;
   recipientIds?: string[];
   formId?: string;
@@ -107,11 +107,11 @@ export interface ChatDirectoryProps {
   conversations?: ChatConversationData[];
   contacts?: ChatContactData[];
   participants?: ChatParticipant[];
-  currentUserId?: string;
+  currentUserId: string;
 }
 
 export default function ChatDirectory({
-  id = 'chat-directory',
+  id,
   selectable = false,
   recipientIds = [],
   formId,
@@ -120,7 +120,7 @@ export default function ChatDirectory({
   conversations = [],
   contacts = [],
   participants = [],
-  currentUserId = 'user',
+  currentUserId,
 }: ChatDirectoryProps) {
   if (view !== 'inbox' && view !== 'contacts') return null;
   const selecting = view === 'contacts' && selectable;

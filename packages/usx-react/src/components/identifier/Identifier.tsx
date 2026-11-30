@@ -17,7 +17,7 @@ interface RequiredLink {
 type RequiredLinks = (string | RequiredLink)[];
 
 export interface IdentifierProps {
-  domain?: string;
+  domain: string;
   language?: 'en' | 'es';
   parentAgencies?: Agency[];
   avatarProps?: AvatarProps[];
@@ -30,7 +30,7 @@ export interface IdentifierProps {
 
 const defaultRequiredLinks: Record<'en' | 'es', string[]> = {
   en: [
-    'About <Parent shortname>',
+    'About',
     'Accessibility statement',
     'FOIA requests',
     'No FEAR Act data',
@@ -39,7 +39,7 @@ const defaultRequiredLinks: Record<'en' | 'es', string[]> = {
     'Privacy policy',
   ],
   es: [
-    'Acerca de <Parent shortname>',
+    'Acerca de',
     'Declaracion de accesibilidad',
     'Solicitud a traves de FOIA',
     'Datos de la ley No FEAR',
@@ -99,7 +99,7 @@ function renderDisclaimer({ language, parentAgencies, taxpayerDisclaimer }: { la
 }
 
 export default function Identifier({
-  domain = 'domain.gov',
+  domain,
   language = 'en',
   parentAgencies = [],
   avatarProps = [],
@@ -118,7 +118,7 @@ export default function Identifier({
       ? 'Informacion y servicios del Gobierno de EE. UU.,'
       : 'U.S. government information and services,',
   };
-  const links = requiredLinks || defaultRequiredLinks[language] || defaultRequiredLinks.en;
+  const links = requiredLinks ?? defaultRequiredLinks[language] ?? defaultRequiredLinks.en;
   const usaGov = defaultUsaGov[language] || defaultUsaGov.en;
   return (
     <div className={classes}>

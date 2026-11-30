@@ -21,22 +21,24 @@
         class="usa-identifier__identity"
         aria-label="{% if language == 'es' %}Descripcion de la agencia,{% else %}Agency description,{% endif %}"
       >
-        <p class="usa-identifier__identity-domain">{{ domain|default:'domain.gov' }}</p>
+        <p class="usa-identifier__identity-domain">{{ domain }}</p>
         <p class="usa-identifier__identity-disclaimer">
-          {% if language == 'es' %}
-            Un sitio web oficial de
-            {% for agency in parentAgencies %}
-              {% if not forloop.first %} y{% endif %}
-              <a href="{{ agency.href|default:'' }}">{{ agency.name }}</a>
-            {% endfor %}
-            {% if taxpayerDisclaimer %} . Producido y publicado con dinero de los contribuyentes de impuestos.{% endif %}
-          {% else %}
-            <span aria-hidden="true">An </span>official website of
-            {% for agency in parentAgencies %}
-              {% if not forloop.first %}{% if forloop.last %} and{% else %},{% endif %}{% endif %}
-              {% if agency.useThe|default_bool:True %} the{% endif %} <a href="{{ agency.href|default:'' }}">{{ agency.name }}</a>
-            {% endfor %}
-            {% if taxpayerDisclaimer %} . Produced and published at taxpayer expense.{% endif %}
+          {% if parentAgencies %}
+            {% if language == 'es' %}
+              Un sitio web oficial de
+              {% for agency in parentAgencies %}
+                {% if not forloop.first %} y{% endif %}
+                <a href="{{ agency.href|default:'' }}">{{ agency.name }}</a>
+              {% endfor %}
+              {% if taxpayerDisclaimer %} . Producido y publicado con dinero de los contribuyentes de impuestos.{% endif %}
+            {% else %}
+              <span aria-hidden="true">An </span>official website of
+              {% for agency in parentAgencies %}
+                {% if not forloop.first %}{% if forloop.last %} and{% else %},{% endif %}{% endif %}
+                {% if agency.useThe|default_bool:True %} the{% endif %} <a href="{{ agency.href|default:'' }}">{{ agency.name }}</a>
+              {% endfor %}
+              {% if taxpayerDisclaimer %} . Produced and published at taxpayer expense.{% endif %}
+            {% endif %}
           {% endif %}
         </p>
       </section>
@@ -49,31 +51,37 @@
   >
     <div class="usa-identifier__container">
       <ul class="usa-identifier__required-links-list">
+        {% if requiredLinks is None %}
+          {% if language == 'es' %}
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Acerca de</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Declaracion de accesibilidad</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Solicitud a traves de FOIA</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Datos de la ley No FEAR</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Oficina del Inspector General</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Informes de desempeno</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Politica de privacidad</span></li>
+          {% else %}
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">About</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Accessibility statement</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">FOIA requests</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">No FEAR Act data</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Office of the Inspector General</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Performance reports</span></li>
+            <li class="usa-identifier__required-links-item"><span class="usa-identifier__required-link usa-link">Privacy policy</span></li>
+          {% endif %}
+        {% else %}
         {% for link in requiredLinks %}
           <li class="usa-identifier__required-links-item">
-            <a href="{{ link.href|default:'' }}" class="usa-identifier__required-link usa-link">
-              {{ link.label|default:link }}
-            </a>
+            {% if link.label or link.href %}
+              <a href="{{ link.href|default:'' }}" class="usa-identifier__required-link usa-link">
+                {{ link.label|default:link.href }}
+              </a>
+            {% else %}
+              <span class="usa-identifier__required-link usa-link">{{ link }}</span>
+            {% endif %}
           </li>
-        {% empty %}
-          {% if language == 'es' %}
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Acerca de &lt;Parent shortname&gt;</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Declaracion de accesibilidad</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Solicitud a traves de FOIA</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Datos de la ley No FEAR</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Oficina del Inspector General</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Informes de desempeno</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Politica de privacidad</a></li>
-          {% else %}
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">About &lt;Parent shortname&gt;</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Accessibility statement</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">FOIA requests</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">No FEAR Act data</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Office of the Inspector General</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Performance reports</a></li>
-            <li class="usa-identifier__required-links-item"><a href="" class="usa-identifier__required-link usa-link">Privacy policy</a></li>
-          {% endif %}
         {% endfor %}
+        {% endif %}
       </ul>
     </div>
   </nav>

@@ -17,6 +17,7 @@ export interface FileInputDefaultFile {
 }
 
 export interface FileInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'accept'> {
+  id: string;
   label?: React.ReactNode;
   hint?: React.ReactNode;
   fileListHint?: React.ReactNode;
@@ -44,7 +45,7 @@ function getDefaultFileInputAriaLabel() {
 }
 
 export default function FileInput({
-  id = 'file-input',
+  id,
   name,
   label = null,
   hint = null,

@@ -1,7 +1,8 @@
 {
   "name": "time-picker",
   "template": "time-picker/time-picker.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "appointment-time",
     "name": "appointment-time",
@@ -15,7 +16,6 @@
     },
     "id": {
       "type": "string",
-      "default": "appointment-time",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {
@@ -28,7 +28,6 @@
     },
     "hint": {
       "type": "slot",
-      "default": "Select a time from the dropdown or type to jump to the first matching time.",
       "description": "Hint text displayed below the label."
     },
     "error": {

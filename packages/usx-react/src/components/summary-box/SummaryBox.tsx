@@ -2,14 +2,14 @@ import React from 'react';
 import ClassNames from 'classnames';
 
 export interface SummaryBoxProps extends React.HTMLAttributes<HTMLDivElement> {
-  id?: string;
+  id: string;
   heading: string;
   children?: React.ReactNode;
   className?: string;
 }
 
 const SummaryBox: React.FC<SummaryBoxProps> = ({
-  id = 'summary-box-heading',
+  id,
   heading,
   children,
   className = '',

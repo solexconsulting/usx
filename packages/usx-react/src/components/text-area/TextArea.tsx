@@ -7,7 +7,7 @@ import FormGroup from '../form-group/FormGroup';
 
 export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: React.ReactNode;
-  id?: string;
+  id: string;
   placeholder?: string;
   disabled?: boolean;
   required?: boolean;
@@ -37,7 +37,7 @@ const TextArea: React.FC<TextAreaProps> = ({
   className = '',
   ...props
 }) => {
-  const textAreaId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
+  const textAreaId = id;
   const hasError = !!error;
   const hasSuccess = !!success;
   const classes = ClassNames(

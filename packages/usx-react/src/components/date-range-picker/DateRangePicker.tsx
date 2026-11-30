@@ -7,12 +7,12 @@ import FormGroup from '../form-group/FormGroup';
 
 export interface DateRangePickerProps {
   extraAttributes?: Record<string, unknown>;
-  startId?: string;
-  endId?: string;
+  startId: string;
+  endId: string;
   startName?: string;
   endName?: string;
-  startLabel?: React.ReactNode;
-  endLabel?: React.ReactNode;
+  startLabel: React.ReactNode;
+  endLabel: React.ReactNode;
   startHint?: React.ReactNode;
   endHint?: React.ReactNode;
   startError?: React.ReactNode;
@@ -29,12 +29,12 @@ export interface DateRangePickerProps {
 }
 
 export default function DateRangePicker({
-  startId = 'event-date-start',
-  endId = 'event-date-end',
+  startId,
+  endId,
   startName,
   endName,
-  startLabel = 'Event start date',
-  endLabel = 'Event end date',
+  startLabel,
+  endLabel,
   startHint = 'mm/dd/yyyy',
   endHint = 'mm/dd/yyyy',
   startError = null,

@@ -1,19 +1,18 @@
 {
   "name": "memorable-date",
   "template": "memorable-date/memorable-date.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id", "legend"],
   "default": {
     "id": "memorable-date"
   },
   "props": {
     "id": {
       "type": "string",
-      "default": "memorable-date",
       "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."
     },
     "legend": {
       "type": "slot",
-      "default": "Date of Birth",
       "description": "Legend text for the fieldset."
     },
     "groupHint": {

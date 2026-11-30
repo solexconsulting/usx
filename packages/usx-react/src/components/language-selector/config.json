@@ -1,7 +1,8 @@
 {
   "name": "language-selector",
   "template": "language-selector/language-selector.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "variant": "menu",
     "id": "language-options-default",
@@ -88,7 +89,6 @@
     },
     "id": {
       "type": "string",
-      "default": "language-options",
       "description": "id of the submenu, referenced by the trigger's aria-controls"
     },
     "navAriaLabel": {

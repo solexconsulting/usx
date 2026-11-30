@@ -1435,9 +1435,11 @@ export const componentContracts = {
     },
     "carousel": {
       "component": "carousel",
-      "version": 3,
+      "version": 4,
       "kind": "component",
-      "required": [],
+      "required": [
+        "ariaLabel"
+      ],
       "props": {
         "id": {
           "type": "string",
@@ -1467,7 +1469,6 @@ export const componentContracts = {
         },
         "ariaLabel": {
           "type": "string",
-          "default": "Featured content",
           "description": "Accessible name for the carousel"
         },
         "role": {
@@ -1530,9 +1531,11 @@ export const componentContracts = {
     },
     "character-count": {
       "component": "character-count",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -1639,7 +1642,7 @@ export const componentContracts = {
     },
     "chat": {
       "component": "chat",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "subcomponents": [
         "chat-composer",
@@ -1651,7 +1654,8 @@ export const componentContracts = {
         "chat-window"
       ],
       "required": [
-        "id"
+        "id",
+        "currentUserId"
       ],
       "props": {
         "id": {
@@ -1753,8 +1757,7 @@ export const componentContracts = {
         },
         "currentUserId": {
           "type": "string",
-          "description": "Participant ID whose messages align to the outgoing side.",
-          "default": "user"
+          "description": "Participant ID whose messages align to the outgoing side."
         },
         "messages": {
           "type": "array",
@@ -3450,7 +3453,7 @@ export const componentContracts = {
     },
     "chat-directory": {
       "component": "chat-directory",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3458,7 +3461,10 @@ export const componentContracts = {
       "subcomponents": [
         "chat-directory-item"
       ],
-      "required": [],
+      "required": [
+        "id",
+        "currentUserId"
+      ],
       "props": {
         "conversations": {
           "type": "array",
@@ -3649,8 +3655,7 @@ export const componentContracts = {
         },
         "currentUserId": {
           "type": "string",
-          "description": "Participant ID whose messages align to the outgoing side.",
-          "default": "user"
+          "description": "Participant ID whose messages align to the outgoing side."
         },
         "view": {
           "type": "select",
@@ -3674,8 +3679,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page.",
-          "default": "chat-directory"
+          "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page."
         },
         "selectable": {
           "type": "boolean",
@@ -3709,6 +3713,8 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
+          "id": "chat-directory-example",
+          "currentUserId": "user",
           "view": "inbox",
           "conversations": []
         }
@@ -4597,9 +4603,11 @@ export const componentContracts = {
     },
     "checkbox-group": {
       "component": "checkbox-group",
-      "version": 3,
+      "version": 4,
       "kind": "component",
-      "required": [],
+      "required": [
+        "name"
+      ],
       "props": {
         "id": {
           "type": "string",
@@ -6087,9 +6095,11 @@ export const componentContracts = {
     },
     "date-picker": {
       "component": "date-picker",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -6097,7 +6107,6 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "appointment-date",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -6110,7 +6119,6 @@ export const componentContracts = {
         },
         "hint": {
           "type": "slot",
-          "default": "mm/dd/yyyy",
           "description": "Hint text displayed below the label."
         },
         "error": {
@@ -6184,9 +6192,14 @@ export const componentContracts = {
     },
     "date-range-picker": {
       "component": "date-range-picker",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "startId",
+        "endId",
+        "startLabel",
+        "endLabel"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -6194,12 +6207,10 @@ export const componentContracts = {
         },
         "startId": {
           "type": "string",
-          "default": "event-date-start",
           "description": "id for the start date input. Label and hint ids are derived from this."
         },
         "endId": {
           "type": "string",
-          "default": "event-date-end",
           "description": "id for the end date input. Label and hint ids are derived from this."
         },
         "startName": {
@@ -6212,12 +6223,10 @@ export const componentContracts = {
         },
         "startLabel": {
           "type": "slot",
-          "default": "Event start date",
           "description": "Label text for the start date field."
         },
         "endLabel": {
           "type": "slot",
-          "default": "Event end date",
           "description": "Label text for the end date field."
         },
         "startHint": {
@@ -6833,13 +6842,14 @@ export const componentContracts = {
     },
     "file-input": {
       "component": "file-input",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "id": {
           "type": "string",
-          "default": "file-input-single",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -7003,7 +7013,7 @@ export const componentContracts = {
     },
     "footer": {
       "component": "footer",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -7051,7 +7061,7 @@ export const componentContracts = {
         },
         "signUp": {
           "type": "object",
-          "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId?, buttonText?, action? }"
+          "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId, buttonText?, action? }. Supply a unique emailId for the input."
         },
         "branding": {
           "type": "object",
@@ -7862,9 +7872,11 @@ export const componentContracts = {
     },
     "identifier": {
       "component": "identifier",
-      "version": 1,
+      "version": 2,
       "kind": "component",
-      "required": [],
+      "required": [
+        "domain"
+      ],
       "props": {
         "domain": {
           "type": "string",
@@ -7925,13 +7937,14 @@ export const componentContracts = {
         },
         "requiredLinks": {
           "type": "array",
-          "description": "Array of required footer links.",
+          "default": null,
+          "description": "Overrides the standard required-link labels. Supply site-specific href values to make the labels navigable; omit to show the standard labels as text.",
           "items": {
             "type": [
               "string",
               "object"
             ],
-            "description": "A link label string (uses the default href for that label), or a { href, label } object.",
+            "description": "A label string rendered as text, or a { href, label } link object.",
             "properties": {
               "href": {
                 "type": "string",
@@ -8142,9 +8155,11 @@ export const componentContracts = {
     },
     "in-page-nav": {
       "component": "in-page-nav",
-      "version": 4,
+      "version": 5,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -8152,7 +8167,6 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "in-page-nav",
           "description": "id for the aside element. The observed content container id is derived from this (<id>-content) unless mainContentSelector is set."
         },
         "headingElements": {
@@ -8275,9 +8289,11 @@ export const componentContracts = {
     },
     "input": {
       "component": "input",
-      "version": 4,
+      "version": 5,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "label": {
           "type": "slot",
@@ -8308,7 +8324,7 @@ export const componentContracts = {
         },
         "placeholder": {
           "type": "string",
-          "default": "Type here",
+          "default": "",
           "description": "Text displayed inside the input field when it is empty, providing a hint to the user about the expected input."
         },
         "error": {
@@ -8450,9 +8466,11 @@ export const componentContracts = {
     },
     "language-selector": {
       "component": "language-selector",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -8517,7 +8535,6 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "language-options",
           "description": "id of the submenu, referenced by the trigger's aria-controls"
         },
         "navAriaLabel": {
@@ -8803,18 +8820,19 @@ export const componentContracts = {
     },
     "memorable-date": {
       "component": "memorable-date",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id",
+        "legend"
+      ],
       "props": {
         "id": {
           "type": "string",
-          "default": "memorable-date",
           "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."
         },
         "legend": {
           "type": "slot",
-          "default": "Date of Birth",
           "description": "Legend text for the fieldset."
         },
         "groupHint": {
@@ -8938,7 +8956,7 @@ export const componentContracts = {
     },
     "misc-banner": {
       "component": "misc-banner",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -9030,9 +9048,12 @@ export const componentContracts = {
     },
     "modal": {
       "component": "modal",
-      "version": 3,
+      "version": 4,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id",
+        "heading"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -9040,12 +9061,10 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "example-modal",
           "description": "Unique ID for the modal, used to link the trigger button and the modal panel via aria-controls and href."
         },
         "heading": {
           "type": "string",
-          "default": "Are you sure you want to continue?",
           "description": "The heading text displayed at the top of the modal."
         },
         "descriptionAs": {
@@ -9224,14 +9243,16 @@ export const componentContracts = {
     },
     "pagination": {
       "component": "pagination",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "subcomponents": [
         "pagination-navigation",
         "pagination-step-options",
         "pagination-summary"
       ],
-      "required": [],
+      "required": [
+        "stepOptionsId"
+      ],
       "props": {
         "initialPage": {
           "type": "number",
@@ -9367,7 +9388,6 @@ export const componentContracts = {
         },
         "stepOptionsId": {
           "type": "string",
-          "default": "pagination-step-options",
           "description": "HTML id for the step options select element"
         },
         "onPageChange": {
@@ -9591,18 +9611,18 @@ export const componentContracts = {
     },
     "pagination-step-options": {
       "component": "pagination-step-options",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "pagination"
       ],
       "required": [
-        "pageSize"
+        "pageSize",
+        "id"
       ],
       "props": {
         "id": {
           "type": "string",
-          "default": "pagination-step-options",
           "description": "ID of the page-size select."
         },
         "label": {
@@ -10168,10 +10188,11 @@ export const componentContracts = {
     },
     "radio-buttons": {
       "component": "radio-buttons",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
-        "options"
+        "options",
+        "name"
       ],
       "props": {
         "id": {
@@ -10282,9 +10303,11 @@ export const componentContracts = {
     },
     "range-slider": {
       "component": "range-slider",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -10292,7 +10315,6 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "range-slider",
           "description": "id for the input. Label/hint/error ids are derived from this."
         },
         "name": {
@@ -10432,9 +10454,11 @@ export const componentContracts = {
     },
     "search": {
       "component": "search",
-      "version": 3,
+      "version": 4,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "id": {
           "type": "string",
@@ -11220,10 +11244,11 @@ export const componentContracts = {
     },
     "summary-box": {
       "component": "summary-box",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
-        "heading"
+        "heading",
+        "id"
       ],
       "props": {
         "id": {
@@ -11866,9 +11891,11 @@ export const componentContracts = {
     },
     "text-area": {
       "component": "text-area",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "label": {
           "type": "slot",
@@ -12102,9 +12129,11 @@ export const componentContracts = {
     },
     "time-picker": {
       "component": "time-picker",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -12112,7 +12141,6 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "default": "appointment-time",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -12125,7 +12153,6 @@ export const componentContracts = {
         },
         "hint": {
           "type": "slot",
-          "default": "Select a time from the dropdown or type to jump to the first matching time.",
           "description": "Hint text displayed below the label."
         },
         "error": {
@@ -12342,13 +12369,14 @@ export const componentContracts = {
     },
     "tooltip": {
       "component": "tooltip",
-      "version": 2,
+      "version": 3,
       "kind": "component",
-      "required": [],
+      "required": [
+        "label"
+      ],
       "props": {
         "label": {
           "type": "slot",
-          "default": "Tooltip text",
           "description": "Content displayed inside the tooltip body. Accepts text or composed content, such as React nodes or a Django template fragment."
         },
         "position": {

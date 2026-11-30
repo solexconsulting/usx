@@ -1,10 +1,13 @@
 {
   "name": "chat-directory",
   "template": "chat-directory/chat-directory.django.html",
-  "version": 1,
+  "version": 2,
+  "required": ["id", "currentUserId"],
   "kind": "subcomponent",
   "parents": ["chat"],
   "default": {
+    "id": "chat-directory-example",
+    "currentUserId": "user",
     "view": "inbox",
     "conversations": []
   },
@@ -198,8 +201,7 @@
     },
     "currentUserId": {
       "type": "string",
-      "description": "Participant ID whose messages align to the outgoing side.",
-      "default": "user"
+      "description": "Participant ID whose messages align to the outgoing side."
     },
     "view": {
       "type": "select",
@@ -223,8 +225,7 @@
     },
     "id": {
       "type": "string",
-      "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page.",
-      "default": "chat-directory"
+      "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page."
     },
     "selectable": {
       "type": "boolean",

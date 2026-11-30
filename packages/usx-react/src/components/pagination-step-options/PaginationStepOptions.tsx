@@ -6,7 +6,7 @@ export interface PaginationStepOptionsProps {
   pageSize: number;
   pageSizeOptions?: number[];
   label?: string;
-  id?: string;
+  id: string;
   className?: string;
   onPageSizeChange?: (size: number) => void;
 }
@@ -15,7 +15,7 @@ export default function PaginationStepOptions({
   pageSize,
   pageSizeOptions = [10, 25, 50, 100],
   label = 'Items per page',
-  id = 'pagination-step-options',
+  id,
   className = '',
   onPageSizeChange,
 }: PaginationStepOptionsProps) {

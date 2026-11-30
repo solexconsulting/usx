@@ -1,7 +1,8 @@
 {
   "name": "character-count",
   "template": "character-count/character-count.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "cc-1",
     "label": "Text input",

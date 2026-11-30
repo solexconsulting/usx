@@ -39,9 +39,10 @@ const samples = {
     },
   ],
   chat: [
-    { id: 'parity', emojiPack: [] },
+    { id: 'parity', currentUserId: 'user', emojiPack: [] },
     {
       id: 'parity',
+      currentUserId: 'user',
       emojiPack: [emoji],
       participants: [person],
       messages: [message],
@@ -62,8 +63,8 @@ const samples = {
     { id: 'parity', value: 'Draft', allowAttachments: true, allowFormatting: true },
   ],
   'chat-directory': [
-    {},
-    { conversations: [conversation], contacts: [contact], participants: [person] },
+    { id: 'directory', currentUserId: 'user' },
+    { id: 'directory', currentUserId: 'user', conversations: [conversation], contacts: [contact], participants: [person] },
   ],
   'chat-message': [
     { id: 'parity', message },

@@ -13,7 +13,7 @@ export interface PaginationProps {
   pageSize?: number;
   pageSizeOptions?: number[];
   stepOptionsLabel?: string;
-  stepOptionsId?: string;
+  stepOptionsId: string;
   totalItems?: number;
   unbounded?: boolean;
   ariaLabel?: string;

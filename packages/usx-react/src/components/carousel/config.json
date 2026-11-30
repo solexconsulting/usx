@@ -1,7 +1,8 @@
 {
   "name": "carousel",
   "template": "carousel/carousel.django.html",
-  "version": 3,
+  "version": 4,
+  "required": ["ariaLabel"],
   "default": {
     "ariaLabel": "Featured content",
     "slides": [
@@ -39,7 +40,6 @@
     },
     "ariaLabel": {
       "type": "string",
-      "default": "Featured content",
       "description": "Accessible name for the carousel"
     },
     "role": {

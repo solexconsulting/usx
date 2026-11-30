@@ -6,8 +6,8 @@ import ButtonGroup, { ButtonGroupProps } from '../button-group/ButtonGroup';
 
 export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
   extraAttributes?: Record<string, unknown>;
-  id?: string;
-  heading?: string;
+  id: string;
+  heading: string;
   descriptionAs?: 'p' | 'div';
   actionProps?: ButtonGroupProps['buttonProps'];
   size?: 'default' | 'lg' | 'lg-collapsed';
@@ -17,13 +17,10 @@ export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export default function Modal({
-  id = 'usx-modal',
+  id,
   heading,
   descriptionAs = 'p',
-  actionProps = [
-    { children: 'Continue', variant: 'primary', extraAttributes: { 'data-close-modal': true } },
-    { children: 'Go back', variant: 'unstyled', tighten: true, className: 'text-center', extraAttributes: { 'data-close-modal': true } },
-  ],
+  actionProps = [],
   size = 'default',
   forceAction = false,
   className = '',

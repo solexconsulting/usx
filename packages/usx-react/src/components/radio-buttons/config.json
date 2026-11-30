@@ -1,10 +1,8 @@
 {
   "name": "radio-buttons",
   "template": "radio-buttons/radio-buttons.django.html",
-  "version": 2,
-  "required": [
-    "options"
-  ],
+  "version": 3,
+  "required": ["options", "name"],
   "default": {
     "id": "historical-figures",
     "name": "historical-figures",

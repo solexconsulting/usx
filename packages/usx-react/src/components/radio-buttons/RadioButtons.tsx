@@ -21,7 +21,7 @@ export interface RadioButtonsProps extends Omit<React.HTMLAttributes<HTMLFieldSe
   required?: boolean;
   hint?: React.ReactNode;
   error?: React.ReactNode;
-  name?: string;
+  name: string;
   options: RadioOption[];
   defaultValue?: string;
   value?: string;
@@ -38,7 +38,7 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
   required = false,
   hint = null,
   error = null,
-  name = 'radio-group',
+  name,
   id: groupId,
   options = [],
   defaultValue = undefined,

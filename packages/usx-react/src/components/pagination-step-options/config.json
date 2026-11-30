@@ -1,14 +1,12 @@
 {
   "name": "pagination-step-options",
   "template": "pagination-step-options/pagination-step-options.django.html",
-  "version": 1,
+  "version": 2,
   "kind": "subcomponent",
   "parents": [
     "pagination"
   ],
-  "required": [
-    "pageSize"
-  ],
+  "required": ["pageSize", "id"],
   "default": {
     "id": "pagination-step-options-example",
     "pageSize": 10
@@ -16,7 +14,6 @@
   "props": {
     "id": {
       "type": "string",
-      "default": "pagination-step-options",
       "description": "ID of the page-size select."
     },
     "label": {

@@ -6,6 +6,14 @@ export default {
   title: 'Django/USWDS/Identifier',
   tags: ['USWDS', 'autodocs'],
   argTypes: buildArgTypes(config.props || {}),
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'For required links and suggested labels, see [Digital.gov’s required web content and links](https://digital.gov/resources/required-web-content-and-links/).',
+      },
+    },
+  },
 };
 
 const createStory = createDjangoStory({ componentName: 'identifier' });

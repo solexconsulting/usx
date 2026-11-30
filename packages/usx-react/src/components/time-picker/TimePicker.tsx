@@ -7,6 +7,7 @@ import ErrorMessage from '../error-message/ErrorMessage';
 import FormGroup from '../form-group/FormGroup';
 
 export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'step'> {
+  id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
   hint?: React.ReactNode;
@@ -21,7 +22,7 @@ export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
 }
 
 export default function TimePicker({
-  id = 'appointment-time',
+  id,
   name,
   label = null,
   hint = null,

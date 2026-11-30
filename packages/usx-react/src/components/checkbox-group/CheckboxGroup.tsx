@@ -13,7 +13,7 @@ export interface CheckboxGroupProps extends React.HTMLAttributes<HTMLFieldSetEle
   required?: boolean;
   hint?: React.ReactNode;
   error?: React.ReactNode;
-  name?: string;
+  name: string;
   checkboxProps: CheckboxGroupItemProps[];
   className?: string;
 }
@@ -25,7 +25,7 @@ const CheckboxGroup: React.FC<CheckboxGroupProps> = ({
   required = false,
   hint = null,
   error = null,
-  name = 'checkbox-group',
+  name,
   id: groupId,
   checkboxProps = [],
   className = '',

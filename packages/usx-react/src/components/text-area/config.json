@@ -1,7 +1,8 @@
 {
   "name": "text-area",
   "template": "text-area/text-area.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "text-area-default",
     "label": "Text area label",

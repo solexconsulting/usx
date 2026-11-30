@@ -1,10 +1,8 @@
 {
   "name": "summary-box",
   "template": "summary-box/summary-box.django.html",
-  "version": 3,
-  "required": [
-    "heading"
-  ],
+  "version": 4,
+  "required": ["heading", "id"],
   "default": {
     "id": "summary-box-executive-summary",
     "heading": "Program summary: Winter Relief 2026",

@@ -7,7 +7,7 @@ import FormGroup from '../form-group/FormGroup';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label: string | ReactNode;
-  id?: string;
+  id: string;
   placeholder?: string;
   error?: string | boolean;
   success?: string | boolean;
@@ -22,7 +22,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 export default function Input({
   label,
   id,
-  placeholder = 'Type here',
+  placeholder = '',
   error,
   success,
   disabled,
@@ -35,7 +35,7 @@ export default function Input({
   defaultValue,
   ...props
 }: InputProps) {
-  const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+  const inputId = id;
   const hintId = hint ? `${inputId}-hint` : undefined;
 
   const hasError = !!error;

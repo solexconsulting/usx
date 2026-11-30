@@ -1,8 +1,8 @@
 {
   "name": "chat",
   "template": "chat/chat.django.html",
-  "version": 3,
-  "required": ["id"],
+  "version": 4,
+  "required": ["id", "currentUserId"],
   "default": {
     "id": "chat-default",
     "title": "Support chat",
@@ -136,8 +136,7 @@
     },
     "currentUserId": {
       "type": "string",
-      "description": "Participant ID whose messages align to the outgoing side.",
-      "default": "user"
+      "description": "Participant ID whose messages align to the outgoing side."
     },
     "messages": {
       "type": "array",

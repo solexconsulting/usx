@@ -7,6 +7,7 @@ import Hint from '../hint/Hint';
 import ErrorMessage from '../error-message/ErrorMessage';
 
 export interface RangeSliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue'> {
+  id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
   hint?: React.ReactNode;
@@ -23,7 +24,7 @@ export interface RangeSliderProps extends Omit<React.InputHTMLAttributes<HTMLInp
 // script builds the value display span and keeps the aria-valuetext
 // screen-reader callout in sync, so React doesn't reimplement either here.
 export default function RangeSlider({
-  id = 'range-slider',
+  id,
   name,
   label = null,
   hint = null,

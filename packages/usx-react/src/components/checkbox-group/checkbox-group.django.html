@@ -1,7 +1,7 @@
 {# Django template for CheckboxGroup #}
 {% load usx_components %}
 
-{% with groupName=name|default:"checkbox-group" groupClass=className|default:"" %}
+{% with groupName=name groupClass=className|default:"" %}
 {% form_group error=error %}
 {% fieldset legend=legend required=required hint=hint error=error id=id className="usa-checkbox-group usx-checkbox-group "|add:groupClass %}
   {% for opt in checkboxProps %}

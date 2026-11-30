@@ -63,11 +63,11 @@ export default [
     cases: [
       {
         label: 'one page keeps summary and page size without navigation',
-        props: { currentPage: 1, pageSize: 10, totalItems: 8, totalPages: 1, pages: [] },
+        props: { currentPage: 1, pageSize: 10, totalItems: 8, totalPages: 1, pages: [], stepOptionsId: 'one-page-size' },
       },
       {
         label: 'zero results keeps summary and page size without navigation',
-        props: { currentPage: 1, pageSize: 10, totalItems: 0, totalPages: 0, pages: [] },
+        props: { currentPage: 1, pageSize: 10, totalItems: 0, totalPages: 0, pages: [], stepOptionsId: 'empty-page-size' },
       },
     ],
   },
@@ -129,6 +129,7 @@ export default [
   {
     component: 'modal',
     cases: [
+      { label: 'omitted actions', props: { id: 'empty-modal', heading: 'Review' } },
       {
         label: 'paragraph description',
         props: { id: 'modal', heading: 'Review', children: 'Details', actionProps: [] },
@@ -148,6 +149,31 @@ export default [
         label: `children ${JSON.stringify(children)}`,
         props: { id: 'modal', heading: 'Review', actionProps: [], children },
       })),
+    ],
+  },
+  {
+    component: 'date-picker',
+    cases: [{ label: 'omitted hint', props: { id: 'date' } }],
+  },
+  {
+    component: 'time-picker',
+    cases: [{ label: 'omitted hint', props: { id: 'time' } }],
+  },
+  {
+    component: 'file-input',
+    cases: [{ label: 'host supplied id', props: { id: 'attachment' } }],
+  },
+  {
+    component: 'misc-banner',
+    cases: [{ label: 'omitted message and link flags', props: { casualLinkText: 'Learn more', casualLinkHref: '/learn' } }],
+  },
+  {
+    component: 'identifier',
+    cases: [
+      { label: 'default English required links', props: { domain: 'agency.gov' } },
+      { label: 'default Spanish required links', props: { domain: 'agency.gov', language: 'es' } },
+      { label: 'text-only required link', props: { domain: 'agency.gov', requiredLinks: ['Accessibility statement'] } },
+      { label: 'explicitly empty required links', props: { domain: 'agency.gov', requiredLinks: [] } },
     ],
   },
   {
@@ -205,10 +231,10 @@ export default [
   {
     component: 'memorable-date',
     cases: [
-      { label: 'initial date', props: { defaultDay: '12', defaultYear: '2000' } },
+      { label: 'initial date', props: { id: 'initial-date', legend: 'Date', defaultDay: '12', defaultYear: '2000' } },
       {
         label: 'empty date overrides defaults',
-        props: { day: '', year: '', defaultDay: '12', defaultYear: '2000' },
+        props: { id: 'empty-date', legend: 'Date', day: '', year: '', defaultDay: '12', defaultYear: '2000' },
       },
     ],
   },

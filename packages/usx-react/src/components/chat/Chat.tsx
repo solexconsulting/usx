@@ -181,7 +181,7 @@ export interface ChatProps {
   /** Subject of a standalone conversation. A selected conversation overrides it. */
   context?: ChatConversationContext;
   participants?: ChatParticipant[];
-  currentUserId?: string;
+  currentUserId: string;
   messages?: ChatMessageData[];
   messageActions?: ChatMessageActionDefaults;
   /** Paging state for a standalone conversation. Selected conversations use their own state. */
@@ -266,7 +266,7 @@ export default function Chat({
   status,
   context,
   participants = [],
-  currentUserId = 'user',
+  currentUserId,
   messages = [],
   messageActions,
   olderHistory,

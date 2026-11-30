@@ -1,7 +1,8 @@
 {
   "name": "checkbox-group",
   "template": "checkbox-group/checkbox-group.django.html",
-  "version": 3,
+  "version": 4,
+  "required": ["name"],
   "default": {
     "id": "historical-figures",
     "name": "historical-figures",

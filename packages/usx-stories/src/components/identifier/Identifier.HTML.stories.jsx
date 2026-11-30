@@ -6,6 +6,14 @@ import djangoSnapshot from '../../../../usx-react/src/components/identifier/iden
 export default {
   title: 'HTML/USWDS/Identifier',
   tags: ['USWDS', 'autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'For required links and suggested labels, see [Digital.gov’s required web content and links](https://digital.gov/resources/required-web-content-and-links/).',
+      },
+    },
+  },
 };
 
 // Each variant is an h3 followed by its identifier root.

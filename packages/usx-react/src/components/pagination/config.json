@@ -1,7 +1,8 @@
 {
   "name": "pagination",
   "template": "pagination/pagination.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["stepOptionsId"],
   "default": {
     "totalItems": 240,
     "initialPage": 10,
@@ -172,7 +173,6 @@
     },
     "stepOptionsId": {
       "type": "string",
-      "default": "pagination-step-options",
       "description": "HTML id for the step options select element"
     },
     "onPageChange": {

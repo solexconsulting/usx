@@ -1,6 +1,6 @@
 {# Django template for RadioButtons #}
 {% load usx_components %}
-{% with groupName=name|default:'radio-group' %}
+{% with groupName=name %}
 {% fragment as radioOptions %}
   {% for opt in options %}
     {% with index=forloop.counter0|stringformat:'s' %}

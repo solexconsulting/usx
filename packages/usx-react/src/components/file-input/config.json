@@ -1,7 +1,8 @@
 {
   "name": "file-input",
   "template": "file-input/file-input.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "file-input-single",
     "name": "file-input-single",
@@ -10,7 +11,6 @@
   "props": {
     "id": {
       "type": "string",
-      "default": "file-input-single",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {

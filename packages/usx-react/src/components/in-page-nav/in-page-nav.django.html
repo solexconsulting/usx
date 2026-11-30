@@ -7,10 +7,10 @@
 {# headings. Call ONLY inPageNavigation.init() around the rendered markup,  #}
 {# never .on()/.off().                                                     #}
 {# ─────────────────────────────────────────────────────────────────────── #}
-{% with content_id=id|default:"in-page-nav"|add:"-content" %}
+{% with content_id=id|add:"-content" %}
 <div class="usa-in-page-nav-container usx-in-page-nav-container">
   <aside
-    id="{{ id|default:'in-page-nav' }}"
+    id="{{ id }}"
     class="usa-in-page-nav usx-in-page-nav{% if className %} {{ className }}{% endif %}" {% if extraAttributes %}{% for attr, value in extraAttributes.items %} {{ attr }}="{% if value is True %}true{% elif value is False %}false{% else %}{{ value }}{% endif %}"{% endfor %}{% endif %}
     data-heading-elements="{{ headingElements|default:'h2 h3' }}"
     data-main-content-selector="{% if mainContentSelector %}{{ mainContentSelector }}{% else %}#{{ content_id }}{% endif %}"

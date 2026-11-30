@@ -1,7 +1,8 @@
 {
   "name": "input",
   "template": "input/input.django.html",
-  "version": 4,
+  "version": 5,
+  "required": ["id"],
   "default": {
     "id": "example-input-1",
     "label": "Text input label",
@@ -37,7 +38,7 @@
     },
     "placeholder": {
       "type": "string",
-      "default": "Type here",
+      "default": "",
       "description": "Text displayed inside the input field when it is empty, providing a hint to the user about the expected input."
     },
     "error": {

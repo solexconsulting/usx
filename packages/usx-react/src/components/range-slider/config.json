@@ -1,7 +1,8 @@
 {
   "name": "range-slider",
   "template": "range-slider/range-slider.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["id"],
   "default": {
     "id": "range-slider-default",
     "label": "Range slider",
@@ -15,7 +16,6 @@
     "extraAttributes": { "type": "object", "description": "Additional attributes on the USWDS enhancement target." },
     "id": {
       "type": "string",
-      "default": "range-slider",
       "description": "id for the input. Label/hint/error ids are derived from this."
     },
     "name": {

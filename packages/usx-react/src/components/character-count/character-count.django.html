@@ -4,7 +4,7 @@
 {# characterCount.init(), never .on()/.off()) — that script moves the field's #}
 {# maxlength attribute to data-maxlength, hides the fallback message below, #}
 {# and manages the live count/over-limit state itself. #}
-{% with id|default:"character-count" as field_id %}
+{% with id as field_id %}
 <div class="usa-character-count usx-character-count{% if className %} {{ className }}{% endif %}">
   {% if textArea %}
     {% text_area id=field_id formGroup=True label=label hint=hint error=error success=success disabled=disabled required=required screenReaderOnlyLabel=screenReaderOnlyLabel placeholder=placeholder value=value defaultValue=defaultValue maxlength=max describedBy=field_id|add:"-info" className="usa-character-count__field" extraAttributes=extraAttributes %}{% endtext_area %}

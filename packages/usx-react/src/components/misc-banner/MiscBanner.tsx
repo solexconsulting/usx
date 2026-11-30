@@ -22,14 +22,14 @@ export default function MiscBanner({
   className = '',
   color = 'beta',
   badgeText,
-  message = 'Welcome to the beta website!',
+  message,
   casualLinkText,
   casualLinkHref,
-  showLearnMore = true,
+  showLearnMore = false,
   importantLinkText,
   importantLinkHref,
   importantLinkIcon = 'undo',
-  showReturnLink = true,
+  showReturnLink = false,
   id,
   ...props
 }: MiscBannerProps) {

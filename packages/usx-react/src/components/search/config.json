@@ -1,7 +1,8 @@
 {
   "name": "search",
   "template": "search/search.django.html",
-  "version": 3,
+  "version": 4,
+  "required": ["id"],
   "default": {
     "id": "search-default"
   },

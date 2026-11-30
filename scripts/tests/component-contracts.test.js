@@ -126,7 +126,7 @@ test('corrected contracts describe composition and actual renderer differences',
   assert.equal(siteAlert.props.children.type, 'slot');
   assert.equal(Object.hasOwn(siteAlert.props, 'alertText'), false);
   assert.equal(Object.hasOwn(siteAlert.props, 'alertContent'), false);
-  assert.equal(modal.version, 3);
+  assert.equal(modal.version, 4);
   assert.deepEqual(modal.props.descriptionAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(modal.props, 'description'), false);
   assert.equal(icon.version, 3);

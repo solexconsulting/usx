@@ -1,7 +1,7 @@
 {# Django template for MemorableDate #}
 {% load usx_components %}
 
-{% with base_id=id|default:"memorable-date" %}
+{% with base_id=id %}
 {% with month_id=base_id|add:"-month" day_id=base_id|add:"-day" year_id=base_id|add:"-year" %}
 {% with month_hint_id=month_id|add:"-hint" day_hint_id=day_id|add:"-hint" year_hint_id=year_id|add:"-hint" error_id=base_id|add:"-error" %}
 {% form_group error=error %}

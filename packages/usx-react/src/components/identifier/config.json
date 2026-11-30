@@ -1,7 +1,8 @@
 {
   "name": "identifier",
   "template": "identifier/identifier.django.html",
-  "version": 1,
+  "version": 2,
+  "required": ["domain"],
   "default": {
     "domain": "domain.gov",
     "language": "en",
@@ -97,10 +98,11 @@
     },
     "requiredLinks": {
       "type": "array",
-      "description": "Array of required footer links.",
+      "default": null,
+      "description": "Overrides the standard required-link labels. Supply site-specific href values to make the labels navigable; omit to show the standard labels as text.",
       "items": {
         "type": ["string", "object"],
-        "description": "A link label string (uses the default href for that label), or a { href, label } object.",
+        "description": "A label string rendered as text, or a { href, label } link object.",
         "properties": {
           "href": { "type": "string", "description": "Link URL." },
           "label": { "type": "string", "description": "Link text." }

@@ -7,7 +7,7 @@ import Input from '../input/Input';
 import type { ButtonProps } from '../button/Button';
 
 export interface SearchProps {
-  id?: string;
+  id: string;
   ariaLabel?: string;
   searchKey?: string;
   label?: string;

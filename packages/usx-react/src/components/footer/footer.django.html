@@ -57,7 +57,7 @@
             <div class="usa-sign-up usx-footer__sign-up">
               <h3 class="usa-sign-up__heading">{{ signUp.heading|default:'Sign up' }}</h3>
               <form class="usa-form"{% if signUp.action %} action="{{ signUp.action }}"{% endif %}>
-                {% input id=signUp.emailId|default:"footer-email" name="email" type="email" label=signUp.emailLabel|default:"Your email address" autoComplete="email" formGroup=True %}{% endinput %}
+                {% input id=signUp.emailId name="email" type="email" label=signUp.emailLabel|default:"Your email address" autoComplete="email" formGroup=True %}{% endinput %}
                 <button class="usa-button usx-button usa-button--primary" type="submit">
                   {{ signUp.buttonText|default:'Sign up' }}
                 </button>

@@ -1,7 +1,8 @@
 {
   "name": "date-range-picker",
   "template": "date-range-picker/date-range-picker.django.html",
-  "version": 2,
+  "version": 3,
+  "required": ["startId", "endId", "startLabel", "endLabel"],
   "default": {
     "startId": "event-date-start",
     "endId": "event-date-end",
@@ -17,12 +18,10 @@
     },
     "startId": {
       "type": "string",
-      "default": "event-date-start",
       "description": "id for the start date input. Label and hint ids are derived from this."
     },
     "endId": {
       "type": "string",
-      "default": "event-date-end",
       "description": "id for the end date input. Label and hint ids are derived from this."
     },
     "startName": {
@@ -35,12 +34,10 @@
     },
     "startLabel": {
       "type": "slot",
-      "default": "Event start date",
       "description": "Label text for the start date field."
     },
     "endLabel": {
       "type": "slot",
-      "default": "Event end date",
       "description": "Label text for the end date field."
     },
     "startHint": {
