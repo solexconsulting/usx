@@ -8690,7 +8690,7 @@ export const componentContracts = {
     },
     "link": {
       "component": "link",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
         "href"
@@ -8700,13 +8700,9 @@ export const componentContracts = {
           "type": "string",
           "description": "Link destination URL. Link always renders an anchor."
         },
-        "text": {
-          "type": "string",
-          "description": "Link text content. Ignored if children are provided."
-        },
         "children": {
           "type": "slot",
-          "description": "Inner link text or HTML. Overrides the text prop if provided."
+          "description": "Inner link text or HTML."
         },
         "visited": {
           "type": "boolean",

@@ -1,7 +1,7 @@
 {
   "name": "link",
   "template": "link/link.django.html",
-  "version": 2,
+  "version": 3,
   "required": [
     "href"
   ],
@@ -14,13 +14,9 @@
       "type": "string",
       "description": "Link destination URL. Link always renders an anchor."
     },
-    "text": {
-      "type": "string",
-      "description": "Link text content. Ignored if children are provided."
-    },
     "children": {
       "type": "slot",
-      "description": "Inner link text or HTML. Overrides the text prop if provided."
+      "description": "Inner link text or HTML."
     },
     "visited": {
       "type": "boolean",

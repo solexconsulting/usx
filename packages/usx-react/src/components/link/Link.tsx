@@ -6,7 +6,6 @@ export interface LinkProps extends Omit<
   'download' | 'type' | 'onClick'
 > {
   href: string;
-  text?: string;
   children?: ReactNode;
   visited?: boolean;
   external?: boolean;
@@ -18,7 +17,6 @@ export interface LinkProps extends Omit<
 
 export default function Link({
   href,
-  text,
   children,
   visited = false,
   external = false,
@@ -44,7 +42,7 @@ export default function Link({
       rel={newTab || external ? 'noreferrer noopener' : undefined}
       {...props}
     >
-      {children ?? text}
+      {children}
     </a>
   );
 }
