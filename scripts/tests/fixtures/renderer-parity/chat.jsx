@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-const message = { id: 'm', senderId: 'user', text: 'Hello', timeLabel: 'Now' };
+const message = { id: 'm', senderId: 'user', children: 'Hello', timeLabel: 'Now' };
 const person = { id: 'user', name: ' User Name ' };
 const action = { id: 'custom', label: 'Custom action' };
 const emoji = { name: 'smile', emoji: '☺', label: 'Smile' };
@@ -76,7 +76,7 @@ const samples = {
   ],
   'chat-bubble': [
     {},
-    { text: 'Hello', attachments: [attachment], reactions: [{ ...emoji, count: 0 }] },
+    { children: 'Hello', attachments: [attachment], reactions: [{ ...emoji, count: 0 }] },
   ],
   'chat-message-actions': [
     { id: 'parity', messageId: 'm', senderName: 'User' },
@@ -218,7 +218,7 @@ const edges = {
       messages: [
         {
           ...message,
-          text: '',
+          children: '',
           exportText: 'Copy',
           replyCount,
           olderReplies: { hasMore: true },
@@ -256,10 +256,10 @@ const edges = {
       participant: { ...person, avatarProps: { contentClassName } },
     })),
     ...['', undefined].map((exportText) => ({ message: { ...message, exportText } })),
-    { message: { ...message, text: '', clientMessageId: '', sentAt: '' } },
-    ...['', false, 0].map((content) => ({ message: { ...message, content } })),
+    { message: { ...message, children: '', clientMessageId: '', sentAt: '' } },
+    ...['', false, 0].map((children) => ({ message: { ...message, children, formatText: false } })),
     ...['sending', 'failed'].map((deliveryState) => ({
-      message: { ...message, text: '', deliveryState, attachments: [attachment] },
+      message: { ...message, children: '', deliveryState, attachments: [attachment] },
     })),
     ...['single', 'first', 'middle', 'last'].map((groupPosition) => ({
       message: { ...message, groupPosition, sentAt: '', edited: true },
@@ -275,14 +275,14 @@ const edges = {
     },
   ],
   'chat-bubble': [
-    ...['', false, 0].map((content) => ({ text: 'Hello', content })),
+    ...['', false, 0].map((children) => ({ children, formatText: false })),
     ...[
       '```\n  code\n\n```',
       '> First\n>> Nested\n> Last',
       'One\nTwo\n\n**bold** & <script>alert(1)</script>',
       '1. One\n2. Two\n- Three',
       '١. Literal text\n２. Also literal text',
-    ].map((text) => ({ text })),
+    ].map((children) => ({ children })),
   ],
   'chat-directory': [
     ...[undefined, '', '#conversation'].flatMap((href) =>
@@ -358,13 +358,12 @@ function launcherCases(bases) {
   for (const summaryProps of [
     {},
     { className: 'custom' },
-    { label: '' },
     { children: '' },
     { children: false },
     { children: true },
     { children: 0 },
     { ariaLabel: '', title: '' },
-    { className: '', label: 'Help' },
+    { className: '', children: 'Help' },
   ]) {
     cases.push({
       label: 'launcher ' + JSON.stringify(summaryProps),

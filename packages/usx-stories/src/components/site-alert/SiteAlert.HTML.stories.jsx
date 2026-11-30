@@ -35,13 +35,14 @@ const checkSiteAlert = (def) => async (site) => {
   await hasClass(alert, 'usa-alert--no-icon', Boolean(def.noIcon));
 
   const heading = alert.querySelector('.usa-alert__heading');
-  // Slim alerts and an empty heading drop it; leaving it out otherwise falls back to a default heading.
+  // Slim alerts and an empty heading drop it.
   if (def.alertHeading === '' || def.slim) await expect(heading).toBeNull();
   else if (def.alertHeading) await expect(heading).toHaveTextContent(def.alertHeading);
   else await expect(heading.textContent.trim().length).toBeGreaterThan(0);
   const text = alert.querySelector('.usa-alert__text');
-  if (def.alertText) await expect(text).toHaveTextContent(def.alertText);
-  if (def.alertContent) await expect(text.textContent.trim().length).toBeGreaterThan(0);
+  await expect(text.tagName).toBe(def.alertTextAs === 'div' ? 'DIV' : 'P');
+  if (typeof def.children === 'string') await expect(text).toHaveTextContent(def.children);
+  else await expect(text.textContent.trim().length).toBeGreaterThan(0);
 
   // Alerts that interrupt are announced; the rest are regions that need a name.
   const role = alert.getAttribute('role');

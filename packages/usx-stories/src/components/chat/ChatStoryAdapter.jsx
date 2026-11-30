@@ -189,7 +189,7 @@ export default function ChatStoryAdapter({
               {
                 id: payload.clientMessageId,
                 senderId: props.currentUserId,
-                text: payload.text,
+                children: payload.text,
                 payload,
                 attachments: payload.files.map((file) => {
                   const url = URL.createObjectURL(file);
@@ -257,7 +257,7 @@ export default function ChatStoryAdapter({
       'usx:chat-forward': ({ detail }) => {
         const message = find(detail.messageId);
         if (!message) return;
-        forward.current = `Forwarded from ${props.participants.find((person) => person.id === message.senderId)?.name ?? message.senderId}:\n> ${message.text ?? message.exportText ?? ''}`;
+        forward.current = `Forwarded from ${props.participants.find((person) => person.id === message.senderId)?.name ?? message.senderId}:\n> ${message.exportText ?? (message.formatText !== false && typeof message.children === 'string' ? message.children : '')}`;
         onForwardMessage?.(message);
         setView('contacts');
       },

@@ -1,20 +1,21 @@
 {
   "name": "chat-bubble",
   "template": "chat-bubble/chat-bubble.django.html",
-  "version": 1,
+  "version": 2,
   "kind": "subcomponent",
   "parents": ["chat-message"],
   "default": {
-    "text": "Your appointment is confirmed."
+    "children": "Your appointment is confirmed."
   },
   "props": {
-    "text": {
-      "type": "string",
-      "description": "Message text. Chat safely renders **bold**, *italic*, <u>underline</u>, ~~strike~~, numbered and bulleted lines, > quotes, and fenced code blocks. Use content for other rich content."
-    },
-    "content": {
+    "children": {
       "type": "slot",
-      "description": "Optional rich message content. Sanitize HTML before passing it to Django; supply exportText for copied transcripts."
+      "description": "Message body as formatted text or authored markup."
+    },
+    "formatText": {
+      "type": "boolean",
+      "default": true,
+      "description": "Format string children with the chat text syntax. Set false for authored Django HTML fragments."
     },
     "attachments": {
       "type": "array",

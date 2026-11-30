@@ -15,46 +15,46 @@ export default {
 
 const story1Args = {
   buttonProps: [
-    { label: '', variant: 'outline', iconProps: [{ name: 'navigate_far_before'}] },
-    { label: '', variant: 'primary', iconProps: [{ name: 'navigate_before' }] },
-    { label: '', variant: 'primary', iconProps: [{ name: 'navigate_next' }] },
-    { label: '', variant: 'outline', iconProps: [{ name: 'navigate_far_next'}] }
+    { variant: 'outline', iconProps: [{ name: 'navigate_far_before'}], extraAttributes: { 'aria-label': 'First page' } },
+    { variant: 'primary', iconProps: [{ name: 'navigate_before' }], extraAttributes: { 'aria-label': 'Previous page' } },
+    { variant: 'primary', iconProps: [{ name: 'navigate_next' }], extraAttributes: { 'aria-label': 'Next page' } },
+    { variant: 'outline', iconProps: [{ name: 'navigate_far_next'}], extraAttributes: { 'aria-label': 'Last page' } }
   ]
 }
 
 const story2Args = {
   buttonProps: [
-    { label: '', variant: 'outline', iconProps: [{ name: 'navigate_far_before'}] },
-    { label: '', variant: 'primary', iconProps: [{ name: 'navigate_before' }] },
-    { label: '', variant: 'primary', iconProps: [{ name: 'navigate_next' }] },
-    { label: '', variant: 'outline', iconProps: [{ name: 'navigate_far_next'}] }
+    { variant: 'outline', iconProps: [{ name: 'navigate_far_before'}], extraAttributes: { 'aria-label': 'First page' } },
+    { variant: 'primary', iconProps: [{ name: 'navigate_before' }], extraAttributes: { 'aria-label': 'Previous page' } },
+    { variant: 'primary', iconProps: [{ name: 'navigate_next' }], extraAttributes: { 'aria-label': 'Next page' } },
+    { variant: 'outline', iconProps: [{ name: 'navigate_far_next'}], extraAttributes: { 'aria-label': 'Last page' } }
   ],
   segmented: true
 }
 
 const story3Args = {
   buttonProps: [
-    { label: 'Map', variant: 'secondary' },
-    { label: 'Hybrid', variant: 'secondary' },
-    { label: 'Satellite', variant: 'secondary' }
+    { children: 'Map', variant: 'secondary' },
+    { children: 'Hybrid', variant: 'secondary' },
+    { children: 'Satellite', variant: 'secondary' }
   ],
   segmented: true,
 }
 
 const story4Args = {
   buttonProps: [
-    { label: 'Map', variant: 'accent-cool' },
-    { label: 'Hybrid', variant: 'accent-cool' },
-    { label: 'Satellite', variant: 'accent-cool' }
+    { children: 'Map', variant: 'accent-cool' },
+    { children: 'Hybrid', variant: 'accent-cool' },
+    { children: 'Satellite', variant: 'accent-cool' }
   ],
   segmented: true,
 }
 
 const story5Args = {
   buttonProps: [
-    { label: 'Map', variant: 'accent-warm' },
-    { label: 'Hybrid', variant: 'accent-warm' },
-    { label: 'Satellite', variant: 'accent-warm' }
+    { children: 'Map', variant: 'accent-warm' },
+    { children: 'Hybrid', variant: 'accent-warm' },
+    { children: 'Satellite', variant: 'accent-warm' }
   ],
   segmented: true,
 }

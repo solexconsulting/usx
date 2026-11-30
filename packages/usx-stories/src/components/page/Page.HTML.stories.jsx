@@ -39,7 +39,7 @@ const checkPage = (def) => async (page) => {
     }
     const tags = summary.querySelectorAll('.usx-page__tags .usx-tag');
     await expect(tags).toHaveLength(def.tagProps?.length || 0);
-    def.tagProps?.forEach((tag, index) => expect(tags[index]).toHaveTextContent(tag.value));
+    def.tagProps?.forEach((tag, index) => expect(tags[index]).toHaveTextContent(tag.children));
     const actualOrder = [...summary.children].map((item) =>
       item.classList.contains('usx-page__tags') ? 'tags' : item.className.replace('usx-page__', '')
     );

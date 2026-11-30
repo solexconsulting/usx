@@ -8,7 +8,7 @@ export const storyDefs = {
     allowThreads: true,
     id: 'short-message',
     participant: { id: 'avery', name: 'Avery' },
-    message: { id: 'short', senderId: 'avery', text: 'OK' },
+    message: { id: 'short', senderId: 'avery', children: 'OK' },
     allowForward: true,
     reactionOptions: [{ emoji: '👍', label: 'Helpful' }],
   },
@@ -22,7 +22,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'avery',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
     },
@@ -39,7 +39,7 @@ export const storyDefs = {
     message: {
       id: 'm2',
       senderId: 'avery',
-      text: 'Thank you!',
+      children: 'Thank you!',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
       edited: true,
@@ -57,7 +57,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'avery',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
       reactions: [
@@ -93,7 +93,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'avery',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
       deliveryState: 'sending',
@@ -110,7 +110,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'avery',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
       deliveryState: 'failed',
@@ -121,7 +121,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'Support',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
     },
@@ -137,7 +137,7 @@ export const storyDefs = {
     message: {
       id: 'm1',
       senderId: 'avery',
-      text: 'Your appointment is confirmed.',
+      children: 'Your appointment is confirmed.',
       sentAt: '2026-08-21T10:30:00Z',
       timeLabel: '10:30 AM',
     },
@@ -183,7 +183,7 @@ export const Grouped = partStory(Component, 'chat-message', storyDefs.Grouped, {
       ...args.message,
       id: `group-${index}`,
       groupPosition,
-      text: ['Your appointment is confirmed.', 'Please bring a photo ID.', 'See you Tuesday!'][
+      children: ['Your appointment is confirmed.', 'Please bring a photo ID.', 'See you Tuesday!'][
         index
       ],
     })),

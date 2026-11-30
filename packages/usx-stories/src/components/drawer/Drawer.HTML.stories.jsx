@@ -97,7 +97,7 @@ const testAllSides = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
   for (const args of storyDefs.Sides) {
     const dialog = dialogOf(canvasElement, `${args.id}`);
-    await userEvent.click(canvas.getByRole('button', { name: args.label }));
+    await userEvent.click(canvas.getByRole('button', { name: args.trigger }));
     await expectVisible(canvas.getByRole('dialog', { name: args.heading }));
     await expect(dialog).toHaveAttribute('data-side', args.side);
     const scope = within(dialog);
@@ -124,7 +124,7 @@ const testAllSizes = async ({ canvasElement }) => {
   for (const args of storyDefs.Sizes) {
     const dialog = dialogOf(canvasElement, args.id);
     await expect(dialog).toHaveAttribute('data-size', args.size);
-    await userEvent.click(canvas.getByRole('button', { name: args.label }));
+    await userEvent.click(canvas.getByRole('button', { name: args.trigger }));
     await expectVisible(canvas.getByRole('dialog', { name: args.heading }));
     const scope = within(dialog);
     if (args.size === 'compact') {

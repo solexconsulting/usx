@@ -1,14 +1,14 @@
 {
   "name": "hero",
   "template": "hero/hero.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "title": "The hero heading",
     "callout": "A callout heading",
     "paragraph": "A short description of the hero section that provides context for the call to action.",
     "buttonProps": {
       "href": "#",
-      "label": "Call to action",
+      "children": "Call to action",
       "variant": "primary"
     },
     "backgroundImage": "https://designsystem.digital.gov/img/introducing-uswds-2-0/built-to-grow--alt.jpg",

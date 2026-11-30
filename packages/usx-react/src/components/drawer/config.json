@@ -1,11 +1,11 @@
 {
   "name": "drawer",
   "template": "drawer/drawer.django.html",
-  "version": 2,
-  "required": ["id", "label", "heading", "children"],
+  "version": 3,
+  "required": ["id", "trigger", "heading", "children"],
   "default": {
     "id": "drawer-default",
-    "label": "Open application details",
+    "trigger": "Open application details",
     "triggerClassName": "usa-button usx-button usa-button--primary margin-0",
     "heading": "Application details",
     "description": "Review the status of your housing support application.",
@@ -15,10 +15,6 @@
     "id": {
       "type": "string",
       "description": "Unique dialog ID used by the native opener and close button."
-    },
-    "label": {
-      "type": "string",
-      "description": "Default visible trigger text."
     },
     "heading": {
       "type": "string",
@@ -30,7 +26,7 @@
     },
     "trigger": {
       "type": "slot",
-      "description": "Optional trusted markup inside the trigger button. Visible text supplies the accessible name unless triggerAriaLabel is set."
+      "description": "Visible text or trusted markup inside the trigger button. Use triggerAriaLabel for icon-only content."
     },
     "triggerAriaLabel": {
       "type": "string",

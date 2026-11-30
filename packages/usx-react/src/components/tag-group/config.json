@@ -1,27 +1,27 @@
 {
   "name": "tag-group",
   "template": "tag-group/tag-group.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "tagProps": [
       {
-        "value": "Primary",
+        "children": "Primary",
         "color": "primary"
       },
       {
-        "value": "Secondary",
+        "children": "Secondary",
         "color": "secondary"
       },
       {
-        "value": "Accent Cool",
+        "children": "Accent Cool",
         "color": "accent-cool"
       },
       {
-        "value": "Blue",
+        "children": "Blue",
         "color": "blue"
       },
       {
-        "value": "Base",
+        "children": "Base",
         "color": "base"
       }
     ]

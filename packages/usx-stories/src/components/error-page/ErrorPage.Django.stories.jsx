@@ -39,11 +39,12 @@ export const Cats = {
       <Alert
         variant="warning"
         heading="Just for fun!"
-        text={`
+      >
+        {`
           "Cats" is an optional feature that displays a cat image corresponding to the
           HTTP error code. This is just for fun and is not recommended.
         `}
-      />
+      </Alert>
       {createStory(storyDefs.Cats).render(args)}
     </>
   ),

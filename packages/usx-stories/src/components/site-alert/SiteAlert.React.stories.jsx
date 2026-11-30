@@ -15,39 +15,44 @@ export default {
 };
 
 export const storyDefs = {
-  Default: config.default,
+  Default: {
+    ...config.default,
+    alertHeading: 'Short alert message',
+    children: 'Additional context and followup information including a link.',
+  },
   DismissibleInfo: {
     variant: 'info',
     alertHeading: 'Short alert message',
-    alertText: 'Additional context and followup information including a link.',
+    children: 'Additional context and followup information including a link.',
     onDismiss: (e) => e.currentTarget.closest('.usa-site-alert').remove(),
   },
   StandardEmergency: {
     variant: 'emergency',
     alertHeading: 'Emergency alert message',
-    alertText: 'Additional context and followup information including a link.',
+    children: 'Additional context and followup information including a link.',
   },
   DismissibleEmergency: {
     variant: 'emergency',
     alertHeading: 'Emergency alert message',
-    alertText: 'Additional context and followup information including a link.',
+    children: 'Additional context and followup information including a link.',
     onDismiss: (e) => e.currentTarget.closest('.usa-site-alert').remove(),
   },
   NoHeader: {
     variant: 'emergency',
     alertHeading: '',
-    alertText: 'This is not recommended. Use `slim` variant when no header is present.',
+    children: 'This is not recommended. Use `slim` variant when no header is present.',
   },
   DismissibleNoHeader: {
     variant: 'emergency',
     alertHeading: '',
-    alertText: 'This is not recommended. Use `slim` variant when no header is present.',
+    children: 'This is not recommended. Use `slim` variant when no header is present.',
     onDismiss: (e) => e.currentTarget.closest('.usa-site-alert').remove(),
   },
   List: {
     variant: 'emergency',
     alertHeading: 'Emergency alert message',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <ul className="usa-list">
         <li>The primary emergency message and a link for supporting context.</li>
         <li>Another message, and another link.</li>
@@ -58,7 +63,8 @@ export const storyDefs = {
   DismissibleList: {
     variant: 'emergency',
     alertHeading: 'Emergency alert message',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <>
         <ul className="usa-list">
           <li>The primary emergency message and a link for supporting context.</li>
@@ -71,30 +77,31 @@ export const storyDefs = {
   },
   Slim: {
     variant: 'emergency',
-    alertText: 'Short alert message. Additional context and followup information including a link.',
+    children: 'Short alert message. Additional context and followup information including a link.',
     slim: true,
   },
   DismissibleSlim: {
     variant: 'emergency',
-    alertText: 'Short alert message. Additional context and followup information including a link.',
+    children: 'Short alert message. Additional context and followup information including a link.',
     slim: true,
     onDismiss: (e) => e.currentTarget.closest('.usa-site-alert').remove(),
   },
   NoIcon: {
     variant: 'emergency',
-    alertText: 'Short alert message. Additional context and followup information including a link.',
+    children: 'Short alert message. Additional context and followup information including a link.',
     noIcon: true,
   },
   DismissibleNoIcon: {
     variant: 'emergency',
-    alertText: 'Short alert message. Additional context and followup information including a link.',
+    children: 'Short alert message. Additional context and followup information including a link.',
     noIcon: true,
     onDismiss: (e) => e.currentTarget.closest('.usa-site-alert').remove(),
   },
   Maintenance: {
     variant: 'maintenance',
     alertHeading: 'Site Maintenance',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <p>
         The site is currently undergoing maintenance. If you have trouble signing in or using tools, check back after
         we&apos;re finished. Thank you for your patience.
@@ -110,7 +117,8 @@ export const storyDefs = {
   DismissibleMaintenance: {
     variant: 'maintenance',
     alertHeading: 'Site Maintenance',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <p>
         The site is currently undergoing maintenance. If you have trouble signing in or using tools, check back after
         we&apos;re finished. Thank you for your patience.
@@ -127,7 +135,8 @@ export const storyDefs = {
   MaintenanceWarning: {
     variant: 'maintenance-warning',
     alertHeading: 'Site Maintenance',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <p>
         This site is scheduled for maintenance. The work is expected to last 2 hours. During that time, you won&apos;t
         be able to sign in or use tools.
@@ -143,7 +152,8 @@ export const storyDefs = {
   DismissibleMaintenanceWarning: {
     variant: 'maintenance-warning',
     alertHeading: 'Site Maintenance',
-    alertContent: (
+    alertTextAs: 'div',
+    children: (
       <p>
         This site is scheduled for maintenance. The work is expected to last 2 hours. During that time, you won&apos;t
         be able to sign in or use tools.

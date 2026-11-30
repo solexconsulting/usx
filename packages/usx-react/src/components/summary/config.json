@@ -1,19 +1,15 @@
 {
   "name": "summary",
   "template": "summary/summary.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
-    "label": "Help finding your reference number"
+    "children": "Help finding your reference number"
   },
   "props": {
-    "label": {
-      "type": "string",
-      "default": "Details",
-      "description": "Text label describing the disclosure. Always escaped."
-    },
     "children": {
       "type": "slot",
-      "description": "Optional summary content. Takes precedence over label."
+      "default": "Details",
+      "description": "Summary content as text or composed markup."
     },
     "ariaLabel": {
       "type": "string",

@@ -21,11 +21,11 @@
 >
   {% if big %}
     {% with iconSize=3 %}
-      {% if icon %}{% icon name=icon size=iconSize %}{% endicon %}{% endif %}{% if children %}{{ children }}{% else %}{{ value }}{% endif %}
+      {% if icon %}{% icon name=icon size=iconSize %}{% endicon %}{% endif %}{{ children }}
     {% endwith %}
   {% else %}
     {% with iconSize=2 %}
-      {% if icon %}{% icon name=icon size=iconSize %}{% endicon %}{% endif %}{% if children %}{{ children }}{% else %}{{ value }}{% endif %}
+      {% if icon %}{% icon name=icon size=iconSize %}{% endicon %}{% endif %}{{ children }}
     {% endwith %}
   {% endif %}
   {% if dismissible and not href %}

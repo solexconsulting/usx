@@ -2,7 +2,7 @@ import React from 'react';
 import Button, { type ButtonProps } from '../button/Button';
 
 export type BackToTopProps = Pick<ButtonProps, 'variant' | 'ghost' | 'inverse' | 'className'> & {
-  label?: ButtonProps['label'] | null;
+  label?: string | null;
   ariaLabel?: string;
   href?: ButtonProps['href'] | null;
   iconPosition?: 'left' | 'right';
@@ -22,17 +22,19 @@ export default function BackToTop({
   className = '',
   onClick = undefined,
 }: BackToTopProps) {
+  const interaction = onClick
+    ? { onClick: typeof onClick === 'function' ? onClick : undefined }
+    : { href: href || '#top' };
+
   return (
     <Button
-      href={onClick ? undefined : href || '#top'}
-      onClick={typeof onClick === 'function' ? onClick : undefined}
-      label={label ?? undefined}
+      {...interaction}
       aria-label={label ? undefined : ariaLabel}
       variant={variant ?? 'primary'}
       ghost={ghost}
       inverse={inverse}
       iconProps={[{ name: 'arrow_upward', position: iconPosition, size: iconSize }]}
       className={className}
-    />
+    >{label}</Button>
   );
 }

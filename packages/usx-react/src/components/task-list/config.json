@@ -1,7 +1,7 @@
 {
   "name": "task-list",
   "template": "task-list/task-list.django.html",
-  "version": 1,
+  "version": 2,
   "required": [
     "tasks"
   ],
@@ -11,7 +11,7 @@
         "name": "Task 1",
         "href": "#",
         "tagProps": {
-          "value": "Completed",
+          "children": "Completed",
           "color": "success-light",
           "outline": false,
           "icon": "check"
@@ -21,7 +21,7 @@
         "name": "Task 2",
         "href": "#",
         "tagProps": {
-          "value": "In progress",
+          "children": "In progress",
           "color": "primary-light",
           "outline": false
         }
@@ -30,7 +30,7 @@
         "name": "Task 3",
         "href": "#",
         "tagProps": {
-          "value": "Not started",
+          "children": "Not started",
           "color": "primary-lightest",
           "outline": false
         },

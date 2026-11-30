@@ -23,12 +23,11 @@ to preview their no-JavaScript fallback. See the Storybook
 ## Accordion items
 
 `Accordion` renders its `items` using the exported `AccordionItem`
-subcomponent. Each item accepts `id`, `title`, `content` or `children`, `expanded`, and a
+subcomponent. Each item accepts `id`, `title`, `children`, `expanded`, and a
 React `handleToggle` callback. When an item has no `id`, Accordion derives one
 from its own `id` and the item index; provide a unique Accordion ID. The
 Accordion's `headingAs`, `headingClassName`, and `contentClassName` apply to
 all items and override those item-level values.
-When both `children` and `content` are supplied, `children` takes precedence.
 
 `AccordionItem` still needs an Accordion or an `usa-accordion` container.
 When used directly inside that container, its ID is required and its own heading

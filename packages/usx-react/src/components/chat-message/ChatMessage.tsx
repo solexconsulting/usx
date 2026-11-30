@@ -42,14 +42,14 @@ export default function ChatMessage({
     message.deliveryStatus ?? (message.deliveryState === 'sending' ? 'Sending…' : undefined);
   const availableReactions =
     isPanel || unconfirmed ? [] : (message.reactionOptions ?? reactionOptions ?? []).slice(0, 100);
+  const exportText = message.exportText ??
+    (message.formatText !== false && typeof message.children === 'string' ? message.children : undefined);
   const canCopyMessage =
     !isPanel &&
     !unconfirmed &&
     showCopyMessageAction &&
     Boolean(
-      (message.exportText ??
-        message.text ??
-        (typeof message.content === 'string' ? message.content : '')) ||
+      exportText ||
       message.attachments?.length
     );
   const visibleReplyCount = message.replyCount ?? message.replies?.length ?? 0;
@@ -66,7 +66,7 @@ export default function ChatMessage({
       data-usx-chat-client-message-id={message.clientMessageId}
       data-usx-chat-delivery-state={message.deliveryState}
       data-sender-name={name}
-      data-export-text={message.exportText ?? message.text ?? undefined}
+      data-export-text={exportText}
     >
       {showIdentity ? (
         <Avatar {...chatAvatarProps(participant, name)} />
@@ -76,11 +76,10 @@ export default function ChatMessage({
       <div className="usx-chat__message-body">
         {showIdentity && <span className="usx-chat__sender">{name}</span>}
         <ChatBubble
-          text={message.text}
-          content={message.content}
+          formatText={message.formatText}
           attachments={message.attachments}
           reactions={!isPanel && !unconfirmed ? message.reactions : undefined}
-        />
+        >{message.children}</ChatBubble>
         {message.deliveryState === 'failed' && (
           <Alert variant="error" noIcon slim className="usx-chat__delivery-error">
             <span>Message not sent.</span>

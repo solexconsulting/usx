@@ -8,7 +8,7 @@ export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
   extraAttributes?: Record<string, unknown>;
   id?: string;
   heading?: string;
-  description?: string;
+  descriptionAs?: 'p' | 'div';
   actionProps?: ButtonGroupProps['buttonProps'];
   size?: 'default' | 'lg' | 'lg-collapsed';
   forceAction?: boolean;
@@ -19,7 +19,7 @@ export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
 export default function Modal({
   id = 'usx-modal',
   heading,
-  description,
+  descriptionAs = 'p',
   actionProps = [
     { children: 'Continue', variant: 'primary', extraAttributes: { 'data-close-modal': true } },
     { children: 'Go back', variant: 'unstyled', tighten: true, className: 'text-center', extraAttributes: { 'data-close-modal': true } },
@@ -35,8 +35,6 @@ export default function Modal({
     'usa-modal--lg': size === 'lg',
     'usx-modal--lg-collapsed': size === 'lg-collapsed',
   }, className);
-  const hasChildren = children != null;
-
   return (
     <div
       className={classes}
@@ -52,8 +50,8 @@ export default function Modal({
           <h2 className="usa-modal__heading" id={`${id}-heading`}>
             {heading}
           </h2>
-          <Prose id={hasChildren ? `${id}-description` : undefined}>
-            {hasChildren ? <>{children}</> : <p id={`${id}-description`}>{description}</p>}
+          <Prose id={descriptionAs === 'div' ? `${id}-description` : undefined}>
+            {descriptionAs === 'div' ? children : <p id={`${id}-description`}>{children}</p>}
           </Prose>
           <div className="usa-modal__footer">
             <ButtonGroup buttonProps={actionProps} />

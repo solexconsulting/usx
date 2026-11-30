@@ -14,7 +14,7 @@
     <span class="usx-chat__directory-meta">
       {% if timeLabel %}<small>{{ timeLabel }}</small>{% endif %}
       {% if unreadCount %}
-        <span aria-hidden="true">{% tag value=unreadCount color='info' className='usx-rounded-md' %}{% endtag %}</span>
+        <span aria-hidden="true">{% tag color='info' className='usx-rounded-md' %}{{ unreadCount }}{% endtag %}</span>
         <span class="usa-sr-only">{{ unreadCount }} unread messages</span>
       {% endif %}
     </span>

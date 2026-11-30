@@ -10,6 +10,6 @@
     {% if description %}<p class="usx-page__description">{{ description }}</p>{% endif %}
   </div>
   {% endif %}
-  <div class="usx-page__content">{% if children %}{{ children|safe }}{% elif content %}{{ content|safe }}{% endif %}</div>
+  <div class="usx-page__content">{% if children %}{{ children|safe }}{% endif %}</div>
 </{% if pageTag == 'div' or pageTag == 'section' or pageTag == 'article' %}{{ pageTag }}{% else %}main{% endif %}>
 {% endwith %}

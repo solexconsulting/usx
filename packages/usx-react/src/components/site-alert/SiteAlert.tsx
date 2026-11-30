@@ -4,11 +4,10 @@ import Alert, { AlertProps } from '../alert/Alert';
 
 export type SiteAlertVariant = 'info' | 'emergency' | 'maintenance' | 'maintenance-warning';
 
-export interface SiteAlertProps extends Omit<AlertProps, 'variant'> {
+export interface SiteAlertProps extends Omit<AlertProps, 'variant' | 'textAs'> {
   variant?: SiteAlertVariant;
   alertHeading?: string;
-  alertText?: string;
-  alertContent?: React.ReactNode;
+  alertTextAs?: 'p' | 'div';
   role?: 'alert' | 'status';
 }
 
@@ -18,9 +17,9 @@ const SiteAlert: React.FC<SiteAlertProps> = ({
   slim = false,
   noIcon = false,
   onDismiss,
-  alertHeading = 'Short alert message',
-  alertText = 'Additional context and followup information including a link.',
-  alertContent = null,
+  alertHeading,
+  alertTextAs = 'p',
+  children,
   role,
   ariaLabel = 'Site alert',
   ariaLabelledby,
@@ -57,13 +56,13 @@ const SiteAlert: React.FC<SiteAlertProps> = ({
     >
       <Alert
         heading={alertHeading}
-        text={alertText}
+        textAs={alertTextAs}
         variant={alertVariant as unknown as AlertProps['variant']}
         slim={slim}
         noIcon={noIcon}
         onDismiss={onDismiss}
       >
-        {alertContent}
+        {children}
       </Alert>
     </section>
   );

@@ -2,7 +2,6 @@ import React from 'react';
 import ClassNames from 'classnames';
 
 export interface SummaryProps {
-  label?: React.ReactNode;
   children?: React.ReactNode;
   ariaLabel?: string;
   title?: string;
@@ -16,7 +15,6 @@ export interface SummaryProps {
 }
 
 export default function Summary({
-  label = 'Details',
   children,
   ariaLabel,
   title,
@@ -31,7 +29,7 @@ export default function Summary({
   if (unstyled) {
     return (
       <summary className={className || undefined} aria-label={ariaLabel} title={title}>
-        {children ?? label}
+        {children ?? 'Details'}
       </summary>
     );
   }
@@ -50,7 +48,7 @@ export default function Summary({
   );
   return (
     <summary className={summaryClassNames} aria-label={ariaLabel} title={title}>
-      <span className={summaryTextClassNames}>{children ?? (label || 'Details')}</span>
+      <span className={summaryTextClassNames}>{children ?? 'Details'}</span>
     </summary>
   );
 }

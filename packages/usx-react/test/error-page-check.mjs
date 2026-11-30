@@ -55,8 +55,8 @@ for (const library of [esm, cjs]) {
 ValueError: A <script> tag & invalid input were rejected.`;
 
   const collapsedDetails = render(library.Details, {
-    summaryProps: { label: 'Technical details' },
-    text: diagnosticText,
+    summaryProps: { children: 'Technical details' },
+    children: diagnosticText,
   });
   assert.ok(collapsedDetails.startsWith('<details class="usx-details">'));
   assert.ok(!collapsedDetails.startsWith('<details class="usx-details" open'));
@@ -75,21 +75,21 @@ ValueError: A <script> tag & invalid input were rejected.`;
   );
 
   const openDetails = render(library.Details, {
-    text: diagnosticText,
-    summaryProps: { label: 'Exception traceback' },
+    children: diagnosticText,
+    summaryProps: { children: 'Exception traceback' },
     open: true,
     className: 'custom-details',
   });
   assert.ok(openDetails.startsWith('<details class="usx-details custom-details" open="">'));
   assert.ok(openDetails.includes('>Exception traceback</span></summary>'));
   assert.ok(
-    render(library.Details, { summaryProps: { label: 'More information' }, text: '' }).includes(
+    render(library.Details, { summaryProps: { children: 'More information' }, children: '' }).includes(
       '<p class="usx-details__text"></p>'
     )
   );
 
   const customSummary = render(library.Details, {
-    summaryProps: { label: 'Help', className: 'padding-1', textClassName: 'text-bold' },
+    summaryProps: { children: 'Help', className: 'padding-1', textClassName: 'text-bold' },
   });
   assert.ok(customSummary.includes('<summary class="usx-summary padding-1">'));
   assert.ok(
@@ -97,8 +97,8 @@ ValueError: A <script> tag & invalid input were rejected.`;
   );
 
   const hostileDetails = render(library.Details, {
-    text: '</p><script>alert("details")</script> &lt;already escaped&gt;',
-    summaryProps: { label: '</summary><script>alert("summary")</script> & details' },
+    children: '</p><script>alert("details")</script> &lt;already escaped&gt;',
+    summaryProps: { children: '</summary><script>alert("summary")</script> & details' },
   });
   assert.ok(hostileDetails.includes('&lt;/p&gt;&lt;script&gt;'));
   assert.ok(hostileDetails.includes('&lt;/summary&gt;&lt;script&gt;'));
@@ -109,17 +109,17 @@ ValueError: A <script> tag & invalid input were rejected.`;
 
   const diagnosticReport =
     '\n\nRequest status: failed\n  Reference: JOB-1204\n\tItems processed: 0\n';
-  const reportTree = library.Details({ text: diagnosticReport, summaryProps: { label: '' } });
+  const reportTree = library.Details({ children: diagnosticReport, summaryProps: { children: '' } });
   const reportChildren = React.Children.toArray(reportTree.props.children);
-  assert.equal(reportChildren[0].props.label, '');
-  assert.ok(render(library.Details, { summaryProps: { label: '' } }).includes('>Details</span>'));
+  assert.equal(reportChildren[0].props.children, '');
+  assert.ok(render(library.Details, { summaryProps: { children: '' } }).includes('></span>'));
   assert.equal(reportChildren[1].type, 'div');
   assert.equal(reportChildren[1].props.children.type, 'p');
   assert.equal(reportChildren[1].props.children.props.children, diagnosticReport);
 
   const richDetails = render(library.Details, {
-    summaryProps: { label: 'Before you apply' },
-    text: 'This fallback should not appear.',
+    summaryProps: { children: 'Before you apply' },
+    textAs: 'div',
     children: React.createElement(
       'ul',
       null,
@@ -131,40 +131,36 @@ ValueError: A <script> tag & invalid input were rejected.`;
     ),
   });
   assert.ok(richDetails.includes('<ul><li><a href="/guidance">Read the guidance</a></li></ul>'));
-  assert.ok(!richDetails.includes('This fallback should not appear.'));
-  assert.ok(!richDetails.includes('usx-details__text'));
-  for (const children of ['', false, true]) {
+  assert.ok(richDetails.includes('<div class="usx-details__text">'));
+  for (const children of ['', false, true, null]) {
     const emptyChildren = render(library.Details, {
-      summaryProps: { label: 'More information' },
-      text: 'Hidden fallback',
+      summaryProps: { children: 'More information' },
       children,
     });
-    assert.ok(emptyChildren.includes('<div class="usx-details__content"></div>'));
-    assert.ok(!emptyChildren.includes('Hidden fallback'));
+    assert.ok(emptyChildren.includes('<p class="usx-details__text"></p>'));
   }
   assert.ok(
-    render(library.Details, { summaryProps: { label: 'Count' }, children: 0 }).includes(
-      '<div class="usx-details__content">0</div>'
+    render(library.Details, { summaryProps: { children: 'Count' }, children: 0 }).includes(
+      '<p class="usx-details__text">0</p>'
     )
   );
   assert.ok(
     render(library.Details, {
-      summaryProps: { label: 'More information' },
-      text: 'Visible fallback',
-      children: null,
-    }).includes('<p class="usx-details__text">Visible fallback</p>')
+      summaryProps: { children: 'More information' },
+      children: 'Visible content',
+    }).includes('<p class="usx-details__text">Visible content</p>')
   );
 
   for (const noContentBorder of [false, true]) {
     for (const noSummaryUnderline of [false, true]) {
       const styled = render(library.Details, {
         summaryProps: {
-          label: 'Supporting information',
+          children: 'Supporting information',
           markerColor: 'primary',
           underlineColor: 'secondary',
           noUnderline: noSummaryUnderline,
         },
-        text: 'More information',
+        children: 'More information',
         contentBorderColor: 'accent-cool',
         noContentBorder,
         className: 'margin-top-3',
@@ -246,9 +242,9 @@ ValueError: A <script> tag & invalid input were rejected.`;
     description: 'The service could not process A & B.',
     guidance: 'Try one of these options.',
     actions: [
-      { label: 'Go home', href: '/', variant: 'primary' },
+      { children: 'Go home', href: '/', variant: 'primary' },
       {
-        label: 'External status (opens in a new tab)',
+        children: 'External status (opens in a new tab)',
         href: 'https://status.example.gov',
         variant: 'outline',
         isExternal: true,
@@ -267,8 +263,8 @@ ValueError: A <script> tag & invalid input were rejected.`;
     errorCode: 500,
     referenceId: 'REF-1234567890-ABCDEFGHIJ',
     detailsProps: {
-      summaryProps: { label: 'Technical details' },
-      text: diagnosticText,
+      summaryProps: { children: 'Technical details' },
+      children: diagnosticText,
       className: 'custom-details',
     },
     children: React.createElement('p', null, 'Your draft is safe.'),
@@ -299,7 +295,7 @@ ValueError: A <script> tag & invalid input were rejected.`;
 
   const tree = library.ErrorPage({
     title: 'Request failed',
-    actions: [{ label: 'Go home', href: '/' }],
+    actions: [{ children: 'Go home', href: '/' }],
   });
   assert.equal(tree.type, library.Page);
   assert.equal(tree.props.id, 'main-content');
@@ -318,7 +314,7 @@ ValueError: A <script> tag & invalid input were rejected.`;
 
   const detailsTree = library.ErrorPage({
     title: 'Request failed',
-    detailsProps: { summaryProps: { label: 'Technical details' }, text: diagnosticText },
+    detailsProps: { summaryProps: { children: 'Technical details' }, children: diagnosticText },
   });
   const detailsProse = React.Children.toArray(detailsTree.props.children).at(-1);
   assert.equal(detailsProse.type, library.Prose);
@@ -334,7 +330,7 @@ ValueError: A <script> tag & invalid input were rejected.`;
     titleId: 'account-title',
     tabIndex: -1,
     ariaLabelledby: 'custom-label',
-    content: 'Page content',
+    children: 'Page content',
   });
   assert.ok(labelledPage.includes('tabindex="-1"'));
   assert.ok(labelledPage.includes('aria-labelledby="custom-label"'));

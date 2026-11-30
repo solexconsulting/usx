@@ -20,13 +20,13 @@ The host owns the launcher's content, styling, and placement through `summaryPro
 ```
 
 ```django
-{% dict label='Contact support' className='my-custom-launcher' as launcherProps %}
+{% dict children='Contact support' className='my-custom-launcher' as launcherProps %}
 {% chat id='support' side='top' align='end' summaryProps=launcherProps %}
   <button type="button">Request a callback</button>
 {% endchat %}
 ```
 
-Chat and ChatWindow pass these props to Popover's unstyled Summary without adding launcher classes. The default label is `Open chat`. Use `summaryProps.children` for rich launcher content, and `ariaLabel` for icon-only launchers. Chat's own `children` remain custom controls above the composer; ChatWindow's children remain its body. All behavior belongs to enhancement or the host.
+Chat and ChatWindow pass these props to Popover's unstyled Summary without adding launcher classes. The default launcher text is `Open chat`. Use `summaryProps.children` for launcher content, and `ariaLabel` for icon-only launchers. Chat's own `children` remain custom controls above the composer; ChatWindow's children remain its body. All behavior belongs to enhancement or the host.
 
 For a viewport-corner launcher, place Chat inside a host-owned fixed container and set `side="top"` and `align="end"`. The Floating Launcher story demonstrates this layout. Chat no longer has a `floating` prop.
 
@@ -66,6 +66,8 @@ The parent resolves the selected conversation/thread, derives message grouping, 
 A message group is a sequence of `ChatMessage` items with `message.groupPosition` set to `first`, `middle`, and `last` (or `single`). It does not introduce another DOM wrapper or live region. Chat derives positions from sender and timestamps; standalone consumers can supply them. Grouping accepts ISO calendar timestamps (`YYYY-MM-DDTHH:mm[:ss[.fraction]]`) with `Z`, an explicit `±HH:mm` offset, or no timezone. Missing timezones mean UTC. Fractions are truncated to milliseconds, and invalid dates remain ungrouped. The supplied `timeLabel` and `sentAt` datetime attribute are rendered unchanged; no display timezone conversion is performed. The Message/Grouped story demonstrates the complete sequence. Each message retains its own actions, and intermediate timestamps remain available to assistive technology.
 
 `ChatDirectoryItem`, `ChatMessage`, `ChatHistory`, and `ChatControls` render list items and belong inside an appropriate `ol` or `ul`. `ChatAttachments` supplies the attachment list; its retained ChatAttachment item renderer is demonstrated and checked through the Attachments stories. `ChatBubble` composes this list with message content and reactions. `ChatMessageActions` stays visible when used by itself; within `ChatMessage`, it appears on hover, focus, or the existing touch enhancement. These parts keep the same CSS classes and data hooks as the assembled Chat.
+
+Message bodies use `children`. String children use the chat formatting syntax by default; set `formatText: false` for authored Django HTML fragments. Use JSX for rich React content and supply `exportText` when that content should be copied or forwarded.
 
 Participants can provide `avatarProps.statusRingColor` and `avatarProps.statusLabel`. Directory presence maps `online` to the `success` border utility and `away` to `warning`; other Avatar status colors and labels remain host supplied.
 

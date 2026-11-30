@@ -11,7 +11,6 @@ export interface PageProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   description?: string;
   tagProps?: TagProps[];
   as?: 'main' | 'div' | 'section' | 'article';
-  content?: React.ReactNode;
   tabIndex?: number;
   ariaLabelledby?: string;
 }
@@ -26,7 +25,6 @@ export default function Page({
   tagProps = undefined,
   as: Element = 'main',
   children = null,
-  content = null,
   tabIndex = undefined,
   ariaLabelledby = undefined,
   className = '',
@@ -34,7 +32,6 @@ export default function Page({
 }: PageProps) {
   const hasSummary = Boolean(subtitle || description || tagProps?.length);
   const classes = ClassNames('usx-page', className);
-  const pageContent = children || content;
   const hasTitle = (Boolean(title) && typeof title !== 'boolean') || title === 0;
 
   const labelledBy = ariaLabelledby || (hasTitle ? titleId : undefined);
@@ -60,7 +57,7 @@ export default function Page({
           {description && <p className="usx-page__description">{description}</p>}
         </div>
       )}
-      <div className="usx-page__content">{pageContent}</div>
+      <div className="usx-page__content">{children}</div>
     </Element>
   );
 }

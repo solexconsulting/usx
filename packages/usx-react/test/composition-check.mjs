@@ -7,10 +7,13 @@ import * as esm from '../dist/index.js';
 const cjs = createRequire(import.meta.url)('../dist/index.cjs');
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
 for (const lib of [esm, cjs]) {
+  const emptySiteAlert = render(lib.SiteAlert, {});
+  assert.ok(!emptySiteAlert.includes('usa-alert__heading'));
+  assert.ok(!emptySiteAlert.includes('usa-alert__text'));
   const image = { src: 'photo.jpg', alt: 'Photo', staticBaseUrl: '/custom/', className: 'custom-image', caption: 'Visible caption', hideCaption: false };
   for (const imageProps of [[image], [image, { ...image, src: 'other.jpg' }]]) {
     const html = render(lib.Card, {
-      tagProps: [{ value: 'Status', outline: true, className: 'custom-tag' }],
+      tagProps: [{ children: 'Status', outline: true, className: 'custom-tag' }],
       buttonProps: [{ href: '/go', children: 'Go', variant: 'secondary', id: 'card-action' }],
       imageProps,
     });
@@ -18,8 +21,8 @@ for (const lib of [esm, cjs]) {
     assert.ok(!html.includes('usa-sr-only'));
   }
   const nested = render(lib.CardGroup, { cardProps: [{
-    title: 'Nested card', tagProps: [{ value: 'Nested tag' }],
-    buttonProps: [{ label: 'Nested action', ghost: true }],
+    title: 'Nested card', tagProps: [{ children: 'Nested tag' }],
+    buttonProps: [{ children: 'Nested action', ghost: true }],
     imageProps: [{ src: '/nested.jpg', alt: 'Nested image' }],
   }] });
   for (const text of ['Nested card', 'Nested tag', 'Nested action', '/nested.jpg', 'usx-button--ghost']) assert.ok(nested.includes(text), text);
@@ -28,7 +31,7 @@ for (const lib of [esm, cjs]) {
   const button = hero.props.children.props.children[0].props.children.at(-1);
   assert.equal(button.props.onClick, onClick);
   assert.ok(render(lib.Hero, { buttonProps: button.props }).includes('usa-button--secondary'));
-  assert.ok(!render(lib.Hero, { buttonProps: { label: 'Hidden action' }, searchProps: { id: 'hero-search' } }).includes('Hidden action'));
+  assert.ok(!render(lib.Hero, { buttonProps: { children: 'Hidden action' }, searchProps: { id: 'hero-search' } }).includes('Hidden action'));
   for (const underCollection of [undefined, false, true]) {
     const html = render(lib.Collection, { items: [{ href: '#', heading: 'Event', calendarDateProps: { datetime: '2026-10-07', ...(underCollection === undefined ? {} : { underCollection }) } }] });
     assert.ok(html.includes('OCT'));
@@ -45,7 +48,7 @@ for (const lib of [esm, cjs]) {
 
   const details = render(lib.Details, {
     summaryProps: {
-      label: 'Grouped summary',
+      children: 'Grouped summary',
       className: 'grouped-class',
       markerColor: 'error',
       underlineColor: 'secondary',
@@ -60,7 +63,7 @@ for (const lib of [esm, cjs]) {
   const popover = render(lib.Popover, {
     id: 'summary-props',
     summaryProps: {
-      label: 'Grouped trigger',
+      children: 'Grouped trigger',
       className: 'grouped-trigger',
       ariaLabel: 'Accessible grouped trigger',
     },
@@ -94,27 +97,28 @@ for (const lib of [esm, cjs]) {
   assert.ok(textPage.includes('&lt;b&gt;Category&lt;/b&gt;'));
 
   const modal = render(lib.Modal, {
-    id: 'modal', heading: 'Review', description: 'Fallback',
+    id: 'modal', heading: 'Review', descriptionAs: 'div',
     children: React.createElement(React.Fragment, null,
       React.createElement('p', null, 'Details'),
       React.createElement('ul', null, React.createElement('li', null, 'Item'))),
   });
   assert.ok(modal.includes('aria-describedby="modal-description"'));
   assert.ok(modal.includes('<div class="usa-prose usx-prose " id="modal-description"><p>Details</p><ul><li>Item</li></ul></div>'));
-  assert.ok(!modal.includes('Fallback'));
-  for (const children of [undefined, null]) {
-    const body = render(lib.Modal, { id: 'modal', description: 'Simple description', children });
+  const paragraph = render(lib.Modal, { id: 'modal', children: 'Simple description' });
+  assert.ok(paragraph.includes(
+    '<div class="usa-prose usx-prose "><p id="modal-description">Simple description</p></div>'
+  ));
+  for (const children of [undefined, null, '', false, true, 0]) {
+    const body = render(lib.Modal, { id: 'modal', children });
     assert.ok(body.includes(
-      '<div class="usa-prose usx-prose "><p id="modal-description">Simple description</p></div>'
+      '<div class="usa-prose usx-prose "><p id="modal-description">'
     ));
     assert.ok(body.includes('aria-describedby="modal-description"'));
+    if (children === 0) assert.ok(body.includes('id="modal-description">0</p>'));
   }
-  for (const children of ['', false, true, 0]) {
-    const body = render(lib.Modal, { id: 'modal', description: 'Fallback', children });
-    assert.ok(!body.includes('Fallback'));
-    assert.ok(body.includes('<div class="usa-prose usx-prose " id="modal-description">'));
-    if (children === 0) assert.ok(body.includes('id="modal-description">0</div>'));
-  }
+  assert.ok(render(lib.Modal, { id: 'modal', descriptionAs: 'div' }).includes(
+    '<div class="usa-prose usx-prose " id="modal-description"></div>'
+  ));
 
   const itemProps = {
     id: 'item', title: 'Details', children: 'Item content', expanded: true, headingAs: 'h2',

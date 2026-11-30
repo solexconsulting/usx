@@ -23,7 +23,7 @@ const testDefault = async ({ canvasElement }) => {
   const content = disclosure.querySelector('.usx-details__content');
   await expect(disclosure).not.toHaveAttribute('open');
   await expect(disclosure.querySelector('.usx-details__text').textContent).toBe(
-    storyDefs.Default.text
+    storyDefs.Default.children
   );
   await expect(content).not.toBeVisible();
   const summary = disclosure.querySelector('summary');
@@ -40,7 +40,7 @@ const testRichContent = async ({ canvasElement }) => {
   await userEvent.click(disclosure.querySelector('summary'));
   await expectVisible(link);
   await expect(disclosure.querySelectorAll('li')).toHaveLength(2);
-  await expect(disclosure.querySelector('.usx-details__text')).toBeNull();
+  await expect(disclosure.querySelector('div.usx-details__text')).toBeTruthy();
 };
 
 const testGroupedSummaryProps = async ({ canvasElement }) => {

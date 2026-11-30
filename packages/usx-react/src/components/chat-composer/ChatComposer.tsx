@@ -201,12 +201,11 @@ export default function ChatComposer({
           type="submit"
           variant="primary"
           className="usx-chat__send"
-          label={isThread ? 'Send reply' : 'Send'}
           iconProps={[{ name: 'send' }]}
           disabled={
             disabled || !value.trim() || (requireRecipients && !recipientId && !recipientIds.length)
           }
-        />
+        >{isThread ? 'Send reply' : 'Send'}</Button>
       </div>
     </form>
   );

@@ -10,9 +10,7 @@
 {% else %}
 <label class="usx-swap{% if variant and variant != 'default' %} usx-swap--{{ variant }}{% endif %}{% if className %} {{ className }}{% endif %}">
 {% endif %}
-  {% if content %}
-    {{ content|safe }}
-  {% elif children %}
+  {% if children %}
     {{ children|safe }}
   {% else %}
     {% if as != 'button' and includeInput != False %}

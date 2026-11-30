@@ -6,13 +6,13 @@ import config from '../../../../../../usx-react/src/components/chat-bubble/confi
 import { buildArgTypes, componentInit } from '../../../../utils/storyHelpers.jsx';
 export const storyDefs = {
   Default: {
-    text: 'Your appointment is confirmed.',
+    children: 'Your appointment is confirmed.',
   },
   Formatted: {
-    text: '**Bring with you:**\n- Photo identification\n- Your appointment letter\n\n> Arrive ten minutes early.',
+    children: '**Bring with you:**\n- Photo identification\n- Your appointment letter\n\n> Arrive ten minutes early.',
   },
   Attachments: {
-    text: 'Here are your notes.',
+    children: 'Here are your notes.',
     attachments: [
       {
         name: 'Appointment notes.txt',
@@ -21,7 +21,7 @@ export const storyDefs = {
     ],
   },
   Reactions: {
-    text: 'Thank you for the update.',
+    children: 'Thank you for the update.',
     reactions: [
       {
         emoji: '👍',
@@ -32,16 +32,17 @@ export const storyDefs = {
     ],
   },
   RichContent: {
-    content: (
+    formatText: false,
+    children: (
       <>
         <p>Review package: application_AR2048_supporting_documents_2026_11_18_final.pdf</p>
         <ButtonGroup
           buttonProps={[
-            { href: '#review', label: 'Review', variant: 'primary' },
+            { href: '#review', children: 'Review', variant: 'primary' },
             {
               href: '/liberty-island-notes.txt',
               download: true,
-              label: 'Download',
+              children: 'Download',
               variant: 'outline',
             },
           ]}

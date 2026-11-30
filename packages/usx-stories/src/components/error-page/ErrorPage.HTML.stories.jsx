@@ -38,7 +38,7 @@ const checkPage = (def) => async (first) => {
   await expect(actions).toHaveLength(def.actions?.length ?? actions.length);
   for (const [index, action] of (def.actions ?? []).entries()) {
     await expect(actions[index]).toHaveAttribute('href', action.href);
-    await expect(actions[index]).toHaveTextContent(action.label);
+    await expect(actions[index]).toHaveTextContent(action.children);
     await expect(actions[index]).toHaveClass(`usa-button--${action.variant}`);
   }
 

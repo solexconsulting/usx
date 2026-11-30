@@ -13,7 +13,6 @@ export interface InPageNavProps extends React.HTMLAttributes<HTMLElement> {
   threshold?: string | number;
   minimumHeadingCount?: string | number;
   contentClassName?: string;
-  content?: string;
 }
 
 // USWDS's own JS (usa-in-page-navigation) builds the <nav>/<ul> list into
@@ -32,7 +31,6 @@ export default function InPageNav({
   rootMargin = '0px 0px 0px 0px',
   threshold = 1,
   minimumHeadingCount = 2,
-  content = '',
   children = null,
   className = '',
   contentClassName = '',
@@ -67,9 +65,8 @@ export default function InPageNav({
       <div
         id={contentId}
         className={classNames('usx-in-page-nav__content', 'usa-prose', contentClassName)}
-        {...(children ? {} : { dangerouslySetInnerHTML: { __html: content } })}
       >
-        {children || null}
+        {children}
       </div>
     </div>
   );

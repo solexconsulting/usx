@@ -65,6 +65,7 @@ function GenerationAlerts({ component }) {
           <Alert
             variant="warning"
             heading={`${label} snapshot warnings`}
+            textAs="div"
             className="margin-bottom-2"
           >
             <ul className="margin-0">
@@ -95,6 +96,7 @@ function PlayAlerts({ component }) {
         <Alert
           variant="warning"
           heading={`Console errors (${SOURCE_LABELS[source]})`}
+          textAs="div"
           className="margin-bottom-2"
         >
           <ul className="margin-0">

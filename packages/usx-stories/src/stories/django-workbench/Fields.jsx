@@ -200,7 +200,6 @@ function ArrayField({ path, label, items, itemDefinition, onChange, editing, dep
         </span>
         <Button
           variant="outline"
-          label={`Add ${itemName.toLowerCase()}`}
           className="margin-left-auto"
           onClick={() => {
             const empty =
@@ -208,7 +207,7 @@ function ArrayField({ path, label, items, itemDefinition, onChange, editing, dep
             onChange([...items, empty]);
             editing.setExpanded((current) => ({ ...current, [`${path}.${items.length}`]: true }));
           }}
-        />
+        >{`Add ${itemName.toLowerCase()}`}</Button>
       </header>
       {items.length === 0 && <p className="text-base">No items yet.</p>}
       {items.map((item, index) => {
@@ -233,17 +232,15 @@ function ArrayField({ path, label, items, itemDefinition, onChange, editing, dep
               <strong className="width-full tablet:width-auto">{name}</strong>
               <Button
                 variant={expanded ? 'primary' : 'outline'}
-                label={expanded ? 'Done' : 'Edit'}
                 aria-label={`${expanded ? 'Done editing' : 'Edit'} ${name}`}
                 className="width-auto margin-left-auto"
                 disabled={expanded && invalid}
                 onClick={() =>
                   editing.setExpanded((current) => ({ ...current, [itemPath]: !expanded }))
                 }
-              />
+              >{expanded ? 'Done' : 'Edit'}</Button>
               <Button
                 variant="unstyled"
-                label="Remove"
                 aria-label={`Remove ${name}`}
                 className="width-auto margin-left-1"
                 onClick={() => {
@@ -252,7 +249,7 @@ function ArrayField({ path, label, items, itemDefinition, onChange, editing, dep
                   editing.setDrafts((current) => clearItems(current, path));
                   editing.setErrors((current) => clearItems(current, path));
                 }}
-              />
+              >Remove</Button>
             </header>
             {expanded && (
               <Field
@@ -297,10 +294,11 @@ function ObjectField({ path, label, value, onChange, editing, depth, seen, prima
       {additional.length > 0 && (
         <Details
           summaryProps={{
-            label: `More ${labelFor(label).toLowerCase()} fields (${additional.length})`,
+            children: `More ${labelFor(label).toLowerCase()} fields (${additional.length})`,
           }}
           className="margin-y-2"
           contentClassName="workbench-details-content"
+          textAs="div"
         >
           {renderFields(additional)}
         </Details>
@@ -311,9 +309,10 @@ function ObjectField({ path, label, value, onChange, editing, depth, seen, prima
     content
   ) : (
     <Details
-      summaryProps={{ label: labelFor(label) }}
+      summaryProps={{ children: labelFor(label) }}
       className="margin-y-2"
       contentClassName="workbench-details-content"
+      textAs="div"
     >
       {content}
     </Details>
@@ -362,9 +361,10 @@ export default function PropsEditor({
       {renderProps(main)}
       {additional.length > 0 && (
         <Details
-          summaryProps={{ label: `More ${component.name} props (${additional.length})` }}
+          summaryProps={{ children: `More ${component.name} props (${additional.length})` }}
           className="margin-y-2"
           contentClassName="workbench-details-content"
+          textAs="div"
         >
           {renderProps(additional)}
         </Details>
@@ -373,9 +373,10 @@ export default function PropsEditor({
         binding.fields ? (
           <Details
             key={binding.name}
-            summaryProps={{ label: `${binding.name} (${binding.component} props)` }}
+            summaryProps={{ children: `${binding.name} (${binding.component} props)` }}
             className="margin-y-2"
             contentClassName="workbench-details-content"
+            textAs="div"
           >
             {Object.entries(binding.fields).map(([name, definition]) => (
               <Field

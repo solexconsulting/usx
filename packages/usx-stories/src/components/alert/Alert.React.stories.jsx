@@ -19,41 +19,42 @@ export const storyDefs = {
   Info: {
     variant: 'info',
     heading: 'Informative status',
-    text: 'This is an informational message.',
+    children: 'This is an informational message.',
     slim: false,
     noIcon: false
   },
   Warning: {
     variant: 'warning',
     heading: 'Warning status',
-    text: 'This is a warning message.',
+    children: 'This is a warning message.',
     slim: false,
     noIcon: false
   },
   Success: {
     variant: 'success',
     heading: 'Success status',
-    text: 'Operation completed successfully.',
+    children: 'Operation completed successfully.',
     slim: false,
     noIcon: false
   },
   Error: {
     variant: 'error',
     heading: 'Error status',
-    text: 'An error occurred.',
+    children: 'An error occurred.',
     slim: false,
     noIcon: false
   },
   Emergency: {
     variant: 'emergency',
     heading: 'Emergency status',
-    text: 'This is an emergency alert.',
+    children: 'This is an emergency alert.',
     slim: false,
     noIcon: false
   },
   EmergencyList: {
     variant: 'emergency',
     heading: 'Emergency status',
+    textAs: 'div',
     children: (
       <ul className="usa-list">
         <li>The primary emergency message and a link for supporting context.</li>
@@ -64,7 +65,7 @@ export const storyDefs = {
   },
   NoHeading: {
     variant: 'info',
-    text: 'This alert has no heading.',
+    children: 'This alert has no heading.',
   },
   NoText: {
     variant: 'success',
@@ -75,48 +76,48 @@ export const storyDefs = {
   Slim: {
     variant: 'info',
     heading: 'Slim alert',
-    text: 'This is a slim variant of the alert.',
+    children: 'This is a slim variant of the alert.',
     slim: true,
     noIcon: false
   },
   NoIcon: {
     variant: 'warning',
     heading: 'No icon alert',
-    text: 'This alert does not have an icon.',
+    children: 'This alert does not have an icon.',
     slim: false,
     noIcon: true
   },
   RegionRoleDefault: {
     variant: 'info',
     heading: 'Informative region',
-    text: 'Info and warning alerts default to role="region".',
+    children: 'Info and warning alerts default to role="region".',
   },
   StatusRoleDefault: {
     variant: 'success',
     heading: 'Success status',
-    text: 'Success alerts default to role="status".',
+    children: 'Success alerts default to role="status".',
   },
   AlertRoleDefault: {
     variant: 'error',
     heading: 'Error alert',
-    text: 'Error and emergency alerts default to role="alert".',
+    children: 'Error and emergency alerts default to role="alert".',
   },
   RegionWithAriaLabel: {
     variant: 'warning',
     heading: 'Warning region with label',
-    text: 'Region role with explicit aria-label.',
+    children: 'Region role with explicit aria-label.',
     ariaLabel: 'Warning notification',
   },
   ExplicitRoleOverride: {
     variant: 'warning',
     heading: 'Warning as status',
-    text: 'Role can still be overridden when needed.',
+    children: 'Role can still be overridden when needed.',
     role: 'status',
   },
   Dismissible: {
     variant: 'info',
     heading: 'Dismissible alert',
-    text: 'This alert can be dismissed.',
+    children: 'This alert can be dismissed.',
     onDismiss: (e) => e.currentTarget.closest('.usa-alert').remove(),
   },
 };

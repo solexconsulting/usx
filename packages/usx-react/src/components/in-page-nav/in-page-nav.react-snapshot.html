@@ -13,60 +13,48 @@
     data-minimum-heading-count="2"
   ></aside>
   <div id="react-in-page-nav-default-content" class="usx-in-page-nav__content usa-prose">
-    <h2>Introduction</h2>
-    <p>This page walks through setting up and using the example project.</p>
-    <p>
-      It's also meant to demonstrate how the in-page navigation component tracks scroll position and
-      highlights whichever section is currently in view. Scroll down through each section below to
-      see the link list on the side update automatically.
-    </p>
-    <p>
-      None of the copy on this page is meant to be read closely — it exists purely to give the
-      navigation something substantial enough to observe.
-    </p>
-    <h2>Getting started</h2>
-    <p>Before you begin, make sure the prerequisites below are met.</p>
-    <p>
-      Getting started with any new project usually means working through a short checklist before
-      the real work begins. The sections below cover what you'll need and how to get everything
-      installed.
-    </p>
-    <h3>Prerequisites</h3>
-    <p>A recent browser and a working internet connection.</p>
-    <p>
-      You'll also want a modern code editor and enough disk space for the dependencies. Nothing here
-      is unusual — most standard front-end tooling already satisfies these requirements.
-    </p>
-    <p>
-      If you already have Node.js and a package manager installed, you can skip ahead to the
-      installation section below.
-    </p>
-    <h3>Installation</h3>
-    <p>Download the package and follow the setup instructions.</p>
-    <p>
-      Installation typically takes just a few minutes. Run the installer, accept the default
-      options, and confirm that the command-line tool reports a successful install before moving on.
-    </p>
-    <p>
-      If you run into trouble, double-check that your environment matches the prerequisites listed
-      above before trying again.
-    </p>
-    <h2>Advanced usage</h2>
-    <p>Once installed, explore the configuration options to fit your workflow.</p>
-    <p>
-      Advanced users can customize almost every aspect of the setup, from heading detection to
-      scroll offsets and intersection thresholds — all of which this component exposes as simple
-      data attributes.
-    </p>
-    <p>
-      Most projects never need to touch these settings, but they're available for the cases that do.
-    </p>
-    <h2>Conclusion</h2>
-    <p>You should now be ready to explore the rest of the documentation.</p>
-    <p>
-      Thanks for reading through this example. Scroll back up and watch the navigation list
-      highlight each section as it passes by — that's the entire behavior this component provides.
-    </p>
+    <div>
+      <h2>Introduction</h2>
+      <p>
+        This page shows how the navigation tracks headings as you scroll through a longer article.
+      </p>
+      <p>The content stays readable before JavaScript builds the link list.</p>
+      <h2>Getting started</h2>
+      <p>Review the requirements and gather the files you need before installing the project.</p>
+      <p>
+        Check your browser, editor, package manager, and network connection so you can follow each
+        step without interruption.
+      </p>
+      <h3>Prerequisites</h3>
+      <p>Use a recent browser and a working internet connection.</p>
+      <p>
+        You will also need a code editor and enough disk space for the dependencies. Most standard
+        front-end setups already meet these requirements.
+      </p>
+      <h3>Installation</h3>
+      <p>
+        Download the package, run the installer, and confirm that the command-line tool reports a
+        successful install.
+      </p>
+      <p>
+        If installation fails, compare your environment with the prerequisites before trying again.
+      </p>
+      <h2>Advanced usage</h2>
+      <p>
+        Adjust heading detection, scroll offsets, and intersection thresholds when your page needs
+        them.
+      </p>
+      <p>
+        The default settings work for most pages, but these controls help the link list track
+        unusual layouts.
+      </p>
+      <h2>Conclusion</h2>
+      <p>Scroll back through the page to see the active link follow the section in view.</p>
+      <p>
+        The headings remain available as ordinary article content even when enhancement is
+        unavailable.
+      </p>
+    </div>
   </div>
 </div>
 
@@ -85,36 +73,38 @@
     data-minimum-heading-count="2"
   ></aside>
   <div id="react-in-page-nav-custom-headings-content" class="usx-in-page-nav__content usa-prose">
-    <h2>Introduction</h2>
-    <p>Only top-level (h2) headings are listed in this variant.</p>
-    <p>
-      Scroll through the sections below and notice that the h3 heading further down never appears in
-      the link list, even though its section is observed the same as any other.
-    </p>
-    <h2>Getting started</h2>
-    <p>Before you begin, make sure the prerequisites below are met.</p>
-    <p>
-      Getting started with any new project usually means working through a short checklist before
-      the real work begins.
-    </p>
-    <h3>Prerequisites</h3>
-    <p>This h3 is skipped because headingElements is set to "h2" only.</p>
-    <p>
-      A recent browser and a working internet connection are still all you need — this section just
-      isn't linked from the nav.
-    </p>
-    <h2>Advanced usage</h2>
-    <p>Once installed, explore the configuration options to fit your workflow.</p>
-    <p>
-      Advanced users can customize almost every aspect of the setup, from heading detection to
-      scroll offsets and intersection thresholds.
-    </p>
-    <h2>Conclusion</h2>
-    <p>You should now be ready to explore the rest of the documentation.</p>
-    <p>
-      Scroll back up and watch the navigation list highlight each h2 section as it passes by,
-      skipping right over the h3 in between.
-    </p>
+    <div>
+      <h2>Introduction</h2>
+      <p>Only top-level (h2) headings are listed in this variant.</p>
+      <p>
+        Scroll through the sections below and notice that the h3 heading further down never appears
+        in the link list, even though its section is observed the same as any other.
+      </p>
+      <h2>Getting started</h2>
+      <p>Before you begin, make sure the prerequisites below are met.</p>
+      <p>
+        Getting started with any new project usually means working through a short checklist before
+        the real work begins.
+      </p>
+      <h3>Prerequisites</h3>
+      <p>This h3 is skipped because headingElements is set to "h2" only.</p>
+      <p>
+        A recent browser and a working internet connection are still all you need — this section
+        just isn't linked from the nav.
+      </p>
+      <h2>Advanced usage</h2>
+      <p>Once installed, explore the configuration options to fit your workflow.</p>
+      <p>
+        Advanced users can customize almost every aspect of the setup, from heading detection to
+        scroll offsets and intersection thresholds.
+      </p>
+      <h2>Conclusion</h2>
+      <p>You should now be ready to explore the rest of the documentation.</p>
+      <p>
+        Scroll back up and watch the navigation list highlight each h2 section as it passes by,
+        skipping right over the h3 in between.
+      </p>
+    </div>
   </div>
 </div>
 
@@ -133,27 +123,29 @@
     data-minimum-heading-count="2"
   ></aside>
   <div id="react-in-page-nav-custom-title-content" class="usx-in-page-nav__content usa-prose">
-    <h2>Introduction</h2>
-    <p>This variant uses a custom title heading level and title text.</p>
-    <p>
-      Everything else about the component behaves the same — only the heading above the link list
-      and its heading level have changed.
-    </p>
-    <h2>Getting started</h2>
-    <p>Before you begin, make sure the prerequisites below are met.</p>
-    <p>
-      Getting started with any new project usually means working through a short checklist before
-      the real work begins.
-    </p>
-    <h3>Prerequisites</h3>
-    <p>A recent browser and a working internet connection.</p>
-    <p>You'll also want a modern code editor and enough disk space for the dependencies.</p>
-    <h2>Conclusion</h2>
-    <p>You should now be ready to explore the rest of the documentation.</p>
-    <p>
-      Scroll back up and confirm the custom title text stays put above the link list while the
-      active link still updates as you pass each section.
-    </p>
+    <div>
+      <h2>Introduction</h2>
+      <p>This variant uses a custom title heading level and title text.</p>
+      <p>
+        Everything else about the component behaves the same — only the heading above the link list
+        and its heading level have changed.
+      </p>
+      <h2>Getting started</h2>
+      <p>Before you begin, make sure the prerequisites below are met.</p>
+      <p>
+        Getting started with any new project usually means working through a short checklist before
+        the real work begins.
+      </p>
+      <h3>Prerequisites</h3>
+      <p>A recent browser and a working internet connection.</p>
+      <p>You'll also want a modern code editor and enough disk space for the dependencies.</p>
+      <h2>Conclusion</h2>
+      <p>You should now be ready to explore the rest of the documentation.</p>
+      <p>
+        Scroll back up and confirm the custom title text stays put above the link list while the
+        active link still updates as you pass each section.
+      </p>
+    </div>
   </div>
 </div>
 
@@ -172,13 +164,15 @@
     data-minimum-heading-count="3"
   ></aside>
   <div id="react-in-page-nav-below-minimum-content" class="usx-in-page-nav__content usa-prose">
-    <h2>Introduction</h2>
-    <p>
-      This content only has two headings, but minimumHeadingCount is set to 3, so the nav does not
-      render.
-    </p>
-    <h2>Conclusion</h2>
-    <p>No &lt;nav&gt; is injected into the aside above.</p>
+    <div>
+      <h2>Introduction</h2>
+      <p>
+        This content only has two headings, but minimumHeadingCount is set to 3, so the nav does not
+        render.
+      </p>
+      <h2>Conclusion</h2>
+      <p>No &lt;nav&gt; is injected into the aside above.</p>
+    </div>
   </div>
 </div>
 

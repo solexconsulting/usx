@@ -69,7 +69,8 @@ export const Palette = {
         <Alert
           variant="info"
           heading="Color Taxonomy Overview"
-          text={
+          textAs="div"
+        >
           <ul className="usa-list usx-list">
             <li>
               <strong>System colors (<code>[system]</code>):</strong> The immutable USWDS color palette (e.g. <code>blue-60v</code>, <code>red-50</code>). System tokens operate in the background as raw color values; they are not overridden directly, but serve as default targets for theme/state roles.
@@ -90,8 +91,7 @@ export const Palette = {
               <strong>Environment colors:</strong> Special indicator tokens (<code>color-beta</code>, <code>color-test</code>, <code>color-dev</code>) for environment badges and headers.
             </li>
           </ul>
-          }
-        />
+        </Alert>
 
         <h2>Base colors</h2>
         <p>The core theme, state, surface, text, border, and environment role tokens components ultimately chain to.</p>

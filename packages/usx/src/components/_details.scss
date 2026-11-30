@@ -27,5 +27,9 @@
     overflow-wrap: anywhere;
     margin-top: units(1);
     padding: units(1) 0;
+
+    &:where(div) {
+      white-space: normal;
+    }
   }
 }

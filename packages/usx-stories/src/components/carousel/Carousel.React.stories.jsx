@@ -53,7 +53,7 @@ export const storyDefs = {
             id="card-1"
             title="Find a program"
             description="Explore programs and services available in your community."
-            tagProps={[{ value: 'Programs', color: 'primary' }]}
+            tagProps={[{ children: 'Programs', color: 'primary' }]}
             buttonProps={[{ href: '#programs', children: 'Explore programs' }]}
             containerClassName="radius-bottom-0"
           />
@@ -65,7 +65,7 @@ export const storyDefs = {
             id="card-2"
             title="Prepare your application"
             description="Learn what you need before applying and gather your documents."
-            tagProps={[{ value: 'Getting started', color: 'info' }]}
+            tagProps={[{ children: 'Getting started', color: 'info' }]}
             buttonProps={[{ href: '#application', children: 'Review requirements' }]}
             containerClassName="radius-bottom-0"
           />
@@ -77,7 +77,7 @@ export const storyDefs = {
             id="card-3"
             title="Get support"
             description="Connect with a specialist for help with your next step."
-            tagProps={[{ value: 'Support', color: 'secondary' }]}
+            tagProps={[{ children: 'Support', color: 'secondary' }]}
             buttonProps={[{ href: '#support', children: 'Contact support' }]}
             containerClassName="radius-bottom-0"
           />

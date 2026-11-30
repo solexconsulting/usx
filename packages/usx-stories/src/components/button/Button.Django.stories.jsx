@@ -29,14 +29,14 @@ export const Download = {
   ...createStory({
     href: '/liberty-island-notes.txt',
     download: 'Liberty Island notes.txt',
-    label: 'Download island notes',
+    children: 'Download island notes',
     variant: 'unstyled',
   }),
   name: 'Download action',
 };
 export const TagStyledAction = {
   ...createStory({
-    label: 'Choose topic',
+    children: 'Choose topic',
     variant: 'unstyled',
     className: 'usa-tag usx-tag usx-tag--outline usx-tag--interactive',
     extraAttributes: { onclick: "window.alert('Topic selected')" },

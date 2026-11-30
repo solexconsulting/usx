@@ -19,8 +19,8 @@ export const storyDefs = {
     guidance:
       'Sign in with an authorized account, or request access if you need this information for your work.',
     actions: [
-      { label: 'Sign in with another account', href: '/sign-in', variant: 'primary' },
-      { label: 'Request access', href: '/request-access', variant: 'outline' },
+      { children: 'Sign in with another account', href: '/sign-in', variant: 'primary' },
+      { children: 'Request access', href: '/request-access', variant: 'outline' },
     ],
     supportHeading: 'Need help with access?',
     supportLinks: [{ label: 'Contact the access support team', href: 'mailto:access@example.gov' }],
@@ -33,8 +33,8 @@ export const storyDefs = {
     guidance:
       'Sign in again to continue. Information you did not save may need to be entered again.',
     actions: [
-      { label: 'Sign in again', href: '/sign-in', variant: 'primary' },
-      { label: 'Visit the home page', href: '/', variant: 'unstyled' },
+      { children: 'Sign in again', href: '/sign-in', variant: 'primary' },
+      { children: 'Visit the home page', href: '/', variant: 'unstyled' },
     ],
   },
   UnexpectedError: {
@@ -44,8 +44,8 @@ export const storyDefs = {
     guidance:
       'Wait a few minutes and try again. If you were submitting information, check whether it was received before you resubmit it.',
     actions: [
-      { label: 'Visit the home page', href: '/', variant: 'primary' },
-      { label: 'Check service status', href: '/status', variant: 'outline' },
+      { children: 'Visit the home page', href: '/', variant: 'primary' },
+      { children: 'Check service status', href: '/status', variant: 'outline' },
     ],
     supportHeading: 'Still need help?',
     supportText: 'Give the reference ID below to support so they can find this event.',
@@ -63,8 +63,8 @@ export const storyDefs = {
     guidance:
       'Try again after Tuesday, October 20, 2026, at 3:00 p.m. Central time. Your saved information will still be available.',
     actions: [
-      { label: 'Visit the agency home page', href: '/', variant: 'primary' },
-      { label: 'Check service status', href: '/status', variant: 'outline' },
+      { children: 'Visit the agency home page', href: '/', variant: 'primary' },
+      { children: 'Check service status', href: '/status', variant: 'outline' },
     ],
     supportHeading: 'Use another channel',
     supportLinks: [{ label: 'Call 800-555-0100', href: 'tel:+18005550100' }],
@@ -75,7 +75,7 @@ export const storyDefs = {
     title: "You've made too many requests",
     description: 'The service has temporarily limited requests from your account.',
     guidance: 'Wait 10 minutes before trying again. Requests made sooner may be rejected.',
-    actions: [{ label: 'Return to the dashboard', href: '/dashboard', variant: 'primary' }],
+    actions: [{ children: 'Return to the dashboard', href: '/dashboard', variant: 'primary' }],
     errorCode: '429',
   },
   ClientPageFallback: {
@@ -85,8 +85,8 @@ export const storyDefs = {
     guidance:
       'Reload the page. If the problem continues, return to the dashboard and try again later.',
     actions: [
-      { label: 'Return to the dashboard', href: '/dashboard', variant: 'primary' },
-      { label: 'Visit the home page', href: '/', variant: 'outline' },
+      { children: 'Return to the dashboard', href: '/dashboard', variant: 'primary' },
+      { children: 'Visit the home page', href: '/', variant: 'outline' },
     ],
     supportHeading: 'Report this problem',
     supportLinks: [{ label: 'Contact technical support', href: '/contact' }],
@@ -105,7 +105,7 @@ export const storyDefs = {
         </ul>
       </>
     ),
-    actions: [{ label: 'Return to your draft', href: '/applications/draft', variant: 'primary' }],
+    actions: [{ children: 'Return to your draft', href: '/applications/draft', variant: 'primary' }],
     referenceId: 'APP-2026-10482',
   },
   TechnicalDetails: {
@@ -113,15 +113,15 @@ export const storyDefs = {
     title: "We couldn't complete your request",
     description: 'The service encountered an unexpected problem.',
     guidance: 'Return to the dashboard and try again after the problem has been resolved.',
-    actions: [{ label: 'Return to the dashboard', href: '/dashboard', variant: 'primary' }],
+    actions: [{ children: 'Return to the dashboard', href: '/dashboard', variant: 'primary' }],
     errorCode: 500,
     referenceId: '7C4A-29F1',
     detailsProps: {
-      summary: 'Technical details',
-      text: `Traceback (most recent call last):
+      summaryProps: { children: 'Technical details' },
+      children: <>{`Traceback (most recent call last):
   File "/app/records/views.py", line 42, in submit
     validate_record(payload)
-ValueError: A <script> tag & an invalid record were rejected.`,
+ValueError: A <script> tag & an invalid record were rejected.`}</>,
     },
   },
   Minimal: {
@@ -174,11 +174,12 @@ export const Cats = {
       <Alert
         variant="warning"
         heading="Just for fun!"
-        text={`
+      >
+        {`
           "Cats" is an optional feature that displays a cat image corresponding to the
           HTTP error code. This is just for fun and is not recommended.
         `}
-      />
+      </Alert>
       <ErrorPage {...args} />
     </>
   ),

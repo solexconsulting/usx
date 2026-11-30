@@ -11,7 +11,7 @@
     disabled{% endif %}
     commandfor="{{ id|force_escape }}"
     command="show-modal"
-  >{% if trigger != None %}{{ trigger|safe }}{% else %}{{ label|force_escape }}{% endif %}</button>
+  >{{ trigger|safe }}</button>
   <dialog
     id="{{ id|force_escape }}"
     class="usx-drawer__panel{% if rounded %} usx-drawer__panel--rounded{% endif %}{% if panelClassName %} {{ panelClassName }}{% endif %}"

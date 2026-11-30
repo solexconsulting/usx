@@ -30,7 +30,7 @@ export const storyDefs = {
   },
   GridFullContent: {
     variant: 'grid',
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Full Content</h2>
         <p>Content spans the full width, sidebars are hidden on mobile.</p>
@@ -55,7 +55,7 @@ export const storyDefs = {
   },
   GridWithLeftSidebar: {
     variant: 'grid',
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Content with Left Sidebar</h2>
         <p>Content adjusts to leave space for the left sidebar on desktop.</p>
@@ -78,7 +78,7 @@ export const storyDefs = {
   },
   GridWithRightSidebar: {
     variant: 'grid',
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Content with Right Sidebar</h2>
         <p>Content adjusts to leave space for the right sidebar on desktop.</p>
@@ -114,7 +114,7 @@ export const storyDefs = {
   ExpandableGridFullContent: {
     variant: 'grid',
     expandable: true,
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Full Content</h2>
         <p>Content spans the full width, sidebars are hidden on mobile.</p>
@@ -140,7 +140,7 @@ export const storyDefs = {
   ExpandableGridWithLeftSidebar: {
     variant: 'grid',
     expandable: true,
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Content with Left Sidebar</h2>
         <p>Content adjusts to leave space for the left sidebar on desktop.</p>
@@ -164,7 +164,7 @@ export const storyDefs = {
   ExpandableGridWithRightSidebar: {
     variant: 'grid',
     expandable: true,
-    content: (
+    children: (
       <div className="bg-blue">
         <h2>Grid Layout - Content with Right Sidebar</h2>
         <p>Content adjusts to leave space for the right sidebar on desktop.</p>
@@ -201,7 +201,7 @@ export const ExpandableGridWithRightSidebar = { args: storyDefs.ExpandableGridWi
 export const VerticalSpacing = {
   render: () => (
     <>
-      <Alert heading="Position of Expand/Collapse button" variant="info">
+      <Alert heading="Position of Expand/Collapse button" variant="info" textAs="div">
         <div className="maxw-tablet">
           The Expand/Collapse button (not visible on small screens) is always 3.5 units from the
           top, and 5 units from the right of the usx-layout component's boundary. It remains

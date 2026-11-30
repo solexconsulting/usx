@@ -3,9 +3,7 @@
 {% asset_url 'img/sprite.svg' as spriteUrl %}
 <div {% if id %}id="{{ id }}" {% endif %}class="usx-misc-banner bg-{{ color|default:'beta' }}{% if className %} {{ className }}{% endif %}">
   <div class="usx-misc-banner__content grid-container">
-    {% if content %}
-      {{ content|safe }}
-    {% elif children %}
+    {% if children %}
       {{ children|safe }}
     {% else %}
       {% if badgeText %}<strong class="usx-misc-banner__badge text-{{ color|default:'beta' }}">{{ badgeText }}</strong>{% endif %}

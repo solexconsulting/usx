@@ -55,96 +55,95 @@ export const ContactForm = {
             }
           />
         }
-        content={
-          <Page id="contact-form-example" title="Contact Us">
-            <p className="text-intro maxw-tablet margin-bottom-3">Get in touch with our team for any questions or support.</p>
+      >
+        <Page id="contact-form-example" title="Contact Us">
+          <p className="text-intro maxw-tablet margin-bottom-3">Get in touch with our team for any questions or support.</p>
 
-            <Section>
-              <form className="usa-form maxw-tablet">
-                <Fieldset legend="Contact Information" largeLegend={true}>
-                  <div className="grid-row grid-gap">
-                    <div className="tablet:grid-col-6">
-                      <Input
-                        id="first-name"
-                        name="firstName"
-                        label="First name"
-                        type="text"
-                        autoComplete="given-name"
-                        required
-                      />
-                    </div>
-                    <div className="tablet:grid-col-6">
-                      <Input
-                        id="last-name"
-                        name="lastName"
-                        label="Last name"
-                        type="text"
-                        autoComplete="family-name"
-                        required
-                      />
-                    </div>
+          <Section>
+            <form className="usa-form maxw-tablet">
+              <Fieldset legend="Contact Information" largeLegend={true}>
+                <div className="grid-row grid-gap">
+                  <div className="tablet:grid-col-6">
+                    <Input
+                      id="first-name"
+                      name="firstName"
+                      label="First name"
+                      type="text"
+                      autoComplete="given-name"
+                      required
+                    />
                   </div>
+                  <div className="tablet:grid-col-6">
+                    <Input
+                      id="last-name"
+                      name="lastName"
+                      label="Last name"
+                      type="text"
+                      autoComplete="family-name"
+                      required
+                    />
+                  </div>
+                </div>
 
-                  <Input
-                    id="email"
-                    name="email"
-                    label="Email address"
-                    type="email"
-                    autoComplete="email"
-                    required
-                  />
+                <Input
+                  id="email"
+                  name="email"
+                  label="Email address"
+                  type="email"
+                  autoComplete="email"
+                  required
+                />
 
-                  <Input
-                    id="phone"
-                    name="phone"
-                    label="Phone number"
-                    type="tel"
-                    autoComplete="tel"
-                  />
+                <Input
+                  id="phone"
+                  name="phone"
+                  label="Phone number"
+                  type="tel"
+                  autoComplete="tel"
+                />
 
-                  <Input
-                    id="subject"
-                    name="subject"
-                    label="Subject"
-                    type="text"
-                    required
-                  />
+                <Input
+                  id="subject"
+                  name="subject"
+                  label="Subject"
+                  type="text"
+                  required
+                />
 
-                  <TextArea
-                    id="message"
-                    name="message"
-                    label="Message"
-                    rows={6}
-                    required
-                  />
+                <TextArea
+                  id="message"
+                  name="message"
+                  label="Message"
+                  rows={6}
+                  required
+                />
 
-                  <CheckboxGroup
-                    id="referral-sources"
-                    name="referral"
-                    legend="How did you hear about us?"
-                    checkboxProps={[
-                      { id: 'referral-website', value: 'website', label: 'Website' },
-                      { id: 'referral-social', value: 'social', label: 'Social media' },
-                      { id: 'referral-friend', value: 'friend', label: 'Friend or colleague' },
-                      { id: 'referral-other', value: 'other', label: 'Other' },
-                    ]}
-                  />
+                <CheckboxGroup
+                  id="referral-sources"
+                  name="referral"
+                  legend="How did you hear about us?"
+                  checkboxProps={[
+                    { id: 'referral-website', value: 'website', label: 'Website' },
+                    { id: 'referral-social', value: 'social', label: 'Social media' },
+                    { id: 'referral-friend', value: 'friend', label: 'Friend or colleague' },
+                    { id: 'referral-other', value: 'other', label: 'Other' },
+                  ]}
+                />
 
-                  <Checkbox
-                    id="newsletter"
-                    name="newsletter"
-                    value="subscribe"
-                    label="Subscribe to our newsletter"
-                    description="Get updates about our latest news and events."
-                  />
+                <Checkbox
+                  id="newsletter"
+                  name="newsletter"
+                  value="subscribe"
+                  label="Subscribe to our newsletter"
+                  description="Get updates about our latest news and events."
+                />
 
-                  <Button type="submit" variant="primary">Send Message</Button>
-                </Fieldset>
-              </form>
-            </Section>
-          </Page>
-        }
-      />
+                <Button type="submit" variant="primary">Send Message</Button>
+              </Fieldset>
+            </form>
+          </Section>
+        </Page>
+      </Layout>
       <Footer {...footerArgs} signUp={{ ...footerArgs.signUp, emailId: 'footer-email-contact' }} />
       <Identifier {...identifierArgs} />
     </>

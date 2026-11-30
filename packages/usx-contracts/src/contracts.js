@@ -242,7 +242,7 @@ export const componentContracts = {
     },
     "alert": {
       "component": "alert",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -254,9 +254,14 @@ export const componentContracts = {
           "type": "string",
           "description": "The heading of the alert, which provides a brief summary of the alert's content."
         },
-        "text": {
-          "type": "string",
-          "description": "The main content of the alert, providing detailed information about the alert."
+        "textAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Element wrapping the alert content with the usa-alert__text class. Use div for block content."
         },
         "variant": {
           "type": "select",
@@ -311,7 +316,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Alert content as text or composed content (React nodes or a Django template fragment). When truthy, replaces text; the heading remains visible unless slim is enabled."
+          "description": "Alert content as text or composed content (React nodes or a Django template fragment). The heading remains visible unless slim is enabled."
         }
       },
       "renderers": {
@@ -331,7 +336,7 @@ export const componentContracts = {
       "examples": {
         "default": {
           "heading": "Default alert",
-          "text": "System status and notification updates appear here."
+          "children": "System status and notification updates appear here."
         }
       }
     },
@@ -843,14 +848,10 @@ export const componentContracts = {
     },
     "button": {
       "component": "button",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
-        "label": {
-          "type": "string",
-          "description": "The text to be displayed on the button, providing a clear and concise indication of the button's purpose or action."
-        },
         "variant": {
           "type": "select",
           "options": [
@@ -955,7 +956,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Button content as text or composed content (React nodes or a Django template fragment); takes precedence over label when truthy."
+          "description": "Button content as text or composed content (React nodes or a Django template fragment)."
         },
         "extraAttributes": {
           "type": "object",
@@ -982,14 +983,14 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "label": "Default",
+          "children": "Default",
           "variant": "primary"
         }
       }
     },
     "button-group": {
       "component": "button-group",
-      "version": 1,
+      "version": 2,
       "kind": "component",
       "required": [],
       "props": {
@@ -1036,15 +1037,15 @@ export const componentContracts = {
         "default": {
           "buttonProps": [
             {
-              "label": "Map",
+              "children": "Map",
               "variant": "primary"
             },
             {
-              "label": "Hybrid",
+              "children": "Hybrid",
               "variant": "outline"
             },
             {
-              "label": "Satellite",
+              "children": "Satellite",
               "variant": "outline"
             }
           ]
@@ -1638,7 +1639,7 @@ export const componentContracts = {
     },
     "chat": {
       "component": "chat",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "subcomponents": [
         "chat-composer",
@@ -1770,13 +1771,14 @@ export const componentContracts = {
                 "type": "string",
                 "description": "ID of the sender in participants."
               },
-              "text": {
-                "type": "string",
-                "description": "Message text. Chat safely renders **bold**, *italic*, <u>underline</u>, ~~strike~~, numbered and bulleted lines, > quotes, and fenced code blocks. Use content for other rich content."
-              },
-              "content": {
+              "children": {
                 "type": "slot",
-                "description": "Optional rich message content. Sanitize HTML before passing it to Django; supply exportText for copied transcripts."
+                "description": "Message body as formatted text or authored markup."
+              },
+              "formatText": {
+                "type": "boolean",
+                "default": true,
+                "description": "Format string children with the chat text syntax. Set false for authored Django HTML fragments."
               },
               "exportText": {
                 "type": "string",
@@ -2890,7 +2892,7 @@ export const componentContracts = {
         "summaryProps": {
           "type": "object",
           "component": "summary",
-          "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default label is Open chat."
+          "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default launcher text is Open chat."
         },
         "allowThreads": {
           "type": "boolean",
@@ -2942,7 +2944,7 @@ export const componentContracts = {
             {
               "id": "welcome",
               "senderId": "agent",
-              "text": "Hi! How can I help today?",
+              "children": "Hi! How can I help today?",
               "sentAt": "2026-01-01T12:00:00Z",
               "timeLabel": "12:00 PM"
             }
@@ -3051,7 +3053,7 @@ export const componentContracts = {
     },
     "chat-bubble": {
       "component": "chat-bubble",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat-message"
@@ -3061,13 +3063,14 @@ export const componentContracts = {
       ],
       "required": [],
       "props": {
-        "text": {
-          "type": "string",
-          "description": "Message text. Chat safely renders **bold**, *italic*, <u>underline</u>, ~~strike~~, numbered and bulleted lines, > quotes, and fenced code blocks. Use content for other rich content."
-        },
-        "content": {
+        "children": {
           "type": "slot",
-          "description": "Optional rich message content. Sanitize HTML before passing it to Django; supply exportText for copied transcripts."
+          "description": "Message body as formatted text or authored markup."
+        },
+        "formatText": {
+          "type": "boolean",
+          "default": true,
+          "description": "Format string children with the chat text syntax. Set false for authored Django HTML fragments."
         },
         "attachments": {
           "type": "array",
@@ -3139,7 +3142,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "text": "Your appointment is confirmed."
+          "children": "Your appointment is confirmed."
         }
       }
     },
@@ -3882,7 +3885,7 @@ export const componentContracts = {
     },
     "chat-message": {
       "component": "chat-message",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3909,13 +3912,14 @@ export const componentContracts = {
               "type": "string",
               "description": "ID of the sender in participants."
             },
-            "text": {
-              "type": "string",
-              "description": "Message text. Chat safely renders **bold**, *italic*, <u>underline</u>, ~~strike~~, numbered and bulleted lines, > quotes, and fenced code blocks. Use content for other rich content."
-            },
-            "content": {
+            "children": {
               "type": "slot",
-              "description": "Optional rich message content. Sanitize HTML before passing it to Django; supply exportText for copied transcripts."
+              "description": "Message body as formatted text or authored markup."
+            },
+            "formatText": {
+              "type": "boolean",
+              "default": true,
+              "description": "Format string children with the chat text syntax. Set false for authored Django HTML fragments."
             },
             "exportText": {
               "type": "string",
@@ -4187,7 +4191,7 @@ export const componentContracts = {
           "message": {
             "id": "m1",
             "senderId": "avery",
-            "text": "Your appointment is confirmed.",
+            "children": "Your appointment is confirmed.",
             "timeLabel": "10:30 AM"
           },
           "participant": {
@@ -4456,7 +4460,7 @@ export const componentContracts = {
         "summaryProps": {
           "type": "object",
           "component": "summary",
-          "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default label is Open chat."
+          "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default launcher text is Open chat."
         }
       },
       "renderers": {
@@ -6303,26 +6307,30 @@ export const componentContracts = {
     },
     "details": {
       "component": "details",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
         "summaryProps": {
           "type": "object",
-          "description": "Props passed directly to the Summary component, including label, className, markerColor, underlineColor, noUnderline, and noMarker.",
+          "description": "Props passed directly to the Summary component, including children, className, markerColor, underlineColor, noUnderline, and noMarker.",
           "component": "summary",
           "omit": [
             "unstyled"
           ]
         },
-        "text": {
-          "type": "string",
-          "default": "",
-          "description": "Plain-text content. Always escaped; line breaks and indentation are preserved, and long lines wrap. Ignored when children is supplied."
+        "textAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Element wrapping children with the usx-details__text class. Use div for block content."
         },
         "children": {
           "type": "slot",
-          "description": "Composed content. Takes precedence over text when supplied, including an empty string."
+          "description": "Disclosure content as text or composed markup. Use textAs=div for block content."
         },
         "open": {
           "type": "boolean",
@@ -6370,19 +6378,19 @@ export const componentContracts = {
       "examples": {
         "default": {
           "summaryProps": {
-            "label": "Help finding your reference number"
+            "children": "Help finding your reference number"
           },
-          "text": "Your reference number is included in the confirmation email we sent you."
+          "children": "Your reference number is included in the confirmation email we sent you."
         }
       }
     },
     "drawer": {
       "component": "drawer",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
         "id",
-        "label",
+        "trigger",
         "heading",
         "children"
       ],
@@ -6390,10 +6398,6 @@ export const componentContracts = {
         "id": {
           "type": "string",
           "description": "Unique dialog ID used by the native opener and close button."
-        },
-        "label": {
-          "type": "string",
-          "description": "Default visible trigger text."
         },
         "heading": {
           "type": "string",
@@ -6405,7 +6409,7 @@ export const componentContracts = {
         },
         "trigger": {
           "type": "slot",
-          "description": "Optional trusted markup inside the trigger button. Visible text supplies the accessible name unless triggerAriaLabel is set."
+          "description": "Visible text or trusted markup inside the trigger button. Use triggerAriaLabel for icon-only content."
         },
         "triggerAriaLabel": {
           "type": "string",
@@ -6499,7 +6503,7 @@ export const componentContracts = {
       "examples": {
         "default": {
           "id": "drawer-default",
-          "label": "Open application details",
+          "trigger": "Open application details",
           "triggerClassName": "usa-button usx-button usa-button--primary margin-0",
           "heading": "Application details",
           "description": "Review the status of your housing support application.",
@@ -6549,7 +6553,7 @@ export const componentContracts = {
     },
     "error-page": {
       "component": "error-page",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "title"
@@ -6577,10 +6581,10 @@ export const componentContracts = {
         "actions": {
           "type": "array",
           "default": [],
-          "description": "Ordered navigation actions. Each item must provide label and href. Links work without JavaScript; callback-only actions belong in a framework adapter outside this shared component.",
+          "description": "Ordered navigation actions. Each item must provide children and href. Links work without JavaScript; callback-only actions belong in a framework adapter outside this shared component.",
           "items": {
             "type": "object",
-            "description": "A link rendered with the USX Button component inside a ButtonGroup. Labels must disclose when a destination opens in a new tab.",
+            "description": "A link rendered with the USX Button component inside a ButtonGroup. Its text must disclose when a destination opens in a new tab.",
             "component": "button",
             "omit": [
               "type",
@@ -6592,7 +6596,6 @@ export const componentContracts = {
               "loading",
               "iconProps",
               "style",
-              "children",
               "extraAttributes"
             ],
             "properties": {
@@ -6668,7 +6671,7 @@ export const componentContracts = {
         "detailsProps": {
           "type": "object",
           "component": "details",
-          "description": "Optional Details disclosure rendered after support and public metadata with monospace font utilities. Supply its label through `detailsProps.summaryProps.label` and use escaped plain text or trusted composed children. When supplying diagnostics, authorize the viewer and redact sensitive values first. A closed disclosure is still present in the page source."
+          "description": "Optional Details disclosure rendered after support and public metadata with monospace font utilities. Supply its summary through `detailsProps.summaryProps.children` and its body through children. When supplying diagnostics, authorize the viewer and redact sensitive values first. A closed disclosure is still present in the page source."
         },
         "children": {
           "type": "slot",
@@ -6702,12 +6705,12 @@ export const componentContracts = {
           "guidance": "Check the address for typing errors, or use one of the options below.",
           "actions": [
             {
-              "label": "Visit the home page",
+              "children": "Visit the home page",
               "href": "/",
               "variant": "primary"
             },
             {
-              "label": "Search the site",
+              "children": "Search the site",
               "href": "/search",
               "variant": "outline"
             }
@@ -7471,7 +7474,7 @@ export const componentContracts = {
     },
     "hero": {
       "component": "hero",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -7603,7 +7606,7 @@ export const componentContracts = {
           "paragraph": "A short description of the hero section that provides context for the call to action.",
           "buttonProps": {
             "href": "#",
-            "label": "Call to action",
+            "children": "Call to action",
             "variant": "primary"
           },
           "backgroundImage": "https://designsystem.digital.gov/img/introducing-uswds-2-0/built-to-grow--alt.jpg",
@@ -8131,7 +8134,7 @@ export const componentContracts = {
     },
     "in-page-nav": {
       "component": "in-page-nav",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -8183,10 +8186,6 @@ export const componentContracts = {
           "default": 2,
           "description": "Minimum number of matching headings required for the component to initialize. Sets data-minimum-heading-count."
         },
-        "content": {
-          "type": "string",
-          "description": "HTML content (with headings) to render inside the observed content container. Ignored if children are provided."
-        },
         "className": {
           "type": "string",
           "default": "",
@@ -8199,7 +8198,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Composed content containing the observed headings; takes precedence over content."
+          "description": "Composed content containing the observed headings."
         }
       },
       "renderers": {
@@ -8218,8 +8217,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "id": "in-page-nav-default",
-          "content": "\n  <h2>Introduction</h2>\n  <p>This page walks through setting up and using the example project.</p>\n  <p>It's also meant to demonstrate how the in-page navigation component tracks scroll\n  position and highlights whichever section is currently in view. Scroll down through\n  each section below to see the link list on the side update automatically.</p>\n  <p>None of the copy on this page is meant to be read closely — it exists purely to give\n  the navigation something substantial enough to observe.</p>\n  <h2>Getting started</h2>\n  <p>Before you begin, make sure the prerequisites below are met.</p>\n  <p>Getting started with any new project usually means working through a short checklist\n  before the real work begins. The sections below cover what you'll need and how to get\n  everything installed.</p>\n  <h3>Prerequisites</h3>\n  <p>A recent browser and a working internet connection.</p>\n  <p>You'll also want a modern code editor and enough disk space for the dependencies.\n  Nothing here is unusual — most standard front-end tooling already satisfies these\n  requirements.</p>\n  <p>If you already have Node.js and a package manager installed, you can skip ahead to\n  the installation section below.</p>\n  <h3>Installation</h3>\n  <p>Download the package and follow the setup instructions.</p>\n  <p>Installation typically takes just a few minutes. Run the installer, accept the\n  default options, and confirm that the command-line tool reports a successful install\n  before moving on.</p>\n  <p>If you run into trouble, double-check that your environment matches the\n  prerequisites listed above before trying again.</p>\n  <h2>Advanced usage</h2>\n  <p>Once installed, explore the configuration options to fit your workflow.</p>\n  <p>Advanced users can customize almost every aspect of the setup, from heading\n  detection to scroll offsets and intersection thresholds — all of which this component\n  exposes as simple data attributes.</p>\n  <p>Most projects never need to touch these settings, but they're available for the\n  cases that do.</p>\n  <h2>Conclusion</h2>\n  <p>You should now be ready to explore the rest of the documentation.</p>\n  <p>Thanks for reading through this example. Scroll back up and watch the navigation\n  list highlight each section as it passes by — that's the entire behavior this\n  component provides.</p>\n"
+          "id": "in-page-nav-default"
         }
       }
     },
@@ -8568,7 +8566,7 @@ export const componentContracts = {
     },
     "layout": {
       "component": "layout",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -8583,11 +8581,7 @@ export const componentContracts = {
         },
         "children": {
           "type": "slot",
-          "description": "Main content in either layout variant. Accepts text, React nodes, or a Django template fragment; takes precedence over content when truthy."
-        },
-        "content": {
-          "type": "slot",
-          "description": "Fallback main content in either layout variant when children is falsy. Accepts text, React nodes, or a Django template fragment."
+          "description": "Main content in either layout variant. Accepts text, React nodes, or a Django template fragment."
         },
         "leftSidebar": {
           "type": "slot",
@@ -9028,7 +9022,7 @@ export const componentContracts = {
     },
     "modal": {
       "component": "modal",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -9046,10 +9040,14 @@ export const componentContracts = {
           "default": "Are you sure you want to continue?",
           "description": "The heading text displayed at the top of the modal."
         },
-        "description": {
-          "type": "string",
-          "default": "You have unsaved changes that will be lost.",
-          "description": "The body text displayed inside the modal. Overridden by children if provided."
+        "descriptionAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Places the description ID on a paragraph inside Prose, or on Prose itself when set to div. Use div for block content."
         },
         "actionProps": {
           "type": "array",
@@ -9079,7 +9077,7 @@ export const componentContracts = {
         "children": {
           "type": "slot",
           "default": null,
-          "description": "Content rendered directly inside the prose container, replacing the description paragraph. Include paragraphs or other block elements as needed; assistive technology may announce the body as a single description."
+          "description": "Modal description content. Use descriptionAs=div for block content; assistive technology may announce the body as a single description."
         },
         "className": {
           "type": "string",
@@ -9105,7 +9103,7 @@ export const componentContracts = {
         "default": {
           "id": "example-modal-default",
           "heading": "Are you sure you want to continue?",
-          "description": "You have unsaved changes that will be lost.",
+          "children": "You have unsaved changes that will be lost.",
           "actionProps": [
             {
               "children": "Continue without saving",
@@ -9129,7 +9127,7 @@ export const componentContracts = {
     },
     "page": {
       "component": "page",
-      "version": 5,
+      "version": 6,
       "kind": "component",
       "required": [
         "title"
@@ -9187,13 +9185,9 @@ export const componentContracts = {
           "type": "string",
           "description": "Brief page description displayed beneath the tags."
         },
-        "content": {
-          "type": "slot",
-          "description": "Body content rendered below the title. Supports HTML in Django stories. Ignored if children is provided."
-        },
         "children": {
           "type": "slot",
-          "description": "Body content for React usage. Takes precedence over content if both are provided."
+          "description": "Body content rendered below the title."
         },
         "className": {
           "type": "string",
@@ -9755,7 +9749,7 @@ export const componentContracts = {
         },
         "summaryProps": {
           "type": "object",
-          "description": "Props passed directly to the unstyled Summary trigger. Use label, children, ariaLabel, and className here. Defaults label to Open panel.",
+          "description": "Props passed directly to the unstyled Summary trigger. Use children, ariaLabel, and className here. Defaults children to Open panel.",
           "component": "summary"
         },
         "children": {
@@ -9958,7 +9952,7 @@ export const componentContracts = {
         "default": {
           "id": "popover-default",
           "summaryProps": {
-            "label": "Where is my case number?"
+            "children": "Where is my case number?"
           },
           "className": "usx-details",
           "children": "Your case number is in the confirmation email we sent after you applied."
@@ -10780,7 +10774,7 @@ export const componentContracts = {
     },
     "site-alert": {
       "component": "site-alert",
-      "version": 2,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -10790,6 +10784,7 @@ export const componentContracts = {
         },
         "variant": {
           "type": "select",
+          "default": "info",
           "options": [
             "info",
             "emergency",
@@ -10821,17 +10816,20 @@ export const componentContracts = {
         },
         "alertHeading": {
           "type": "string",
-          "description": "Alert heading text",
-          "default": "Short alert message"
+          "description": "Alert heading text"
         },
-        "alertText": {
-          "type": "string",
-          "description": "Alert text content",
-          "default": "Additional context and followup information including a link."
+        "alertTextAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Element used for the nested Alert content. Use div for block content."
         },
-        "alertContent": {
+        "children": {
           "type": "slot",
-          "description": "Alert rich content (React node / HTML string)"
+          "description": "Content passed to the nested Alert. Accepts text or composed markup."
         },
         "ariaLabel": {
           "type": "string",
@@ -10858,9 +10856,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "variant": "info",
-          "alertHeading": "Short alert message",
-          "alertText": "Additional context and followup information including a link."
+          "variant": "info"
         }
       }
     },
@@ -11138,18 +11134,14 @@ export const componentContracts = {
     },
     "summary": {
       "component": "summary",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
-        "label": {
-          "type": "string",
-          "default": "Details",
-          "description": "Text label describing the disclosure. Always escaped."
-        },
         "children": {
           "type": "slot",
-          "description": "Optional summary content. Takes precedence over label."
+          "default": "Details",
+          "description": "Summary content as text or composed markup."
         },
         "ariaLabel": {
           "type": "string",
@@ -11209,7 +11201,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "label": "Help finding your reference number"
+          "children": "Help finding your reference number"
         }
       }
     },
@@ -11617,7 +11609,7 @@ export const componentContracts = {
     },
     "tag": {
       "component": "tag",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -11629,11 +11621,6 @@ export const componentContracts = {
           "type": "boolean",
           "default": false,
           "description": "Whether to use the big tag style"
-        },
-        "value": {
-          "type": "string",
-          "default": "",
-          "description": "Value of the tag, used as the inner text or HTML in lieu of children"
         },
         "color": {
           "type": "string",
@@ -11707,7 +11694,7 @@ export const componentContracts = {
     },
     "tag-group": {
       "component": "tag-group",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -11751,23 +11738,23 @@ export const componentContracts = {
         "default": {
           "tagProps": [
             {
-              "value": "Primary",
+              "children": "Primary",
               "color": "primary"
             },
             {
-              "value": "Secondary",
+              "children": "Secondary",
               "color": "secondary"
             },
             {
-              "value": "Accent Cool",
+              "children": "Accent Cool",
               "color": "accent-cool"
             },
             {
-              "value": "Blue",
+              "children": "Blue",
               "color": "blue"
             },
             {
-              "value": "Base",
+              "children": "Base",
               "color": "base"
             }
           ]
@@ -11776,7 +11763,7 @@ export const componentContracts = {
     },
     "task-list": {
       "component": "task-list",
-      "version": 1,
+      "version": 2,
       "kind": "component",
       "required": [
         "tasks"
@@ -11835,7 +11822,7 @@ export const componentContracts = {
               "name": "Task 1",
               "href": "#",
               "tagProps": {
-                "value": "Completed",
+                "children": "Completed",
                 "color": "success-light",
                 "outline": false,
                 "icon": "check"
@@ -11845,7 +11832,7 @@ export const componentContracts = {
               "name": "Task 2",
               "href": "#",
               "tagProps": {
-                "value": "In progress",
+                "children": "In progress",
                 "color": "primary-light",
                 "outline": false
               }
@@ -11854,7 +11841,7 @@ export const componentContracts = {
               "name": "Task 3",
               "href": "#",
               "tagProps": {
-                "value": "Not started",
+                "children": "Not started",
                 "color": "primary-lightest",
                 "outline": false
               },
@@ -12485,7 +12472,7 @@ export const componentContracts = {
             {
               "type": "details",
               "summaryProps": {
-                "label": "More application services"
+                "children": "More application services"
               },
               "items": [
                 {
@@ -12503,14 +12490,14 @@ export const componentContracts = {
             {
               "type": "details",
               "summaryProps": {
-                "label": "About these services"
+                "children": "About these services"
               },
               "text": "Find applications and support here."
             },
             {
               "type": "details",
               "summaryProps": {
-                "label": "Coming soon"
+                "children": "Coming soon"
               },
               "items": [
                 {

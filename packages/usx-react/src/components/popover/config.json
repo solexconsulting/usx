@@ -8,7 +8,7 @@
   "default": {
     "id": "popover-default",
     "summaryProps": {
-      "label": "Where is my case number?"
+      "children": "Where is my case number?"
     },
     "className": "usx-details",
     "children": "Your case number is in the confirmation email we sent after you applied."
@@ -20,7 +20,7 @@
     },
     "summaryProps": {
       "type": "object",
-      "description": "Props passed directly to the unstyled Summary trigger. Use label, children, ariaLabel, and className here. Defaults label to Open panel.",
+      "description": "Props passed directly to the unstyled Summary trigger. Use children, ariaLabel, and className here. Defaults children to Open panel.",
       "component": "summary"
     },
     "children": {

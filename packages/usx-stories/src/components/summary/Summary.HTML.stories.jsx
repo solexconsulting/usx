@@ -25,7 +25,7 @@ const checkSummary = (def) => async (root) => {
   if (def.markerColor) await expect(summary).toHaveClass(`marker-${def.markerColor}`);
 
   const text = summary.querySelector(':scope > .usx-summary-text');
-  await expect(text).toHaveTextContent(def.label);
+  await expect(text).toHaveTextContent(def.children);
   if (def.underlineColor) {
     await expect(text).toHaveClass(`underline-${def.underlineColor}`);
     const underlineColor = getComputedStyle(text).textDecorationColor;

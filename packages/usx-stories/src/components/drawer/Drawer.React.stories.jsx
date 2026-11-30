@@ -21,17 +21,17 @@ const navigationItems = [
   { type: 'link', href: '#services-overview', text: 'Services overview' },
   {
     type: 'details',
-    summaryProps: { label: 'Benefits and assistance' },
+    summaryProps: { children: 'Benefits and assistance' },
     open: true,
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Housing support' },
+        summaryProps: { children: 'Housing support' },
         open: true,
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Rental assistance' },
+            summaryProps: { children: 'Rental assistance' },
             open: true,
             items: [
               { type: 'link', href: '#apply-rental-assistance', text: 'Apply for rental assistance' },
@@ -43,7 +43,7 @@ const navigationItems = [
       },
       {
         type: 'details',
-        summaryProps: { label: 'Food assistance' },
+        summaryProps: { children: 'Food assistance' },
         items: [
           { type: 'link', href: '#food-benefits', text: 'Apply for food benefits' },
           { type: 'link', href: '#food-programs', text: 'Find local food programs' },
@@ -53,7 +53,7 @@ const navigationItems = [
   },
   {
     type: 'details',
-    summaryProps: { label: 'Records and permits' },
+    summaryProps: { children: 'Records and permits' },
     items: [
       { type: 'link', href: '#public-records', text: 'Request a public record' },
       { type: 'link', href: '#parking-permit', text: 'Apply for a parking permit' },
@@ -68,14 +68,13 @@ export const storyDefs = {
     ...storyDefaultArgs({
       ...config.default,
       id: 'drawer-unenhanced',
-      label: 'Open application details without JavaScript',
+      trigger: 'Open application details without JavaScript',
       children: config.default.children.replaceAll('drawer-application-summary', 'drawer-unenhanced-summary'),
     }),
     extraAttributes: { 'usx-data-enhanced': 'true' },
   },
   MenuIconTrigger: {
     id: 'drawer-menu-icon-trigger',
-    label: 'Open site menu',
     triggerAriaLabel: 'Open site menu',
     triggerClassName: 'usa-button usx-button usa-button--primary display-block margin-0',
     trigger: (
@@ -94,7 +93,7 @@ export const storyDefs = {
             { type: 'link', href: '#home', text: 'Home' },
             {
               type: 'details',
-              summaryProps: { label: 'Services' },
+              summaryProps: { children: 'Services' },
               items: [
                 { type: 'link', href: '#apply', text: 'Apply for a service' },
                 { type: 'link', href: '#track', text: 'Track a request' },
@@ -108,7 +107,7 @@ export const storyDefs = {
   },
   RichForm: {
     id: 'drawer-rich-form',
-    label: 'Filter programs',
+    trigger: 'Filter programs',
     triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
     heading: 'Filter programs',
     description: 'Choose the programs you want to see.',
@@ -147,7 +146,7 @@ export const storyDefs = {
   },
   ServiceNavigation: {
     id: 'drawer-service-navigation',
-    label: 'Browse services',
+    trigger: 'Browse services',
     triggerClassName: 'usa-button usx-button usa-button--secondary margin-0',
     heading: 'Services',
     size: 'wide',
@@ -181,7 +180,7 @@ export const storyDefs = {
   },
   Rounded: {
     id: 'drawer-rounded',
-    label: 'Get support',
+    trigger: 'Get support',
     triggerClassName: 'usa-button usx-button usa-button--primary margin-0',
     heading: 'Contact support',
     rounded: true,
@@ -190,8 +189,9 @@ export const storyDefs = {
         <Alert
           variant="info"
           heading="Talk to a specialist"
-          text="A service representative can help you understand your next steps."
-        />
+        >
+          A service representative can help you understand your next steps.
+        </Alert>
         <p>Check the support center for answers before starting a new request.</p>
         <Link href="#support-center">Visit the support center</Link>
       </>
@@ -199,7 +199,7 @@ export const storyDefs = {
   },
   ActionRequired: {
     id: 'drawer-action-required',
-    label: 'Review terms',
+    trigger: 'Review terms',
     triggerClassName: 'usa-button usx-button usa-button--primary margin-0',
     heading: 'Review the terms',
     description: 'Choose an option to continue.',
@@ -232,7 +232,7 @@ export const storyDefs = {
   },
   Disabled: {
     id: 'drawer-disabled',
-    label: 'View annual account statement',
+    trigger: 'View annual account statement',
     triggerClassName: 'usa-button usx-button usa-button--primary margin-0',
     heading: 'Annual account statement',
     description: 'Available once year-end processing is complete.',
@@ -241,14 +241,15 @@ export const storyDefs = {
       <Alert
         variant="info"
         heading="Statement being prepared"
-        text="Your statement will be available here after processing is complete."
-      />
+      >
+        Your statement will be available here after processing is complete.
+      </Alert>
     ),
   },
   Sides: [
     {
       id: 'drawer-inline-start',
-      label: 'Browse departments',
+      trigger: 'Browse departments',
       heading: 'Departments',
       side: 'inline-start',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
@@ -267,13 +268,13 @@ export const storyDefs = {
     },
     {
       id: 'drawer-inline-end',
-      label: 'Review service request',
+      trigger: 'Review service request',
       heading: 'Service request',
       side: 'inline-end',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
       children: (
         <>
-          <Tag value="Submitted" color="success" />
+          <Tag color="success">Submitted</Tag>
           <SummaryBox id="drawer-request-summary" heading="Streetlight repair">
             <p>Request number: SR-5284</p>
             <p>The maintenance team has received your report.</p>
@@ -284,7 +285,7 @@ export const storyDefs = {
     },
     {
       id: 'drawer-top',
-      label: 'View service notice',
+      trigger: 'View service notice',
       heading: 'Service notice',
       side: 'top',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
@@ -293,23 +294,24 @@ export const storyDefs = {
           <Alert
             variant="warning"
             heading="Online payments are temporarily unavailable"
-            text="You can still review balances and save forms while payment service is restored."
-          />
+          >
+            You can still review balances and save forms while payment service is restored.
+          </Alert>
           <p><Link href="#service-updates">Check service updates</Link></p>
         </>
       ),
     },
     {
       id: 'drawer-bottom',
-      label: 'View saved services',
+      trigger: 'View saved services',
       heading: 'Saved services',
       side: 'bottom',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
       children: (
         <TaskList
           tasks={[
-            { name: 'Renew parking permit', href: '#renew-parking', hint: 'Continue your draft', tagProps: { value: 'In-Progress', color: 'info' } },
-            { name: 'Track streetlight repair', href: '#track-streetlight', hint: 'Request SR-5284', tagProps: { value: 'Not started', outline: true } },
+            { name: 'Renew parking permit', href: '#renew-parking', hint: 'Continue your draft', tagProps: { children: 'In-Progress', color: 'info' } },
+            { name: 'Track streetlight repair', href: '#track-streetlight', hint: 'Request SR-5284', tagProps: { children: 'Not started', outline: true } },
           ]}
         />
       ),
@@ -318,7 +320,7 @@ export const storyDefs = {
   Sizes: [
     {
       id: 'drawer-size-compact',
-      label: 'Open account shortcuts',
+      trigger: 'Open account shortcuts',
       heading: 'Account shortcuts',
       size: 'compact',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
@@ -337,7 +339,7 @@ export const storyDefs = {
     },
     {
       id: 'drawer-size-default',
-      label: 'Review appointment',
+      trigger: 'Review appointment',
       heading: 'Appointment details',
       size: 'default',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
@@ -352,16 +354,16 @@ export const storyDefs = {
     },
     {
       id: 'drawer-size-wide',
-      label: 'Review application checklist',
+      trigger: 'Review application checklist',
       heading: 'Application checklist',
       size: 'wide',
       triggerClassName: 'usa-button usx-button usa-button--outline margin-0',
       children: (
         <TaskList
           tasks={[
-            { name: 'Confirm your address', href: '#confirm-address', tagProps: { value: 'Completed', color: 'success' } },
-            { name: 'Upload income documents', href: '#upload-income', tagProps: { value: 'Incomplete', color: 'warning' } },
-            { name: 'Review and submit', href: '#review-submit', tagProps: { value: 'In-Progress', color: 'info' } },
+            { name: 'Confirm your address', href: '#confirm-address', tagProps: { children: 'Completed', color: 'success' } },
+            { name: 'Upload income documents', href: '#upload-income', tagProps: { children: 'Incomplete', color: 'warning' } },
+            { name: 'Review and submit', href: '#review-submit', tagProps: { children: 'In-Progress', color: 'info' } },
           ]}
         />
       ),

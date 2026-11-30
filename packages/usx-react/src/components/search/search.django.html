@@ -26,7 +26,7 @@
     />
     {% with iconName=icon|default:'search' %}
       {% with buttonVariant=buttonVariant|default:'primary' %}
-        {% button variant=buttonVariant type='submit' label="" %}
+        {% button variant=buttonVariant type='submit' %}
           {% if iconOnly %}
             {% icon name=iconName className="usa-search__submit-icon display-inline-block" alt=searchLabel %}{% endicon %}
           {% elif not iconOnly %}

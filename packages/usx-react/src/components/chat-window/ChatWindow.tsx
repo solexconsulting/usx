@@ -123,7 +123,7 @@ export default function ChatWindow({
       }
       showCloseIcon
       closeIconLabel="Close chat"
-      summaryProps={{ label: 'Open chat', ...summaryProps }}
+      summaryProps={{ children: 'Open chat', ...summaryProps }}
     >
       <section className="usx-chat__window" aria-labelledby={`${id}-title`} data-chat-view={view}>
         <span className="usx-chat__copy-status usa-sr-only" role="status" aria-live="polite"></span>

@@ -1,28 +1,29 @@
 {
   "name": "details",
   "template": "details/details.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "summaryProps": {
-      "label": "Help finding your reference number"
+      "children": "Help finding your reference number"
     },
-    "text": "Your reference number is included in the confirmation email we sent you."
+    "children": "Your reference number is included in the confirmation email we sent you."
   },
   "props": {
     "summaryProps": {
       "type": "object",
-      "description": "Props passed directly to the Summary component, including label, className, markerColor, underlineColor, noUnderline, and noMarker.",
+      "description": "Props passed directly to the Summary component, including children, className, markerColor, underlineColor, noUnderline, and noMarker.",
       "component": "summary",
       "omit": ["unstyled"]
     },
-    "text": {
-      "type": "string",
-      "default": "",
-      "description": "Plain-text content. Always escaped; line breaks and indentation are preserved, and long lines wrap. Ignored when children is supplied."
+    "textAs": {
+      "type": "select",
+      "options": ["p", "div"],
+      "default": "p",
+      "description": "Element wrapping children with the usx-details__text class. Use div for block content."
     },
     "children": {
       "type": "slot",
-      "description": "Composed content. Takes precedence over text when supplied, including an empty string."
+      "description": "Disclosure content as text or composed markup. Use textAs=div for block content."
     },
     "open": {
       "type": "boolean",

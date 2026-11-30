@@ -30,18 +30,20 @@ We will contact you if we need more information.</p>
   </summary>
 
   <div class="usx-details__content">
-    <p>You can find your reference number in:</p>
-    <ul>
-      <li>The subject line of your confirmation email</li>
-      <li>The letter we sent after receiving your request</li>
-    </ul>
-    <p>
-      If you still need help,
+    <div class="usx-details__text">
+      <p>You can find your reference number in:</p>
+      <ul>
+        <li>The subject line of your confirmation email</li>
+        <li>The letter we sent after receiving your request</li>
+      </ul>
+      <p>
+        If you still need help,
 
-      <a href="mailto:help@example.gov" class="usa-link usx-link">contact the support team</a>
+        <a href="mailto:help@example.gov" class="usa-link usx-link">contact the support team</a>
 
-      .
-    </p>
+        .
+      </p>
+    </div>
   </div>
 </details>
 
@@ -211,28 +213,37 @@ Status: Waiting for review</p>
   </summary>
 
   <div class="usx-details__content">
-    <details class="usx-details usx-details--borderless" open>
-      <summary class="usx-summary usx-summary--no-underline">
-        <span class="usx-summary-text">Nested summary</span>
-      </summary>
+    <div class="usx-details__text">
+      <details class="usx-details usx-details--borderless" open>
+        <summary class="usx-summary usx-summary--no-underline">
+          <span class="usx-summary-text">Nested summary</span>
+        </summary>
 
-      <div class="usx-details__content">
-        <details class="usx-details usx-details--borderless" open>
-          <summary class="usx-summary usx-summary--no-underline">
-            <span class="usx-summary-text">Nested nested summary</span>
-          </summary>
-
-          <div class="usx-details__content">
-            <details class="usx-details" open>
+        <div class="usx-details__content">
+          <div class="usx-details__text">
+            <details class="usx-details usx-details--borderless" open>
               <summary class="usx-summary usx-summary--no-underline">
-                <span class="usx-summary-text">Nested nested nested summary</span>
+                <span class="usx-summary-text">Nested nested summary</span>
               </summary>
 
-              <div class="usx-details__content border-secondary">Deeply nested content</div>
+              <div class="usx-details__content">
+                <div class="usx-details__text">
+                  <details class="usx-details" open>
+                    <summary class="usx-summary usx-summary--no-underline">
+                      <span class="usx-summary-text">Nested nested nested summary</span>
+                    </summary>
+
+                    <div class="usx-details__content border-secondary">
+                      <!-- prettier-ignore -->
+                      <p class="usx-details__text">Deeply nested content</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
             </details>
           </div>
-        </details>
-      </div>
-    </details>
+        </div>
+      </details>
+    </div>
   </div>
 </details>

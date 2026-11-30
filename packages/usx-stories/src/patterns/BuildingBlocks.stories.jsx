@@ -46,7 +46,7 @@ export const PageHeader = {
           Create application
         </Button>
       </div>
-      <Alert variant="info" slim text="Applications close on October 31, 2026." />
+      <Alert variant="info" slim>Applications close on October 31, 2026.</Alert>
     </>
   ),
 };
@@ -76,7 +76,7 @@ export const EmptyState = {
   render: function EmptyExample() {
     const [cleared, setCleared] = useState(false);
     return cleared ? (
-      <Alert variant="success" text="Filters cleared. All applications are now included." />
+      <Alert variant="success">Filters cleared. All applications are now included.</Alert>
     ) : (
       <Empty onClear={() => setCleared(true)} />
     );
@@ -91,8 +91,9 @@ export const DestructiveAction = {
       <>
         <Alert
           variant={state === 'deleted' ? 'success' : 'info'}
-          text={state === 'deleted' ? 'Application deleted.' : 'Application kept.'}
-        />
+        >
+          {state === 'deleted' ? 'Application deleted.' : 'Application kept.'}
+        </Alert>
         <Button variant="outline" onClick={() => setState('confirm')}>
           Reset example
         </Button>
@@ -115,8 +116,9 @@ export const ReviewConfirmation = {
         <Alert
           variant="success"
           heading="Application submitted"
-          text="Your request is ready for review."
-        />
+        >
+          Your request is ready for review.
+        </Alert>
       );
     if (editing !== null)
       return (

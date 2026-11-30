@@ -128,7 +128,7 @@ export function SearchResultsPattern({
         expanded: !!expanded[`${location}-${key}`],
         handleToggle: () =>
           setExpanded({ ...expanded, [`${location}-${key}`]: !expanded[`${location}-${key}`] }),
-        content: (
+        children: (
           <CheckboxGroup
             key={JSON.stringify(filters[key])}
             name={key}
@@ -200,7 +200,7 @@ export function SearchResultsPattern({
               title: 'Filters',
               expanded: !!expanded.mobile,
               handleToggle: () => setExpanded({ ...expanded, mobile: !expanded.mobile }),
-              content: filterPanel('inline'),
+              children: filterPanel('inline'),
             },
           ]}
         />
@@ -229,13 +229,14 @@ export function SearchResultsPattern({
           values.map((value) => (
             <Tag
               key={`${key}-${value}`}
-              value={value}
               dismissible
               className="margin-right-1 margin-bottom-1"
               onDismiss={() =>
                 setFilters({ ...filters, [key]: values.filter((entry) => entry !== value) })
               }
-            />
+            >
+              {value}
+            </Tag>
           ))
         )}
       </div>
@@ -285,8 +286,9 @@ export function SearchResultsPattern({
           {filterPanel('sidebar')}
         </div>
       }
-      content={content}
-    />
+    >
+      {content}
+    </Layout>
   ) : (
     <Layout>{content}</Layout>
   );

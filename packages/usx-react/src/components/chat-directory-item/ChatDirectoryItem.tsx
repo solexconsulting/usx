@@ -72,7 +72,7 @@ export default function ChatDirectoryItem({
           {Boolean(unreadCount) && (
             <>
               <span aria-hidden="true">
-                <Tag color="info" className="usx-rounded-md" value={String(unreadCount)} />
+                <Tag color="info" className="usx-rounded-md">{String(unreadCount)}</Tag>
               </span>
               <span className="usa-sr-only">{unreadCount} unread messages</span>
             </>

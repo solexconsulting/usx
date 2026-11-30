@@ -1,7 +1,7 @@
 {# ─── USX InPageNav ──────────────────────────────────────────────────────── #}
 {# Props: id, headingElements, mainContentSelector, titleAs,       #}
 {#        titleText, scrollOffset, rootMargin, threshold,                   #}
-{#        minimumHeadingCount, content, children, className, contentClassName #}
+{#        minimumHeadingCount, children, className, contentClassName #}
 {# The <aside> below is left empty — usa-in-page-navigation's JS builds the #}
 {# <nav>/<ul> list into it after scanning the content container for        #}
 {# headings. Call ONLY inPageNavigation.init() around the rendered markup,  #}
@@ -22,7 +22,7 @@
     data-minimum-heading-count="{{ minimumHeadingCount|default:2 }}"
   ></aside>
   <div id="{{ content_id }}" class="usx-in-page-nav__content usa-prose{% if contentClassName %} {{ contentClassName }}{% endif %}">
-    {% if children %}{{ children|safe }}{% else %}{{ content|safe }}{% endif %}
+    {% if children is not None and children is not True and children is not False %}{{ children }}{% endif %}
   </div>
 </div>
 {% endwith %}

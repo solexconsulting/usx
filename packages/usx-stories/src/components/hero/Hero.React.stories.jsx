@@ -4,7 +4,7 @@ import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 
 const generatedArgTypes = buildArgTypes(config.props || {});
 
-const defaultButton = { href: '#', label: 'Call to action', variant: 'primary' };
+const defaultButton = { href: '#', children: 'Call to action', variant: 'primary' };
 const defaultParagraph =
   'A short description of the hero section that provides context for the call to action.';
 const defaultImage =
@@ -79,7 +79,7 @@ storyDefs.SplitContent = {
   title: 'Public services',
   callout: 'Your community',
   paragraph: 'Find the services and information you need, all in one place.',
-  buttonProps: { href: '#services', label: 'Explore services' },
+  buttonProps: { href: '#services', children: 'Explore services' },
   boxed: false,
   overlayOpacity: 0.8,
   secondaryContent: {
@@ -97,7 +97,7 @@ storyDefs.LongContent = {
   title: 'Find help with housing, food, healthcare, and everyday expenses',
   paragraph:
     'Explore programs that can help you and your household stay healthy, find stable housing, and cover essential costs. Learn who can apply, what information you will need, and what happens after you submit an application. You can review the available services before deciding where to start, whether you are applying for yourself, helping a family member, or supporting someone in your community.',
-  buttonProps: { href: '#services', label: 'Explore available services' },
+  buttonProps: { href: '#services', children: 'Explore available services' },
   secondaryContent: {
     title: 'Get support at every step of your application',
     paragraph:

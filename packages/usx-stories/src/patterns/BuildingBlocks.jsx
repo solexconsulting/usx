@@ -65,18 +65,20 @@ export function FormSection({
         <Alert
           variant="error"
           heading="Check your information"
-          text="Correct the highlighted fields before continuing."
-        />
+        >
+          Correct the highlighted fields before continuing.
+        </Alert>
       )}
       {state === 'error' && !saved && (
         <Alert
           variant="error"
           heading="Unable to save"
-          text="Your information is still here. Try saving again."
-        />
+        >
+          Your information is still here. Try saving again.
+        </Alert>
       )}
-      {saved && !onSave && <Alert variant="success" text="Your information has been saved." slim />}
-      {draftSaved && <Alert variant="success" text="Draft saved for this session." slim />}
+      {saved && !onSave && <Alert variant="success" slim>Your information has been saved.</Alert>}
+      {draftSaved && <Alert variant="success" slim>Draft saved for this session.</Alert>}
       <Fieldset legend={title} largeLegend>
         <div className="grid-row grid-gap">
           {resolvedFields.map(({ full, ...field }) => (

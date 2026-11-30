@@ -6,28 +6,28 @@ import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 export const storyDefs = {
   Default: config.default,
   ButtonClasses: {
-    label: "Click me!",
+    children: "Click me!",
     className: 'usa-button usx-button usa-button--primary',
     noMarker: true,
     noUnderline: true,
   },
   Colors: {
-    label: 'Supporting information',
+    children: 'Supporting information',
     markerColor: 'error',
     underlineColor: 'secondary',
   },
   MinimalDecoration: {
-    label: 'Minimal decoration',
+    children: 'Minimal decoration',
     noMarker: true,
     noUnderline: true,
   },
   CustomClasses: {
-    label: 'Request information',
+    children: 'Request information',
     className: 'font-family-mono font-mono-sm',
     textClassName: 'text-bold',
   },
   Wrapping: {
-    label: 'Where can I find my reference number without my confirmation email?',
+    children: 'Where can I find my reference number without my confirmation email?',
   },
 };
 

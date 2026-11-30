@@ -10,4 +10,4 @@
 {% endif %}
 {% dict name='arrow_upward' position=iconPosition size=iconSize as arrow %}
 {% make_list arrow as icons %}
-{% button props=navigation label=label variant=variant|default_if_none:'primary' ghost=ghost inverse=inverse iconProps=icons className=className extraAttributes=attributes %}{% endbutton %}
+{% button props=navigation variant=variant|default_if_none:'primary' ghost=ghost inverse=inverse iconProps=icons className=className extraAttributes=attributes %}{% if label %}{{ label }}{% endif %}{% endbutton %}

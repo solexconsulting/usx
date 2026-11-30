@@ -23,7 +23,7 @@ const checkGroup = (def) => async (group) => {
     await expect(items[index]).toHaveClass('usa-button-group__item');
     const button = items[index].querySelector('button.usa-button');
     await expect(button).toHaveClass(`usa-button--${props.variant}`);
-    await expect(button.textContent.trim()).toBe(props.label);
+    await expect(button.textContent.trim()).toBe(props.children ?? '');
     const icons = [...button.querySelectorAll('svg use')].map(
       (use) => use.getAttribute('href').split('#')[1]
     );

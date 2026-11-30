@@ -36,7 +36,7 @@ export const storyDefs = {
   Large: {
     id: 'example-modal-lg',
     heading: 'Are you sure you want to continue?',
-    description: 'You have unsaved changes that will be lost.',
+    children: 'You have unsaved changes that will be lost.',
     size: 'lg',
     actionProps: defaultActions,
     triggerLabel: 'Open large modal',
@@ -44,7 +44,7 @@ export const storyDefs = {
   LargeCollapsed: {
     id: 'example-modal-lg-collapsed',
     heading: 'Are you sure you want to continue?',
-    description: 'You have unsaved changes that will be lost.',
+    children: 'You have unsaved changes that will be lost.',
     size: 'lg-collapsed',
     actionProps: defaultActions,
     triggerLabel: 'Open large collapsed modal',
@@ -52,7 +52,7 @@ export const storyDefs = {
   ForceAction: {
     id: 'example-modal-force',
     heading: 'Your session will end soon.',
-    description: "You've been inactive for too long. Please choose to stay signed in or sign out. Otherwise, you'll be signed out automatically in 5 minutes.",
+    children: "You've been inactive for too long. Please choose to stay signed in or sign out. Otherwise, you'll be signed out automatically in 5 minutes.",
     forceAction: true,
     actionProps: forceActions,
     triggerLabel: 'Open modal with forced action',
@@ -60,7 +60,7 @@ export const storyDefs = {
   RichContent: {
     id: 'example-modal-rich',
     heading: 'Review your request',
-    description: 'This fallback is replaced by the content below.',
+    descriptionAs: 'div',
     children: (
       <>
         <p>Check the following items before continuing.</p>

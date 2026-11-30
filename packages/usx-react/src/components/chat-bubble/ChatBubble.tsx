@@ -5,15 +5,15 @@ import Button from '../button/Button';
 import TagGroup from '../tag-group/TagGroup';
 import type { ChatAttachment as Attachment, ChatReaction } from '../chat/Chat';
 export interface ChatBubbleProps {
-  text?: string;
-  content?: React.ReactNode;
+  children?: React.ReactNode;
+  formatText?: boolean;
   attachments?: Attachment[];
   reactions?: ChatReaction[];
 }
-export default function ChatBubble({ text, content, attachments, reactions }: ChatBubbleProps) {
+export default function ChatBubble({ children, formatText = true, attachments, reactions }: ChatBubbleProps) {
   return (
     <div className="usx-chat__bubble">
-      {content ?? (text && <ChatFormattedText text={text} />)}
+      {formatText && typeof children === 'string' ? <ChatFormattedText text={children} /> : children}
       <ChatAttachments items={attachments} />
       {reactions?.length ? (
         <TagGroup

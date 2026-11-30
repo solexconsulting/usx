@@ -14,7 +14,7 @@ const checkGroup = (def) => async (group) => {
   await expect(group).toHaveClass('usx-tag-group');
   const tags = [...group.children];
   await expect(tags.map((tag) => tag.textContent.trim())).toEqual(
-    def.tagProps.map((tag) => tag.value)
+    def.tagProps.map((tag) => tag.children)
   );
   for (const [index, tag] of def.tagProps.entries()) {
     await expect(tags[index]).toHaveClass('usa-tag', 'usx-tag', `bg-${tag.color}`);

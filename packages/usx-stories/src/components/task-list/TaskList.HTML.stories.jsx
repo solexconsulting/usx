@@ -29,7 +29,7 @@ const checkTasks = (def) => async (list) => {
     // The status is a tag at the end of the row, with an icon only when the tag has one.
     const tag = link.querySelector('.usx-tag');
     if (task.tagProps) {
-      await expect(tag.textContent.trim()).toBe(task.tagProps.value);
+      await expect(tag.textContent.trim()).toBe(task.tagProps.children);
       await expect(tag).toHaveClass(`bg-${task.tagProps.color}`);
       await expect(tag.querySelector('svg') !== null).toBe(Boolean(task.tagProps.icon));
       await expect(tag.getBoundingClientRect().left).toBeGreaterThan(

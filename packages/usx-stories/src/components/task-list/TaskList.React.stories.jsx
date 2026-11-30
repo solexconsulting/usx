@@ -3,10 +3,10 @@ import config from '../../../../usx-react/src/components/task-list/config.json';
 import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 
 const taskTags = {
-  todo: { value: 'Not started', color: 'primary-lightest', outline: false },
-  doing: { value: 'In progress', color: 'primary-light', outline: false },
-  done: { value: 'Completed', color: 'success-light', outline: false, icon: "check" },
-  blocked: { value: 'Blocked', color: 'base-light', outline: false },
+  todo: { children: 'Not started', color: 'primary-lightest', outline: false },
+  doing: { children: 'In progress', color: 'primary-light', outline: false },
+  done: { children: 'Completed', color: 'success-light', outline: false, icon: "check" },
+  blocked: { children: 'Blocked', color: 'base-light', outline: false },
 };
 
 const allTasks = [

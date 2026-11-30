@@ -110,8 +110,9 @@ function ApplicationWorkflow({ ordered = true, state = 'normal', allowDrafts = f
                   <Alert
                     variant="success"
                     heading="Application submitted"
-                    text="Your request has been received. Reference: USX-2026-001."
-                  />
+                  >
+                    Your request has been received. Reference: USX-2026-001.
+                  </Alert>
                   <p>Applicant: {reviewItems[0].value}</p>
                   <Button href="?id=examples-applications--normal&viewMode=story" variant="outline">
                     Return to applications
@@ -149,7 +150,7 @@ function ApplicationWorkflow({ ordered = true, state = 'normal', allowDrafts = f
                             name: section.title,
                             href: `#application-task-${index}`,
                             tagProps: {
-                              value: completed.includes(index) ? 'Completed' : drafts.includes(index) ? 'In-Progress' : 'Not Started',
+                              children: completed.includes(index) ? 'Completed' : drafts.includes(index) ? 'In-Progress' : 'Not Started',
                               color: completed.includes(index) ? 'success' : drafts.includes(index) ? 'accent-cool-darker' : 'base',
                               outline: (!completed.includes(index) && !drafts.includes(index))
                             },
@@ -204,8 +205,9 @@ function ApplicationWorkflow({ ordered = true, state = 'normal', allowDrafts = f
                         <Alert
                           variant="error"
                           heading="Submission failed"
-                          text="Your application is saved in this session. Try submitting again."
-                        />
+                        >
+                          Your application is saved in this session. Try submitting again.
+                        </Alert>
                       )}
                       <ReviewConfirmation
                         items={reviewItems}

@@ -30,7 +30,7 @@ class InstalledPackageTests(SimpleTestCase):
     def test_contracts_and_registry(self):
         manifest = get_contracts()
         self.assertEqual(manifest["library"], "usx")
-        self.assertEqual(manifest["schemaVersion"], 1)
+        self.assertEqual(manifest["schemaVersion"], 2)
         self.assertIn("label", manifest["components"])
         self.assertEqual(set(manifest["components"]), set(get_all_components()))
         for name, component in get_all_components().items():
@@ -87,7 +87,7 @@ class InstalledPackageTests(SimpleTestCase):
         self.assertInHTML('<strong class="usx-clickable__link usx-clickable__color-on-hover">Services</strong>', html)
 
     def test_render_api_and_static_url(self):
-        self.assertIn("Hello", render_component("label", {"label": "Hello"}))
+        self.assertIn("Hello", render_component("label", {"children": "Hello"}))
         self.assertIn('/static/img/sprite.svg#check', render_component("icon", {"name": "check"}))
         with self.assertRaises(ValueError):
             render_component("label", {"unknownProp": True})
@@ -134,7 +134,7 @@ class InstalledPackageTests(SimpleTestCase):
 
     def test_page_title_and_eyebrow(self):
         html = render_component("page", {
-            "title": "Services", "titleId": "page-title", "eyebrow": "Programs", "content": "Content",
+            "title": "Services", "titleId": "page-title", "eyebrow": "Programs", "children": "Content",
         })
         self.assertIn('aria-labelledby="page-title"', html)
         self.assertInHTML(
@@ -143,7 +143,7 @@ class InstalledPackageTests(SimpleTestCase):
         )
         for title in (None, "", False, True):
             html = render_component("page", {
-                "title": title, "titleId": "missing-title", "eyebrow": "Orphan", "content": "Content",
+                "title": title, "titleId": "missing-title", "eyebrow": "Orphan", "children": "Content",
             })
             self.assertNotIn("<h1", html)
             self.assertNotIn("Orphan", html)
@@ -173,9 +173,9 @@ class InstalledPackageTests(SimpleTestCase):
             html,
         )
 
-    def test_modal_renders_complex_children_without_paragraph_nesting(self):
+    def test_modal_description_element_follows_description_as(self):
         html = render_component("modal", {
-            "id": "modal", "heading": "Review", "description": "Fallback",
+            "id": "modal", "heading": "Review", "descriptionAs": "div",
             "children": "<p>Details</p><ul><li>Item</li></ul>",
         })
         self.assertIn('aria-describedby="modal-description"', html)
@@ -183,30 +183,28 @@ class InstalledPackageTests(SimpleTestCase):
             '<div class="usa-prose usx-prose" id="modal-description">'
             '<p>Details</p><ul><li>Item</li></ul></div>', html,
         )
-        self.assertNotIn("Fallback", html)
-        for props in ({}, {"children": None}):
-            html = render_component("modal", {"id": "modal", "description": "Simple description", **props})
+        html = render_component("modal", {"id": "modal", "children": "Simple description"})
+        self.assertInHTML(
+            '<div class="usa-prose usx-prose"><p id="modal-description">Simple description</p></div>',
+            html,
+        )
+        for children in (None, "", False, True, 0):
+            html = render_component("modal", {"id": "modal", "children": children})
             self.assertIn('aria-describedby="modal-description"', html)
-            self.assertInHTML(
-                '<div class="usa-prose usx-prose"><p id="modal-description">Simple description</p></div>',
-                html,
-            )
-        for children in ("", False, True, 0):
-            html = render_component("modal", {"id": "modal", "description": "Fallback", "children": children})
-            self.assertNotIn("Fallback", html)
-            self.assertIn('<div class="usa-prose usx-prose" id="modal-description">', html)
+            self.assertIn('<p id="modal-description">', html)
             if children is True:
                 self.assertNotIn(">True", html)
-            if children is not False and children is not True and children == 0:
-                self.assertInHTML('<div class="usa-prose usx-prose" id="modal-description">0</div>', html)
+            if children == 0 and children is not False:
+                self.assertInHTML('<p id="modal-description">0</p>', html)
+        html = render_component("modal", {"id": "modal", "descriptionAs": "div", "children": None})
+        self.assertIn('<div class="usa-prose usx-prose" id="modal-description">', html)
         html = Template(
-            '{% load usx_components %}{% modal id="modal" description="Fallback" %}'
+            '{% load usx_components %}{% modal id="modal" descriptionAs="div" %}'
             '<p>Details</p><ul><li>{{ item }}</li></ul>{% endmodal %}'
         ).render(Context({"item": "Item & more"}))
         self.assertInHTML('<ul><li>Item &amp; more</li></ul>', html)
-        self.assertNotIn("Fallback", html)
         html = Template(
-            '{% load usx_components %}{% modal id="modal" description="Simple description" %}{% endmodal %}'
+            '{% load usx_components %}{% modal id="modal" %}Simple description{% endmodal %}'
         ).render(Context({}))
         self.assertInHTML('<p id="modal-description">Simple description</p>', html)
 

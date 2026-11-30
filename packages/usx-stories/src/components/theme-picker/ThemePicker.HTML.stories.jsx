@@ -23,11 +23,10 @@ export default {
           <Alert
             variant="info"
             slim={true}
-            text={
-              'This story is decorated with a background color and theme/state color boxes for demonstration purposes.'
-            }
             className="margin-bottom-2"
-          />
+          >
+            This story is decorated with a background color and theme/state color boxes for demonstration purposes.
+          </Alert>
           <Story />
           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
             <div

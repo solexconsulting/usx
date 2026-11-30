@@ -53,7 +53,7 @@ export const contentStoryDefs = {
             </Section>
           </Container>
           <Container flex="none">
-            <Button variant="primary" href="#service-directory-help" label="Talk with a navigator" className="margin-right-0" />
+            <Button variant="primary" href="#service-directory-help" className="margin-right-0">Talk with a navigator</Button>
           </Container>
         </Container>
         <Container as="nav" ariaLabel="Browse community services" display="flex" wrap="wrap" gap="2">
@@ -69,8 +69,8 @@ export const contentStoryDefs = {
                   id={`service-${category.toLowerCase()}`}
                   title={title}
                   description={description}
-                  tagProps={[{ value: category }]}
-                  buttonProps={[{ href: '#service-directory-help', label: action, variant: 'unstyled' }]}
+                  tagProps={[{ children: category }]}
+                  buttonProps={[{ href: '#service-directory-help', children: action, variant: 'unstyled' }]}
                   className="height-full margin-bottom-0"
                 />
               </Container>
@@ -84,7 +84,7 @@ export const contentStoryDefs = {
                 <Prose>A community navigator can explain your options. Call Monday–Friday, 9 a.m.–5 p.m.</Prose>
               </Container>
               <Container flex="none">
-                <Button variant="primary" href="tel:+12025550100" label="Call (202) 555-0100" className="margin-right-0" />
+                <Button variant="primary" href="tel:+12025550100" className="margin-right-0">Call (202) 555-0100</Button>
               </Container>
             </Container>
           </SummaryBox>
@@ -191,7 +191,7 @@ export const contentStoryDefs = {
                 <Card
                   title={office.name}
                   description={`${office.address}. ${office.days}, ${office.hours}. ${office.detail}`}
-                  buttonProps={[{ label: `Call ${office.phone}`, href: office.href, variant: 'unstyled' }]}
+                  buttonProps={[{ children: `Call ${office.phone}`, href: office.href, variant: 'unstyled' }]}
                   className="height-full margin-bottom-0"
                 />
               </Container>
@@ -252,7 +252,7 @@ export const contentStoryDefs = {
                 <SummaryBox id="resource-navigator-title" heading="Talk with a navigator">
                   <Container display="flex" direction="column" gap="2">
                     <Prose>Get help with your next step or ask for a printed guide.</Prose>
-                    <Button variant="primary" href="tel:+12025550100" label="Call a navigator" className="margin-right-0" />
+                    <Button variant="primary" href="tel:+12025550100" className="margin-right-0">Call a navigator</Button>
                     <Prose>Monday–Friday, 9 a.m.–5 p.m.</Prose>
                   </Container>
                 </SummaryBox>

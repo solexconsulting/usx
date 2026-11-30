@@ -1,7 +1,7 @@
 {
   "name": "page",
   "template": "page/page.django.html",
-  "version": 5,
+  "version": 6,
   "required": [
     "title"
   ],
@@ -56,13 +56,9 @@
       "type": "string",
       "description": "Brief page description displayed beneath the tags."
     },
-    "content": {
-      "type": "slot",
-      "description": "Body content rendered below the title. Supports HTML in Django stories. Ignored if children is provided."
-    },
     "children": {
       "type": "slot",
-      "description": "Body content for React usage. Takes precedence over content if both are provided."
+      "description": "Body content rendered below the title."
     },
     "className": {
       "type": "string",

@@ -12,11 +12,11 @@
         <h2 class="usa-modal__heading" id="{{ id }}-heading">
           {{ heading|default:"Are you sure you want to continue?" }}
         </h2>
-        <div class="usa-prose usx-prose"{% if children is not None %} id="{{ id }}-description"{% endif %}>
-          {% if children is not None %}
-            {% if children and children is not True or children == 0 and children is not False %}{{ children|safe }}{% endif %}
+        <div class="usa-prose usx-prose"{% if descriptionAs == 'div' %} id="{{ id }}-description"{% endif %}>
+          {% if descriptionAs == 'div' %}
+            {% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}
           {% else %}
-            <p id="{{ id }}-description">{{ description|default:"You have unsaved changes that will be lost." }}</p>
+            <p id="{{ id }}-description">{% if children is not None and children is not True and children is not False %}{{ children|safe }}{% endif %}</p>
           {% endif %}
         </div>
         <div class="usa-modal__footer">

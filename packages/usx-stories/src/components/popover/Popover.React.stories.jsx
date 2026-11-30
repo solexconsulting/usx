@@ -83,7 +83,7 @@ const placementExamples = placementAlignments.flatMap((align) =>
   placementSides.map((side) => ({
     id: `popover-${side}-${align}`,
     summaryProps: {
-      label: `${side} / ${align}`,
+      children: `${side} / ${align}`,
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
     side,
@@ -95,7 +95,7 @@ const placementExamples = placementAlignments.flatMap((align) =>
 const rtlPlacementExamples = ['start', 'end'].map((align) => ({
   id: `popover-rtl-${align}`,
   summaryProps: {
-    label: `Bottom / ${align} in RTL`,
+    children: `Bottom / ${align} in RTL`,
     className: 'usa-button usx-button usa-button--primary margin-0',
   },
   side: 'bottom',
@@ -106,7 +106,7 @@ const rtlPlacementExamples = ['start', 'end'].map((align) => ({
 const headingAsExample = (id, panelHeading, headingAs) => ({
   id,
   summaryProps: {
-    label: 'Important dates',
+    children: 'Important dates',
     className: 'usa-button usx-button usa-button--primary margin-0',
   },
   panelHeading,
@@ -118,7 +118,7 @@ const headingAsExample = (id, panelHeading, headingAs) => ({
 const panelShapeExample = (panelShape) => ({
   id: `popover-panel-${panelShape}`,
   summaryProps: {
-    label: `${panelShape === 'rounded' ? 'Rounded' : 'Square'} panel`,
+    children: `${panelShape === 'rounded' ? 'Rounded' : 'Square'} panel`,
     className: 'usa-button usx-button usa-button--primary margin-0',
   },
   panelShape,
@@ -128,7 +128,7 @@ const panelShapeExample = (panelShape) => ({
 const menuItemsExample = {
   id: 'popover-menu-items',
   summaryProps: {
-    label: 'Resident services',
+    children: 'Resident services',
     className: 'usa-button usx-button usa-button--primary margin-0',
   },
   menuItems: popoverNavigation,
@@ -171,7 +171,7 @@ export const storyDefs = {
   NavigationBar: {
     id: 'site-nav-services',
     summaryProps: {
-      label: 'Resident services',
+      children: 'Resident services',
       className:
         'padding-2 bg-surface-2 border-left-1px border-right-1px usa-button usx-button usa-button--unstyled margin-0',
     },
@@ -181,7 +181,7 @@ export const storyDefs = {
   MenuItems: menuItemsExample,
   MixedMenuItems: {
     id: 'popover-mixed-menu-items',
-    summaryProps: { label: 'Record actions', className: 'usa-button usx-button margin-0' },
+    summaryProps: { children: 'Record actions', className: 'usa-button usx-button margin-0' },
     menuItems: [
       {
         text: 'Copy record',
@@ -236,16 +236,15 @@ export const storyDefs = {
         </h3>
         <p className="margin-top-0">Call 311 or visit a service center near you.</p>
         <Details
-          summaryProps={{ label: 'What to bring' }}
-          text="A photo ID and any letters you received about your case."
-        />
+          summaryProps={{ children: 'What to bring' }}
+        >A photo ID and any letters you received about your case.</Details>
       </>
     ),
   },
   Default: config.default,
   Persistent: {
     id: 'popover-persistent',
-    summaryProps: { label: 'Keep this panel open', className: 'usa-button usx-button' },
+    summaryProps: { children: 'Keep this panel open', className: 'usa-button usx-button' },
     children: 'This panel stays open when you interact with the page.',
     dismissOnOutside: false,
     showClose: true,
@@ -263,7 +262,7 @@ export const storyDefs = {
   GroupedSummaryProps: {
     id: 'popover-summary-props',
     summaryProps: {
-      label: 'Account options',
+      children: 'Account options',
       ariaLabel: 'Account options menu',
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
@@ -272,7 +271,7 @@ export const storyDefs = {
   ShowCloseIcon: {
     id: 'popover-close-icon',
     summaryProps: {
-      label: 'Open panel with close icon',
+      children: 'Open panel with close icon',
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
     panelHeading: 'Panel with close icon',
@@ -282,7 +281,7 @@ export const storyDefs = {
   },
   HeaderActions: {
     id: 'popover-header-actions',
-    summaryProps: { label: 'Open record', className: 'usa-button usx-button margin-0' },
+    summaryProps: { children: 'Open record', className: 'usa-button usx-button margin-0' },
     panelHeading: 'Record 10482',
     headerLeftActions: (
       <Button
@@ -340,7 +339,7 @@ export const storyDefs = {
   Links: {
     id: 'popover-links',
     summaryProps: {
-      label: 'Record links',
+      children: 'Record links',
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
     menuItems: [
@@ -357,7 +356,7 @@ export const storyDefs = {
   RichForm: {
     id: 'popover-rich-form',
     summaryProps: {
-      label: 'Filter results',
+      children: 'Filter results',
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
     showClose: true,
@@ -386,10 +385,9 @@ export const storyDefs = {
           </div>
         </fieldset>
         <Details
-          summaryProps={{ label: 'How these filters work' }}
-          text="Combine a search term and status to narrow your results."
+          summaryProps={{ children: 'How these filters work' }}
           className="margin-top-2"
-        />
+        >Combine a search term and status to narrow your results.</Details>
         <button className="usa-button usx-button usa-button--primary margin-top-2" type="submit">
           Apply filters
         </button>
@@ -399,7 +397,7 @@ export const storyDefs = {
   LongContent: {
     id: 'popover-long-content',
     summaryProps: {
-      label: 'City departments',
+      children: 'City departments',
       className: 'usa-button usx-button usa-button--primary margin-0',
     },
     scrollable: true,
@@ -410,9 +408,10 @@ export const storyDefs = {
             <li key={department}>
               <Link
                 href={`#${department.toLowerCase().replace(/\W+/g, '-')}`}
-                text={department}
                 className="usx-no-visited"
-              />
+              >
+                {department}
+              </Link>
             </li>
           ))}
         </ul>

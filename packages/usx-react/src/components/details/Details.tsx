@@ -4,7 +4,7 @@ import Summary, { type SummaryProps } from '../summary/Summary';
 
 export interface DetailsProps {
   summaryProps?: Omit<SummaryProps, 'unstyled'>;
-  text?: string;
+  textAs?: 'p' | 'div';
   children?: React.ReactNode;
   open?: boolean;
   name?: string;
@@ -17,7 +17,7 @@ export interface DetailsProps {
 /** A native disclosure for optional supporting content. */
 export default function Details({
   summaryProps = {},
-  text = '',
+  textAs = 'p',
   children = null,
   open = false,
   name,
@@ -38,11 +38,13 @@ export default function Details({
     contentClassName
   );
 
+  const TextTag = textAs === 'div' ? 'div' : 'p';
+
   return (
     <details className={detailsClassName} open={open || undefined} name={name}>
       <Summary {...summaryProps} />
       <div className={compositeContentClassName}>
-        {children ?? <p className="usx-details__text">{text}</p>}
+        <TextTag className="usx-details__text">{children}</TextTag>
       </div>
     </details>
   );

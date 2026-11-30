@@ -1,16 +1,12 @@
 {
   "name": "button",
   "template": "button/button.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
-    "label": "Default",
+    "children": "Default",
     "variant": "primary"
   },
   "props": {
-    "label": {
-      "type": "string",
-      "description": "The text to be displayed on the button, providing a clear and concise indication of the button's purpose or action."
-    },
     "variant": {
       "type": "select",
       "options": [
@@ -115,7 +111,7 @@
     },
     "children": {
       "type": "slot",
-      "description": "Button content as text or composed content (React nodes or a Django template fragment); takes precedence over label when truthy."
+      "description": "Button content as text or composed content (React nodes or a Django template fragment)."
     },
     "extraAttributes": {
       "type": "object",

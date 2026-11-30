@@ -4,7 +4,7 @@ import Icon from '../icon/Icon';
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
   heading?: string;
-  text?: string;
+  textAs?: 'p' | 'div';
   variant?: 'info' | 'warning' | 'success' | 'error' | 'emergency';
   slim?: boolean;
   noIcon?: boolean;
@@ -19,7 +19,7 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export default function Alert({
   heading,
-  text,
+  textAs = 'p',
   variant,
   slim = false,
   noIcon = false,
@@ -66,19 +66,13 @@ export default function Alert({
     if (label) accessibilityProps['aria-label'] = label;
   }
 
+  const TextTag = textAs === 'div' ? 'div' : 'p';
+
   return (
     <div className={classes} {...accessibilityProps} {...props}>
       <div className="usa-alert__body">
         {!slim && heading ? <h4 className="usa-alert__heading">{heading}</h4> : null}
-        {children ? (
-          <div className="usa-alert__text">
-            {children}
-          </div>
-        ) : text ? (
-          <p className="usa-alert__text">
-            {text}
-          </p>
-        ) : null}
+        {children ? <TextTag className="usa-alert__text">{children}</TextTag> : null}
         {onDismiss && (
           <button className="usx-alert__dismiss" aria-label="Dismiss alert" onClick={onDismiss}>
             <Icon name="close" size={3} staticBaseUrl={staticBaseUrl} />

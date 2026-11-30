@@ -1167,8 +1167,8 @@ function FontFamilyControl({ token, value, isOverridden, onChange, onClear }) {
 // ── Showcase fixtures ────────────────────────────────────────────────────────
 
 const accordionItems = [
-  { id: 'theme-acc-1', title: 'First section', content: <p>Content of the first section.</p> },
-  { id: 'theme-acc-2', title: 'Second section', content: <p>Content of the second section.</p> }
+  { id: 'theme-acc-1', title: 'First section', children: <p>Content of the first section.</p> },
+  { id: 'theme-acc-2', title: 'Second section', children: <p>Content of the second section.</p> }
 ];
 
 const sideNavItems = [
@@ -1254,7 +1254,7 @@ const listComponentsAccordionItems = [
     id: 'theme-list-components',
     title: 'List components',
     expanded: false,
-    content: (
+    children: (
       <>
         <h4 style={{ marginTop: 0 }}>Process list</h4>
         <ProcessList items={processListItems} />
@@ -1278,7 +1278,7 @@ const collectionAccordionItems = [
     id: 'theme-collection',
     title: 'Collection',
     expanded: false,
-    content: <Collection items={collectionItems} />
+    children: <Collection items={collectionItems} />
   }
 ];
 
@@ -1375,13 +1375,13 @@ function Showcase({ resolved }) {
           secondaryLinks={[{ text: 'Secondary Link', href: '#' }]}
           searchProps={{ id: 'theme-header-search' }}
         />
-        <SiteAlert variant="info" alertHeading="Site-wide notice" alertText="Bringing something to your attention politely." />
+        <SiteAlert variant="info" alertHeading="Site-wide notice">Bringing something to your attention politely.</SiteAlert>
         <Hero
           title="A hero heading"
           callout="Bring attention to a project priority"
           backgroundImage="https://designsystem.digital.gov/img/introducing-uswds-2-0/built-to-grow--alt.jpg"
           paragraph="Support the callout with some short explanatory text."
-          buttonProps={{ href: '#', label: 'Call to action', variant: 'primary' }}
+          buttonProps={{ href: '#', children: 'Call to action', variant: 'primary' }}
           overlay
         />
       </div>
@@ -1411,19 +1411,19 @@ function Showcase({ resolved }) {
       <div style={{ ...ui.card, breakInside: 'avoid', marginBottom: '1rem' }}>
         <h3 style={ui.cardTitle}>Buttons</h3>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <Button label="Primary" variant="primary" />
-          <Button label="Secondary" variant="secondary" />
-          <Button label="Accent cool" variant="accent-cool" />
-          <Button label="Accent warm" variant="accent-warm" />
-          <Button label="Base" variant="base" />
-          <Button label="Outline" variant="outline" />
+          <Button variant="primary">Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="accent-cool">Accent cool</Button>
+          <Button variant="accent-warm">Accent warm</Button>
+          <Button variant="base">Base</Button>
+          <Button variant="outline">Outline</Button>
         </div>
         <ButtonGroup
           segmented
           buttonProps={[
-            { label: 'Map', variant: 'primary' },
-            { label: 'Satellite', variant: 'primary' },
-            { label: 'Hybrid', variant: 'primary' }
+            { children: 'Map', variant: 'primary' },
+            { children: 'Satellite', variant: 'primary' },
+            { children: 'Hybrid', variant: 'primary' }
           ]}
         />
       </div>
@@ -1519,11 +1519,11 @@ function Showcase({ resolved }) {
 
       <div style={{ ...ui.card, breakInside: 'avoid', marginBottom: '1rem' }}>
         <h3 style={ui.cardTitle}>Alerts</h3>
-        <Alert variant="info" slim text="An informative status update." />
-        <Alert variant="warning" slim text="Something needs your attention." />
-        <Alert variant="success" slim text="The task completed successfully." />
-        <Alert variant="error" slim text="Something went wrong." />
-        <Alert variant="emergency" slim text="Urgent: immediate action required." />
+        <Alert variant="info" slim>An informative status update.</Alert>
+        <Alert variant="warning" slim>Something needs your attention.</Alert>
+        <Alert variant="success" slim>The task completed successfully.</Alert>
+        <Alert variant="error" slim>Something went wrong.</Alert>
+        <Alert variant="emergency" slim>Urgent: immediate action required.</Alert>
       </div>
 
       <div style={{ ...ui.card, breakInside: 'avoid', marginBottom: '1rem' }}>
@@ -1571,7 +1571,7 @@ function Showcase({ resolved }) {
           <Eyebrow>Featured</Eyebrow>
           Section heading
         </h4>
-        <SummaryBox heading="Program summary" content="A 12-week initiative to modernize service delivery." />
+        <SummaryBox heading="Program summary">A 12-week initiative to modernize service delivery.</SummaryBox>
         <Callout orientation="vertical" strokeColor="primary">
           A callout block with themed accents.
         </Callout>

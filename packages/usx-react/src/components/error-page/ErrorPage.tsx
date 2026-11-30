@@ -8,7 +8,7 @@ import Page from '../page/Page';
 import Prose from '../prose/Prose';
 
 export interface ErrorPageAction {
-  label: string;
+  children: string;
   href: string;
   variant?:
     | 'primary'

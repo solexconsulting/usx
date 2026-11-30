@@ -9,7 +9,6 @@ export interface ButtonIcon extends IconProps {
 }
 
 type ButtonBaseProps = {
-  label?: string;
   variant?:
     | 'primary'
     | 'secondary'
@@ -42,7 +41,6 @@ export type NativeButtonProps = ButtonBaseProps &
 export type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 export default function Button({
-  label,
   variant,
   type = 'button',
   disabled = false,
@@ -105,7 +103,7 @@ export default function Button({
       >
         {spinner}
         {leftIcons.map(renderIcon)}
-        {children || label}
+        {children}
         {rightIcons.map(renderIcon)}
       </a>
     );
@@ -127,7 +125,7 @@ export default function Button({
     >
       {spinner}
       {leftIcons.map(renderIcon)}
-      {children || label}
+      {children}
       {rightIcons.map(renderIcon)}
     </button>
   );

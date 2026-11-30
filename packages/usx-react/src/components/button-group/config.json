@@ -1,19 +1,19 @@
 {
   "name": "button-group",
   "template": "button-group/button-group.django.html",
-  "version": 1,
+  "version": 2,
   "default": {
     "buttonProps": [
       {
-        "label": "Map",
+        "children": "Map",
         "variant": "primary"
       },
       {
-        "label": "Hybrid",
+        "children": "Hybrid",
         "variant": "outline"
       },
       {
-        "label": "Satellite",
+        "children": "Satellite",
         "variant": "outline"
       }
     ]

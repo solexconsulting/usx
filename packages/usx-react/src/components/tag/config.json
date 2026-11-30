@@ -1,7 +1,7 @@
 {
   "name": "tag",
   "template": "tag/tag.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "children": "message"
   },
@@ -14,11 +14,6 @@
       "type": "boolean",
       "default": false,
       "description": "Whether to use the big tag style"
-    },
-    "value": {
-      "type": "string",
-      "default": "",
-      "description": "Value of the tag, used as the inner text or HTML in lieu of children"
     },
     "color": {
       "type": "string",

@@ -1,9 +1,9 @@
 {% load usx_components %}
 <div class="usx-chat__bubble">
-  {% if content != None %}
-    {% if content is not True and content is not False %}{{ content|safe }}{% endif %}
-  {% elif text %}
+  {% if formatText != False and children and children is not True and children is not False %}
     {{ formattedText }}
+  {% elif children != None %}
+    {% if children is not True and children is not False %}{{ children|safe }}{% endif %}
   {% endif %}
   {% chat_attachments items=attachments %}{% endchat_attachments %}
   {% if reactions %}

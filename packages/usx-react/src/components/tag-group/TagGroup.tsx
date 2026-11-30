@@ -20,7 +20,7 @@ const TagGroup: React.FC<TagGroupProps> = ({
   const content = children
     ? children
     : Array.isArray(tagProps)
-      ? tagProps.map((t, i) => <Tag key={t.id || t.value || i} {...t} />)
+      ? tagProps.map((t, i) => <Tag key={t.id || i} {...t} />)
       : null;
   return (
     <div {...props} {...extraAttributes} className={classes}>

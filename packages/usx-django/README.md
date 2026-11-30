@@ -50,7 +50,7 @@ The part tags default to `span`; `as` selects the element.
 ```python
 from usx_django import get_contracts, render_component
 
-html = render_component("label", {"htmlFor": "email", "label": "Email address"})
+html = render_component("label", {"htmlFor": "email", "children": "Email address"})
 label_contract = get_contracts()["components"]["label"]
 ```
 
@@ -72,9 +72,7 @@ items; an item without an ID uses the accordion ID and its index. The
 
 Give each item a unique ID and load or initialize the USWDS accordion
 enhancement for interactive behavior. Django escapes ordinary `title` and
-`content` and `children` strings; use safely constructed markup when rich
-content is needed. A provided `children` value or tag body takes precedence
-over `content`.
+`children` strings; use safely constructed markup when rich content is needed.
 
 DataTable renders its headers, rows, groups, spans, and footer as HTML before
 JavaScript loads. Its Django context module only plans that markup from the

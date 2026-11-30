@@ -480,14 +480,18 @@
       </div>
 
       <details class="usx-details usx-error-page__details font-family-mono font-mono-sm">
-        <summary class="usx-summary"><span class="usx-summary-text">Details</span></summary>
+        <summary class="usx-summary">
+          <span class="usx-summary-text">Technical details</span>
+        </summary>
 
         <div class="usx-details__content">
           <!-- prettier-ignore -->
-          <p class="usx-details__text">Traceback (most recent call last):
-  File &quot;/app/records/views.py&quot;, line 42, in submit
-    validate_record(payload)
-ValueError: A &lt;script&gt; tag &amp; an invalid record were rejected.</p>
+          <p class="usx-details__text">
+  Traceback (most recent call last):
+    File &quot;/app/records/views.py&quot;, line 42, in submit
+      validate_record(payload)
+  ValueError: A &lt;script&gt; tag &amp; an invalid record were rejected.
+</p>
         </div>
       </details>
     </div>

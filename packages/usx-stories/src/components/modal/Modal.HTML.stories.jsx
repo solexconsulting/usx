@@ -56,14 +56,14 @@ const checkModal =
       wrapper.querySelector(`[id="${wrapper.getAttribute('aria-labelledby')}"]`)
     ).toHaveTextContent(def.heading);
     const body = wrapper.querySelector(`[id="${wrapper.getAttribute('aria-describedby')}"]`);
-    if (def.children) {
+    if (def.descriptionAs === 'div') {
       await expect(body.tagName).toBe('DIV');
       await expect(body.querySelector(':scope > p')).not.toBeNull();
       await expect(body.querySelector(':scope > ul > li')).not.toBeNull();
       await expect(body.querySelector('p ul')).toBeNull();
     } else {
       await expect(body.tagName).toBe('P');
-      await expect(body).toHaveTextContent(def.description);
+      await expect(body).toHaveTextContent(def.children);
     }
     await hasClass(modal, 'usa-modal--lg', def.size === 'lg');
     await hasClass(modal, 'usx-modal--lg-collapsed', def.size === 'lg-collapsed');
@@ -110,9 +110,9 @@ const play = async (context) => {
         // Hidden dialogs have no accessible name, so it is checked while open.
         await expect(wrapper).toHaveAccessibleName(def.heading);
         await expect(wrapper).toHaveAccessibleDescription(
-          def.children
+          def.descriptionAs === 'div'
             ? 'Check the following items before continuing. Contact information Supporting documents'
-            : def.description
+            : def.children
         );
         await expect(wrapper).toContainElement(wrapper.ownerDocument.activeElement);
         await expect(wrapper.ownerDocument.body).toHaveClass('usa-js-modal--active');

@@ -11,7 +11,6 @@ export const storyDefs = {
   WithLongContent: {
     ...(config.default || {}),
     title: 'Program overview',
-    content: undefined,
     children: (
       <>
         <p>This section demonstrates how the page component handles longer content while preserving top and bottom spacing.</p>
@@ -24,7 +23,6 @@ export const storyDefs = {
     ...(config.default || {}),
     title: 'Page Title',
     eyebrow: 'Eyebrow Title',
-    content: undefined,
     children: (
       <>
         <p>This page wrapper provides consistent spacing between a site header and footer.</p>
@@ -45,20 +43,19 @@ export const storyDefs = {
   WithTags: {
     ...defaultArgs,
     title: 'Program updates',
-    tagProps: [{ value: 'New', color: 'accent-cool' }, { value: 'Public notice', color: 'accent-warm' }],
+    tagProps: [{ children: 'New', color: 'accent-cool' }, { children: 'Public notice', color: 'accent-warm' }],
   },
   WithSummary: {
     ...defaultArgs,
     title: 'Community grants',
     eyebrow: 'Funding opportunities',
     subtitle: 'Support for local projects',
-    tagProps: [{ value: 'Open', color: 'success' }, { value: 'Applications close June 30', color: 'cyan' }],
+    tagProps: [{ children: 'Open', color: 'success' }, { children: 'Applications close June 30', color: 'cyan' }],
     description: 'Find grants that help communities plan, build, and grow.',
   },
   WithClasses: {
     ...(config.default || {}),
     title: 'Page with extra classes',
-    content: undefined,
     className: 'bg-violet text-white padding-2',
     children: (
       <>

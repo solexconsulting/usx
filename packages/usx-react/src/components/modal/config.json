@@ -1,11 +1,11 @@
 {
   "name": "modal",
   "template": "modal/modal.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "id": "example-modal-default",
     "heading": "Are you sure you want to continue?",
-    "description": "You have unsaved changes that will be lost.",
+    "children": "You have unsaved changes that will be lost.",
     "actionProps": [
       {
         "children": "Continue without saving",
@@ -37,10 +37,11 @@
       "default": "Are you sure you want to continue?",
       "description": "The heading text displayed at the top of the modal."
     },
-    "description": {
-      "type": "string",
-      "default": "You have unsaved changes that will be lost.",
-      "description": "The body text displayed inside the modal. Overridden by children if provided."
+    "descriptionAs": {
+      "type": "select",
+      "options": ["p", "div"],
+      "default": "p",
+      "description": "Places the description ID on a paragraph inside Prose, or on Prose itself when set to div. Use div for block content."
     },
     "actionProps": {
       "type": "array",
@@ -70,7 +71,7 @@
     "children": {
       "type": "slot",
       "default": null,
-      "description": "Content rendered directly inside the prose container, replacing the description paragraph. Include paragraphs or other block elements as needed; assistive technology may announce the body as a single description."
+      "description": "Modal description content. Use descriptionAs=div for block content; assistive technology may announce the body as a single description."
     },
     "className": {
       "type": "string",

@@ -46,7 +46,7 @@
         {% endif %}
     {% endfor %}
 
-    {% if children %}{{ children }}{% elif label %}{{ label }}{% endif %}
+    {% if children is not None and children is not True and children is not False %}{{ children }}{% endif %}
 
     {% for i in iconProps %}
         {% if i.name and i.position == 'right' %}

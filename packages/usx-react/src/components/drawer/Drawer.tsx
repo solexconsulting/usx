@@ -8,14 +8,12 @@ export type DrawerSize = 'compact' | 'default' | 'wide';
 export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Unique dialog ID used by the native opener and close button. */
   id: string;
-  /** Default visible trigger text. */
-  label: string;
+  /** Visible trigger content. */
+  trigger: React.ReactNode;
   /** Visible heading that names the dialog. */
   heading: string;
   /** Arbitrary semantic content, including forms, navigation, and nested overlays. */
   children: React.ReactNode;
-  /** Optional composed trigger content, such as an icon and visible text. */
-  trigger?: React.ReactNode;
   /** Accessible name for an icon-only trigger; include any visible trigger text. */
   triggerAriaLabel?: string;
   /** Logical side of the viewport; inline sides follow the writing direction. */
@@ -46,7 +44,6 @@ export interface DrawerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
 /** A native dialog drawer with declarative open and close controls. */
 export default function Drawer({
   id,
-  label,
   heading,
   children,
   trigger,
@@ -84,7 +81,7 @@ export default function Drawer({
         disabled={disabled}
         {...opener}
       >
-        {trigger ?? label}
+        {trigger}
       </button>
       <dialog
         id={id}

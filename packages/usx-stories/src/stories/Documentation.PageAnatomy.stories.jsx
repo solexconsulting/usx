@@ -12,7 +12,7 @@ const singleColumnMarkup = `<ExampleFrame target="account-content">
       eyebrow="Your account"
       title="Profile"
       subtitle="Manage your details"
-      tagProps={[{ value: 'Active' }]}
+      tagProps={[{ children: 'Active' }]}
       description="Review your contact information and recent activity."
     >
       <Section title="Contact information">
@@ -29,14 +29,13 @@ const gridMarkup = `<ExampleFrame target="settings-content">
   <Layout
     variant="grid"
     leftSidebar={<SideNav items={settingsNavigation} />}
-    content={
-      <Page as="div" id="settings-content" tabIndex={-1} title="Settings">
-        <Section title="Profile settings">
-          <ProfileForm />
-        </Section>
-      </Page>
-    }
-  />
+  >
+    <Page as="div" id="settings-content" tabIndex={-1} title="Settings">
+      <Section title="Profile settings">
+        <ProfileForm />
+      </Section>
+    </Page>
+  </Layout>
 </ExampleFrame>`;
 
 export default {

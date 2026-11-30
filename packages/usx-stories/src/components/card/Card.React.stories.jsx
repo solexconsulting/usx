@@ -97,9 +97,9 @@ const singleImageArgs = {
 
 const tagsArgs = {
   tagProps: [
-    { value: 'Primary', color: 'primary' },
-    { value: 'Success', color: 'success' },
-    { value: 'Warning', color: 'warning' }
+    { children: 'Primary', color: 'primary' },
+    { children: 'Success', color: 'success' },
+    { children: 'Warning', color: 'warning' }
   ],
 };
 

@@ -119,7 +119,7 @@
     "summaryProps": {
       "type": "object",
       "component": "summary",
-      "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default label is Open chat."
+      "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default launcher text is Open chat."
     }
   }
 }

@@ -9,7 +9,8 @@ class TemplateWorkbenchTests(SimpleTestCase):
     def test_component_list_includes_shared_story_default(self):
         components = {item['name']: item for item in self.client.get('/components/').json()}
         self.assertEqual(components['avatar']['default']['alt'], 'Statue of Liberty')
-        self.assertIn('src', components['avatar']['default'])
+        self.assertEqual(components['avatar']['default']['variant'], 'initials')
+        self.assertEqual(components['avatar']['default']['value'], 'SL')
 
     def post(self, template, props=None):
         return self.client.post('/workbench/',
@@ -19,7 +20,7 @@ class TemplateWorkbenchTests(SimpleTestCase):
     def test_nested_components_and_prop_bindings(self):
         response = self.post(
             '{% alert variant=kind heading=heading %}'
-            '{% button label=action %}{% endbutton %}'
+            '{% button children=action %}{% endbutton %}'
             '{% endalert %}',
             {'kind': 'info', 'heading': 'Ready', 'action': 'Continue'},
         )
@@ -31,7 +32,7 @@ class TemplateWorkbenchTests(SimpleTestCase):
                           for binding in result['bindings']], [
             ('kind', 'alert', 'variant'),
             ('heading', 'alert', 'heading'),
-            ('action', 'button', 'label'),
+            ('action', 'button', 'children'),
         ])
         self.assertEqual(result['bindings'][0]['options'][0], 'info')
 
@@ -55,9 +56,10 @@ class TemplateWorkbenchTests(SimpleTestCase):
         source = ('{% comment %}\nitems = [\n  {"title": "Documented item"}\n]\n'
                   '{% include "ignored.html" %}\n{% endcomment %}\n'
                   '{% accordion items=items %}{% endaccordion %}')
-        response = self.post(source, {'items': [{'id': 'example', 'title': 'Context item', 'content': 'Details'}]})
+        response = self.post(source, {'items': [{'id': 'example', 'title': 'Context item', 'children': 'Details'}]})
         self.assertEqual(response.status_code, 200)
         self.assertIn('Context item', response.json()['html'])
+        self.assertIn('Details', response.json()['html'])
         self.assertNotIn('Documented item', response.json()['html'])
         self.assertEqual([item['name'] for item in response.json()['bindings']], ['items'])
 

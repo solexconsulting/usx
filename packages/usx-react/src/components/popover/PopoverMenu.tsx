@@ -84,9 +84,8 @@ export default function PopoverMenu({
             ) : item.href ? (
               <Link
                 href={item.href}
-                text={item.text}
                 className="usx-no-visited usx-popover__menu-item"
-              />
+              >{item.text}</Link>
             ) : (
               <span className="usx-popover__menu-item">{item.text}</span>
             )}

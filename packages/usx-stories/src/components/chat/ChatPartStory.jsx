@@ -21,8 +21,8 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
     : {
         id: args.messageId || 'example-message',
         senderId,
-        text: args.text || 'Your appointment is confirmed.',
-        content: args.content,
+        children: args.children ?? 'Your appointment is confirmed.',
+        formatText: args.formatText,
         attachments: args.attachments,
         reactions: args.reactions,
         actions: kind === 'message-actions' ? args.actions : undefined,
@@ -31,13 +31,13 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
     seedMessage.replies = Array.from({ length: seedMessage.replyCount }, (_, index) => ({
       id: `reply-${index}`,
       senderId,
-      text: `Appointment update ${index + 1}.`,
+      children: `Appointment update ${index + 1}.`,
     }));
   }
   const history = Array.from({ length: 9 }, (_, index) => ({
     id: `history-${index}`,
     senderId,
-    text: `Earlier update ${index + 1}.`,
+    children: `Earlier update ${index + 1}.`,
     timeLabel: 'Earlier',
   }));
   const initialView =
@@ -74,7 +74,7 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
   }
   conversations = conversations?.map((item) => ({
     ...item,
-    messages: item.messages || [{ ...seedMessage, text: item.preview || seedMessage.text }],
+    messages: item.messages || [{ ...seedMessage, children: item.preview || seedMessage.children }],
   }));
   const seedMessages =
     kind === 'composer'
@@ -164,7 +164,7 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
               {args.selectable ? (
                 <ChatComposer id={hostId} requireRecipients emojiPack={[]} />
               ) : (
-                <Button label="New message" extraAttributes={{ 'data-usx-chat-new': '' }} />
+                <Button extraAttributes={{ 'data-usx-chat-new': '' }}>New message</Button>
               )}
             </>
           );
@@ -275,8 +275,8 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
                       {...args}
                       {...(kind === 'bubble'
                         ? {
-                            text: message.text,
-                            content: message.content,
+                            children: message.children,
+                            formatText: message.formatText,
                             attachments: message.attachments,
                             reactions: message.reactions,
                           }
@@ -342,15 +342,16 @@ function PartExample({ Component, FullChat, name, args, exampleId, messagesFor }
       {args.disabled && (
         <Button
           className="margin-top-2"
-          label={enabled ? 'Disable choices' : 'Enable choices'}
           onClick={() => setEnabled(!enabled)}
-        />
+        >
+          {enabled ? 'Disable choices' : 'Enable choices'}
+        </Button>
       )}
       {resource && (
         <aside role="status">
           <h3>{resource}</h3>
           <p>The example resource is ready for review.</p>
-          <Button label="Back to example" onClick={() => setResource(null)} />
+          <Button onClick={() => setResource(null)}>Back to example</Button>
         </aside>
       )}
     </div>

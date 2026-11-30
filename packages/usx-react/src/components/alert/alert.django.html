@@ -31,11 +31,9 @@
         <h4 class="usa-alert__heading">{{ heading }}</h4>
     {% endif %}
     {% if children %}
-      <div class="usa-alert__text">
-        {{ children|safe }}
-      </div>
-    {% elif text %}
-        <p class="usa-alert__text">{{ text }}</p>
+      {% if textAs == 'div' %}<div class="usa-alert__text">{% else %}<p class="usa-alert__text">{% endif %}
+        {% if children is not True and children is not False %}{{ children|safe }}{% endif %}
+      {% if textAs == 'div' %}</div>{% else %}</p>{% endif %}
     {% endif %}
     {% if onDismiss %}
     <button class="usx-alert__dismiss" aria-label="Dismiss alert" onclick="{{ onDismiss }}">

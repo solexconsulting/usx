@@ -35,7 +35,7 @@ const checkButton = async (button, def) => {
   await hasClass(button, 'usa-button--inverse', def.inverse);
   await hasClass(button, 'usx-button--ghost', def.ghost);
   if (def.className) await expect(button).toHaveClass(def.className);
-  if (!def.label) await expect(button).toHaveAccessibleName(def.extraAttributes['aria-label']);
+  if (!def.children) await expect(button).toHaveAccessibleName(def.extraAttributes['aria-label']);
   if (def.tighten) {
     const padding =
       parseFloat(getComputedStyle(document.documentElement).fontSize) * (def.big ? 1 : 0.75);
@@ -65,7 +65,7 @@ const checkButton = async (button, def) => {
     ...icons
       .filter((icon) => (icon.position ?? 'left') === 'left')
       .map((icon) => `icon:${icon.name}`),
-    ...(def.label ? [`text:${def.label}`] : []),
+    ...(def.children ? [`text:${def.children}`] : []),
     ...icons.filter((icon) => icon.position === 'right').map((icon) => `icon:${icon.name}`),
   ];
   const actual = [...button.childNodes]
@@ -130,7 +130,7 @@ const checkAllVariants = async (_section, { canvasElement }) => {
     for (const button of buttons) {
       const label = button.textContent.trim();
       const unstyled = label === 'Unstyled button';
-      const def = { ...group, ...(states[label] ?? {}), label };
+    const def = { ...group, ...(states[label] ?? {}), children: label };
       if (unstyled) def.variant = 'unstyled';
       await checkButton(button, def);
       if (group.inverse) await expect(button.closest('.bg-surface-inverse')).toBeTruthy();

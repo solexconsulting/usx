@@ -4,7 +4,7 @@
   class="
     usa-site-alert
     usx-site-alert
-    {% if variant == 'emergency' or variant == 'info' %} usa-site-alert--{{ variant }}{% endif %}
+    {% if variant == 'emergency' or variant == 'info' or not variant %} usa-site-alert--{{ variant|default:'info' }}{% endif %}
     {% if variant == 'maintenance' or variant == 'maintenance-warning' %} usx-site-alert--{{ variant }}{% endif %}
     {% if slim %} usa-site-alert--slim{% endif %}
     {% if noIcon %} usa-site-alert--no-icon{% endif %}
@@ -20,15 +20,15 @@
 >
   {% if variant == 'maintenance' %}
     {% with resolvedVariant='error' %}
-      {% alert variant=resolvedVariant heading=alertHeading text=alertText slim=slim noIcon=noIcon onDismiss=onDismiss %}{{ alertContent|safe }}{% endalert %}
+      {% alert variant=resolvedVariant heading=alertHeading textAs=alertTextAs slim=slim noIcon=noIcon onDismiss=onDismiss children=children %}{% endalert %}
     {% endwith %}
   {% elif variant == 'maintenance-warning' %}
     {% with resolvedVariant='warning' %}
-      {% alert variant=resolvedVariant heading=alertHeading text=alertText slim=slim noIcon=noIcon onDismiss=onDismiss %}{{ alertContent|safe }}{% endalert %}
+      {% alert variant=resolvedVariant heading=alertHeading textAs=alertTextAs slim=slim noIcon=noIcon onDismiss=onDismiss children=children %}{% endalert %}
     {% endwith %}
   {% elif variant == 'emergency' %}
-    {% alert variant='emergency' heading=alertHeading text=alertText slim=slim noIcon=noIcon onDismiss=onDismiss %}{{ alertContent|safe }}{% endalert %}
+    {% alert variant='emergency' heading=alertHeading textAs=alertTextAs slim=slim noIcon=noIcon onDismiss=onDismiss children=children %}{% endalert %}
   {% else %}
-    {% alert variant='info' heading=alertHeading text=alertText slim=slim noIcon=noIcon onDismiss=onDismiss %}{{ alertContent|safe }}{% endalert %}
+    {% alert variant='info' heading=alertHeading textAs=alertTextAs slim=slim noIcon=noIcon onDismiss=onDismiss children=children %}{% endalert %}
   {% endif %}
 </section>

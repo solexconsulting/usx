@@ -87,7 +87,7 @@ export default function Popover({
   children,
   ...props
 }: PopoverProps) {
-  const composedSummaryProps = { ...summaryProps, label: summaryProps?.label ?? 'Open panel' };
+  const composedSummaryProps = { ...summaryProps, children: summaryProps?.children ?? 'Open panel' };
   const Heading = headingAs;
 
   return (

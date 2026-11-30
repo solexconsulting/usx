@@ -13,7 +13,7 @@
       <span class="usx-clickable__link usx-task-list__link">{{ task.name }}</span>
       {% endif %}
       {% if task.tagProps %}
-        {% tag id=task.tagProps.id big=task.tagProps.big value=task.tagProps.value color=task.tagProps.color outline=task.tagProps.outline icon=task.tagProps.icon dismissible=task.tagProps.dismissible onDismiss=task.tagProps.onDismiss className=task.tagProps.className|default:'' %}{% endtag %}
+        {% tag id=task.tagProps.id big=task.tagProps.big color=task.tagProps.color outline=task.tagProps.outline icon=task.tagProps.icon dismissible=task.tagProps.dismissible onDismiss=task.tagProps.onDismiss className=task.tagProps.className|default:'' %}{{ task.tagProps.children }}{% endtag %}
       {% endif %}
     </a>
   </li>

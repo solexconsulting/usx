@@ -120,7 +120,7 @@ function ChatExample({
 
   const saveEdit = (id, text) => {
     if (!text.trim()) return;
-    updateMessage(id, (item) => ({ ...item, text: text.trim(), edited: true }));
+    updateMessage(id, (item) => ({ ...item, children: text.trim(), formatText: true, exportText: undefined, edited: true }));
     setEditingId(null);
   };
 
@@ -153,7 +153,7 @@ function ChatExample({
             ? {
                 ...item,
                 messages: [...(item.messages ?? []), message],
-                preview: message.text,
+                preview: message.exportText ?? (message.formatText !== false && typeof message.children === 'string' ? message.children : ''),
                 previewSenderId: message.senderId,
               }
             : item
@@ -233,7 +233,7 @@ function ChatExample({
         {
           id: `${args.id}-bot-${nextId.current++}`,
           senderId: 'bot',
-          text: `I can help with “${text}”. Choose a topic or ask another question.`,
+          children: `I can help with “${text}”. Choose a topic or ask another question.`,
           ...timestamp(),
         },
         conversationId
@@ -273,13 +273,13 @@ function ChatExample({
     appendMessage({
       id: `${args.id}-question-${nextId.current++}`,
       senderId: args.currentUserId,
-      text: option.label,
+      children: option.label,
       ...timestamp(),
     });
     appendMessage({
       id: `${args.id}-answer-${nextId.current++}`,
       senderId: 'bot',
-      text:
+      children:
         kind === 'choice'
           ? `You selected ${option.label}. What would you like to know about it?`
           : `Here is where to start with ${option.label.toLowerCase()}. You can ask a follow-up below.`,
@@ -375,11 +375,11 @@ function ChatExample({
       return {
         ...message,
         layout: 'panel',
-        text: undefined,
         actions: [],
         reactionOptions: [],
         reactions: [],
-        content: (
+        formatText: false,
+        children: (
           <form
             data-chat-edit-message-id={message.id}
             onSubmit={(event) => {
@@ -400,12 +400,12 @@ function ChatExample({
                 {
                   type: 'submit',
                   variant: 'primary',
-                  label: 'Save edit',
+                  children: 'Save edit',
                   disabled: !editDraft.trim(),
                 },
                 {
                   variant: 'unstyled',
-                  label: 'Cancel',
+                  children: 'Cancel',
                   onClick: () => setEditingId(null),
                 },
               ]}
@@ -417,24 +417,24 @@ function ChatExample({
       return {
         ...message,
         layout: 'panel',
-        text: undefined,
         actions: [],
         reactionOptions: [],
         reactions: [],
-        content: (
+        formatText: false,
+        children: (
           <div data-chat-delete-message-id={message.id}>
             <p>Delete this message? This cannot be undone.</p>
             <ButtonGroup
               className="flex-row flex-justify-end margin-top-105"
               buttonProps={[
                 {
-                  label: 'Delete message',
+                  children: 'Delete message',
                   variant: 'primary',
                   onClick: () => confirmDelete(message.id),
                 },
                 {
                   variant: 'unstyled',
-                  label: 'Cancel',
+                  children: 'Cancel',
                   onClick: () => setDeletingId(null),
                 },
               ]}
@@ -492,7 +492,7 @@ function ChatExample({
         onReactionToggle={onReactionToggle}
         onMessageAction={(message, action) => {
           if (action.id === 'edit') {
-            setEditDraft(message.text ?? '');
+            setEditDraft(message.exportText ?? (message.formatText !== false && typeof message.children === 'string' ? message.children : ''));
             setEditingId(message.id);
           } else if (action.id === 'delete') setDeletingId(message.id);
           else if (action.id === 'delete-message') {
@@ -501,8 +501,8 @@ function ChatExample({
           } else if (action.id === 'recall') {
             updateMessage(message.id, (item) => ({
               ...item,
-              text: 'You recalled this message.',
-              content: undefined,
+              children: 'You recalled this message.',
+              formatText: true,
               exportText: undefined,
               attachments: [],
               reactions: [],
@@ -616,16 +616,17 @@ function ChatExample({
       {actionNotice && <p role="status">{actionNotice}</p>}
       {browserOnly && simulateIncoming && (
         <Button
-          label="Simulate incoming message"
           onClick={() =>
             appendMessage({
               id: `${args.id}-incoming-${nextId.current++}`,
               senderId: 'agent',
-              text: 'A new update arrived while this conversation was open.',
+              children: 'A new update arrived while this conversation was open.',
               ...timestamp(),
             })
           }
-        />
+        >
+          Simulate incoming message
+        </Button>
       )}
       {browserOnly &&
         detailSections.map((section) => (
@@ -644,7 +645,9 @@ export default function ChatStoryHost({ resettable = true, ...args }) {
     <>
       <ChatExample key={version} {...args} />
       {resettable && typeof window !== 'undefined' && (
-        <Button variant="outline" className="margin-top-2" label="Reset example" onClick={reset} />
+        <Button variant="outline" className="margin-top-2" onClick={reset}>
+          Reset example
+        </Button>
       )}
     </>
   );

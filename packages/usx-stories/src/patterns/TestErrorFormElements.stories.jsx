@@ -178,14 +178,12 @@ export const ReactComponents = {
         <div className="margin-top-4">
           <Button
             type="submit"
-            label="Submit button"
             variant="primary"
-          />
+          >Submit button</Button>
           <Button
             type="button"
-            label="Submit button - outline"
             variant="outline"
-          />
+          >Submit button - outline</Button>
         </div>
       </form>
     );
@@ -331,8 +329,8 @@ function DjangoFormComponents({ error_state }) {
   ];
 
   const buttonFields = [
-    { componentName: 'button', args: { type: 'submit', variant: 'primary', label: 'Submit button' } },
-    { componentName: 'button', args: { type: 'button', variant: 'outline', label: 'Submit button - outline' } },
+    { componentName: 'button', args: { type: 'submit', variant: 'primary', children: 'Submit button' } },
+    { componentName: 'button', args: { type: 'button', variant: 'outline', children: 'Submit button - outline' } },
   ];
 
   const { html, errors } = useDjangoRenderedFields(fields);

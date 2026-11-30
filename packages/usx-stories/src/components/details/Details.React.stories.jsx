@@ -7,13 +7,13 @@ import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 export const storyDefs = {
   Default: config.default,
   Open: {
-    summaryProps: { label: 'How we use your contact details' },
-    text: 'We use your email address to send updates about your request.\nWe will contact you if we need more information.',
+    summaryProps: { children: 'How we use your contact details' },
+    children: 'We use your email address to send updates about your request.\nWe will contact you if we need more information.',
     open: true,
   },
   RichContent: {
-    summaryProps: { label: 'Other ways to find your reference number' },
-    text: 'This fallback is replaced by the composed children.',
+    summaryProps: { children: 'Other ways to find your reference number' },
+    textAs: 'div',
     children: (
       <>
         <p>You can find your reference number in:</p>
@@ -29,122 +29,125 @@ export const storyDefs = {
     ),
   },
   PlainText: {
-    summaryProps: { label: 'Example reference format' },
-    text: 'Enter the reference exactly as shown:\n  <reference> & <year>\n\nMarkup is displayed as text.',
+    summaryProps: { children: 'Example reference format' },
+    children: <>{'Enter the reference exactly as shown:\n  <reference> & <year>\n\nMarkup is displayed as text.'}</>,
     open: true,
   },
   Typography: {
-    summaryProps: { label: 'Typography example' },
-    text: 'This content demonstrates the default typography styles applied to the details component.',
+    summaryProps: { children: 'Typography example' },
+    children: 'This content demonstrates the default typography styles applied to the details component.',
     open: true,
     className: 'font-serif-lg text-italic',
     contentClassName: 'font-mono-sm text-muted text-no-italic',
   },
   Colors: {
     summaryProps: {
-      label: 'Supporting information',
+      children: 'Supporting information',
       markerColor: 'error',
       underlineColor: 'secondary',
     },
-    text: 'The marker, summary underline, and content border can each use a different color utility.',
+    children: 'The marker, summary underline, and content border can each use a different color utility.',
     contentBorderColor: 'accent-cool',
     open: true,
   },
   MonoColor: {
-    summaryProps: { label: 'Mono color example', markerColor: 'ink', underlineColor: 'ink' },
-    text: 'This example demonstrates using a single color for all decorative elements.',
+    summaryProps: { children: 'Mono color example', markerColor: 'ink', underlineColor: 'ink' },
+    children: 'This example demonstrates using a single color for all decorative elements.',
     contentBorderColor: 'ink',
     open: true,
   },
   Borderless: {
-    summaryProps: { label: 'Help within a compact layout' },
-    text: 'The content border is removed while the summary underline remains visible.',
+    summaryProps: { children: 'Help within a compact layout' },
+    children: 'The content border is removed while the summary underline remains visible.',
     noContentBorder: true,
     contentBorderColor: 'secondary',
     open: true,
   },
   NoMarker: {
-    summaryProps: { label: 'No marker example', noMarker: true },
-    text: 'The native marker is removed while the summary underline and content border remain visible.',
+    summaryProps: { children: 'No marker example', noMarker: true },
+    children: 'The native marker is removed while the summary underline and content border remain visible.',
     open: true,
   },
   NoSummaryUnderline: {
-    summaryProps: { label: 'Supporting documents', noUnderline: true },
-    text: 'The summary has no underline. The native marker and content border remain visible.',
+    summaryProps: { children: 'Supporting documents', noUnderline: true },
+    children: 'The summary has no underline. The native marker and content border remain visible.',
     open: true,
   },
   MinimalDecoration: {
     summaryProps: {
-      label: 'Additional information',
+      children: 'Additional information',
       noUnderline: true,
       markerColor: 'ink',
     },
-    text: 'The underline and content border are removed. The native marker still indicates the disclosure state.',
+    children: 'The underline and content border are removed. The native marker still indicates the disclosure state.',
     noContentBorder: true,
     open: true,
   },
   CustomStyles: {
-    summaryProps: { label: 'Request information' },
-    text: 'Reference: REQUEST-10482\nStatus: Waiting for review',
+    summaryProps: { children: 'Request information' },
+    children: 'Reference: REQUEST-10482\nStatus: Waiting for review',
     open: true,
     className: 'font-family-mono font-mono-sm margin-top-3',
   },
   CustomContentStyles: {
-    summaryProps: { label: 'Request information' },
-    text: 'Reference: REQUEST-10482\nStatus: Waiting for review',
+    summaryProps: { children: 'Request information' },
+    children: 'Reference: REQUEST-10482\nStatus: Waiting for review',
     open: true,
     contentClassName:
       'font-family-mono font-mono-sm bg-surface-inverse text-inverse padding-2 usx-rounded-lg',
   },
   ButtonClasses: {
     summaryProps: {
-      label: 'Click Me!',
+      children: 'Click Me!',
       noUnderline: true,
       className: 'usa-button usx-button usa-button--primary',
     },
-    text: 'This <summary> element looks like a button.',
+    children: <>{'This <summary> element looks like a button.'}</>,
     open: true,
   },
   GroupedSummaryProps: {
     summaryProps: {
-      label: 'Summary configured through summaryProps',
+      children: 'Summary configured through summaryProps',
       markerColor: 'error',
       underlineColor: 'secondary',
       className: 'font-family-mono',
       textClassName: 'text-bold',
     },
-    text: 'The Summary props are passed through to the shared Summary component.',
+    children: 'The Summary props are passed through to the shared Summary component.',
     open: true,
   },
   ToughOnTheEyes: {
     summaryProps: {
-      label: 'Tough on the eyes example',
+      children: 'Tough on the eyes example',
       markerColor: 'warning',
       underlineColor: 'secondary',
     },
-    text: 'This example demonstrates all color utilities applied together for testing visual contrast and readability.',
+    children: 'This example demonstrates all color utilities applied together for testing visual contrast and readability.',
     open: true,
     contentBorderColor: 'accent-cool',
     className: 'bg-violet text-yellow',
     contentClassName: 'bg-green text-info',
   },
   NestedDetails: {
-    summaryProps: { label: 'Nested details example', noUnderline: true },
+    summaryProps: { children: 'Nested details example', noUnderline: true },
     noContentBorder: true,
+    textAs: 'div',
     open: true,
     children: (
       <Details
-        summaryProps={{ label: 'Nested summary', noUnderline: true }}
+        summaryProps={{ children: 'Nested summary', noUnderline: true }}
         noContentBorder={true}
+        textAs="div"
         open={true}
       >
         <Details
-          summaryProps={{ label: 'Nested nested summary', noUnderline: true }}
+          summaryProps={{ children: 'Nested nested summary', noUnderline: true }}
           noContentBorder={true}
+          textAs="div"
           open={true}
         >
           <Details
-            summaryProps={{ label: 'Nested nested nested summary', noUnderline: true }}
+            summaryProps={{ children: 'Nested nested nested summary', noUnderline: true }}
             contentBorderColor="secondary"
             open={true}
           >
@@ -166,7 +169,7 @@ export default {
     docs: {
       description: {
         component:
-          'A native disclosure for optional supporting content. Configure the summary through `summaryProps`; supply escaped plain `text` or composed `children`. Works without JavaScript.',
+          'A native disclosure for optional supporting content. Configure the summary through `summaryProps`; supply `children` and use `textAs="div"` for block content. Works without JavaScript.',
       },
     },
   },

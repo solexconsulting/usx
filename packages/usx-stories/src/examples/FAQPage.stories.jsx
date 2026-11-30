@@ -30,7 +30,7 @@ function FAQExample() {
             id: 'getting-started',
             title: 'Getting Started',
             searchTerms: 'account sign up profile dashboard setup',
-            content: (
+            children: (
                 <Prose>
                     <p>Getting started with our platform is easy! Simply create an account, verify your email, and you&apos;ll be ready to explore all the features we offer.</p>
                     <ul>
@@ -46,7 +46,7 @@ function FAQExample() {
             id: 'pricing-plans',
             title: 'Pricing and Plans',
             searchTerms: 'free pro enterprise cost monthly subscription',
-            content: (
+            children: (
                 <Prose>
                     <p>We offer flexible pricing plans designed to meet different needs and budgets.</p>
                     <h4>Free Plan</h4>
@@ -62,7 +62,7 @@ function FAQExample() {
             id: 'account-security',
             title: 'Account Security',
             searchTerms: 'password two-factor authentication encryption sessions',
-            content: (
+            children: (
                 <Prose>
                     <p>Your account security is our top priority. We use industry-standard encryption and security measures to protect your data.</p>
                     <p><strong>Two-Factor Authentication:</strong> Enable 2FA for an extra layer of security.</p>
@@ -75,7 +75,7 @@ function FAQExample() {
             id: 'technical-support',
             title: 'Technical Support',
             searchTerms: 'help email live chat phone documentation',
-            content: (
+            children: (
                 <Prose>
                     <p>Our technical support team is available to help you with any issues or questions.</p>
                     <p><strong>Email Support:</strong> support@example.com (24-48 hour response)</p>
@@ -89,7 +89,7 @@ function FAQExample() {
             id: 'data-privacy',
             title: 'Data Privacy and Compliance',
             searchTerms: 'GDPR CCPA SOC 2 privacy policy terms',
-            content: (
+            children: (
                 <Prose>
                     <p>We are committed to protecting your privacy and complying with all relevant data protection regulations.</p>
                     <ul>
@@ -121,53 +121,53 @@ function FAQExample() {
             />
             <Layout
                 variant="single-column"
-                content={
-                    <Page id="faq-page-example" title="Frequently Asked Questions">
-                        <p className="text-intro margin-bottom-2">Find answers to common questions about our products and services.</p>
+            >
+                <Page id="faq-page-example" title="Frequently Asked Questions">
+                    <p className="text-intro margin-bottom-2">Find answers to common questions about our products and services.</p>
 
-                        <div className="margin-y-3">
-                            <Search
-                                id="faq-search"
-                                ariaLabel="Search FAQs"
-                                label="Search FAQs"
-                                placeholder="Search FAQ topics, keywords, or guides..."
-                                big={true}
-                                iconOnly={true}
-                                buttonVariant="primary"
-                                value={searchText}
-                                onChange={(event) => setSearchText(event.target.value)}
-                                onSubmit={(value) => setQuery(String(value ?? '').trim())}
-                            />
-                        </div>
-
-                        <Alert
-                            variant="info"
-                            heading="Need more help?"
-                            text={<>Can&apos;t find what you&apos;re looking for? <a href="#contact" className="usa-link usx-link">Contact our support team</a> for personalized assistance.</>}
-                            className="margin-bottom-4"
+                    <div className="margin-y-3">
+                        <Search
+                            id="faq-search"
+                            ariaLabel="Search FAQs"
+                            label="Search FAQs"
+                            placeholder="Search FAQ topics, keywords, or guides..."
+                            big={true}
+                            iconOnly={true}
+                            buttonVariant="primary"
+                            value={searchText}
+                            onChange={(event) => setSearchText(event.target.value)}
+                            onSubmit={(value) => setQuery(String(value ?? '').trim())}
                         />
+                    </div>
 
-                        <Section title="Questions and Answers">
-                            {query && (
-                                <div className="margin-bottom-3">
-                                    <p className="margin-bottom-1">
-                                        {filteredItems.length} {filteredItems.length === 1 ? 'topic' : 'topics'} found for “{query}”
-                                    </p>
-                                    <Button type="button" variant="primary" ghost onClick={() => { setSearchText(''); setQuery(''); }}>
-                                        Clear search
-                                    </Button>
-                                </div>
-                            )}
-                            {filteredItems.length === 0 && (
-                                <p role="status">No questions match your search. Try another topic or clear the search.</p>
-                            )}
-                            <Accordion
-                                items={filteredItems}
-                            />
-                        </Section>
-                    </Page>
-                }
-            />
+                    <Alert
+                        variant="info"
+                        heading="Need more help?"
+                        className="margin-bottom-4"
+                    >
+                      Can&apos;t find what you&apos;re looking for? <a href="#contact" className="usa-link usx-link">Contact our support team</a> for personalized assistance.
+                    </Alert>
+
+                    <Section title="Questions and Answers">
+                        {query && (
+                            <div className="margin-bottom-3">
+                                <p className="margin-bottom-1">
+                                    {filteredItems.length} {filteredItems.length === 1 ? 'topic' : 'topics'} found for “{query}”
+                                </p>
+                                <Button type="button" variant="primary" ghost onClick={() => { setSearchText(''); setQuery(''); }}>
+                                    Clear search
+                                </Button>
+                            </div>
+                        )}
+                        {filteredItems.length === 0 && (
+                            <p role="status">No questions match your search. Try another topic or clear the search.</p>
+                        )}
+                        <Accordion
+                            items={filteredItems}
+                        />
+                    </Section>
+                </Page>
+            </Layout>
             <Footer {...footerArgs} signUp={{ ...footerArgs.signUp, emailId: 'footer-email-faq' }} />
             <Identifier {...identifierArgs} />
         </>

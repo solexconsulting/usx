@@ -9,7 +9,7 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'More services' },
+        summaryProps: { children: 'More services' },
         items: [
           { type: 'text', text: 'Forms' },
           { type: 'link', href: '#renew-application', text: 'Renew an application' },
@@ -24,18 +24,18 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Programs' },
+        summaryProps: { children: 'Programs' },
         name: 'tree-example-sections',
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Housing' },
+            summaryProps: { children: 'Housing' },
             name: 'tree-example-programs',
             items: [{ type: 'link', href: '#housing-support', text: 'Housing support' }],
           },
           {
             type: 'details',
-            summaryProps: { label: 'Benefits' },
+            summaryProps: { children: 'Benefits' },
             name: 'tree-example-programs',
             items: [{ type: 'link', href: '#benefits-support', text: 'Benefits support' }],
           },
@@ -43,7 +43,7 @@ export const storyDefs = {
       },
       {
         type: 'details',
-        summaryProps: { label: 'Services' },
+        summaryProps: { children: 'Services' },
         name: 'tree-example-sections',
         items: [
           { type: 'link', href: '#service-directory', text: 'Service directory' },
@@ -54,7 +54,7 @@ export const storyDefs = {
   },
   EmptyBranch: {
     items: [
-      { type: 'details', summaryProps: { label: 'More services' }, items: [] },
+      { type: 'details', summaryProps: { children: 'More services' }, items: [] },
       { type: 'link', text: 'Check application status', href: '#application-status' },
     ],
   },
@@ -62,7 +62,7 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Help finding your application number' },
+        summaryProps: { children: 'Help finding your application number' },
         text: 'The number is in your confirmation email.',
       },
     ],
@@ -72,11 +72,11 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Housing and neighborhoods' },
+        summaryProps: { children: 'Housing and neighborhoods' },
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Help with housing costs' },
+            summaryProps: { children: 'Help with housing costs' },
             items: [
               { type: 'link', href: '#rent-assistance', text: 'Apply for rental assistance' },
               {
@@ -92,7 +92,7 @@ export const storyDefs = {
       },
       {
         type: 'details',
-        summaryProps: { label: 'Transportation' },
+        summaryProps: { children: 'Transportation' },
         items: [
           { type: 'link', href: '#transit-passes', text: 'Reduced fare transit passes' },
           { type: 'link', href: '#accessible-transit', text: 'Accessible transportation' },
@@ -108,13 +108,13 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Start or grow a business' },
+        summaryProps: { children: 'Start or grow a business' },
         items: [
           { type: 'link', href: '#business-license', text: 'Apply for a business license' },
           { type: 'link', href: '#renew-license', text: 'Renew an existing license' },
           {
             type: 'details',
-            summaryProps: { label: 'Before you apply' },
+            summaryProps: { children: 'Before you apply' },
             text: 'Have your business address, contact information, and registration number ready. You can save your application and return to it later.',
           },
         ],
@@ -133,11 +133,11 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Budget and financial reports' },
+        summaryProps: { children: 'Budget and financial reports' },
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Fiscal year 2026' },
+            summaryProps: { children: 'Fiscal year 2026' },
             items: [
               { type: 'link', href: '#2026-adopted-budget', text: 'Adopted budget (PDF, 2.4 MB)' },
               { type: 'link', href: '#2026-budget-summary', text: 'Budget summary (HTML)' },
@@ -145,7 +145,7 @@ export const storyDefs = {
           },
           {
             type: 'details',
-            summaryProps: { label: 'Fiscal year 2025' },
+            summaryProps: { children: 'Fiscal year 2025' },
             items: [
               {
                 type: 'link',
@@ -159,11 +159,11 @@ export const storyDefs = {
       },
       {
         type: 'details',
-        summaryProps: { label: 'Meeting records' },
+        summaryProps: { children: 'Meeting records' },
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Planning commission' },
+            summaryProps: { children: 'Planning commission' },
             items: [
               { type: 'link', href: '#planning-agenda', text: 'October meeting agenda (HTML)' },
               {
@@ -183,16 +183,16 @@ export const storyDefs = {
     items: [
       {
         type: 'details',
-        summaryProps: { label: 'Uploading supporting documents' },
+        summaryProps: { children: 'Uploading supporting documents' },
         items: [
           {
             type: 'details',
-            summaryProps: { label: 'Which file formats can I upload?' },
+            summaryProps: { children: 'Which file formats can I upload?' },
             text: 'You can upload PDF, JPG, or PNG files. Each file must be smaller than 10 MB.',
           },
           {
             type: 'details',
-            summaryProps: { label: 'What if I do not have a scanner?' },
+            summaryProps: { children: 'What if I do not have a scanner?' },
             text: 'You can use a clear photo of the document. Include all four corners and make sure the text is readable.',
           },
           {
@@ -204,12 +204,12 @@ export const storyDefs = {
       },
       {
         type: 'details',
-        summaryProps: { label: 'Where do I find my application number?' },
+        summaryProps: { children: 'Where do I find my application number?' },
         text: 'Your application number is in the confirmation email sent after you submitted your application. Check your spam folder if you cannot find the email.',
       },
       {
         type: 'details',
-        summaryProps: { label: 'Can someone help me complete the form?' },
+        summaryProps: { children: 'Can someone help me complete the form?' },
         text: 'A service center can help you complete your application. Language assistance is available on request.',
       },
       { type: 'link', href: '#application-support', text: 'Contact the application support team' },

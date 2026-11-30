@@ -7,7 +7,7 @@ import { buildArgTypes, componentInit } from '../../utils/storyHelpers.jsx';
 
 const exampleDefaults = {
   ...config.default,
-  summaryProps: { label: 'Chat with us', className: 'usa-button usx-button usa-button--primary' },
+  summaryProps: { children: 'Chat with us', className: 'usa-button usx-button usa-button--primary' },
 };
 
 const participants = [
@@ -46,42 +46,42 @@ const conversation = [
   {
     id: 'a1',
     senderId: 'agent',
-    text: 'Welcome! I can help with your application.',
+    children: 'Welcome! I can help with your application.',
     sentAt: '2026-01-01T12:00:00Z',
     timeLabel: '12:00 PM',
   },
   {
     id: 'a2',
     senderId: 'agent',
-    text: 'What would you like to know?',
+    children: 'What would you like to know?',
     sentAt: '2026-01-01T12:01:00Z',
     timeLabel: '12:01 PM',
   },
   {
     id: 'u1',
     senderId: 'visitor',
-    text: 'Can I save my progress?',
+    children: 'Can I save my progress?',
     sentAt: '2026-01-01T12:02:00Z',
     timeLabel: '12:02 PM',
   },
   {
     id: 'u2',
     senderId: 'visitor',
-    text: 'I may need to finish tomorrow.',
+    children: 'I may need to finish tomorrow.',
     sentAt: '2026-01-01T12:03:00Z',
     timeLabel: '12:03 PM',
   },
   {
     id: 'a3',
     senderId: 'agent',
-    text: 'Yes. Your draft is saved as you work.',
+    children: 'Yes. Your draft is saved as you work.',
     sentAt: '2026-01-01T12:04:00Z',
     timeLabel: '12:04 PM',
   },
   {
     id: 'a4',
     senderId: 'agent',
-    text: 'Return before the deadline to submit it.',
+    children: 'Return before the deadline to submit it.',
     sentAt: '2026-01-01T12:05:00Z',
     timeLabel: '12:05 PM',
   },
@@ -90,7 +90,7 @@ const conversation = [
 const longHistoryMessages = Array.from({ length: 24 }, (_, index) => ({
   id: `history-${index + 1}`,
   senderId: index % 2 ? 'visitor' : 'agent',
-  text:
+  children:
     index === 23
       ? 'Thanks, I have everything I need to continue.'
       : `Message ${index + 1}: Here is the information we discussed about your application and its next steps.`,
@@ -101,7 +101,7 @@ const longHistoryMessages = Array.from({ length: 24 }, (_, index) => ({
 const threadHistoryReplies = Array.from({ length: 12 }, (_, index) => ({
   id: `thread-history-${index + 1}`,
   senderId: index % 2 ? 'agent' : 'visitor',
-  text: `Thread reply ${index + 1}: Here is another detail about the request.`,
+  children: `Thread reply ${index + 1}: Here is another detail about the request.`,
   sentAt: `2026-01-01T13:${String(index).padStart(2, '0')}:00Z`,
   timeLabel: `1:${String(index).padStart(2, '0')} PM`,
 }));
@@ -131,7 +131,7 @@ const inboxConversations = [
       {
         id: 't1',
         senderId: 'specialist',
-        text: 'I can clarify eligibility.',
+        children: 'I can clarify eligibility.',
         sentAt: '2026-01-01T10:00:00Z',
         timeLabel: '10:00 AM',
       },
@@ -169,13 +169,13 @@ export const storyDefs = {
           {
             id: 'review-1',
             senderId: 'agent',
-            text: 'The application documents are ready.',
+            children: 'The application documents are ready.',
             timeLabel: '9:00 AM',
           },
           {
             id: 'review-2',
             senderId: 'specialist',
-            text: 'Ready for the review?',
+            children: 'Ready for the review?',
             timeLabel: '9:05 AM',
           },
         ],
@@ -257,14 +257,14 @@ export const storyDefs = {
       {
         id: 's1',
         senderId: 'specialist',
-        text: 'I can clarify the eligibility requirements.',
+        children: 'I can clarify the eligibility requirements.',
         sentAt: '2026-01-01T12:08:00Z',
         timeLabel: '12:08 PM',
       },
       {
         id: 'u3',
         senderId: 'visitor',
-        text: 'Thank you, Taylor.',
+        children: 'Thank you, Taylor.',
         sentAt: '2026-01-01T12:09:00Z',
         timeLabel: '12:09 PM',
       },
@@ -279,7 +279,7 @@ export const storyDefs = {
     messages: Array.from({ length: 16 }, (_, index) => ({
       id: `bot-history-${index + 1}`,
       senderId: index % 2 ? 'visitor' : 'bot',
-      text:
+      children:
         index % 2
           ? `Thanks. I have another question about step ${index + 1}.`
           : `Here is the guidance for step ${index + 1} of your application.`,
@@ -308,7 +308,7 @@ export const storyDefs = {
       {
         id: 'f1',
         senderId: 'visitor',
-        text: 'Is this the Statue of Liberty? My notes are attached.',
+        children: 'Is this the Statue of Liberty? My notes are attached.',
         sentAt: '2026-01-01T12:00:00Z',
         timeLabel: '12:00 PM',
         attachments: [
@@ -337,14 +337,15 @@ export const storyDefs = {
       {
         id: 'r1',
         senderId: 'visitor',
-        text: 'Where can I learn more?',
+        children: 'Where can I learn more?',
         sentAt: '2026-01-01T12:00:00Z',
         timeLabel: '12:00 PM',
       },
       {
         id: 'r2',
         senderId: 'agent',
-        content: (
+        formatText: false,
+        children: (
           <>
             <p>Start with these resources:</p>
             <ul>
@@ -364,7 +365,9 @@ export const storyDefs = {
       {
         id: 'r3',
         senderId: 'agent',
-        content: 'Your reference number is AR-2048.',
+        formatText: false,
+        children: 'Your reference number is AR-2048.',
+        exportText: 'Your reference number is AR-2048.',
         sentAt: '2026-01-01T12:02:00Z',
         timeLabel: '12:02 PM',
       },
@@ -453,28 +456,28 @@ export const storyDefs = {
           {
             id: 'group-1',
             senderId: 'agent',
-            text: 'The request is ready for review.',
+            children: 'The request is ready for review.',
             sentAt: '2026-01-01T09:30:00Z',
             timeLabel: '9:30 AM',
           },
           {
             id: 'group-2',
             senderId: 'visitor',
-            text: 'Thank you. I will send the letter.',
+            children: 'Thank you. I will send the letter.',
             sentAt: '2026-01-01T09:32:00Z',
             timeLabel: '9:32 AM',
           },
           {
             id: 'group-3',
             senderId: 'specialist',
-            text: 'I can check the approval language.',
+            children: 'I can check the approval language.',
             sentAt: '2026-01-01T09:40:00Z',
             timeLabel: '9:40 AM',
           },
           {
             id: 'group-4',
             senderId: 'avery',
-            text: 'I uploaded the revised approval letter.',
+            children: 'I uploaded the revised approval letter.',
             sentAt: '2026-01-01T09:42:00Z',
             timeLabel: '9:42 AM',
           },
@@ -493,7 +496,7 @@ export const storyDefs = {
           {
             id: 'project-1',
             senderId: 'agent',
-            text: 'The schedule is confirmed.',
+            children: 'The schedule is confirmed.',
             sentAt: '2026-01-01T08:00:00Z',
             timeLabel: '8:00 AM',
           },
@@ -511,7 +514,7 @@ export const storyDefs = {
           {
             id: 'former-1',
             senderId: 'specialist',
-            text: 'The handoff is complete.',
+            children: 'The handoff is complete.',
             sentAt: '2026-01-01T07:00:00Z',
             timeLabel: '7:00 AM',
           },
@@ -576,7 +579,7 @@ export const storyDefs = {
           {
             id: 'bike-1',
             senderId: 'seller',
-            text: 'You can pick it up this weekend.',
+            children: 'You can pick it up this weekend.',
             sentAt: '2026-01-01T12:02:00Z',
             timeLabel: '12:02 PM',
           },
@@ -598,7 +601,7 @@ export const storyDefs = {
           {
             id: 'books-1',
             senderId: 'seller',
-            text: 'I can bundle all three.',
+            children: 'I can bundle all three.',
             sentAt: '2026-01-01T10:00:00Z',
             timeLabel: '10:00 AM',
           },
@@ -632,7 +635,7 @@ export const storyDefs = {
       {
         id: 'thread-history-root',
         senderId: 'agent',
-        text: 'Can we review this detail in a thread?',
+        children: 'Can we review this detail in a thread?',
         sentAt: '2026-01-01T13:00:00Z',
         timeLabel: '1:00 PM',
 
@@ -675,7 +678,7 @@ export const storyDefs = {
             id: 'expired',
             sentAt: '2025-12-31T10:00:00Z',
             senderId: 'visitor',
-            text: 'This earlier message is outside the host recall window.',
+            children: 'This earlier message is outside the host recall window.',
             timeLabel: 'Yesterday',
             actions: [{ id: 'delete-message', label: 'Delete message' }],
           },
@@ -683,7 +686,7 @@ export const storyDefs = {
           {
             id: 'action-1',
             senderId: 'visitor',
-            text: 'I can update this message.',
+            children: 'I can update this message.',
             sentAt: '2026-01-01T12:01:00Z',
             timeLabel: '12:01 PM',
             edited: true,
@@ -694,14 +697,14 @@ export const storyDefs = {
               {
                 id: 'action-reply-1',
                 senderId: 'agent',
-                text: 'I can help with that.',
+                children: 'I can help with that.',
                 sentAt: '2026-01-01T12:01:00Z',
                 timeLabel: '12:01 PM',
               },
               {
                 id: 'action-reply-2',
                 senderId: 'visitor',
-                text: 'Thanks!',
+                children: 'Thanks!',
                 sentAt: '2026-01-01T12:02:00Z',
                 timeLabel: '12:02 PM',
               },
@@ -719,14 +722,14 @@ export const storyDefs = {
             id: 'received',
             sentAt: '2026-01-01T12:02:00Z',
             senderId: 'agent',
-            text: 'Your appointment is at 10 AM.',
+            children: 'Your appointment is at 10 AM.',
             timeLabel: '12:02 PM',
           },
           {
             id: 'recent',
             sentAt: '2026-01-01T12:03:00Z',
             senderId: 'visitor',
-            text: 'I sent the wrong appointment time.',
+            children: 'I sent the wrong appointment time.',
             timeLabel: 'Just now',
             actions: [
               { id: 'delete-message', label: 'Delete message' },
@@ -754,7 +757,7 @@ export const storyDefs = {
       {
         id: 'previous-failed',
         senderId: 'visitor',
-        text: 'Did you receive my document?',
+        children: 'Did you receive my document?',
         sentAt: '2026-01-01T11:59:00Z',
         timeLabel: '11:59 AM',
         deliveryState: 'failed',
@@ -772,7 +775,7 @@ export const storyDefs = {
     ],
     reactionOptions: undefined,
     messages: [
-      { ...conversation[0], id: 'custom-emoji-message', text: 'Which lab tool do you need?' },
+      { ...conversation[0], id: 'custom-emoji-message', children: 'Which lab tool do you need?' },
     ],
   },
   Formatting: {
@@ -787,25 +790,25 @@ export const storyDefs = {
       {
         id: 'format-inline',
         senderId: 'agent',
-        text: '**Bold** and *italic*, <u>underlined</u>, and ~~struck out~~ text.',
+        children: '**Bold** and *italic*, <u>underlined</u>, and ~~struck out~~ text.',
         timeLabel: '12:00 PM',
       },
       {
         id: 'format-blocks',
         senderId: 'agent',
-        text: 'A short checklist:\n1. Read the guide\n2. Reply here\n\n- Attach a file if needed\n- Send your answer\n\n> Keep a copy for your records.\n\n```\nconst ready = true;\n```',
+        children: 'A short checklist:\n1. Read the guide\n2. Reply here\n\n- Attach a file if needed\n- Send your answer\n\n> Keep a copy for your records.\n\n```\nconst ready = true;\n```',
         timeLabel: '12:01 PM',
       },
       {
         id: 'format-nested',
         senderId: 'agent',
-        text: '> Outer quote\n> > hello world\n> > > Deep quote\n> > > > > Five levels deep\n> Back at the outer level\n> hello > world',
+        children: '> Outer quote\n> > hello world\n> > > Deep quote\n> > > > > Five levels deep\n> Back at the outer level\n> hello > world',
         timeLabel: '12:02 PM',
       },
       {
         id: 'format-forward',
         senderId: 'visitor',
-        text: 'Forwarded from Morgan (12:01 PM):\n> Keep a copy for your records.',
+        children: 'Forwarded from Morgan (12:01 PM):\n> Keep a copy for your records.',
         timeLabel: '12:03 PM',
       },
     ],
@@ -857,12 +860,12 @@ storyDefs.MessageActionDefaults = {
       title: 'Coworker',
       participantIds: ['agent'],
       messages: [
-        { id: 'coworker-1', senderId: 'agent', text: 'Could you review the draft?' },
-        { id: 'coworker-2', senderId: 'visitor', text: 'I will review it today.' },
+        { id: 'coworker-1', senderId: 'agent', children: 'Could you review the draft?' },
+        { id: 'coworker-2', senderId: 'visitor', children: 'I will review it today.' },
         {
           id: 'locked',
           senderId: 'visitor',
-          text: 'This archived message has no host actions.',
+          children: 'This archived message has no host actions.',
           actions: [],
         },
       ],
@@ -879,8 +882,8 @@ storyDefs.MessageActionDefaults = {
         ],
       },
       messages: [
-        { id: 'customer-1', senderId: 'specialist', text: 'Thank you for your help.' },
-        { id: 'customer-2', senderId: 'visitor', text: 'Your request is complete.' },
+        { id: 'customer-1', senderId: 'specialist', children: 'Thank you for your help.' },
+        { id: 'customer-2', senderId: 'visitor', children: 'Your request is complete.' },
       ],
     },
     {
@@ -889,8 +892,8 @@ storyDefs.MessageActionDefaults = {
       participantIds: ['bot'],
       messageActions: { sent: [{ id: 'delete-message', label: 'Delete message' }] },
       messages: [
-        { id: 'bot-1', senderId: 'bot', text: 'How can I help?' },
-        { id: 'bot-2', senderId: 'visitor', text: 'Show me the guide.' },
+        { id: 'bot-1', senderId: 'bot', children: 'How can I help?' },
+        { id: 'bot-2', senderId: 'visitor', children: 'Show me the guide.' },
       ],
     },
   ],

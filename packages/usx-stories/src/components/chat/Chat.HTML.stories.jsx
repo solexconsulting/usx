@@ -22,7 +22,7 @@ const checkChat = (def) => async (root) => {
   await expect(chat.hasAttribute('open')).toBe(Boolean(def.defaultOpen));
   const trigger = chat.querySelector(':scope > summary');
   await expect(trigger).toHaveTextContent(
-    def.summaryProps?.ariaLabel || def.summaryProps?.label || 'Open chat'
+    def.summaryProps?.ariaLabel || def.summaryProps?.children || 'Open chat'
   );
   await expect(trigger.className).toBe(def.summaryProps?.className || '');
   await expect(chat.querySelectorAll(':scope > summary')).toHaveLength(1);
@@ -266,7 +266,7 @@ const checkChat = (def) => async (root) => {
     await expect(threadContext).toHaveClass('usx-callout', 'border-primary', 'bg-surface-2');
     await expect(threadContext).toHaveAttribute('aria-label', 'Thread context');
     await expect(threadContext).toHaveTextContent(`Replying to ${sender.name}`);
-    if (threadRoot.text) await expect(threadContext).toHaveTextContent(threadRoot.text);
+    if (threadRoot.children) await expect(threadContext).toHaveTextContent(threadRoot.children);
     await expect(threadContext.querySelector('.usx-chat__context-copy')).not.toBeNull();
     await expect(window.querySelector('.usx-chat__status')).toHaveTextContent(
       `In ${selected?.title ?? def.title ?? 'Chat'}`
@@ -399,8 +399,8 @@ const checkChat = (def) => async (root) => {
         await expect(link).toHaveAttribute('download', file.name);
       }
     }
-    if (message.text && !/(\*\*|\*|<u>|~~|^[-*>] |^\d+\. |```)/m.test(message.text))
-      await expect(item.querySelector('.usx-chat__bubble')).toHaveTextContent(message.text);
+    if (typeof message.children === 'string' && message.formatText !== false && !/(\*\*|\*|<u>|~~|^[-*>] |^\d+\. |```)/m.test(message.children))
+      await expect(item.querySelector('.usx-chat__bubble')).toHaveTextContent(message.children);
     if (message.exportText) await expect(item.dataset.exportText).toBe(message.exportText);
     const bubble = item.querySelector('.usx-chat__bubble');
     for (const link of bubble.querySelectorAll('a.usx-link')) {
@@ -474,8 +474,8 @@ const checkChat = (def) => async (root) => {
       def.showCopyMessageAction !== false &&
       Boolean(
         message.exportText ||
-        message.text ||
-        (typeof message.content === 'string' && message.content) ||
+        message.children ||
+        (message.formatText !== false && typeof message.children === 'string' && message.children) ||
         message.attachments?.length
       );
     const canOpenThread =

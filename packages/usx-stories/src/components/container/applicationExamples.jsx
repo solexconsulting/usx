@@ -44,7 +44,7 @@ export const applicationStoryDefs = {
         <Container gridRow gutters="2" responsive={{ desktop: { gutters: '4' } }}>
           <Container column="12" responsive={{ desktop: { column: '8' } }}>
             <Container display="flex" direction="column" gap="3">
-              <Alert variant="info" noIcon heading="One document needs attention" text="Confirm the project budget before sending your application for review." className="margin-top-0" />
+              <Alert variant="info" noIcon heading="One document needs attention" className="margin-top-0">Confirm the project budget before sending your application for review.</Alert>
               <Container id="workspace-documents" display="flex" direction="column" gap="2">
                 <Section title="Supporting documents" headingAs="h3" style={{ margin: 0 }}>
                   <Prose className="text-base">2 of 3 ready for review</Prose>

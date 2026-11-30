@@ -4,6 +4,7 @@ from xml.etree.ElementTree import fromstring
 
 from django.template import Context, Template
 from django.test import SimpleTestCase, override_settings
+from django.utils.html import escape
 
 from .core.render import render_component
 from .templatetags.usx_components import asset_url, asset_srcset
@@ -217,7 +218,7 @@ class ReactParityTests(SimpleTestCase):
             for expanded in (False, True):
                 with self.subTest(left=left, right=right, expanded=expanded):
                     html = render_component('layout', {
-                        'variant': 'grid', 'content': 'Main content',
+                        'variant': 'grid', 'children': 'Main content',
                         'leftSidebar': left, 'rightSidebar': right,
                         'expandLeftSidebar': expanded, 'expandRightSidebar': expanded,
                         'expandable': True,
@@ -395,7 +396,7 @@ class ReactParityTests(SimpleTestCase):
     def test_accordion_class_targets(self):
         html = render_component('accordion', {
             'id': 'details',
-            'items': [{'id': 'first', 'title': 'Title', 'content': 'Content'}],
+            'items': [{'id': 'first', 'title': 'Title', 'children': 'Content'}],
             'className': 'root-only',
             'headingClassName': 'heading-only',
             'contentClassName': 'content-only',
@@ -412,7 +413,7 @@ class ReactParityTests(SimpleTestCase):
         for href in (None, '/destination'):
             for variant in (None, '', 'secondary'):
                 with self.subTest(href=href, variant=variant):
-                    props = {'label': 'Continue'}
+                    props = {'children': 'Continue'}
                     if href:
                         props['href'] = href
                     if variant is not None:
@@ -506,7 +507,7 @@ class ReactParityTests(SimpleTestCase):
         self.assertIn('Saving', html)
 
     def test_loading_button_uses_unlabelled_spinner(self):
-        html = render_component('button', {'label': 'Saving', 'loading': True})
+        html = render_component('button', {'children': 'Saving', 'loading': True})
         elements = RenderedElements(html)
         self.assertEqual(elements.attributes('span')['class'], 'usx-spinner')
         self.assertIn('usa-icon--size-2', elements.attributes('svg')['class'].split())
@@ -544,7 +545,7 @@ class ChildComponentPropsTests(SimpleTestCase):
             with self.subTest(count=len(images)):
                 html = render_component("card", {
                     "imageProps": images,
-                    "tagProps": [{"value": "Status", "outline": True, "className": "custom-tag"}],
+                    "tagProps": [{"children": "Status", "outline": True, "className": "custom-tag"}],
                     "buttonProps": [{"href": "/go", "children": "Go", "variant": "secondary",
                                      "ghost": True}],
                 })
@@ -554,7 +555,7 @@ class ChildComponentPropsTests(SimpleTestCase):
                 self.assertNotIn("usa-sr-only", html)
 
     def test_hero_button_props_and_search_precedence(self):
-        props = {"buttonProps": {"label": "Action", "variant": "secondary",
+        props = {"buttonProps": {"children": "Action", "variant": "secondary",
                                  "className": "custom-action", "href": "/go"}}
         html = render_component("hero", props)
         for text in ("Action", "usa-button--secondary", "custom-action", "/go"):
@@ -591,8 +592,8 @@ class ChildComponentPropsTests(SimpleTestCase):
 
     def test_card_group_forwards_new_card_props(self):
         html = render_component("card-group", {"cardProps": [{
-            "title": "Nested card", "tagProps": [{"value": "Nested tag"}],
-            "buttonProps": [{"label": "Nested action", "ghost": True}],
+            "title": "Nested card", "tagProps": [{"children": "Nested tag"}],
+            "buttonProps": [{"children": "Nested action", "ghost": True}],
             "imageProps": [{"src": "nested.jpg", "alt": "Nested image", "staticBaseUrl": "/assets/"}],
         }]})
         for text in ("Nested card", "Nested tag", "Nested action", "/assets/nested.jpg", "usx-button--ghost"):
@@ -848,22 +849,22 @@ class TreeTests(SimpleTestCase):
                 {"type": "link", "text": "Check status", "href": "#status"},
                 {
                     "type": "details",
-                    "summaryProps": {"label": "More services"},
+                    "summaryProps": {"children": "More services"},
                     "items": [
                         {"type": "link", "text": "Renew", "href": "#renew"},
                         {
                             "type": "details",
-                            "summaryProps": {"label": "Benefits"},
+                            "summaryProps": {"children": "Benefits"},
                             "items": [{"type": "link", "text": "Eligibility", "href": "#eligibility"}],
                         },
                     ],
                 },
                 {
                     "type": "details",
-                    "summaryProps": {"label": "Help"},
+                    "summaryProps": {"children": "Help"},
                     "text": "Read the guidance.",
                 },
-                {"type": "details", "summaryProps": {"label": "Coming soon"}, "items": []},
+                {"type": "details", "summaryProps": {"children": "Coming soon"}, "items": []},
             ],
         })
         root = fromstring(html.strip())
@@ -877,15 +878,15 @@ class TreeTests(SimpleTestCase):
         branch = root.findall("li/details")[0]
         self.assertEqual(branch.attrib["class"].split(), ["usx-details", "usx-tree__branch"])
         self.assertEqual(branch.find("summary/span").text, "More services")
-        nested_tree = branch.find("div/ul")
+        nested_tree = branch.find("div/div/ul")
         self.assertEqual(nested_tree.attrib["class"], "usx-tree")
         self.assertEqual(nested_tree.findall("li/details")[0].find("summary/span").text, "Benefits")
-        self.assertEqual(nested_tree.find("li/details/div/ul/li/a").attrib["href"], "#eligibility")
+        self.assertEqual(nested_tree.find("li/details/div/div/ul/li/a").attrib["href"], "#eligibility")
 
         leaf = root.findall("li/details")[1]
         self.assertEqual(leaf.find("div/p").text, "Read the guidance.")
         empty_branch = root.findall("li/details")[2]
-        self.assertEqual(len(empty_branch.find("div/ul")), 0)
+        self.assertEqual(len(empty_branch.find("div/div/ul")), 0)
 
 
 class PopoverTests(SimpleTestCase):
@@ -893,7 +894,7 @@ class PopoverTests(SimpleTestCase):
         html = render_component("popover", {
             "id": "services-panel",
             "summaryProps": {
-                "label": "Services",
+                "children": "Services",
                 "className": "usa-button usx-button",
                 "ariaLabel": "Services menu",
             },
@@ -939,18 +940,18 @@ class PopoverTests(SimpleTestCase):
     def test_menu_items_render_links_text_and_nested_popovers(self):
         html = render_component("popover", {
             "id": "menu",
-            "summaryProps": {"label": "Services"},
+            "summaryProps": {"children": "Services"},
             "menuItems": [
                 {"type": "link", "href": "#all", "text": "All <services>"},
                 {
                     "type": "details",
-                    "summaryProps": {"label": "Housing", "className": "custom"},
+                    "summaryProps": {"children": "Housing", "className": "custom"},
                     "items": [
                         {"type": "link", "href": "#rent", "text": "Rent help"},
                         {
                             "type": "details",
                             "id": "custom-id",
-                            "summaryProps": {"label": "More"},
+                            "summaryProps": {"children": "More"},
                             "items": [{"type": "text", "text": "Closed on holidays"}],
                         },
                     ],
@@ -992,10 +993,10 @@ class DetailsTests(SimpleTestCase):
         'ValueError: A <script> tag & invalid input were rejected.'
     )
 
-    def test_plain_text_details_are_collapsed_and_escaped(self):
+    def test_details_children_are_collapsed_and_wrapped(self):
         html = render_component("details", {
-            "summaryProps": {"label": "Technical details"},
-            "text": self.diagnostic_text,
+            "summaryProps": {"children": "Technical details"},
+            "children": escape(self.diagnostic_text),
         })
         elements = RenderedElements(html)
         details = elements.attributes("details")
@@ -1014,8 +1015,8 @@ class DetailsTests(SimpleTestCase):
 
     def test_open_custom_summary_and_empty_details(self):
         html = render_component("details", {
-            "text": self.diagnostic_text,
-            "summaryProps": {"label": "Exception traceback"},
+            "children": escape(self.diagnostic_text),
+            "summaryProps": {"children": "Exception traceback"},
             "open": True,
             "className": "custom-details",
         })
@@ -1024,86 +1025,58 @@ class DetailsTests(SimpleTestCase):
         self.assertIn("custom-details", details["class"].split())
         self.assertIn(">Exception traceback</span></summary>", html)
         empty_html = render_component("details", {
-            "summaryProps": {"label": "More information"}, "text": "",
+            "summaryProps": {"children": "More information"}, "children": "",
         })
         self.assertIn('<p class="usx-details__text"></p>', empty_html)
 
-    def test_plain_text_is_escaped_even_when_marked_safe_or_autoescape_is_off(self):
-        from django.utils.safestring import mark_safe
+    def test_summary_children_render_html(self):
+        for unstyled in (False, True):
+            with self.subTest(unstyled=unstyled):
+                html = render_component("summary", {
+                    "children": "<em>Help</em>", "unstyled": unstyled,
+                })
+                self.assertIn("<em>Help</em>", html)
 
-        text = '</p><script>alert("details")</script> &lt;already escaped&gt;'
-        summary = '</summary><script>alert("summary")</script> & details'
-        template = Template(
-            "{% load usx_components %}"
-            "{% details text=text summaryProps=summary_props %}{% enddetails %}"
-        )
-        for safe in (False, True):
-            for autoescape in (False, True):
-                with self.subTest(marked_safe=safe, autoescape=autoescape):
-                    html = template.render(Context({
-                        "text": mark_safe(text) if safe else text,
-                        "summary_props": {
-                            "label": mark_safe(summary) if safe else summary,
-                        },
-                    }, autoescape=autoescape))
-                    self.assertIn("&lt;/p&gt;&lt;script&gt;", html)
-                    self.assertIn("&lt;/summary&gt;&lt;script&gt;", html)
-                    self.assertIn("&amp;lt;already escaped&amp;gt;", html)
-                    self.assertNotIn("<script>", html)
-                    self.assertEqual(html.count("<summary"), 1)
-                    self.assertEqual(html.count('<p class="usx-details__text">'), 1)
-
-    def test_diagnostic_report_preserves_whitespace_and_empty_summary_uses_default(self):
+    def test_diagnostic_report_preserves_whitespace_and_empty_summary(self):
         report = "\n\nRequest status: failed\n  Reference: JOB-1204\n\tItems processed: 0\n"
         html = render_component("details", {
-            "text": report, "summaryProps": {"label": ""},
+            "children": report, "summaryProps": {"children": ""},
         })
         root = fromstring(html.strip())
-        self.assertEqual(root.find("summary/span").text, "Details")
+        self.assertIsNone(root.find("summary/span").text)
         text = root.find("div/p")
         self.assertIsNotNone(text)
         self.assertEqual(len(text), 0)
         self.assertEqual(text.text, report)
 
-    def test_rich_children_replace_plain_text(self):
+    def test_text_as_div_wraps_rich_children(self):
         html = Template(
             "{% load usx_components %}"
-            "{% details summaryProps=summary_props text='Hidden fallback' %}"
+            "{% details summaryProps=summary_props textAs='div' %}"
             '<ul><li><a href="/guidance">Read the guidance</a></li></ul>'
             "{% enddetails %}"
-        ).render(Context({"summary_props": {"label": "Before you apply"}}))
+        ).render(Context({"summary_props": {"children": "Before you apply"}}))
         self.assertIn('<ul><li><a href="/guidance">Read the guidance</a></li></ul>', html)
-        self.assertNotIn("Hidden fallback", html)
-        self.assertNotIn("usx-details__text", html)
+        self.assertIn('<div class="usx-details__text">', html)
+        self.assertNotIn('<p class="usx-details__text">', html)
 
-    def test_empty_children_replace_text_and_null_children_use_text(self):
-        for children in ("", False, True):
+    def test_empty_children_still_have_a_text_wrapper(self):
+        for children in ("", False, True, None):
             with self.subTest(children=children):
                 empty_html = render_component("details", {
-                    "summaryProps": {"label": "More information"},
-                    "text": "Hidden fallback",
+                    "summaryProps": {"children": "More information"},
                     "children": children,
                 })
-                self.assertNotIn("Hidden fallback", empty_html)
-                self.assertNotIn("usx-details__text", empty_html)
-                root = fromstring(empty_html.strip())
-                self.assertEqual(len(root.find("div")), 0)
-                self.assertIsNone(root.find("div").text)
+                self.assertIn('<p class="usx-details__text"></p>', empty_html)
         count_html = render_component("details", {
-            "summaryProps": {"label": "Count"}, "children": 0,
+            "summaryProps": {"children": "Count"}, "children": 0,
         })
-        self.assertIn('<div class="usx-details__content">0</div>', count_html)
-        fallback_html = render_component("details", {
-            "summaryProps": {"label": "More information"},
-            "text": "Visible fallback",
-            "children": None,
-        })
-        self.assertIn('<p class="usx-details__text">Visible fallback</p>', fallback_html)
+        self.assertIn('<p class="usx-details__text">0</p>', count_html)
 
     def test_summary_classes_apply_to_their_respective_elements(self):
         html = render_component("details", {
             "summaryProps": {
-                "label": "Help",
+                "children": "Help",
                 "className": "padding-1",
                 "textClassName": "text-bold",
             },
@@ -1119,12 +1092,12 @@ class DetailsTests(SimpleTestCase):
                 with self.subTest(borderless=no_content_border, no_underline=no_summary_underline):
                     html = render_component("details", {
                         "summaryProps": {
-                            "label": "Supporting information",
+                            "children": "Supporting information",
                             "markerColor": "primary",
                             "underlineColor": "secondary",
                             "noUnderline": no_summary_underline,
                         },
-                        "text": "More information",
+                        "children": "More information",
                         "contentBorderColor": "accent-cool",
                         "noContentBorder": no_content_border,
                         "className": "margin-top-3",
@@ -1150,11 +1123,11 @@ class DetailsTests(SimpleTestCase):
         html = Template(
             "{% load usx_components %}"
             "{% error_page title='Request failed' %}"
-            "{% details summaryProps=summary_props text=diagnostic_text %}{% enddetails %}"
+            "{% details summaryProps=summary_props %}{{ diagnostic_text|force_escape }}{% enddetails %}"
             "{% enderror_page %}"
         ).render(Context({
             "diagnostic_text": self.diagnostic_text,
-            "summary_props": {"label": "Technical details"},
+            "summary_props": {"children": "Technical details"},
         }))
         self.assertIn("usx-error-page", html)
         self.assertIn("usx-details", html)
@@ -1191,8 +1164,8 @@ class ErrorPageTests(SimpleTestCase):
             "description": "The service could not process A & B.",
             "guidance": "Try one of these options.",
             "actions": [
-                {"label": "Go home", "href": "/", "variant": "primary"},
-                {"label": "External status (opens in a new tab)", "href": "https://status.example.gov", "variant": "outline", "isExternal": True},
+                {"children": "Go home", "href": "/", "variant": "primary"},
+                {"children": "External status (opens in a new tab)", "href": "https://status.example.gov", "variant": "outline", "isExternal": True},
             ],
             "supportHeading": "Get help",
             "supportText": "Share the reference ID with support.",
@@ -1203,8 +1176,8 @@ class ErrorPageTests(SimpleTestCase):
             "errorCode": 500,
             "referenceId": "REF-1234567890-ABCDEFGHIJ",
             "detailsProps": {
-                "summary": "Technical details",
-                "text": DetailsTests.diagnostic_text,
+                "summaryProps": {"children": "Technical details"},
+                "children": escape(DetailsTests.diagnostic_text),
                 "className": "custom-details",
             },
             "children": "<p>Your draft is safe.</p>",
@@ -1281,7 +1254,7 @@ class ErrorPageTests(SimpleTestCase):
             "titleId": "account-title",
             "tabIndex": -1,
             "ariaLabelledby": "custom-label",
-            "content": "Page content",
+            "children": "Page content",
         })
         elements = RenderedElements(html)
         main = elements.attributes("main")
@@ -1324,10 +1297,10 @@ class ChatCompositionTests(SimpleTestCase):
 class ChatThreadSettingTests(SimpleTestCase):
     def test_thread_setting_applies_to_every_sender_and_existing_threads(self):
         messages = [
-            {'id': 'mine', 'senderId': 'user', 'text': 'My message'},
-            {'id': 'theirs', 'senderId': 'other', 'text': 'Their message'},
-            {'id': 'existing', 'senderId': 'other', 'text': 'Existing thread',
-             'replies': [{'id': 'reply', 'senderId': 'user', 'text': 'Reply'}]},
+            {'id': 'mine', 'senderId': 'user', 'children': 'My message'},
+            {'id': 'theirs', 'senderId': 'other', 'children': 'Their message'},
+            {'id': 'existing', 'senderId': 'other', 'children': 'Existing thread',
+             'replies': [{'id': 'reply', 'senderId': 'user', 'children': 'Reply'}]},
         ]
         for enabled in (False, True):
             for override in (None, False, True):
@@ -1366,7 +1339,7 @@ class ChatTimestampTests(SimpleTestCase):
                 html = render_component('chat', {
                     'id': 'timestamps', 'groupWindowMinutes': 0, 'emojiPack': [],
                     'messages': [
-                        {'id': str(index), 'senderId': 'user', 'text': 'Message',
+                        {'id': str(index), 'senderId': 'user', 'children': 'Message',
                          'sentAt': stamp, 'timeLabel': 'No timezone conversion'}
                         for index, stamp in enumerate((first, second))
                     ],

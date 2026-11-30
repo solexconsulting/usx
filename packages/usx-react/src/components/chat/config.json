@@ -1,7 +1,7 @@
 {
   "name": "chat",
   "template": "chat/chat.django.html",
-  "version": 2,
+  "version": 3,
   "required": ["id"],
   "default": {
     "id": "chat-default",
@@ -31,7 +31,7 @@
       {
         "id": "welcome",
         "senderId": "agent",
-        "text": "Hi! How can I help today?",
+        "children": "Hi! How can I help today?",
         "sentAt": "2026-01-01T12:00:00Z",
         "timeLabel": "12:00 PM"
       }
@@ -154,13 +154,14 @@
             "type": "string",
             "description": "ID of the sender in participants."
           },
-          "text": {
-            "type": "string",
-            "description": "Message text. Chat safely renders **bold**, *italic*, <u>underline</u>, ~~strike~~, numbered and bulleted lines, > quotes, and fenced code blocks. Use content for other rich content."
-          },
-          "content": {
+          "children": {
             "type": "slot",
-            "description": "Optional rich message content. Sanitize HTML before passing it to Django; supply exportText for copied transcripts."
+            "description": "Message body as formatted text or authored markup."
+          },
+          "formatText": {
+            "type": "boolean",
+            "default": true,
+            "description": "Format string children with the chat text syntax. Set false for authored Django HTML fragments."
           },
           "exportText": {
             "type": "string",
@@ -1230,7 +1231,7 @@
     "summaryProps": {
       "type": "object",
       "component": "summary",
-      "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default label is Open chat."
+      "description": "Host-supplied launcher content, classes, accessible label, and title. Chat adds no launcher styling or positioning. The default launcher text is Open chat."
     },
     "allowThreads": {
       "type": "boolean",

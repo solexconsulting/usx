@@ -17,7 +17,7 @@ export default {
 // Default variant
 export const Default = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'primary'
   }
 };
@@ -28,7 +28,7 @@ export const Download = {
   args: {
     href: '/liberty-island-notes.txt',
     download: 'Liberty Island notes.txt',
-    label: 'Download island notes',
+    children: 'Download island notes',
     variant: 'unstyled',
   },
 };
@@ -36,7 +36,7 @@ export const Download = {
 export const TagStyledAction = {
   name: 'Button styled as a tag',
   args: {
-    label: 'Choose topic',
+    children: 'Choose topic',
     variant: 'unstyled',
     className: 'usa-tag usx-tag usx-tag--outline usx-tag--interactive',
     onClick: () => alert('Topic selected'),
@@ -45,12 +45,12 @@ export const TagStyledAction = {
 };
 
 const stateButtons = (variant, extra = {}) => [
-  { label: 'Default', variant, ...extra },
-  { label: 'Hover', variant, className: 'usa-button--hover', ...extra },
-  { label: 'Active', variant, className: 'usa-button--active', ...extra },
-  { label: 'Focus', variant, className: 'usa-focus', ...extra },
-  { label: 'Disabled', variant, disabled: true, ...extra },
-  { label: 'aria-disabled', variant, 'aria-disabled': 'true', ...extra },
+  { children: 'Default', variant, ...extra },
+  { children: 'Hover', variant, className: 'usa-button--hover', ...extra },
+  { children: 'Active', variant, className: 'usa-button--active', ...extra },
+  { children: 'Focus', variant, className: 'usa-focus', ...extra },
+  { children: 'Disabled', variant, disabled: true, ...extra },
+  { children: 'aria-disabled', variant, 'aria-disabled': 'true', ...extra },
 ];
 
 const allVariantGroups = [
@@ -63,24 +63,24 @@ const allVariantGroups = [
     ['Outline', 'outline'],
   ].map(([heading, variant]) => ({
     heading,
-    buttons: [...stateButtons(variant), { label: 'Unstyled button', variant: 'unstyled' }],
+    buttons: [...stateButtons(variant), { children: 'Unstyled button', variant: 'unstyled' }],
   })),
   {
     heading: 'Outline Inverse',
     inverse: true,
     buttons: [
       ...stateButtons('outline', { inverse: true }),
-      { label: 'Unstyled button', variant: 'unstyled', inverse: true },
+      { children: 'Unstyled button', variant: 'unstyled', inverse: true },
     ],
   },
   {
     heading: 'Big',
     buttons: [
-      { label: 'Default', big: true },
-      { label: 'Active', big: true, className: 'usa-button--active' },
-      { label: 'Disabled', big: true, disabled: true },
-      { label: 'aria-disabled', big: true, 'aria-disabled': 'true' },
-      { label: 'Unstyled button', big: true, variant: 'unstyled' },
+      { children: 'Default', big: true },
+      { children: 'Active', big: true, className: 'usa-button--active' },
+      { children: 'Disabled', big: true, disabled: true },
+      { children: 'aria-disabled', big: true, 'aria-disabled': 'true' },
+      { children: 'Unstyled button', big: true, variant: 'unstyled' },
     ],
   },
   { heading: 'Unstyled', buttons: stateButtons('unstyled') },
@@ -118,7 +118,7 @@ export const AllVariants = {
 
 export const DefaultHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: undefined,
     className: 'usa-button--hover'
   }
@@ -126,7 +126,7 @@ export const DefaultHover = {
 
 export const DefaultActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: undefined,
     className: 'usa-button--active'
   }
@@ -134,7 +134,7 @@ export const DefaultActive = {
 
 export const DefaultFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: undefined,
     className: 'usa-focus'
   }
@@ -142,7 +142,7 @@ export const DefaultFocus = {
 
 export const DefaultDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: undefined,
     disabled: true
   }
@@ -150,7 +150,7 @@ export const DefaultDisabled = {
 
 export const DefaultAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: undefined,
     'aria-disabled': true
   }
@@ -158,7 +158,7 @@ export const DefaultAriaDisabled = {
 
 export const DefaultUnstyled = {
   args: {
-    label: 'Unstyled button',
+    children: 'Unstyled button',
     variant: 'unstyled',
   }
 };
@@ -166,14 +166,14 @@ export const DefaultUnstyled = {
 // Secondary variant
 export const Secondary = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'secondary'
   }
 };
 
 export const SecondaryHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: 'secondary',
     className: 'usa-button--hover'
   }
@@ -181,7 +181,7 @@ export const SecondaryHover = {
 
 export const SecondaryActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: 'secondary',
     className: 'usa-button--active'
   }
@@ -189,7 +189,7 @@ export const SecondaryActive = {
 
 export const SecondaryFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: 'secondary',
     className: 'usa-focus'
   }
@@ -197,7 +197,7 @@ export const SecondaryFocus = {
 
 export const SecondaryDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'secondary',
     disabled: true
   }
@@ -205,7 +205,7 @@ export const SecondaryDisabled = {
 
 export const SecondaryAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'secondary',
     'aria-disabled': true
   }
@@ -214,14 +214,14 @@ export const SecondaryAriaDisabled = {
 // Accent Cool variant
 export const AccentCool = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'accent-cool'
   }
 };
 
 export const AccentCoolHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: 'accent-cool',
     className: 'usa-button--hover'
   }
@@ -229,7 +229,7 @@ export const AccentCoolHover = {
 
 export const AccentCoolActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: 'accent-cool',
     className: 'usa-button--active'
   }
@@ -237,7 +237,7 @@ export const AccentCoolActive = {
 
 export const AccentCoolFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: 'accent-cool',
     className: 'usa-focus'
   }
@@ -245,7 +245,7 @@ export const AccentCoolFocus = {
 
 export const AccentCoolDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'accent-cool',
     disabled: true
   }
@@ -253,7 +253,7 @@ export const AccentCoolDisabled = {
 
 export const AccentCoolAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'accent-cool',
     'aria-disabled': true
   }
@@ -262,14 +262,14 @@ export const AccentCoolAriaDisabled = {
 // Accent Warm variant
 export const AccentWarm = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'accent-warm'
   }
 };
 
 export const AccentWarmHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: 'accent-warm',
     className: 'usa-button--hover'
   }
@@ -277,7 +277,7 @@ export const AccentWarmHover = {
 
 export const AccentWarmActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: 'accent-warm',
     className: 'usa-button--active'
   }
@@ -285,7 +285,7 @@ export const AccentWarmActive = {
 
 export const AccentWarmFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: 'accent-warm',
     className: 'usa-focus'
   }
@@ -293,7 +293,7 @@ export const AccentWarmFocus = {
 
 export const AccentWarmDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'accent-warm',
     disabled: true
   }
@@ -301,7 +301,7 @@ export const AccentWarmDisabled = {
 
 export const AccentWarmAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'accent-warm',
     'aria-disabled': true
   }
@@ -310,14 +310,14 @@ export const AccentWarmAriaDisabled = {
 // Base variant
 export const Base = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'base'
   }
 };
 
 export const BaseHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: 'base',
     className: 'usa-button--hover'
   }
@@ -325,7 +325,7 @@ export const BaseHover = {
 
 export const BaseActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: 'base',
     className: 'usa-button--active'
   }
@@ -333,7 +333,7 @@ export const BaseActive = {
 
 export const BaseFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: 'base',
     className: 'usa-focus'
   }
@@ -341,7 +341,7 @@ export const BaseFocus = {
 
 export const BaseDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'base',
     disabled: true
   }
@@ -349,7 +349,7 @@ export const BaseDisabled = {
 
 export const BaseAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'base',
     'aria-disabled': true
   }
@@ -358,14 +358,14 @@ export const BaseAriaDisabled = {
 // Outline variant
 export const Outline = {
   args: {
-    label: 'Default',
+    children: 'Default',
     variant: 'outline'
   }
 };
 
 export const OutlineHover = {
   args: {
-    label: 'Hover',
+    children: 'Hover',
     variant: 'outline',
     className: 'usa-button--hover'
   }
@@ -373,7 +373,7 @@ export const OutlineHover = {
 
 export const OutlineActive = {
   args: {
-    label: 'Active',
+    children: 'Active',
     variant: 'outline',
     className: 'usa-button--active'
   }
@@ -381,7 +381,7 @@ export const OutlineActive = {
 
 export const OutlineFocus = {
   args: {
-    label: 'Focus',
+    children: 'Focus',
     variant: 'outline',
     className: 'usa-focus'
   }
@@ -389,7 +389,7 @@ export const OutlineFocus = {
 
 export const OutlineDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'outline',
     disabled: true
   }
@@ -397,7 +397,7 @@ export const OutlineDisabled = {
 
 export const OutlineAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'outline',
     'aria-disabled': true
   }
@@ -406,7 +406,7 @@ export const OutlineAriaDisabled = {
 export const OutlineInverse = {
   render: () => (
     <div className="bg-surface-inverse padding-1">
-      <Button label="Default" variant="outline" inverse />
+      <Button variant="outline" inverse>Default</Button>
     </div>
   )
 }
@@ -414,7 +414,7 @@ export const OutlineInverse = {
 export const OutlineInverseHover = {
   render: () => (
     <div className="bg-surface-inverse padding-1">
-      <Button label="Hover" variant="outline" inverse className="usa-button--hover" />
+      <Button variant="outline" inverse className="usa-button--hover">Hover</Button>
     </div>
   )
 }
@@ -422,7 +422,7 @@ export const OutlineInverseHover = {
 export const OutlineInverseActive = {
   render: () => (
     <div className="bg-surface-inverse padding-1">
-      <Button label="Active" variant="outline" inverse className="usa-button--active" />
+      <Button variant="outline" inverse className="usa-button--active">Active</Button>
     </div>
   )
 }
@@ -430,14 +430,14 @@ export const OutlineInverseActive = {
 export const OutlineInverseFocus = {
   render: () => (
     <div className="bg-surface-inverse padding-1">
-      <Button label="Focus" variant="outline" inverse className="usa-focus" />
+      <Button variant="outline" inverse className="usa-focus">Focus</Button>
     </div>
   )
 }
 
 export const OutlineInverseDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     variant: 'outline',
     inverse: true,
     disabled: true
@@ -451,7 +451,7 @@ export const OutlineInverseDisabled = {
 
 export const OutlineInverseAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     variant: 'outline',
     inverse: true,
     'aria-disabled': true
@@ -466,14 +466,14 @@ export const OutlineInverseAriaDisabled = {
 // Big button
 export const Big = {
   args: {
-    label: 'Default',
+    children: 'Default',
     big: true
   }
 };
 
 export const BigDisabled = {
   args: {
-    label: 'Disabled',
+    children: 'Disabled',
     big: true,
     disabled: true
   }
@@ -481,7 +481,7 @@ export const BigDisabled = {
 
 export const BigAriaDisabled = {
   args: {
-    label: 'aria-disabled',
+    children: 'aria-disabled',
     big: true,
     'aria-disabled': true
   }
@@ -489,19 +489,19 @@ export const BigAriaDisabled = {
 
 export const BigUnstyled = {
   args: {
-    label: 'Unstyled button',
+    children: 'Unstyled button',
     big: true,
     variant: 'unstyled',
   }
 };
 
 export const Tight = {
-  args: { label: 'Tight', variant: 'primary', tighten: true },
+  args: { children: 'Tight', variant: 'primary', tighten: true },
   tags: ['USX'],
 };
 
 export const BigTight = {
-  args: { ...Tight.args, label: 'Big tight', big: true },
+  args: { ...Tight.args, children: 'Big tight', big: true },
   tags: ['USX'],
 };
 
@@ -522,7 +522,7 @@ export const IconOnlyGhost = { args: { ...iconOnlyArgs, ghost: true }, tags: ['U
 
 export const MultipleIcons = {
   args: {
-    label: 'Multiple icons',
+    children: 'Multiple icons',
     variant: 'primary',
     iconProps: [
       { name: 'star', position: 'left' },
@@ -535,7 +535,7 @@ export const MultipleIcons = {
 
 export const Ghost = {
   args: {
-    label: 'Ghost',
+    children: 'Ghost',
     ghost: true
   },
   tags: ['USX'],
@@ -543,7 +543,7 @@ export const Ghost = {
 
 export const GhostPrimary = {
   args: {
-    label: 'Primary Ghost',
+    children: 'Primary Ghost',
     variant: 'primary',
     ghost: true,
   },
@@ -552,7 +552,7 @@ export const GhostPrimary = {
 
 export const GhostSecondary = {
   args: {
-    label: 'Secondary Ghost',
+    children: 'Secondary Ghost',
     variant: 'secondary',
     ghost: true,
   },
@@ -561,7 +561,7 @@ export const GhostSecondary = {
 
 export const GhostAccentCool = {
   args: {
-    label: 'Accent Cool Ghost',
+    children: 'Accent Cool Ghost',
     variant: 'accent-cool',
     ghost: true,
   },
@@ -570,7 +570,7 @@ export const GhostAccentCool = {
 
 export const GhostAccentWarm = {
   args: {
-    label: 'Accent Warm Ghost',
+    children: 'Accent Warm Ghost',
     variant: 'accent-warm',
     ghost: true,
   },
@@ -579,7 +579,7 @@ export const GhostAccentWarm = {
 
 export const GhostBase = {
   args: {
-    label: 'Base Ghost',
+    children: 'Base Ghost',
     variant: 'base',
     ghost: true,
   },
@@ -588,7 +588,7 @@ export const GhostBase = {
 
 export const GhostInverse = {
   args: {
-    label: 'Inverse Ghost',
+    children: 'Inverse Ghost',
     inverse: true,
     ghost: true,
   },
@@ -602,7 +602,7 @@ export const GhostInverse = {
 
 export const GhostDisabled = {
   args: {
-    label: 'Ghost Disabled',
+    children: 'Ghost Disabled',
     variant: 'primary',
     ghost: true,
     disabled: true
@@ -612,7 +612,7 @@ export const GhostDisabled = {
 
 export const GhostAriaDisabled = {
   args: {
-    label: 'Ghost aria-disabled',
+    children: 'Ghost aria-disabled',
     variant: 'primary',
     ghost: true,
     'aria-disabled': true
@@ -622,7 +622,7 @@ export const GhostAriaDisabled = {
 
 export const GhostWithIcon = {
   args: {
-    label: 'Ghost with icon',
+    children: 'Ghost with icon',
     variant: 'primary',
     ghost: true,
     iconProps: [{ name: 'arrow_back', size: 2 }]
@@ -632,7 +632,7 @@ export const GhostWithIcon = {
 
 export const Loading = {
   args: {
-    label: 'Loading',
+    children: 'Loading',
     variant: 'primary',
     loading: true
   },
@@ -641,7 +641,7 @@ export const Loading = {
 
 export const LoadingDisabled = {
   args: {
-    label: 'Loading',
+    children: 'Loading',
     variant: 'primary',
     loading: true,
     disabled: true
@@ -692,10 +692,10 @@ export const storyDefs = {
   OutlineFocus: OutlineFocus.args,
   OutlineDisabled: OutlineDisabled.args,
   OutlineAriaDisabled: OutlineAriaDisabled.args,
-  OutlineInverse: { label: 'Default', variant: 'outline', inverse: true },
-  OutlineInverseHover: { label: 'Hover', variant: 'outline', inverse: true, className: 'usa-button--hover' },
-  OutlineInverseActive: { label: 'Active', variant: 'outline', inverse: true, className: 'usa-button--active' },
-  OutlineInverseFocus: { label: 'Focus', variant: 'outline', inverse: true, className: 'usa-focus' },
+  OutlineInverse: { children: 'Default', variant: 'outline', inverse: true },
+  OutlineInverseHover: { children: 'Hover', variant: 'outline', inverse: true, className: 'usa-button--hover' },
+  OutlineInverseActive: { children: 'Active', variant: 'outline', inverse: true, className: 'usa-button--active' },
+  OutlineInverseFocus: { children: 'Focus', variant: 'outline', inverse: true, className: 'usa-focus' },
   OutlineInverseDisabled: OutlineInverseDisabled.args,
   OutlineInverseAriaDisabled: OutlineInverseAriaDisabled.args,
 

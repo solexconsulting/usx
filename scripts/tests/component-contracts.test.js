@@ -113,13 +113,27 @@ test('avatar contract examples do not depend on demo image files', () => {
 
 test('corrected contracts describe composition and actual renderer differences', () => {
   const { button, layout, alert, icon } = manifest.components;
-  assert.equal(button.version, 3);
-  for (const contract of [layout, alert]) assert.equal(contract.version, 2);
+  const siteAlert = manifest.components['site-alert'];
+  const modal = manifest.components.modal;
+  assert.equal(button.version, 4);
+  assert.equal(layout.version, 3);
+  assert.equal(alert.version, 3);
+  assert.deepEqual(alert.props.textAs.options, ['p', 'div']);
+  assert.equal(Object.hasOwn(alert.props, 'text'), false);
+  assert.equal(siteAlert.version, 4);
+  assert.deepEqual(siteAlert.props.alertTextAs.options, ['p', 'div']);
+  assert.equal(siteAlert.props.children.type, 'slot');
+  assert.equal(Object.hasOwn(siteAlert.props, 'alertText'), false);
+  assert.equal(Object.hasOwn(siteAlert.props, 'alertContent'), false);
+  assert.equal(modal.version, 3);
+  assert.deepEqual(modal.props.descriptionAs.options, ['p', 'div']);
+  assert.equal(Object.hasOwn(modal.props, 'description'), false);
   assert.equal(icon.version, 3);
   assert.ok(button.props.variant.options.includes('unstyled'));
   assert.equal(button.props.tighten.default, false);
   assert.equal(button.props.children.type, 'slot');
-  for (const name of ['children', 'content', 'leftSidebar', 'rightSidebar']) assert.equal(layout.props[name].type, 'slot');
+  for (const name of ['children', 'leftSidebar', 'rightSidebar']) assert.equal(layout.props[name].type, 'slot');
+  assert.equal(Object.hasOwn(layout.props, 'content'), false);
   for (const contract of [button, alert]) assert.equal(contract.props.style.type, 'object');
   assert.equal(button.props.style.renderers.django.supported, false);
   assert.equal(alert.props.style.renderers, undefined);
@@ -191,7 +205,7 @@ test('renderable children are slots, including nested composition and scaffold m
 
 test('content slots preserve the distinction from string-only renderer inputs', () => {
   for (const [component, props] of Object.entries({
-    page: ['title', 'eyebrow', 'content'],
+    page: ['title', 'eyebrow', 'children'],
     section: ['children'],
     attribution: ['media', 'primary', 'secondary'],
     fieldset: ['legend', 'hint', 'error'],
@@ -202,10 +216,26 @@ test('content slots preserve the distinction from string-only renderer inputs', 
     for (const prop of props) assert.equal(manifest.components[component].props[prop].type, 'slot', `${component}.${prop}`);
   }
   assert.equal(Object.hasOwn(manifest.components.prose.props, 'content'), false);
-  assert.equal(manifest.components['in-page-nav'].props.content.type, 'string');
+  assert.equal(Object.hasOwn(manifest.components['in-page-nav'].props, 'content'), false);
   assert.deepEqual(manifest.components['text-area'].props.error.type, ['string', 'boolean']);
   assert.equal(manifest.components['in-page-nav'].props.children.renderers?.django?.supported, undefined);
   assert.equal(manifest.components.table.props.children.renderers.django.supported, false);
+});
+
+test('Chat message bodies and Drawer triggers have one content prop', () => {
+  const { components } = manifest;
+  const messageProps = [
+    components.chat.props.messages.items.properties,
+    components['chat-message'].props.message.properties,
+  ];
+  for (const props of [components['chat-bubble'].props, ...messageProps]) {
+    assert.equal(props.children.type, 'slot');
+    assert.equal(props.formatText.type, 'boolean');
+    assert.equal(Object.hasOwn(props, 'text'), false);
+    assert.equal(Object.hasOwn(props, 'content'), false);
+  }
+  assert.equal(components.drawer.props.trigger.type, 'slot');
+  assert.equal(Object.hasOwn(components.drawer.props, 'label'), false);
 });
 
 test('Quote references Attribution without duplicating its contract', () => {

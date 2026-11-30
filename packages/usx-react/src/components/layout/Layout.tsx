@@ -93,7 +93,6 @@ export function GridLayout({
 export type LayoutProps = {
   variant?: 'single-column' | 'grid';
   children?: ReactNode;
-  content?: ReactNode;
   leftSidebar?: ReactNode;
   rightSidebar?: ReactNode;
   expandLeftSidebar?: boolean;
@@ -109,7 +108,6 @@ export type LayoutProps = {
 export default function Layout({
   variant = 'single-column',
   children,
-  content,
   leftSidebar,
   rightSidebar,
   expandLeftSidebar,
@@ -155,7 +153,7 @@ export default function Layout({
     <div className={classes} {...props} {...extraAttributes}>
       {variant === 'single-column' ? (
         <SingleColumnLayout expandButton={expandButton}>
-          {children || content}
+          {children}
         </SingleColumnLayout>
       ) : variant === 'grid' ? (
         <GridLayout
@@ -165,12 +163,12 @@ export default function Layout({
           expandRightSidebar={expandRightSidebar}
           expandButton={expandButton}
         >
-          {children || content}
+          {children}
         </GridLayout>
       ) : (
         <>
           {expandButton}
-          {children || content}
+          {children}
         </>
       )}
     </div>

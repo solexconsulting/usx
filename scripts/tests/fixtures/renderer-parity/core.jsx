@@ -3,6 +3,61 @@ import React from 'react';
 // Focused regressions supplement every component's contract example.
 export default [
   {
+    component: 'summary',
+    cases: [
+      ...[null, false, true, 0, ''].map((children) => ({
+        label: `children ${JSON.stringify(children)}`,
+        props: { children },
+      })),
+      {
+        label: 'composed markup',
+        props: { children: '<em>Help</em>' },
+        reactProps: { children: <em>Help</em> },
+      },
+    ],
+  },
+  {
+    component: 'alert',
+    cases: [
+      { label: 'paragraph content', props: { variant: 'info', heading: 'Status', children: 'Ready' } },
+      ...[null, false, true, 0, ''].map((children) => ({
+        label: `children ${JSON.stringify(children)}`,
+        props: { variant: 'info', children },
+      })),
+      {
+        label: 'block content',
+        props: { variant: 'warning', textAs: 'div', children: '<ul><li>Check status</li></ul>' },
+        reactProps: { variant: 'warning', textAs: 'div', children: <ul><li>Check status</li></ul> },
+      },
+    ],
+  },
+  {
+    component: 'details',
+    cases: [
+      { label: 'paragraph content', props: { summaryProps: { children: 'Help' }, children: 'Ready' } },
+      {
+        label: 'block content',
+        props: { summaryProps: { children: 'Help' }, textAs: 'div', children: '<ul><li>Check status</li></ul>' },
+        reactProps: { summaryProps: { children: 'Help' }, textAs: 'div', children: <ul><li>Check status</li></ul> },
+      },
+    ],
+  },
+  {
+    component: 'site-alert',
+    cases: [
+      { label: 'no authored content', props: {} },
+      ...[null, false, true, 0, ''].map((children) => ({
+        label: `children ${JSON.stringify(children)}`,
+        props: { variant: 'info', alertHeading: 'Status', children },
+      })),
+      {
+        label: 'block content forwarded to Alert',
+        props: { variant: 'emergency', alertHeading: 'Status', alertTextAs: 'div', children: '<ul><li>Check status</li></ul>' },
+        reactProps: { variant: 'emergency', alertHeading: 'Status', alertTextAs: 'div', children: <ul><li>Check status</li></ul> },
+      },
+    ],
+  },
+  {
     component: 'pagination',
     cases: [
       {
@@ -21,29 +76,29 @@ export default [
       {
         label: 'custom heading and expanded panel',
         props: {
-          id: 'item', title: 'Details', content: 'Item content', expanded: true,
+          id: 'item', title: 'Details', children: 'Item content', expanded: true,
           headingAs: 'h2', headingClassName: 'custom-heading', contentClassName: 'custom-content',
         },
       },
       ...[null, false, true, 0, ''].map((value) => ({
         label: `scalar slots ${JSON.stringify(value)}`,
-        props: { id: 'item', title: value, content: value },
+        props: { id: 'item', title: value, children: value },
       })),
       ...[null, false, true, 0, '', 'Child'].map((children) => ({
-        label: `children precedence ${JSON.stringify(children)}`,
-        props: { id: 'item', title: 'Title', content: 'Fallback', children },
+        label: `children ${JSON.stringify(children)}`,
+        props: { id: 'item', title: 'Title', children },
       })),
       {
-        label: 'rich children override content',
-        props: { id: 'item', title: 'Title', content: 'Fallback', children: '<p>Child &amp; text</p>' },
+        label: 'rich children',
+        props: { id: 'item', title: 'Title', children: '<p>Child &amp; text</p>' },
         safeProps: ['children'],
-        reactProps: { id: 'item', title: 'Title', content: 'Fallback', children: <p>Child &amp; text</p> },
+        reactProps: { id: 'item', title: 'Title', children: <p>Child &amp; text</p> },
       },
       {
-        label: 'rich content and escaped title',
-        props: { id: 'rich', title: '<title> & text', content: '<p>Content &amp; details</p>' },
-        safeProps: ['content'],
-        reactProps: { id: 'rich', title: '<title> & text', content: <p>Content &amp; details</p> },
+        label: 'rich children and escaped title',
+        props: { id: 'rich', title: '<title> & text', children: '<p>Content &amp; details</p>' },
+        safeProps: ['children'],
+        reactProps: { id: 'rich', title: '<title> & text', children: <p>Content &amp; details</p> },
       },
     ],
   },
@@ -56,16 +111,16 @@ export default [
           id: 'group', headingAs: 'h4', headingClassName: 'group-heading',
           contentClassName: 'group-content',
           items: [
-            { title: 'First', content: 'First body' },
-            { id: 'second', title: 'Second', content: 'Second body', expanded: true },
+            { title: 'First', children: 'First body' },
+            { id: 'second', title: 'Second', children: 'Second body', expanded: true },
           ],
         },
       },
       ...[null, false, true, 0, '', 'Child'].map((children) => ({
-        label: `nested children precedence ${JSON.stringify(children)}`,
+        label: `nested children ${JSON.stringify(children)}`,
         props: {
           id: 'group',
-          items: [{ title: 'Title', content: 'Fallback', children }],
+          items: [{ title: 'Title', children }],
         },
       })),
     ],
@@ -74,23 +129,23 @@ export default [
     component: 'modal',
     cases: [
       {
-        label: 'simple description',
-        props: { id: 'modal', heading: 'Review', description: 'Details', actionProps: [] },
+        label: 'paragraph description',
+        props: { id: 'modal', heading: 'Review', children: 'Details', actionProps: [] },
       },
       {
-        label: 'complex children',
+        label: 'block description',
         props: {
-          id: 'modal', heading: 'Review', description: 'Fallback', actionProps: [],
+          id: 'modal', heading: 'Review', descriptionAs: 'div', actionProps: [],
           children: '<p>Details</p><ul><li>Item</li></ul>',
         },
         reactProps: {
-          id: 'modal', heading: 'Review', description: 'Fallback', actionProps: [],
+          id: 'modal', heading: 'Review', descriptionAs: 'div', actionProps: [],
           children: <><p>Details</p><ul><li>Item</li></ul></>,
         },
       },
-      ...['', false, true, 0].map((children) => ({
+      ...[null, '', false, true, 0].map((children) => ({
         label: `children ${JSON.stringify(children)}`,
-        props: { id: 'modal', heading: 'Review', description: 'Fallback', actionProps: [], children },
+        props: { id: 'modal', heading: 'Review', actionProps: [], children },
       })),
     ],
   },

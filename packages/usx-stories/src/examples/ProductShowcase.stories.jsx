@@ -80,55 +80,54 @@ export const ProductShowcase = {
         callout="Next-Gen Design Platform"
         title="Modern, Themeable Components for Federal Systems"
         paragraph="Build accessible, responsive digital services faster with SOLEX USX's tokenized component library."
-        buttonProps={{ variant: 'primary', label: 'Explore Packages', href: '#packages' }}
+        buttonProps={{ variant: 'primary', children: 'Explore Packages', href: '#packages' }}
       />
       <Layout
         variant="single-column"
-        content={
-          <Page id="product-showcase-example" title="Featured Packages">
-            <Section id="packages">
-              <CardGroup cardProps={productShowcaseCardArgs} />
-            </Section>
+      >
+        <Page id="product-showcase-example" title="Featured Packages">
+          <Section id="packages">
+            <CardGroup cardProps={productShowcaseCardArgs} />
+          </Section>
 
-            <Section title="Why Choose USX Platform?" className="margin-top-4">
-              <div className="grid-row grid-gap">
-                <div className="tablet:grid-col-4 margin-bottom-2">
-                  <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
-                    <h3 className="margin-top-0 display-flex flex-align-center text-primary">
-                      <Icon name="check_circle" size="lg" className="text-success margin-right-1" /> Reliable Uptime
-                    </h3>
-                    <p className="margin-bottom-0 text-subtle usx-text-muted">
-                      Battle-tested architecture powering mission-critical government portals with 99.99% availability.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="tablet:grid-col-4 margin-bottom-2">
-                  <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
-                    <h3 className="margin-top-0 display-flex flex-align-center text-primary">
-                      <Icon name="security" size="lg" className="text-primary margin-right-1" /> Security Compliant
-                    </h3>
-                    <p className="margin-bottom-0 text-subtle usx-text-muted">
-                      Section 508 accessible out of the box with zero third-party tracking or unsafe dependencies.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="tablet:grid-col-4 margin-bottom-2">
-                  <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
-                    <h3 className="margin-top-0 display-flex flex-align-center text-primary">
-                      <Icon name="support" size="lg" className="text-accent-cool margin-right-1" /> Dedicated Support
-                    </h3>
-                    <p className="margin-bottom-0 text-subtle usx-text-muted">
-                      Direct engineering support and comprehensive documentation for seamless integration.
-                    </p>
-                  </div>
+          <Section title="Why Choose USX Platform?" className="margin-top-4">
+            <div className="grid-row grid-gap">
+              <div className="tablet:grid-col-4 margin-bottom-2">
+                <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
+                  <h3 className="margin-top-0 display-flex flex-align-center text-primary">
+                    <Icon name="check_circle" size="lg" className="text-success margin-right-1" /> Reliable Uptime
+                  </h3>
+                  <p className="margin-bottom-0 text-subtle usx-text-muted">
+                    Battle-tested architecture powering mission-critical government portals with 99.99% availability.
+                  </p>
                 </div>
               </div>
-            </Section>
-          </Page>
-        }
-      />
+
+              <div className="tablet:grid-col-4 margin-bottom-2">
+                <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
+                  <h3 className="margin-top-0 display-flex flex-align-center text-primary">
+                    <Icon name="security" size="lg" className="text-primary margin-right-1" /> Security Compliant
+                  </h3>
+                  <p className="margin-bottom-0 text-subtle usx-text-muted">
+                    Section 508 accessible out of the box with zero third-party tracking or unsafe dependencies.
+                  </p>
+                </div>
+              </div>
+
+              <div className="tablet:grid-col-4 margin-bottom-2">
+                <div className="padding-3 border usx-rounded-box bg-surface-1 height-full">
+                  <h3 className="margin-top-0 display-flex flex-align-center text-primary">
+                    <Icon name="support" size="lg" className="text-accent-cool margin-right-1" /> Dedicated Support
+                  </h3>
+                  <p className="margin-bottom-0 text-subtle usx-text-muted">
+                    Direct engineering support and comprehensive documentation for seamless integration.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Section>
+        </Page>
+      </Layout>
       <Footer {...footerArgs} signUp={{ ...footerArgs.signUp, emailId: 'footer-email-product' }} />
       <Identifier {...identifierArgs} />
     </>

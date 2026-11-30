@@ -6,11 +6,11 @@ import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 const generatedArgTypes = buildArgTypes(config.props || {});
 
 const defaultTags = [
-  { value: 'Primary', color: 'primary' },
-  { value: 'Secondary', color: 'secondary' },
-  { value: 'Accent Cool', color: 'accent-cool' },
-  { value: 'Blue', color: 'blue' },
-  { value: 'Base', color: 'base' },
+  { children: 'Primary', color: 'primary' },
+  { children: 'Secondary', color: 'secondary' },
+  { children: 'Accent Cool', color: 'accent-cool' },
+  { children: 'Blue', color: 'blue' },
+  { children: 'Base', color: 'base' },
 ];
 
 const bigTags = defaultTags.map((t) => ({ ...t, big: true }));

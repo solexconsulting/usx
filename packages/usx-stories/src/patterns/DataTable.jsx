@@ -123,7 +123,7 @@ export function DataTablePattern({ state = 'normal' }) {
                         </Button>
                     </div>
                 </div>
-                {message && <Alert variant="success" slim text={message} />}
+                {message && <Alert variant="success" slim>{message}</Alert>}
                 <p role="status">{selected.length} selected</p>
                 {filtered.length ? (
                     <DataTable
@@ -144,10 +144,11 @@ export function DataTablePattern({ state = 'normal' }) {
                                 header: 'Status',
                                 render: (row) => (
                                     <Tag
-                                        value={row.status}
                                         outline
                                         color={row.status === 'Active' ? 'success' : 'base'}
-                                    />
+                                    >
+                                        {row.status}
+                                    </Tag>
                                 ),
                             },
                             {

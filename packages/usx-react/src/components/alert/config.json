@@ -1,10 +1,10 @@
 {
   "name": "alert",
   "template": "alert/alert.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "heading": "Default alert",
-    "text": "System status and notification updates appear here."
+    "children": "System status and notification updates appear here."
   },
   "props": {
     "staticBaseUrl": {
@@ -15,9 +15,11 @@
       "type": "string",
       "description": "The heading of the alert, which provides a brief summary of the alert's content."
     },
-    "text": {
-      "type": "string",
-      "description": "The main content of the alert, providing detailed information about the alert."
+    "textAs": {
+      "type": "select",
+      "options": ["p", "div"],
+      "default": "p",
+      "description": "Element wrapping the alert content with the usa-alert__text class. Use div for block content."
     },
     "variant": {
       "type": "select",
@@ -72,7 +74,7 @@
     },
     "children": {
       "type": "slot",
-      "description": "Alert content as text or composed content (React nodes or a Django template fragment). When truthy, replaces text; the heading remains visible unless slim is enabled."
+      "description": "Alert content as text or composed content (React nodes or a Django template fragment). The heading remains visible unless slim is enabled."
     }
   }
 }

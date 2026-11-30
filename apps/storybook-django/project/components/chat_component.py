@@ -330,6 +330,13 @@ def _emoji_menu_items(emoji_pack: Any) -> list:
     ]
 
 
+def _message_export_text(message: dict) -> Any:
+    if message.get('exportText') is not None:
+        return message['exportText']
+    children = message.get('children')
+    return children if message.get('formatText') is not False and isinstance(children, str) else None
+
+
 def _message_state(message: dict, participant: Any, is_thread: bool, allow_forward: bool, allow_threads: bool = False) -> dict:
     """Resolve a message's presentation without adding interaction behavior."""
     unconfirmed = bool(message.get('deliveryState'))
@@ -339,7 +346,7 @@ def _message_state(message: dict, participant: Any, is_thread: bool, allow_forwa
     interactive = message.get('layout') != 'panel' and not unconfirmed
     return {
         'senderName': name,
-        'exportText': message.get('exportText') if message.get('exportText') is not None else message.get('text'),
+        'exportText': _message_export_text(message),
         'avatarProps': _group_avatar({**person, 'name': name}),
         'position': position,
         'showIdentity': position in ('single', 'first'),
@@ -406,9 +413,7 @@ def _conversation_menu_items(can_copy: bool, actions: Any, conversation_id: Any)
 def _can_copy_message(message: Any, enabled: Any) -> bool:
     if enabled is False or not isinstance(message, dict):
         return False
-    content = message.get('content')
-    text = next((value for value in (message.get('exportText'), message.get('text'), content if isinstance(content, str) else '') if value is not None), '')
-    return bool(text or message.get('attachments'))
+    return bool(_message_export_text(message) or message.get('attachments'))
 
 
 class ChatComponent(Component):
@@ -465,9 +470,7 @@ class ChatComponent(Component):
                 'own': message.get('senderId') == props.get('currentUserId'),
                 'reactionOptions': _reaction_options(message, props.get('reactionOptions'), props.get('emojiPack')),
             })
-        preview = root.get('text')
-        if preview is None:
-            preview = root.get('exportText')
+        preview = _message_export_text(root)
         if preview is None:
             preview = 'Attachment: ' + root['attachments'][0]['name'] if root.get('attachments') else ''
         conversation_title = conversation.get('title')
@@ -507,7 +510,7 @@ class ChatWindowComponent(Component):
     def get_context(self, props):
         return {
             **props,
-            'summaryProps': {'label': 'Open chat', **(props.get('summaryProps') or {})},
+            'summaryProps': {'children': 'Open chat', **(props.get('summaryProps') or {})},
             'conversationMenuItems': _conversation_menu_items(
                 props.get('showCopyAction'), props.get('conversationActions'), props.get('conversationId')),
         }
@@ -574,7 +577,7 @@ class ChatBubbleComponent(Component):
     def get_context(self, props):
         return {
             **props,
-            'formattedText': _formatted_text(props.get('text')) if props.get('content') is None else '',
+            'formattedText': _formatted_text(props.get('children')) if props.get('formatText') is not False else '',
             'reactionButtons': [
                 {**reaction, 'attributes': _reaction_attributes(reaction)}
                 for reaction in props.get('reactions') or []

@@ -50,10 +50,10 @@ export interface ChatMessageData {
   senderId: string;
   /** Optional explicit grouping; both renderers derive it when omitted. */
   groupPosition?: 'single' | 'first' | 'middle' | 'last';
-  /** Safe formatting subset: **bold**, *italic*, <u>underline</u>, ~~strike~~, lists, > quotes, and fenced code. */
-  text?: string;
-  /** Rich content; provide exportText for the plain-text copy action. */
-  content?: React.ReactNode;
+  /** Message body. Use JSX in React and an HTML fragment in Django for rich content. */
+  children?: React.ReactNode;
+  /** Format string children with the chat text syntax. Set false for authored HTML fragments. */
+  formatText?: boolean;
   /** Use a full-width neutral panel for host-owned editing or confirmation controls. */
   layout?: 'bubble' | 'panel';
   exportText?: string;
@@ -325,8 +325,8 @@ export default function Chat({
     threadRoot?.replyCount ??
     (threadRoot?.olderReplies?.hasMore ? null : (threadRoot?.replies?.length ?? 0));
   const threadRootPreview =
-    threadRoot?.text ??
     threadRoot?.exportText ??
+    (threadRoot?.formatText !== false && typeof threadRoot?.children === 'string' ? threadRoot.children : undefined) ??
     (threadRoot?.attachments?.[0] ? 'Attachment: ' + threadRoot.attachments[0].name : '');
   const visibleMessages =
     currentView === 'thread'

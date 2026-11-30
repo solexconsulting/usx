@@ -90,7 +90,7 @@ export const workflowStoryDefs = {
                   as="article"
                   title={program.name}
                   description={`${program.summary} ${program.detail}`}
-                  tagProps={[{ value: program.category }, { value: program.availability, color: 'primary', outline: true }]}
+                  tagProps={[{ children: program.category }, { children: program.availability, color: 'primary', outline: true }]}
                   buttonProps={[{ href: '#program-search-support', children: 'Get program help', variant: 'outline' }]}
                   className="margin-bottom-0"
                 />
@@ -160,7 +160,7 @@ export const workflowStoryDefs = {
                         items={group.items.map(([label, total]) => (
                           <Container key={label} display="flex" justify="space-between" align="baseline" gap="2" className="margin-top-2">
                             <Prose>{label}</Prose>
-                            <Tag value={total} />
+                            <Tag>{total}</Tag>
                           </Container>
                         ))}
                       />
@@ -202,7 +202,7 @@ export const workflowStoryDefs = {
             </Section>
           </Container>
           <Container flex="none" alignSelf="start">
-            <Alert variant="success" slim text="Draft saved · Reference EA-2048" />
+            <Alert variant="success" slim>Draft saved · Reference EA-2048</Alert>
           </Container>
         </Container>
         <Container gridRow gutters="3">
@@ -273,7 +273,7 @@ export const workflowStoryDefs = {
             <CalendarDate datetime="2026-11-10" />
             <Section id="appointment-summary-title" title="Your service center visit" style={{ margin: 0 }}>
               <Container display="flex" direction="column" align="start" gap="2">
-                <Tag value="Appointment confirmed" color="primary" />
+                <Tag color="primary">Appointment confirmed</Tag>
                 <Prose>Tuesday, November 10 · 9:00–10:30 a.m. Central</Prose>
               </Container>
             </Section>
@@ -297,11 +297,11 @@ export const workflowStoryDefs = {
               ].map(([time, title, location, description], index) => (
                 <Container key={title} display="flex" direction="column" gap="1" responsive={{ tablet: { direction: 'row', gap: '3' } }} className="margin-bottom-2">
                   <Container flex="none" display="flex" direction="column" align="start" gap="1" className="minw-15">
-                    <Tag value={`Stop ${index + 1}`} color="primary" outline />
+                    <Tag color="primary" outline>{`Stop ${index + 1}`}</Tag>
                     <Prose className="text-primary text-bold">{time}</Prose>
                   </Container>
                   <Container flex="fill" className="minw-0">
-                    <Card title={title} description={description} tagProps={[{ value: location }]} className="margin-0" />
+                    <Card title={title} description={description} tagProps={[{ children: location }]} className="margin-0" />
                   </Container>
                 </Container>
               ))} />

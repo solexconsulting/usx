@@ -31,7 +31,7 @@ export function PageState({ state, onRetry, children }) {
     );
   if (state === 'error')
     return (
-      <Alert variant="error" heading="Unable to load records">
+      <Alert variant="error" heading="Unable to load records" textAs="div">
         <p>Your changes have not been lost. Please try again.</p>
         {onRetry && (
           <Button variant="unstyled" onClick={onRetry}>
@@ -45,8 +45,9 @@ export function PageState({ state, onRetry, children }) {
       <Alert
         variant="warning"
         heading="Permission denied"
-        text="You do not have access to these records. Contact your administrator to request access."
-      />
+      >
+        You do not have access to these records. Contact your administrator to request access.
+      </Alert>
     );
   return (
     <>
@@ -54,8 +55,9 @@ export function PageState({ state, onRetry, children }) {
         <Alert
           variant="warning"
           slim
-          text="Some records are incomplete. Missing information is marked as not provided."
-        />
+        >
+          Some records are incomplete. Missing information is marked as not provided.
+        </Alert>
       )}
       {children}
     </>

@@ -44,7 +44,7 @@ const checkAlert = (def) => async (alert) => {
   // Slim alerts show only the text; the heading still names the region through aria-label.
   if (def.heading && !def.slim) await expect(heading).toHaveTextContent(def.heading);
   else await expect(heading).toBeNull();
-  if (def.text) await expect(alert.querySelector('.usa-alert__text')).toHaveTextContent(def.text);
+  if (typeof def.children === 'string') await expect(alert.querySelector('.usa-alert__text')).toHaveTextContent(def.children);
 
   const dismiss = alert.querySelector('.usx-alert__dismiss');
   if (def.onDismiss) {
@@ -59,7 +59,7 @@ const checks = Object.fromEntries(
   Object.entries(storyDefs).map(([key, def]) => [sectionTitle(key), checkAlert(def)])
 );
 
-// Composed content replaces the text paragraph with a block that holds the supplied list.
+// Block content uses a div while keeping the alert text class.
 checks['Emergency List'] = async (alert) => {
   await expect(alert.querySelector('div.usa-alert__text')).toBeTruthy();
   await expect(alert.querySelectorAll('.usa-alert__text li')).toHaveLength(3);

@@ -1,11 +1,9 @@
 {
   "name": "site-alert",
   "template": "site-alert/site-alert.django.html",
-  "version": 2,
+  "version": 4,
   "default": {
-    "variant": "info",
-    "alertHeading": "Short alert message",
-    "alertText": "Additional context and followup information including a link."
+    "variant": "info"
   },
   "props": {
     "className": {
@@ -14,6 +12,7 @@
     },
     "variant": {
       "type": "select",
+      "default": "info",
       "options": [
         "info",
         "emergency",
@@ -45,17 +44,17 @@
     },
     "alertHeading": {
       "type": "string",
-      "description": "Alert heading text",
-      "default": "Short alert message"
+      "description": "Alert heading text"
     },
-    "alertText": {
-      "type": "string",
-      "description": "Alert text content",
-      "default": "Additional context and followup information including a link."
+    "alertTextAs": {
+      "type": "select",
+      "options": ["p", "div"],
+      "default": "p",
+      "description": "Element used for the nested Alert content. Use div for block content."
     },
-    "alertContent": {
+    "children": {
       "type": "slot",
-      "description": "Alert rich content (React node / HTML string)"
+      "description": "Content passed to the nested Alert. Accepts text or composed markup."
     },
     "ariaLabel": {
       "type": "string",

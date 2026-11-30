@@ -5,7 +5,6 @@ import Icon from '../icon/Icon';
 export type TagProps = {
   id?: string;
   big?: boolean;
-  value?: string;
   color?: string | null;
   outline?: boolean;
   icon?: string | null;
@@ -23,7 +22,6 @@ export type TagProps = {
 const Tag: React.FC<TagProps> = ({
   id,
   big = false,
-  value,
   color = null,
   outline = false,
   icon = null,
@@ -68,7 +66,7 @@ const Tag: React.FC<TagProps> = ({
 
   const content = (
     <>
-      {icon && <Icon name={icon} size={big ? 3 : 2} />} {children || value}
+      {icon && <Icon name={icon} size={big ? 3 : 2} />} {children}
       {dismissible && !interactive && (
         <button
           type="button"

@@ -53,90 +53,90 @@ export const Dashboard = {
       />
       <Layout
         variant="single-column"
-        content={
-          <Page id="dashboard-example" title="Dashboard">
-            <div className="padding-bottom-2 border-bottom display-flex flex-wrap flex-align-center flex-justify">
-              <p className="margin-y-1 margin-right-3 font-sans-sm">September 2026 <span className="text-subtle"> / Monthly overview</span></p>
-              <ButtonGroup
-                className="margin-y-1"
-                buttonProps={[
-                  { children: 'Export activity', variant: 'outline', iconProps: [{ name: 'file_download' }], onClick: exportActivity },
-                ]}
-              />
+      >
+        <Page id="dashboard-example" title="Dashboard">
+          <div className="padding-bottom-2 border-bottom display-flex flex-wrap flex-align-center flex-justify">
+            <p className="margin-y-1 margin-right-3 font-sans-sm">September 2026 <span className="text-subtle"> / Monthly overview</span></p>
+            <ButtonGroup
+              className="margin-y-1"
+              buttonProps={[
+                { children: 'Export activity', variant: 'outline', iconProps: [{ name: 'file_download' }], onClick: exportActivity },
+              ]}
+            />
+          </div>
+
+          <Section title="Key Metrics" className="margin-top-3 margin-bottom-2">
+            <div className="grid-row grid-gap">
+              <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
+                <MetricCard title="Total Users" value="12,847" trend="+12.5%" color="primary" />
+              </div>
+
+              <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
+                <MetricCard title="Active Sessions" value="3,429" trend="+8.2%" color="success" />
+              </div>
+
+              <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
+                <MetricCard title="Conversion Rate" value="24.7%" trend="-2.1%" color="warning" negative />
+              </div>
+
+              <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
+                <MetricCard title="Revenue" value="$89,432" trend="+15.3%" color="accent-cool" />
+              </div>
             </div>
+          </Section>
 
-            <Section title="Key Metrics" className="margin-top-3 margin-bottom-2">
-              <div className="grid-row grid-gap">
-                <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
-                  <MetricCard title="Total Users" value="12,847" trend="+12.5%" color="primary" />
+          <Section title="Recent Activity" className="margin-y-3">
+            <DataTable
+              id="dashboard-activity"
+              aria-label="Recent activity"
+              borderless
+              responsive="stack"
+              className="width-full"
+              columns={[
+                { key: 'event', header: 'Event', primary: true },
+                { key: 'details', header: 'Details' },
+                {
+                  key: 'status', header: 'Status',
+                  render: (row) => (
+                    <Tag
+                      color={row.status === 'In progress' ? 'warning' : 'success'}
+                      outline
+                      className="text-no-wrap"
+                    >
+                      {row.status}
+                    </Tag>
+                  ),
+                },
+                { key: 'time', header: 'Time' },
+              ]}
+              data={activity}
+            />
+          </Section>
+          <Section title="System Status" className="margin-top-3 margin-bottom-4">
+            <div className="grid-row grid-gap">
+              {[
+                { name: 'API', status: 'Operational', detail: 'All endpoints available', color: 'success' },
+                { name: 'Database', status: 'Operational', detail: '99.9% uptime this month', color: 'success' },
+                { name: 'Maintenance', status: 'Scheduled', detail: 'October 1, 2:00-4:00 AM ET', color: 'warning' },
+              ].map((system) => (
+                <div key={system.name} className="tablet:grid-col-4 margin-bottom-2 display-flex">
+                  <Indicator className="flex-fill flex-column padding-2 border usx-radius-box bg-surface-1">
+                    <Status
+                      color={system.color}
+                      size="lg"
+                      className="usx-indicator-item usx-indicator-top usx-indicator-end"
+                      aria-hidden="true"
+                    />
+                    <h3 className="margin-top-0 margin-bottom-1 font-sans-sm">{system.name}</h3>
+                    <p className="margin-y-1 font-sans-sm">{system.status}</p>
+                    <p className="margin-top-1 margin-bottom-0 font-sans-xs text-subtle">{system.detail}</p>
+                  </Indicator>
                 </div>
-
-                <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
-                  <MetricCard title="Active Sessions" value="3,429" trend="+8.2%" color="success" />
-                </div>
-
-                <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
-                  <MetricCard title="Conversion Rate" value="24.7%" trend="-2.1%" color="warning" negative />
-                </div>
-
-                <div className="tablet:grid-col-6 desktop:grid-col-3 margin-bottom-2">
-                  <MetricCard title="Revenue" value="$89,432" trend="+15.3%" color="accent-cool" />
-                </div>
-              </div>
-            </Section>
-
-            <Section title="Recent Activity" className="margin-y-3">
-              <DataTable
-                id="dashboard-activity"
-                aria-label="Recent activity"
-                borderless
-                responsive="stack"
-                className="width-full"
-                columns={[
-                  { key: 'event', header: 'Event', primary: true },
-                  { key: 'details', header: 'Details' },
-                  {
-                    key: 'status', header: 'Status',
-                    render: (row) => (
-                      <Tag
-                        value={row.status}
-                        color={row.status === 'In progress' ? 'warning' : 'success'}
-                        outline
-                        className="text-no-wrap"
-                      />
-                    ),
-                  },
-                  { key: 'time', header: 'Time' },
-                ]}
-                data={activity}
-              />
-            </Section>
-            <Section title="System Status" className="margin-top-3 margin-bottom-4">
-              <div className="grid-row grid-gap">
-                {[
-                  { name: 'API', status: 'Operational', detail: 'All endpoints available', color: 'success' },
-                  { name: 'Database', status: 'Operational', detail: '99.9% uptime this month', color: 'success' },
-                  { name: 'Maintenance', status: 'Scheduled', detail: 'October 1, 2:00-4:00 AM ET', color: 'warning' },
-                ].map((system) => (
-                  <div key={system.name} className="tablet:grid-col-4 margin-bottom-2 display-flex">
-                    <Indicator className="flex-fill flex-column padding-2 border usx-radius-box bg-surface-1">
-                      <Status
-                        color={system.color}
-                        size="lg"
-                        className="usx-indicator-item usx-indicator-top usx-indicator-end"
-                        aria-hidden="true"
-                      />
-                      <h3 className="margin-top-0 margin-bottom-1 font-sans-sm">{system.name}</h3>
-                      <p className="margin-y-1 font-sans-sm">{system.status}</p>
-                      <p className="margin-top-1 margin-bottom-0 font-sans-xs text-subtle">{system.detail}</p>
-                    </Indicator>
-                  </div>
-                ))}
-              </div>
-            </Section>
-          </Page>
-        }
-      />
+              ))}
+            </div>
+          </Section>
+        </Page>
+      </Layout>
       <Footer {...footerArgs} signUp={{ ...footerArgs.signUp, emailId: 'footer-email-dashboard' }} />
       <Identifier {...identifierArgs} />
     </>

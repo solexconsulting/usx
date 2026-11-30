@@ -3,21 +3,21 @@ import ClassNames from 'classnames';
 import Details, { type DetailsProps } from '../details/Details';
 import Link, { type LinkProps } from '../link/Link';
 
-export type TreeLinkItem = Omit<LinkProps, 'children' | 'href' | 'text' | 'type'> & {
+export type TreeLinkItem = Omit<LinkProps, 'children' | 'href' | 'type'> & {
   type: 'link';
   href: string;
   text: string;
 };
 
 /** A Details whose content is a nested Tree. */
-export type TreeBranchItem = Omit<DetailsProps, 'children' | 'text'> & {
+export type TreeBranchItem = Omit<DetailsProps, 'children' | 'textAs'> & {
   type: 'details';
   items: TreeItem[];
   text?: never;
 };
 
 /** A Details whose content is a paragraph of text. */
-export type TreeDetailsItem = Omit<DetailsProps, 'children' | 'text'> & {
+export type TreeDetailsItem = Omit<DetailsProps, 'children'> & {
   type: 'details';
   text: string;
   items?: never;
@@ -52,26 +52,27 @@ export default function Tree({ items, variant = 'default', className, ...props }
       {items.map((item, index) => {
         switch (item.type) {
           case 'link': {
-            const { type, ...linkProps } = item;
+            const { type, text, ...linkProps } = item;
             return (
               <li key={index}>
-                <Link {...linkProps} />
+                <Link {...linkProps}>{text}</Link>
               </li>
             );
           }
           case 'details': {
-            const { type, items: nestedItems, className: detailsClassName, ...detailsProps } = item;
+            const { type, items: nestedItems, text, className: detailsClassName, ...detailsProps } = item;
             return (
               <li key={index}>
                 {nestedItems ? (
                   <Details
                     {...detailsProps}
                     className={ClassNames('usx-tree__branch', detailsClassName)}
+                    textAs="div"
                   >
                     <Tree items={nestedItems} variant={variant} />
                   </Details>
                 ) : (
-                  <Details {...detailsProps} className={detailsClassName} />
+                  <Details {...detailsProps} className={detailsClassName}>{text}</Details>
                 )}
               </li>
             );

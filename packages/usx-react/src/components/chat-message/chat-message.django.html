@@ -11,9 +11,9 @@
         >
       {% endif %}
       {% if message.layout != 'panel' and not message.deliveryState %}
-        {% chat_bubble text=message.text content=message|get_optional:'content' attachments=message.attachments reactions=message.reactions %}{% endchat_bubble %}
+        {% chat_bubble children=message.children formatText=message.formatText attachments=message.attachments reactions=message.reactions %}{% endchat_bubble %}
       {% else %}
-        {% chat_bubble text=message.text content=message|get_optional:'content' attachments=message.attachments %}{% endchat_bubble %}
+        {% chat_bubble children=message.children formatText=message.formatText attachments=message.attachments %}{% endchat_bubble %}
       {% endif %}
       {% if message.deliveryState == 'failed' %}
         {% alert variant='error' slim=True noIcon=True className='usx-chat__delivery-error' %}

@@ -1,7 +1,7 @@
 {
   "name": "error-page",
   "template": "error-page/error-page.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["title"],
   "default": {
     "id": "main-content",
@@ -10,12 +10,12 @@
     "guidance": "Check the address for typing errors, or use one of the options below.",
     "actions": [
       {
-        "label": "Visit the home page",
+        "children": "Visit the home page",
         "href": "/",
         "variant": "primary"
       },
       {
-        "label": "Search the site",
+        "children": "Search the site",
         "href": "/search",
         "variant": "outline"
       }
@@ -54,10 +54,10 @@
     "actions": {
       "type": "array",
       "default": [],
-      "description": "Ordered navigation actions. Each item must provide label and href. Links work without JavaScript; callback-only actions belong in a framework adapter outside this shared component.",
+      "description": "Ordered navigation actions. Each item must provide children and href. Links work without JavaScript; callback-only actions belong in a framework adapter outside this shared component.",
       "items": {
         "type": "object",
-        "description": "A link rendered with the USX Button component inside a ButtonGroup. Labels must disclose when a destination opens in a new tab.",
+        "description": "A link rendered with the USX Button component inside a ButtonGroup. Its text must disclose when a destination opens in a new tab.",
         "component": "button",
         "omit": [
           "type",
@@ -69,7 +69,6 @@
           "loading",
           "iconProps",
           "style",
-          "children",
           "extraAttributes"
         ],
         "properties": {
@@ -138,7 +137,7 @@
     "detailsProps": {
       "type": "object",
       "component": "details",
-      "description": "Optional Details disclosure rendered after support and public metadata with monospace font utilities. Supply its label through `detailsProps.summaryProps.label` and use escaped plain text or trusted composed children. When supplying diagnostics, authorize the viewer and redact sensitive values first. A closed disclosure is still present in the page source."
+      "description": "Optional Details disclosure rendered after support and public metadata with monospace font utilities. Supply its summary through `detailsProps.summaryProps.children` and its body through children. When supplying diagnostics, authorize the viewer and redact sensitive values first. A closed disclosure is still present in the page source."
     },
     "children": {
       "type": "slot",
