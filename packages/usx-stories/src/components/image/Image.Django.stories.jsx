@@ -12,6 +12,7 @@ export default {
 const createStory = createDjangoStory({ componentName: 'image' });
 
 export const Default = createStory(storyDefs.Default);
+export const LazyLoading = createStory(storyDefs.LazyLoading);
 export const Rounded = createStory(storyDefs.Rounded);
 export const Circular = createStory(storyDefs.Circular);
 export const WithCaption = createStory(storyDefs.WithCaption);

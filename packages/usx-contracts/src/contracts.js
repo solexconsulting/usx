@@ -8039,7 +8039,7 @@ export const componentContracts = {
     },
     "image": {
       "component": "image",
-      "version": 1,
+      "version": 2,
       "kind": "component",
       "required": [
         "src"
@@ -8063,6 +8063,14 @@ export const componentContracts = {
         "alt": {
           "type": "string",
           "description": "Alt text for accessibility"
+        },
+        "loading": {
+          "type": "select",
+          "options": [
+            "eager",
+            "lazy"
+          ],
+          "description": "Native image loading behavior. Omit to use the browser default."
         },
         "href": {
           "type": "string",

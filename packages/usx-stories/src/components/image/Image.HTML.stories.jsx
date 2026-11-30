@@ -22,6 +22,8 @@ const checkImage = (def) => async (wrapper) => {
   await hasClass(wrapper, 'usx-image--circular', Boolean(def.circular));
   const img = wrapper.querySelector('img');
   await expect(img).toHaveAttribute('alt', def.alt);
+  if (def.loading) await expect(img).toHaveAttribute('loading', def.loading);
+  else await expect(img).not.toHaveAttribute('loading');
 
   if (typeof def.src === 'string') {
     await expect(img).toHaveAttribute('src', def.src);

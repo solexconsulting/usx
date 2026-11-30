@@ -13,6 +13,7 @@ const getArgs = (index) => ({
 
 export const storyDefs = {
   Default: config.default,
+  LazyLoading: { ...getArgs(21), loading: 'lazy' },
   Rounded: { ...getArgs(2), rounded: true },
   Circular: { ...getArgs(3), circular: true },
   WithCaption: { ...getArgs(10), caption: shortCaption },
@@ -28,6 +29,7 @@ export const storyDefs = {
   LongCaption: { ...getArgs(19), caption: longCaption },
   Responsive: {
     alt: 'SOLEX',
+    loading: 'lazy',
     src: {
       fallback: './symbol-only.svg',
       sources: [
@@ -48,6 +50,7 @@ export default {
 };
 
 export const Default = { args: storyDefs.Default };
+export const LazyLoading = { args: storyDefs.LazyLoading };
 export const Rounded = { args: storyDefs.Rounded };
 export const Circular = { args: storyDefs.Circular };
 export const WithCaption = { args: storyDefs.WithCaption };
