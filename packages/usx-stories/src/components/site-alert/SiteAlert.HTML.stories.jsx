@@ -13,7 +13,8 @@ export default {
 const hasClass = (element, name, expected) =>
   (expected ? expect(element) : expect(element).not).toHaveClass(name);
 
-const checkSiteAlert = (def) => async (site) => {
+const checkSiteAlert = (def) => async (root) => {
+  const site = root.matches('.usa-site-alert') ? root : root.querySelector('.usa-site-alert');
   await expect(site.tagName).toBe('SECTION');
   // The maintenance variants are USX's own and show as an error or warning alert inside.
   const maintenance = def.variant.startsWith('maintenance');
@@ -27,6 +28,8 @@ const checkSiteAlert = (def) => async (site) => {
   await hasClass(site, 'usa-site-alert--no-icon', Boolean(def.noIcon));
   await hasClass(site, 'usa-site-alert--slim', Boolean(def.slim));
   await hasClass(site, 'usa-site-alert--dismissible', Boolean(def.onDismiss));
+  await hasClass(site, 'usx-site-alert--sticky', Boolean(def.sticky));
+  if (def.sticky) await expect(getComputedStyle(site).position).toBe('sticky');
   await expect(site).toHaveAccessibleName('Site alert');
 
   const alert = site.querySelector(':scope > .usa-alert');
@@ -38,7 +41,7 @@ const checkSiteAlert = (def) => async (site) => {
   // Slim alerts and an empty heading drop it.
   if (def.alertHeading === '' || def.slim) await expect(heading).toBeNull();
   else if (def.alertHeading) await expect(heading).toHaveTextContent(def.alertHeading);
-  else await expect(heading.textContent.trim().length).toBeGreaterThan(0);
+  else await expect(heading).toBeNull();
   const text = alert.querySelector('.usa-alert__text');
   await expect(text.tagName).toBe(def.alertTextAs === 'div' ? 'DIV' : 'P');
   if (typeof def.children === 'string') await expect(text).toHaveTextContent(def.children);

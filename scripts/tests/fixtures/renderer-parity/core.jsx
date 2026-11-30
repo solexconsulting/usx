@@ -46,6 +46,7 @@ export default [
     component: 'site-alert',
     cases: [
       { label: 'no authored content', props: {} },
+      { label: 'sticky', props: { variant: 'info', alertHeading: 'Status', children: 'Updated', sticky: true } },
       ...[null, false, true, 0, ''].map((children) => ({
         label: `children ${JSON.stringify(children)}`,
         props: { variant: 'info', alertHeading: 'Status', children },

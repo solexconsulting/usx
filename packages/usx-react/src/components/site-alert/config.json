@@ -1,7 +1,7 @@
 {
   "name": "site-alert",
   "template": "site-alert/site-alert.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
     "variant": "info"
   },
@@ -28,6 +28,11 @@
     "noIcon": {
       "type": "boolean",
       "description": "Hide the alert icon"
+    },
+    "sticky": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the site alert at the top of its scroll container."
     },
     "onDismiss": {
       "type": "function",

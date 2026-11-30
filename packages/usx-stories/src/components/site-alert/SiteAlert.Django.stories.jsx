@@ -21,6 +21,17 @@ const replaceOnDismiss = (storyDef) => {
 const createStory = createDjangoStory({ componentName: 'site-alert' });
 
 export const Default = createStory(storyDefs.Default);
+const scrollHint = '<p class="padding-2" style="margin-top: 20rem">Scroll this container to see the alert stick.</p>';
+const createStickyStory = createDjangoStory({
+  componentName: 'site-alert',
+  wrapper: (payload, _args, { mode }) => {
+    const content = `${payload}${scrollHint}`;
+    if (mode === 'source') return `<div class="border" style="height: 14rem; overflow-y: auto">${content}</div>`;
+    return <div className="border" style={{ height: '14rem', overflowY: 'auto' }} dangerouslySetInnerHTML={{ __html: content }} />;
+  },
+});
+export const Sticky = createStickyStory(storyDefs.Sticky);
+Sticky.tags = ['USX'];
 export const StandardEmergency = createStory(storyDefs.StandardEmergency);
 export const NoHeader = createStory(storyDefs.NoHeader);
 export const List = createStory(storyDefs.List);

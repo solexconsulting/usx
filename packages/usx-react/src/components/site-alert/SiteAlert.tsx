@@ -8,6 +8,7 @@ export interface SiteAlertProps extends Omit<AlertProps, 'variant' | 'textAs'> {
   variant?: SiteAlertVariant;
   alertHeading?: string;
   alertTextAs?: 'p' | 'div';
+  sticky?: boolean;
   role?: 'alert' | 'status';
 }
 
@@ -19,6 +20,7 @@ const SiteAlert: React.FC<SiteAlertProps> = ({
   onDismiss,
   alertHeading,
   alertTextAs = 'p',
+  sticky = false,
   children,
   role,
   ariaLabel = 'Site alert',
@@ -43,6 +45,7 @@ const SiteAlert: React.FC<SiteAlertProps> = ({
     slim && 'usa-site-alert--slim',
     noIcon && 'usa-site-alert--no-icon',
     onDismiss && 'usa-site-alert--dismissible',
+    sticky && 'usx-site-alert--sticky',
     className
   );
 

@@ -120,7 +120,8 @@ test('corrected contracts describe composition and actual renderer differences',
   assert.equal(alert.version, 3);
   assert.deepEqual(alert.props.textAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(alert.props, 'text'), false);
-  assert.equal(siteAlert.version, 4);
+  assert.equal(siteAlert.version, 5);
+  assert.equal(siteAlert.props.sticky.default, false);
   assert.deepEqual(siteAlert.props.alertTextAs.options, ['p', 'div']);
   assert.equal(siteAlert.props.children.type, 'slot');
   assert.equal(Object.hasOwn(siteAlert.props, 'alertText'), false);

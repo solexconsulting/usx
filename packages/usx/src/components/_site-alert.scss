@@ -6,6 +6,12 @@
   display: block;
   position: relative;
 
+  &.usx-site-alert--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+  }
+
   &.usa-site-alert--info {
     @if $usx-site-alert-default-bg {
       background-color: $usx-site-alert-default-bg;

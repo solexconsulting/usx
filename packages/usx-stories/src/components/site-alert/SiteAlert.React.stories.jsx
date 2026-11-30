@@ -20,6 +20,12 @@ export const storyDefs = {
     alertHeading: 'Short alert message',
     children: 'Additional context and followup information including a link.',
   },
+  Sticky: {
+    variant: 'info',
+    alertHeading: 'Sticky site alert',
+    children: 'This alert stays at the top of its scroll container.',
+    sticky: true,
+  },
   DismissibleInfo: {
     variant: 'info',
     alertHeading: 'Short alert message',
@@ -170,6 +176,16 @@ export const storyDefs = {
 };
 
 export const Default = { args: storyDefs.Default };
+export const Sticky = {
+  args: storyDefs.Sticky,
+  tags: ['USX'],
+  render: (args) => (
+    <div className="border" style={{ height: '14rem', overflowY: 'auto' }}>
+      <SiteAlert {...args} />
+      <p className="padding-2" style={{ marginTop: '20rem' }}>Scroll this container to see the alert stick.</p>
+    </div>
+  ),
+};
 export const StandardEmergency = { args: storyDefs.StandardEmergency };
 export const NoHeader = { args: storyDefs.NoHeader };
 export const List = { args: storyDefs.List };

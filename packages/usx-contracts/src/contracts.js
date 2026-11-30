@@ -10782,7 +10782,7 @@ export const componentContracts = {
     },
     "site-alert": {
       "component": "site-alert",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -10808,6 +10808,11 @@ export const componentContracts = {
         "noIcon": {
           "type": "boolean",
           "description": "Hide the alert icon"
+        },
+        "sticky": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep the site alert at the top of its scroll container."
         },
         "onDismiss": {
           "type": "function",
