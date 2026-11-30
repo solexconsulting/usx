@@ -8385,7 +8385,7 @@ export const componentContracts = {
     },
     "label": {
       "component": "label",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -8412,10 +8412,6 @@ export const componentContracts = {
         "classOverride": {
           "type": "boolean",
           "description": "Whether to override default classes"
-        },
-        "label": {
-          "type": "string",
-          "description": "Label text content"
         },
         "children": {
           "type": "slot",

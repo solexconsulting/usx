@@ -15,7 +15,7 @@
     role="search"
     {% if action %}action="{{ action }}"{% endif %}
   >
-    {% label htmlFor=id screenReaderOnly=True label=searchLabel %}{% endlabel %}
+    {% label htmlFor=id screenReaderOnly=True %}{{ searchLabel }}{% endlabel %}
     <input
       id="{{ id }}"
       class="usa-input usx-input"

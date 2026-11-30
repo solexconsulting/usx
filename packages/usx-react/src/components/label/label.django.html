@@ -22,5 +22,5 @@
     for="{{ htmlFor }}"
   {% endif %}
 >
-  {% if required %}{% required %}{% endrequired %}{% endif %}{% if children %}{{ children }}{% else %}{{ label|default:"" }}{% endif %}
+  {% if required %}{% required %}{% endrequired %}{% endif %}{% if children is not None and children is not True and children is not False %}{{ children }}{% endif %}
 </label>
