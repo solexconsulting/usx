@@ -1,7 +1,7 @@
 {
   "name": "section",
   "template": "section/section.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
     "title": "Program details",
     "children": "<p>Review eligibility, required documents, and next steps before applying.</p>"
@@ -24,13 +24,9 @@
       "default": "h2",
       "description": "Heading element used when title is provided. Defaults to h2."
     },
-    "content": {
-      "type": "slot",
-      "description": "Section body content. Supports HTML in Django stories. Ignored if children is provided."
-    },
     "children": {
       "type": "slot",
-      "description": "Section body content for React usage. Takes precedence over content if both are provided."
+      "description": "Section body content."
     },
     "className": {
       "type": "string",

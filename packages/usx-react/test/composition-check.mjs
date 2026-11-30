@@ -152,7 +152,6 @@ for (const lib of [esm, cjs]) {
     style: { marginTop: '1rem', color: 'red' },
     title: 'Details',
     headingAs: 'h3',
-    content: 'Fallback',
     children: 'Section content',
     'aria-label': 'Program details',
   });
@@ -161,6 +160,5 @@ for (const lib of [esm, cjs]) {
   assert.ok(section.includes('aria-label="Program details"'));
   assert.ok(section.includes('<h3 class="usx-section__title">Details</h3>'));
   assert.ok(section.includes('Section content'));
-  assert.ok(!section.includes('Fallback'));
 }
 console.log('PASS: Card, Hero, Collection, CheckboxGroup, Details, Popover, Page, Modal, Accordion, and Section composition in ESM and CommonJS');

@@ -52,7 +52,6 @@ export const storyDefs = {
     ...(config.default || {}),
     title: 'Highlighted section',
     className: 'bg-primary-darker text-inverse padding-3',
-    content: undefined,
     children: (
       <p>This variant demonstrates adding utility classes directly on the section component.</p>
     ),

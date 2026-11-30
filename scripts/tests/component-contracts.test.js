@@ -192,7 +192,7 @@ test('renderable children are slots, including nested composition and scaffold m
 test('content slots preserve the distinction from string-only renderer inputs', () => {
   for (const [component, props] of Object.entries({
     page: ['title', 'eyebrow', 'content'],
-    section: ['content'],
+    section: ['children'],
     attribution: ['media', 'primary', 'secondary'],
     fieldset: ['legend', 'hint', 'error'],
     swap: ['onContent', 'offContent'],

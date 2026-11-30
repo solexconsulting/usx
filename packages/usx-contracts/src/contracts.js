@@ -10534,7 +10534,7 @@ export const componentContracts = {
     },
     "section": {
       "component": "section",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -10555,13 +10555,9 @@ export const componentContracts = {
           "default": "h2",
           "description": "Heading element used when title is provided. Defaults to h2."
         },
-        "content": {
-          "type": "slot",
-          "description": "Section body content. Supports HTML in Django stories. Ignored if children is provided."
-        },
         "children": {
           "type": "slot",
-          "description": "Section body content for React usage. Takes precedence over content if both are provided."
+          "description": "Section body content."
         },
         "className": {
           "type": "string",

@@ -8,5 +8,5 @@
     {% elif headingAs == 'h6' %}<h6 class="usx-section__title">{{ title }}</h6>
     {% else %}<h2 class="usx-section__title">{{ title }}</h2>{% endif %}
   {% endif %}
-  <div class="usx-section__content">{% if children %}{{ children|safe }}{% elif content %}{{ content|safe }}{% endif %}</div>
+  <div class="usx-section__content">{% if children %}{{ children|safe }}{% endif %}</div>
 </section>
