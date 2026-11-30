@@ -8,13 +8,13 @@
 >
   {% if legend %}
     {% if required and largeLegend %}
-      {% legend required="true" large="true" text=legend className=error|yesno:"usa-label--error," %}{% endlegend %}
+      {% legend required="true" large="true" className=error|yesno:"usa-label--error," %}{{ legend }}{% endlegend %}
     {% elif required %}
-      {% legend required="true" text=legend className=error|yesno:"usa-label--error," %}{% endlegend %}
+      {% legend required="true" className=error|yesno:"usa-label--error," %}{{ legend }}{% endlegend %}
     {% elif largeLegend %}
-      {% legend large="true" text=legend className=error|yesno:"usa-label--error," %}{% endlegend %}
+      {% legend large="true" className=error|yesno:"usa-label--error," %}{{ legend }}{% endlegend %}
     {% else %}
-      {% legend text=legend className=error|yesno:"usa-label--error," %}{% endlegend %}
+      {% legend className=error|yesno:"usa-label--error," %}{{ legend }}{% endlegend %}
     {% endif %}
   {% endif %}
   {% if hint %}{% hint id=hintId %}{{ hint }}{% endhint %}{% endif %}

@@ -8651,14 +8651,10 @@ export const componentContracts = {
     },
     "legend": {
       "component": "legend",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
-        "text": {
-          "type": "slot",
-          "description": "Text for the legend"
-        },
         "required": {
           "type": "boolean",
           "description": "Whether to indicate the field is required (adds an asterisk)"
@@ -8692,7 +8688,7 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
-          "text": "Legend Text"
+          "children": "Legend Text"
         }
       }
     },

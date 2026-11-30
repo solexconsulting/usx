@@ -3,7 +3,6 @@ import ClassNames from 'classnames';
 import Required from '../required/Required';
 
 export interface LegendProps extends HTMLAttributes<HTMLLegendElement> {
-  text?: ReactNode;
   required?: boolean;
   large?: boolean;
   children?: ReactNode;
@@ -11,7 +10,6 @@ export interface LegendProps extends HTMLAttributes<HTMLLegendElement> {
 }
 
 export default function Legend({
-  text,
   required = false,
   large = false,
   children = null,
@@ -28,7 +26,7 @@ export default function Legend({
   return (
     <legend className={classes} {...props}>
       {required && <Required />}
-      {children || text}
+      {children}
     </legend>
   );
 }

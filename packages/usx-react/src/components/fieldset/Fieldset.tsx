@@ -40,11 +40,10 @@ export default function Fieldset({
     <fieldset className={classes} {...(disabled ? { disabled: true } : {})} {...props}>
       {legend && (
         <Legend
-          text={legend}
           required={required}
           large={largeLegend}
           className={error ? 'usa-label--error' : undefined}
-        />
+        >{legend}</Legend>
       )}
       {hint && <Hint id={hintId}>{hint}</Hint>}
       {error && <ErrorMessage id={errorId}>{error}</ErrorMessage>}

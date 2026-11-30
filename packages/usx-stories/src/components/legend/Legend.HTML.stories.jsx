@@ -15,7 +15,7 @@ const checkLegend = (def) => async (legend) => {
   await expect(legend).toHaveClass('usa-legend', 'usx-legend');
   if (def.className) await expect(legend).toHaveClass(...def.className.split(' '));
   await (def.large ? expect(legend) : expect(legend).not).toHaveClass('usa-legend--large');
-  await expect(legend).toHaveTextContent(def.text);
+  await expect(legend).toHaveTextContent(def.children);
   const marker = legend.querySelector('abbr.usx-required');
   await expect(marker !== null).toBe(Boolean(def.required));
   if (marker) await expect(marker).toHaveAttribute('title', 'Required');

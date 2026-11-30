@@ -15,15 +15,15 @@ export default {
 export const storyDefs = {
   Default: config.default,
   WithAdditionalClasses: {
-    text: 'Legend with Additional Classes',
+    children: 'Legend with Additional Classes',
     className: 'text-primary',
   },
   WithRequired: {
-    text: 'Legend Text',
+    children: 'Legend Text',
     required: true,
   },
   Large: {
-    text: 'Large Legend Text',
+    children: 'Large Legend Text',
     large: true
   },
 };

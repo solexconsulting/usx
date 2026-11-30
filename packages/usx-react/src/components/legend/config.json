@@ -1,15 +1,11 @@
 {
   "name": "legend",
   "template": "legend/legend.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
-    "text": "Legend Text"
+    "children": "Legend Text"
   },
   "props": {
-    "text": {
-      "type": "slot",
-      "description": "Text for the legend"
-    },
     "required": {
       "type": "boolean",
       "description": "Whether to indicate the field is required (adds an asterisk)"
