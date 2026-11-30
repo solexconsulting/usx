@@ -9,11 +9,7 @@
       {{ heading }}
     </h4>
     <div class="usa-summary-box__text">
-      {% if children %}
-        {{ children|safe }}
-      {% elif content %}
-        {{ content|safe }}
-      {% endif %}
+      {% if children %}{{ children|safe }}{% endif %}
     </div>
   </div>
 </div>

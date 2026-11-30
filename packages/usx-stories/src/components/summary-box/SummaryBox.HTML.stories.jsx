@@ -20,10 +20,7 @@ const checkBox = (def) => async (box) => {
   await expect(box.getAttribute('aria-labelledby')).toBe(heading.id);
   await expect(box).toHaveAccessibleName(def.heading);
 
-  // Children replace the content text, which is then not rendered at all.
   const body = box.querySelector('.usa-summary-box__text');
-  if (def.children === undefined) await expect(body).toHaveTextContent(def.content);
-  else if (def.content) await expect(body).not.toHaveTextContent(def.content);
   if (typeof def.children === 'string') await expect(body).toHaveTextContent(def.children);
 };
 

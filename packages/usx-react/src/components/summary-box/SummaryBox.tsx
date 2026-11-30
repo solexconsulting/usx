@@ -4,7 +4,6 @@ import ClassNames from 'classnames';
 export interface SummaryBoxProps extends React.HTMLAttributes<HTMLDivElement> {
   id?: string;
   heading: string;
-  content?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
 }
@@ -12,14 +11,12 @@ export interface SummaryBoxProps extends React.HTMLAttributes<HTMLDivElement> {
 const SummaryBox: React.FC<SummaryBoxProps> = ({
   id = 'summary-box-heading',
   heading,
-  content = '',
-  children = null,
+  children,
   className = '',
   ...props
 }) => {
   const classes = ClassNames('usa-summary-box', 'usx-summary-box', className);
   const headingId = id;
-  const bodyContent = children ?? content;
 
   return (
     <div
@@ -31,7 +28,7 @@ const SummaryBox: React.FC<SummaryBoxProps> = ({
       <div className="usa-summary-box__body">
         <h4 className="usa-summary-box__heading" id={headingId}>{heading}</h4>
         <div className="usa-summary-box__text">
-          {bodyContent}
+          {children}
         </div>
       </div>
     </div>

@@ -11227,7 +11227,7 @@ export const componentContracts = {
     },
     "summary-box": {
       "component": "summary-box",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
         "heading"
@@ -11241,13 +11241,9 @@ export const componentContracts = {
           "type": "string",
           "description": "Required summary heading"
         },
-        "content": {
-          "type": "slot",
-          "description": "HTML/text summary content"
-        },
         "children": {
           "type": "slot",
-          "description": "Inner HTML or text (takes priority over content)"
+          "description": "Inner HTML or text"
         },
         "className": {
           "type": "string",
@@ -11272,7 +11268,7 @@ export const componentContracts = {
         "default": {
           "id": "summary-box-executive-summary",
           "heading": "Program summary: Winter Relief 2026",
-          "content": "This page tracks a 12-week emergency housing initiative serving 4 counties. Use the summaries below to review what happened, what changed, and what decisions remain."
+          "children": "This page tracks a 12-week emergency housing initiative serving 4 counties. Use the summaries below to review what happened, what changed, and what decisions remain."
         }
       }
     },
