@@ -1,5 +1,13 @@
 # @solexllc/usx-django
 
+## 2.1.0
+
+### Minor Changes
+
+- [`a7a8b24`](https://github.com/solexconsulting/usx/commit/a7a8b24a82f8fa180d3023651aea57b98550743a) Thanks [@olsonap](https://github.com/olsonap)! - Support the native `loading="lazy"` attribute on Image in React and Django, including responsive images.
+
+- [`11895a1`](https://github.com/solexconsulting/usx/commit/11895a1cbf203672182fcdf9769959f957376001) Thanks [@olsonap](https://github.com/olsonap)! - Add an opt-in `sticky` prop to SiteAlert so it remains at the top of its scroll container.
+
 ## 2.0.0
 
 ### Major Changes

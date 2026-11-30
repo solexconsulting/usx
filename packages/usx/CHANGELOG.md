@@ -1,5 +1,11 @@
 # @solexllc/usx
 
+## 1.1.0
+
+### Minor Changes
+
+- [`11895a1`](https://github.com/solexconsulting/usx/commit/11895a1cbf203672182fcdf9769959f957376001) Thanks [@olsonap](https://github.com/olsonap)! - Add an opt-in `sticky` prop to SiteAlert so it remains at the top of its scroll container.
+
 ## 1.0.1
 
 ### Patch Changes
