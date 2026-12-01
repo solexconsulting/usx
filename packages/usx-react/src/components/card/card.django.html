@@ -5,9 +5,11 @@
       {{ children }}
     {% elif title or description or tagProps or buttonProps or imageProps %}
       {% if title %}
+        {% with headingTag=headingAs|default:'h4' %}
         <div class="usa-card__header">
-          <h4 class="usa-card__heading">{{ title }}</h4>
+          <{{ headingTag }} class="usa-card__heading">{{ title }}</{{ headingTag }}>
         </div>
+        {% endwith %}
       {% endif %}
       {% if imageProps and imageProps|length > 1 %}
         <div class="usa-card__media{% if mediaInset %} usa-card__media--inset{% endif %}{% if mediaExdent %} usa-card__media--exdent{% endif %}">

@@ -114,6 +114,11 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
+  HeadingLevel: {
+    title: 'Card title at level three',
+    headingAs: 'h3',
+    description: 'Choose a heading level that fits the surrounding page.',
+  },
   WithImage: {
     ...baseArgs,
     ...singleImageArgs,
@@ -238,6 +243,7 @@ export const storyDefs = {
 };
 
 export const Default = { args: storyDefs.Default };
+export const HeadingLevel = { args: storyDefs.HeadingLevel };
 export const WithImage = { args: storyDefs.WithImage };
 export const TallImageWithMaxHeight = { args: storyDefs.TallImageWithMaxHeight };
 export const WithTags = { args: storyDefs.WithTags };

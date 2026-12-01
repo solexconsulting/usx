@@ -15,6 +15,7 @@ export default {
 const createStory = createDjangoStory({ componentName: 'card' });
 
 export const Default = createStory(storyDefs.Default);
+export const HeadingLevel = createStory(storyDefs.HeadingLevel);
 export const WithImage = createStory(storyDefs.WithImage);
 export const TallImageWithMaxHeight = createStory(storyDefs.TallImageWithMaxHeight);
 export const WithTags = createStory(storyDefs.WithTags);

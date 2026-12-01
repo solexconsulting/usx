@@ -1186,7 +1186,7 @@ export const componentContracts = {
     },
     "card": {
       "component": "card",
-      "version": 5,
+      "version": 6,
       "kind": "component",
       "required": [],
       "props": {
@@ -1197,6 +1197,19 @@ export const componentContracts = {
         "title": {
           "type": "string",
           "description": "The title text displayed in the card header"
+        },
+        "headingAs": {
+          "type": "select",
+          "options": [
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6"
+          ],
+          "default": "h4",
+          "description": "Heading element for the card title."
         },
         "description": {
           "type": "string",

@@ -53,6 +53,12 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
+  HeadingLevel: {
+    cardProps: [
+      { title: 'First card', headingAs: 'h3', description: 'First card content.' },
+      { title: 'Second card', headingAs: 'h3', description: 'Second card content.' },
+    ],
+  },
   FlagLayout: {
     cardProps: [
       { ...baseCardArgs, ...images, flag: true, title: 'Default flag', className: 'flex-1' },
@@ -68,5 +74,6 @@ export const storyDefs = {
 };
 
 export const Default = { args: storyDefs.Default };
+export const HeadingLevel = { args: storyDefs.HeadingLevel };
 export const FlagLayout = { args: storyDefs.FlagLayout };
 export const WithTags = { args: storyDefs.WithTags };

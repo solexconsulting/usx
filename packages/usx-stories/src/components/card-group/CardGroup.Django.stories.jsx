@@ -15,5 +15,6 @@ export default {
 const createStory = createDjangoStory({ componentName: 'card-group' });
 
 export const Default = createStory(storyDefs.Default);
+export const HeadingLevel = createStory(storyDefs.HeadingLevel);
 export const FlagLayout = createStory(storyDefs.FlagLayout);
 export const WithTags = createStory(storyDefs.WithTags);

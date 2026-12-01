@@ -8,6 +8,7 @@ import Carousel from '../carousel/Carousel';
 
 export interface CardProps extends React.HTMLAttributes<HTMLElement> {
   title?: string;
+  headingAs?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   description?: string;
   tagProps?: TagProps[];
   buttonProps?: ButtonGroupItemProps[];
@@ -26,6 +27,7 @@ export interface CardProps extends React.HTMLAttributes<HTMLElement> {
 
 export default function Card({
   title,
+  headingAs: Heading = 'h4',
   description,
   tagProps,
   buttonProps,
@@ -87,7 +89,7 @@ export default function Card({
           <>
             {title && (
               <div className="usa-card__header">
-                <h4 className="usa-card__heading">{title}</h4>
+                <Heading className="usa-card__heading">{title}</Heading>
               </div>
             )}
 

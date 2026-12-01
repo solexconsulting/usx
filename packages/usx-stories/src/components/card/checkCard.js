@@ -64,9 +64,9 @@ export const checkCard = async (card, def) => {
   await hasClass(card, 'usa-card--header-first', Boolean(def.headerFirst));
   if (def.className) await expect(card).toHaveClass(...def.className.split(' '));
 
-  await expect(card.querySelector('.usa-card__header .usa-card__heading')).toHaveTextContent(
-    def.title
-  );
+  const heading = card.querySelector('.usa-card__header .usa-card__heading');
+  await expect(heading.tagName.toLowerCase()).toBe(def.headingAs ?? 'h4');
+  await expect(heading).toHaveTextContent(def.title);
   const body = card.querySelector('.usa-card__body');
   await expect(body.querySelector('p')).toHaveTextContent(def.description);
 
@@ -74,7 +74,7 @@ export const checkCard = async (card, def) => {
   if (def.tagProps) {
     const tags = [...tagGroup.querySelectorAll('.usx-tag')];
     await expect(tags.map((tag) => tag.textContent.trim())).toEqual(
-      def.tagProps.map((tag) => tag.value)
+      def.tagProps.map((tag) => tag.children)
     );
     for (const [index, tag] of def.tagProps.entries())
       await expect(tags[index]).toHaveClass(`bg-${tag.color}`);
