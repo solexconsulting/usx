@@ -59,6 +59,31 @@ export default [
     ],
   },
   {
+    component: 'button-group',
+    cases: [
+      {
+        label: 'segmented group with popover trigger',
+        props: {
+          segmented: true,
+          buttonProps: [
+            { children: 'Map', variant: 'primary' },
+            {
+              popoverProps: {
+                id: 'map-options',
+                summaryProps: {
+                  children: 'Hybrid',
+                  className: 'usa-button usx-button usa-button--primary',
+                },
+                menuItems: [{ text: 'View details', href: '#details' }],
+              },
+            },
+            { children: 'Satellite', variant: 'primary' },
+          ],
+        },
+      },
+    ],
+  },
+  {
     component: 'pagination',
     cases: [
       {

@@ -19,12 +19,21 @@ const checkGroup = (def) => async (group) => {
 
   const items = [...group.children];
   await expect(items).toHaveLength(def.buttonProps.length);
+  const triggers = [];
   for (const [index, props] of def.buttonProps.entries()) {
     await expect(items[index]).toHaveClass('usa-button-group__item');
-    const button = items[index].querySelector('button.usa-button');
-    await expect(button).toHaveClass(`usa-button--${props.variant}`);
-    await expect(button.textContent.trim()).toBe(props.children ?? '');
-    const icons = [...button.querySelectorAll('svg use')].map(
+    const trigger = items[index].querySelector(
+      props.popoverProps ? 'details.usx-popover > summary.usa-button' : 'button.usa-button'
+    );
+    triggers.push(trigger);
+    if (props.popoverProps) {
+      await expect(trigger).toHaveClass('usa-button', 'usx-button');
+      await expect(trigger.textContent.trim()).toBe(props.popoverProps.summaryProps.children);
+    } else {
+      await expect(trigger).toHaveClass(`usa-button--${props.variant}`);
+      await expect(trigger.textContent.trim()).toBe(props.children ?? '');
+    }
+    const icons = [...trigger.querySelectorAll('svg use')].map(
       (use) => use.getAttribute('href').split('#')[1]
     );
     await expect(icons).toEqual((props.iconProps ?? []).map((icon) => icon.name));
@@ -32,7 +41,7 @@ const checkGroup = (def) => async (group) => {
 
   // Segmented groups butt the buttons together; plain groups keep a gap between them.
   for (let i = 1; i < items.length; i++) {
-    const gap = items[i].getBoundingClientRect().left - items[i - 1].getBoundingClientRect().right;
+    const gap = triggers[i].getBoundingClientRect().left - triggers[i - 1].getBoundingClientRect().right;
     if (def.segmented) await expect(gap).toBeLessThanOrEqual(0);
     else await expect(gap).toBeGreaterThan(0);
   }

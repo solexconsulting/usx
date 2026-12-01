@@ -19,3 +19,7 @@ export const SegmentedIcons = createStory(storyDefs.SegmentedIcons);
 export const SegmentedSecondary = createStory(storyDefs.SegmentedSecondary);
 export const SegmentedAccentCool = createStory(storyDefs.SegmentedAccentCool);
 export const SegmentedAccentWarm = createStory(storyDefs.SegmentedAccentWarm);
+export const PopoverTrigger = createStory(storyDefs.PopoverTrigger);
+PopoverTrigger.tags = ['USX'];
+export const SegmentedPopoverTrigger = createStory(storyDefs.SegmentedPopoverTrigger);
+SegmentedPopoverTrigger.tags = ['USX'];

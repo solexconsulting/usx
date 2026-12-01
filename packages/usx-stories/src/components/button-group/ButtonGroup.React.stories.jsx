@@ -59,6 +59,18 @@ const story5Args = {
   segmented: true,
 }
 
+const popoverItem = (id, label) => ({
+  popoverProps: {
+    id,
+    summaryProps: {
+      children: label,
+      className: 'usa-button usx-button usa-button--primary',
+    },
+    menuItems: [{ text: 'View details', href: '#details' }],
+    panelShape: 'square',
+  },
+});
+
 export const storyDefs = {
   Default: config.default,
   Icons: story1Args,
@@ -66,6 +78,20 @@ export const storyDefs = {
   SegmentedSecondary: story3Args,
   SegmentedAccentCool: story4Args,
   SegmentedAccentWarm: story5Args,
+  PopoverTrigger: {
+    buttonProps: [
+      { children: 'Save', variant: 'primary' },
+      popoverItem('button-group-popover', 'More actions'),
+    ],
+  },
+  SegmentedPopoverTrigger: {
+    segmented: true,
+    buttonProps: [
+      { children: 'Map', variant: 'primary' },
+      popoverItem('button-group-segmented-popover', 'Hybrid'),
+      { children: 'Satellite', variant: 'primary' },
+    ],
+  },
 };
 
 export const Default = {
@@ -91,3 +117,6 @@ export const SegmentedAccentCool = {
 export const SegmentedAccentWarm = {
   args: storyDefs.SegmentedAccentWarm
 };
+
+export const PopoverTrigger = { args: storyDefs.PopoverTrigger, tags: ['USX'] };
+export const SegmentedPopoverTrigger = { args: storyDefs.SegmentedPopoverTrigger, tags: ['USX'] };

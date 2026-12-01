@@ -3,7 +3,11 @@
 <ul class="usa-button-group usx-button-group {% if segmented %}usa-button-group--segmented{% endif %} {{ className }}">
   {% for item in buttonProps %}
     <li class="usa-button-group__item{% if item.itemClassName %} {{ item.itemClassName }}{% endif %}">
+      {% if item.popoverProps %}
+      {% popover props=item.popoverProps %}{% endpopover %}
+      {% else %}
       {% button props=item %}{{ item.children|safe }}{% endbutton %}
+      {% endif %}
     </li>
   {% endfor %}
 </ul>

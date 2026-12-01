@@ -1,7 +1,7 @@
 {
   "name": "button-group",
   "template": "button-group/button-group.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "buttonProps": [
       {
@@ -21,15 +21,20 @@
   "props": {
     "buttonProps": {
       "type": "array",
-      "description": "Array of buttons rendered by the group.",
+      "description": "Button entries, or entries with popoverProps for a Popover trigger in the group.",
       "items": {
         "type": "object",
-        "description": "Button item.",
+        "description": "Button or Popover item.",
         "component": "button",
         "properties": {
           "itemClassName": {
             "type": "string",
-            "description": "Additional CSS classes on the list item wrapping the button."
+            "description": "Additional CSS classes on the list item wrapping the trigger."
+          },
+          "popoverProps": {
+            "type": "object",
+            "component": "popover",
+            "description": "Render a Popover instead of a Button. Style its summary with usa-button and usx-button classes."
           }
         }
       }
