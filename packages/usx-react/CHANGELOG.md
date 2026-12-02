@@ -1,5 +1,22 @@
 # @solexllc/usx-react
 
+## 3.1.0
+
+### Minor Changes
+
+- [`65aacb6`](https://github.com/solexconsulting/usx/commit/65aacb648312fe9ba2b1e4cc040a9cd60341a400) Thanks [@olsonap](https://github.com/olsonap)! - Allow Card titles to use a chosen heading level.
+
+- [`1e738ee`](https://github.com/solexconsulting/usx/commit/1e738eeee5a9f49f7146b51cefb49a1f8ae17441) Thanks [@olsonap](https://github.com/olsonap)! - Add consistent label class and screen reader visibility props to input components.
+
+- [`a3d0ec4`](https://github.com/solexconsulting/usx/commit/a3d0ec420ee0e9bbbdf1ab4f3343f843a127f149) Thanks [@olsonap](https://github.com/olsonap)! - Allow Popover entries in ButtonGroup and style button summaries to fit grouped and segmented layouts.
+
+- [`dc75d5c`](https://github.com/solexconsulting/usx/commit/dc75d5c6c20e1714ab121c2a4b3e2c3ea2523b99) Thanks [@olsonap](https://github.com/olsonap)! - Add progressively enhanced in-page Tabs with matching React and Django markup.
+
+### Patch Changes
+
+- Updated dependencies [[`a3d0ec4`](https://github.com/solexconsulting/usx/commit/a3d0ec420ee0e9bbbdf1ab4f3343f843a127f149), [`dc75d5c`](https://github.com/solexconsulting/usx/commit/dc75d5c6c20e1714ab121c2a4b3e2c3ea2523b99)]:
+  - @solexllc/usx@1.2.0
+
 ## 3.0.0
 
 ### Major Changes
