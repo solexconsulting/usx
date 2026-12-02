@@ -1,0 +1,89 @@
+@use 'pkg:@solexllc/usx-theme/variables' as *;
+
+/* stylelint-disable selector-class-pattern -- Public USX classes use BEM naming. */
+.usx-tabs:not([data-enhanced='true']) {
+  .usx-tabs__list {
+    display: none;
+  }
+}
+
+.usx-tabs[data-enhanced='true'] {
+  .usx-tabs__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border-block-end: 1px solid usx-when($usx-color-border-subtle, $usx-color-border-subtle, #aeb0b5);
+    list-style: none;
+  }
+
+  .usx-tabs__tab {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: 3rem;
+    padding: 0 1.25rem;
+    border-block-end: 0.25rem solid transparent;
+    background: transparent;
+    color: usx-when($usx-text-muted, $usx-text-muted, #565c65);
+    font-size: 1.1rem;
+    letter-spacing: 1.25px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: usx-when($usx-color-primary, $usx-color-primary, #005ea2);
+    }
+
+    &[aria-selected='true'] {
+      border-block-end-color: usx-when($usx-color-primary, $usx-color-primary, #005ea2);
+      color: usx-when($usx-color-primary, $usx-color-primary, #005ea2);
+    }
+  }
+
+  .usx-tabs__panel {
+    padding-block-start: 1.5rem;
+  }
+
+  &[data-overflow='scroll'] .usx-tabs__list {
+    overflow-x: auto;
+    padding: 0.375rem;
+    scrollbar-color: usx-when($usx-text-subtle, $usx-text-subtle, #aeb0b5) transparent;
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      height: 0.5rem;
+    }
+
+    > li {
+      flex: none;
+    }
+  }
+
+  &[data-orientation='vertical'] {
+    .usx-tabs__list {
+      flex-direction: column;
+      border-block-end: 0;
+    }
+
+    .usx-tabs__tab {
+      overflow-wrap: anywhere;
+      padding-block: 0.75rem;
+      border-block-end: 0;
+      border-inline-start: 0.25rem solid transparent;
+      line-height: 1.25;
+      white-space: normal;
+
+      &[aria-selected='true'] {
+        border-inline-start-color: usx-when($usx-color-primary, $usx-color-primary, #005ea2);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .usx-tabs__tab[aria-selected='true'] {
+      border-color: CanvasText;
+    }
+  }
+}

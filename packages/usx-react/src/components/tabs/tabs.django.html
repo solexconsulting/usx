@@ -1,0 +1,17 @@
+<div class="usx-tabs{% if className %} {{ className }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}{% if overflow == 'scroll' %} data-overflow="scroll"{% endif %}{% if extraAttributes %}{% for attr, value in extraAttributes.items %} {{ attr }}="{% if value is True %}true{% elif value is False %}false{% else %}{{ value }}{% endif %}"{% endfor %}{% endif %}>
+  <ul class="usx-tabs__list" aria-label="{{ ariaLabel }}">
+    {% for item in items %}
+      <li><a id="{{ item.id }}-tab" class="usx-tabs__tab" href="#{{ item.id }}">{{ item.label }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="usx-tabs__panels">
+    {% with headingTag=headingAs|default:'h3' %}
+      {% for item in items %}
+        <section id="{{ item.id }}" class="usx-tabs__panel">
+          <{{ headingTag }} class="usx-tabs__panel-heading">{{ item.label }}</{{ headingTag }}>
+          {{ item.children|safe }}
+        </section>
+      {% endfor %}
+    {% endwith %}
+  </div>
+</div>

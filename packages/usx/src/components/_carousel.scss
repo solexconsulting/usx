@@ -75,12 +75,6 @@
   cursor: pointer;
   border: 0;
   font: inherit;
-
-  &:focus,
-  &:active {
-    outline: 0.25rem solid usx-when($usx-carousel-focus, $usx-carousel-focus, #2491ff);
-    outline-offset: 0.125rem;
-  }
 }
 
 .usx-carousel__button {

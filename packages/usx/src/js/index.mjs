@@ -7,6 +7,7 @@ import layout from './layout.mjs';
 import popover from './popover.mjs';
 import swap from './swap.mjs';
 import themePicker from './theme-picker.mjs';
+import tabs from './tabs.mjs';
 
-export { copyToClipboard, carousel, dataTable, drawer, fileInput, layout, popover, swap, themePicker };
-export default { copyToClipboard, carousel, dataTable, drawer, fileInput, layout, popover, swap, themePicker };
+export { copyToClipboard, carousel, dataTable, drawer, fileInput, layout, popover, swap, tabs, themePicker };
+export default { copyToClipboard, carousel, dataTable, drawer, fileInput, layout, popover, swap, tabs, themePicker };

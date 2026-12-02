@@ -83,6 +83,7 @@ export { default as SummaryBox } from './components/summary-box/SummaryBox.tsx';
 export { default as Swap } from './components/swap/Swap.tsx';
 export { default as Switch } from './components/switch/Switch.tsx';
 export { default as Table } from './components/table/Table.tsx';
+export { default as Tabs } from './components/tabs/Tabs.tsx';
 export { default as Tag } from './components/tag/Tag.tsx';
 export { default as TagGroup } from './components/tag-group/TagGroup.tsx';
 export { default as TaskList } from './components/task-list/TaskList.tsx';

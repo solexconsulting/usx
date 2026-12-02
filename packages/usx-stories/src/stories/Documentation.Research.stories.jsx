@@ -20,6 +20,13 @@ export const Index = {
                 from research conducted by various organizations and individuals in the field.
             </p>
 
+            <h2>Tabs case study (2026)</h2>
+            <p>
+                Initial USX decisions for in-page tabs, progressive enhancement, keyboard
+                behavior, responsive layout, and validation.
+            </p>
+            <a href="?path=/story/documentation-research-tabs--case-study">Read the tabs case study</a>
+
             <h2>Chat window case study (2026)</h2>
             <p>
                 A dated review of 2016–2024 chat research and explicit USX decisions for

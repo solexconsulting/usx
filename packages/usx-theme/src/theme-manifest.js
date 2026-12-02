@@ -376,7 +376,6 @@ export const themeManifest = [
   component('carousel-dot-bg', 'var(--usx-color-primary)'),
   component('carousel-dot-bg-hover', 'var(--usx-color-primary-dark)'),
   component('carousel-dot-bg-active', 'var(--usx-color-primary-darker)'),
-  component('carousel-focus', 'var(--usx-color-focus)'),
   // Real USWDS ships the step-indicator's CSS precompiled — these two get
   // their own hooks (unlike the plain $color-primary-dark/-darker aliases
   // in _variables.scss) so the --counters variant's ring/gap colors are

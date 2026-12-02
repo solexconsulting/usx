@@ -12,23 +12,45 @@
   [contentEditable='true']:focus,
   [href]:focus,
   [tabindex]:focus,
-  iframe:focus,
-  .usx-summary:focus,
-  .usx-popover > summary:focus {
+  iframe:focus {
     outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
     outline-offset: 0;
   }
 
   .usa-checkbox__input:focus + [class*='__label']::before,
-  .usa-radio__input:focus + [class*='__label']::before,
-  .usx-toggle__input:focus + .usx-toggle__button,
-  .usa-button.usx-button:focus {
+  .usa-radio__input:focus + [class*='__label']::before {
     outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
     outline-offset: 0.25rem;
   }
 }
 
+// These are not guarded by $usx-color-focus because defaults are not defined by USWDS.
+// -0.25rem offset
 .usx-carousel .usx-carousel__track:focus {
-  outline: 0.25rem solid usx-when($usx-carousel-focus, $usx-carousel-focus, #2491ff);
+  outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
   outline-offset: -0.25rem;
+}
+
+// 0 offset
+.usx-summary:focus,
+.usx-popover > summary:focus,
+.usx-tabs__tab:focus {
+  outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
+  outline-offset: 0;
+}
+
+// 0.125 offset
+.usx-carousel__button:focus,
+.usx-carousel__dot:focus,
+.usx-carousel__button:active,
+.usx-carousel__dot:active {
+  outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
+  outline-offset: 0.125rem;
+}
+
+// 0.25 offset
+.usx-toggle__input:focus + .usx-toggle__button,
+.usa-button.usx-button:focus {
+  outline: 0.25rem solid usx-when($usx-color-focus, $usx-color-focus, #2491ff);
+  outline-offset: 0.25rem;
 }

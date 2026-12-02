@@ -109,12 +109,12 @@ const play = async (context) => {
     // Arrow keys move between slides from the track and from the dots.
     const track = own(carousel, '.usx-carousel__viewport > .usx-carousel__track')[0];
     track.focus();
-    carousel.style.setProperty('--usx-carousel-focus', '#123456');
+    carousel.style.setProperty('--usx-color-focus', '#123456');
     try {
       await expect(getComputedStyle(track).outlineColor).toBe('rgb(18, 52, 86)');
       await expect(getComputedStyle(track).outlineOffset).toBe('-4px');
     } finally {
-      carousel.style.removeProperty('--usx-carousel-focus');
+      carousel.style.removeProperty('--usx-color-focus');
     }
     await userEvent.keyboard('{ArrowRight}');
     await expectOnly(1);

@@ -1,0 +1,45 @@
+{
+  "name": "tabs",
+  "template": "tabs/tabs.django.html",
+  "version": 1,
+  "required": ["ariaLabel", "items"],
+  "default": {
+    "ariaLabel": "Program information",
+    "items": [
+      { "id": "tabs-overview", "label": "Overview", "children": "A summary of the program." },
+      { "id": "tabs-eligibility", "label": "Eligibility", "children": "Who can apply and what is required." },
+      { "id": "tabs-apply", "label": "How to apply", "children": "Steps to submit an application." }
+    ]
+  },
+  "props": {
+    "ariaLabel": { "type": "string", "description": "Accessible name for the list of tabs." },
+    "items": {
+      "type": "array",
+      "description": "Related panels. Each item needs a unique page-wide id, a short label, and children for its content.",
+      "items": {
+        "type": "object",
+        "description": "One tab and its panel.",
+        "properties": {
+          "id": { "type": "string", "description": "Page-wide unique panel ID and URL fragment." },
+          "label": { "type": "string", "description": "Tab label and panel heading." },
+          "children": { "type": "slot", "description": "Panel content." }
+        }
+      }
+    },
+    "headingAs": {
+      "type": "select",
+      "options": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "default": "h3",
+      "description": "Heading element inside each panel. Choose the level that fits the page."
+    },
+    "overflow": {
+      "type": "select",
+      "options": ["stack", "scroll"],
+      "default": "stack",
+      "description": "Stack tabs when they do not fit, or keep them in a horizontally scrollable row."
+    },
+    "extraAttributes": { "type": "object", "description": "Additional attributes on the Tabs container." },
+    "id": { "type": "string", "description": "Optional ID of the Tabs container." },
+    "className": { "type": "string", "description": "Additional classes on the Tabs container." }
+  }
+}
