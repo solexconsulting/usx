@@ -1,7 +1,7 @@
 {
   "name": "date-picker",
   "template": "date-picker/date-picker.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["id"],
   "default": {
     "id": "appointment-date",
@@ -10,6 +10,15 @@
     "hint": "mm/dd/yyyy"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "extraAttributes": {
       "type": "object",
       "description": "Additional attributes on the USWDS enhancement target."

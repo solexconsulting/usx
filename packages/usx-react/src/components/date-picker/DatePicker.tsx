@@ -9,6 +9,8 @@ export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   hint?: React.ReactNode;
   error?: React.ReactNode;
   defaultValue?: string | null;
@@ -23,6 +25,8 @@ export default function DatePicker({
   id,
   name,
   label = null,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   hint = null,
   error = null,
   disabled = false,
@@ -45,7 +49,7 @@ export default function DatePicker({
   const content = (
     <>
       {label && (
-        <Label id={labelId} htmlFor={id} required={required} error={!!error}>
+        <Label id={labelId} htmlFor={id} required={required} error={!!error} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
           {label}
         </Label>
       )}

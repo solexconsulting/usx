@@ -1,7 +1,7 @@
 {
   "name": "input",
   "template": "input/input.django.html",
-  "version": 5,
+  "version": 6,
   "required": ["id"],
   "default": {
     "id": "example-input-1",
@@ -9,6 +9,10 @@
     "placeholder": "Type here"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
     "label": {
       "type": "slot",
       "default": null,

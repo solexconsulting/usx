@@ -6,7 +6,7 @@ import ErrorMessage from '../error-message/ErrorMessage';
 import FormGroup from '../form-group/FormGroup';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
-  label: string | ReactNode;
+  label?: ReactNode;
   id: string;
   placeholder?: string;
   error?: string | boolean;
@@ -15,6 +15,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   hint?: string;
   required?: boolean;
   screenReaderOnlyLabel?: boolean;
+  labelClassName?: string;
   formGroup?: boolean;
   className?: string;
 }
@@ -29,6 +30,7 @@ export default function Input({
   hint = '',
   required = false,
   screenReaderOnlyLabel = false,
+  labelClassName,
   formGroup = true,
   className = '',
   value,
@@ -69,9 +71,11 @@ export default function Input({
 
   const content = (
     <>
-      <Label htmlFor={inputId} screenReaderOnly={screenReaderOnlyLabel} required={required} error={hasError}>
-        {label}
-      </Label>
+      {label && (
+        <Label htmlFor={inputId} screenReaderOnly={screenReaderOnlyLabel} className={labelClassName} required={required} error={hasError}>
+          {label}
+        </Label>
+      )}
       {hint && <Hint id={hintId}>{hint}</Hint>}
       {hasError && typeof error === 'string' && (
         <ErrorMessage id={`${inputId}-error`}>{error}</ErrorMessage>

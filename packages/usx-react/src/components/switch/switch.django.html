@@ -1,6 +1,6 @@
 {% load usx_components %}
 {% fragment as switchClass %}usx-switch{% if className %} {{ className }}{% endif %}{% endfragment %}
-{% fragment as switchLabelClass %}{% if color %}before-{{ color }}{% endif %}{% endfragment %}
+{% fragment as switchLabelClass %}{% if labelClassName %}{{ labelClassName }}{% endif %}{% if color %}{% if labelClassName %} {% endif %}before-{{ color }}{% endif %}{% endfragment %}
 {% checkbox
   id=id
   name=name
@@ -20,4 +20,5 @@
   required=required
   className=switchClass
   labelClassName=switchLabelClass
+  screenReaderOnlyLabel=screenReaderOnlyLabel
 %}{% endcheckbox %}

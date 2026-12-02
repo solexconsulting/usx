@@ -1,12 +1,21 @@
 {
   "name": "memorable-date",
   "template": "memorable-date/memorable-date.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["id", "legend"],
   "default": {
     "id": "memorable-date"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on each rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the labels while keeping them accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."

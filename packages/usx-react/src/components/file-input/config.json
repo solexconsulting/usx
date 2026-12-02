@@ -1,7 +1,7 @@
 {
   "name": "file-input",
   "template": "file-input/file-input.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["id"],
   "default": {
     "id": "file-input-single",
@@ -9,6 +9,15 @@
     "label": "Input accepts a single file"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "id for the input. Label and hint ids are derived from this."

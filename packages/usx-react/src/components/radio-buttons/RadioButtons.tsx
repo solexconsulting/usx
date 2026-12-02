@@ -23,6 +23,8 @@ export interface RadioButtonsProps extends Omit<React.HTMLAttributes<HTMLFieldSe
   error?: React.ReactNode;
   name: string;
   options: RadioOption[];
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   defaultValue?: string;
   value?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
@@ -41,6 +43,8 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
   name,
   id: groupId,
   options = [],
+  labelClassName,
+  screenReaderOnlyLabel = false,
   defaultValue = undefined,
   value,
   onChange,
@@ -72,7 +76,7 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
           onChange={onChange}
           disabled={!!opt.disabled}
         />
-        <Label className="usa-radio__label" classOverride={true} htmlFor={id}>
+        <Label className={classNames('usa-radio__label', labelClassName)} classOverride={true} screenReaderOnly={screenReaderOnlyLabel} htmlFor={id}>
           {opt.label}
           {opt.description ? <span className="usa-checkbox__label-description">{opt.description}</span> : null}
         </Label>

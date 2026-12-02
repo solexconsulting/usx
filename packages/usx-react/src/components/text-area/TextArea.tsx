@@ -15,6 +15,7 @@ export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   value?: string;
   hint?: string;
   screenReaderOnlyLabel?: boolean;
+  labelClassName?: string;
   error?: React.ReactNode;
   success?: React.ReactNode;
   formGroup?: boolean;
@@ -31,6 +32,7 @@ const TextArea: React.FC<TextAreaProps> = ({
   value,
   hint = null,
   screenReaderOnlyLabel = false,
+  labelClassName,
   error = null,
   success = null,
   formGroup = true,
@@ -53,7 +55,7 @@ const TextArea: React.FC<TextAreaProps> = ({
   const content = (
     <>
       {label && (
-        <Label htmlFor={textAreaId} required={required} screenReaderOnly={screenReaderOnlyLabel} error={hasError}>
+        <Label htmlFor={textAreaId} required={required} screenReaderOnly={screenReaderOnlyLabel} className={labelClassName} error={hasError}>
           {label}
         </Label>
       )}

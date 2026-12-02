@@ -20,6 +20,7 @@ export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElemen
   success?: string;
   className?: string;
   labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   required?: boolean;
   formGroup?: boolean;
@@ -41,6 +42,7 @@ export default function Checkbox({
   success,
   className = '',
   labelClassName = '',
+  screenReaderOnlyLabel = false,
   onChange,
   required = false,
   formGroup = true,
@@ -78,6 +80,7 @@ export default function Checkbox({
         <Label
           className={ClassNames('usa-checkbox__label', labelClassName)}
           classOverride={true}
+          screenReaderOnly={screenReaderOnlyLabel}
           htmlFor={id}
           required={required}
         >

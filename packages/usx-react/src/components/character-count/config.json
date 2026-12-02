@@ -1,7 +1,7 @@
 {
   "name": "character-count",
   "template": "character-count/character-count.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["id"],
   "default": {
     "id": "cc-1",
@@ -9,6 +9,10 @@
     "max": 25
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
     "extraAttributes": {
       "type": "object",
       "description": "Additional attributes on the USWDS enhancement target."

@@ -1,5 +1,5 @@
 {% load usx_components %}
-{% label htmlFor=field_id screenReaderOnly=True only %}{{ label|default:'Theme' }}{% endlabel %}
+{% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel|default_if_none:True className=labelClassName only %}{{ label|default:'Theme' }}{% endlabel %}
 <select id="{{ field_id }}" class="usa-select usx-select"{% if name %} name="{{ name }}"{% endif %}>
   {% for theme in themes %}
   <option value="{{ theme.value }}"{% if theme.value == selected_value %} selected{% endif %}>{{ theme.label }}</option>

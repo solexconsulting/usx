@@ -1,7 +1,7 @@
 {% load usx_components %}
 {% if formGroup|default_if_none:True == True %}
 {% form_group error=error %}
-  {% label htmlFor=id required=required|default:False error=error %}{{ label }}{% endlabel %}
+  {% if label %}{% label htmlFor=id required=required|default:False error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}{% endif %}
   {% if hint %}
   {% hint id=id|add:"-hint" %}{{ hint }}{% endhint %}
   {% endif %}
@@ -32,7 +32,7 @@
   {% endif %}
 {% endform_group %}
 {% else %}
-  {% label htmlFor=id required=required|default:False error=error %}{{ label }}{% endlabel %}
+  {% if label %}{% label htmlFor=id required=required|default:False error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}{% endif %}
   {% if hint %}
   {% hint id=id|add:"-hint" %}{{ hint }}{% endhint %}
   {% endif %}

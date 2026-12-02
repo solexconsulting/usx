@@ -13,6 +13,8 @@ export interface MemorableDateProps {
   monthLabel?: React.ReactNode;
   dayLabel?: React.ReactNode;
   yearLabel?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   monthHint?: React.ReactNode;
   dayHint?: React.ReactNode;
   yearHint?: React.ReactNode;
@@ -57,6 +59,8 @@ export default function MemorableDate({
   monthLabel = 'Month',
   dayLabel = 'Day',
   yearLabel = 'Year',
+  labelClassName,
+  screenReaderOnlyLabel = false,
   monthHint = 'Select a month from the dropdown.',
   dayHint = 'Enter 1 or 2 digits for the day.',
   yearHint = 'Enter 4 digits for the year.',
@@ -111,6 +115,8 @@ export default function MemorableDate({
               id={monthId}
               name={monthName || monthId}
               label={monthLabel}
+              labelClassName={labelClassName}
+              screenReaderOnlyLabel={screenReaderOnlyLabel}
               options={MONTH_OPTIONS}
               placeholder="- Select -"
               {...(month !== undefined ? { value: month } : { defaultValue: defaultMonth })}
@@ -133,6 +139,8 @@ export default function MemorableDate({
               id={dayId}
               name={dayName || dayId}
               label={dayLabel}
+              labelClassName={labelClassName}
+              screenReaderOnlyLabel={screenReaderOnlyLabel}
               placeholder=""
               {...(day !== undefined ? { value: day } : { defaultValue: defaultDay })}
               onChange={onDayChange}
@@ -156,6 +164,8 @@ export default function MemorableDate({
               id={yearId}
               name={yearName || yearId}
               label={yearLabel}
+              labelClassName={labelClassName}
+              screenReaderOnlyLabel={screenReaderOnlyLabel}
               placeholder=""
               {...(year !== undefined ? { value: year } : { defaultValue: defaultYear })}
               onChange={onYearChange}

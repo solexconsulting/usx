@@ -19,6 +19,8 @@ export interface FileInputDefaultFile {
 export interface FileInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'accept'> {
   id: string;
   label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   hint?: React.ReactNode;
   fileListHint?: React.ReactNode;
   error?: React.ReactNode;
@@ -48,6 +50,8 @@ export default function FileInput({
   id,
   name,
   label = null,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   hint = null,
   fileListHint = 'Selected files',
   error = null,
@@ -114,7 +118,7 @@ export default function FileInput({
   };
 
   const commonLabel = label && (
-    <Label htmlFor={id} required={required} error={!!error}>
+    <Label htmlFor={id} required={required} error={!!error} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
       {label}
     </Label>
   );

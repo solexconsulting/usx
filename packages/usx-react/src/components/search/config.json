@@ -1,12 +1,21 @@
 {
   "name": "search",
   "template": "search/search.django.html",
-  "version": 4,
+  "version": 5,
   "required": ["id"],
   "default": {
     "id": "search-default"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Unique identifier for the search input, used for accessibility and form submission"

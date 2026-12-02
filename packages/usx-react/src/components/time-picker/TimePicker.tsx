@@ -10,6 +10,8 @@ export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   hint?: React.ReactNode;
   error?: React.ReactNode;
   ariaDisabled?: boolean;
@@ -25,6 +27,8 @@ export default function TimePicker({
   id,
   name,
   label = null,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   hint = null,
   error = null,
   disabled = false,
@@ -61,7 +65,7 @@ export default function TimePicker({
   const content = (
     <>
       {label && (
-        <Label id={labelId} htmlFor={id} required={required} error={!!error}>
+        <Label id={labelId} htmlFor={id} required={required} error={!!error} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
           {label}
         </Label>
       )}

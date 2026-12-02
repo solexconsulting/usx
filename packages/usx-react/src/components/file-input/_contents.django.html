@@ -1,6 +1,6 @@
 {% load usx_components %}
 {% if label %}
-{% label htmlFor=id required=required error=error %}{{ label }}{% endlabel %}
+{% label htmlFor=id required=required error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}
 {% endif %}
 {% if hint %}
 {% hint id=id|add:"-hint" %}{{ hint }}{% endhint %}

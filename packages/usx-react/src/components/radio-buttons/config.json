@@ -1,7 +1,7 @@
 {
   "name": "radio-buttons",
   "template": "radio-buttons/radio-buttons.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["options", "name"],
   "default": {
     "id": "historical-figures",
@@ -27,6 +27,15 @@
     ]
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on each rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the labels while keeping them accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Base ID for the radio group. Each radio's ID will be this base plus the option's id or index."

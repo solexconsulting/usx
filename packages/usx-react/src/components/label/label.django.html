@@ -7,6 +7,7 @@
   class="
   {% if classOverride %}
     {{ className }}
+    {% if screenReaderOnly %}usa-sr-only{% endif %}
   {% else %}
     usa-label usx-label
     {{ className }}

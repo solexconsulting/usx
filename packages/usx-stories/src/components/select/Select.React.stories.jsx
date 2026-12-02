@@ -60,6 +60,18 @@ export const storyDefs = {
     options: sampleOptions,
     hint: 'This is a helpful hint for the select.',
   },
+  CustomLabelClass: {
+    id: 'select-custom-label',
+    label: 'Select a category',
+    labelClassName: 'text-bold',
+    options: sampleOptions,
+  },
+  ScreenReaderOnlyLabel: {
+    id: 'select-hidden-label',
+    label: 'Select a category',
+    screenReaderOnlyLabel: true,
+    options: sampleOptions,
+  },
 };
 
 export const Default = { args: storyDefs.Default };
@@ -69,5 +81,7 @@ export const Disabled = { args: storyDefs.Disabled };
 export const DisabledWithError = { args: storyDefs.DisabledWithError };
 export const DefaultValue = { args: storyDefs.DefaultValue };
 export const WithHint = { args: storyDefs.WithHint };
+export const CustomLabelClass = { args: storyDefs.CustomLabelClass };
+export const ScreenReaderOnlyLabel = { args: storyDefs.ScreenReaderOnlyLabel };
 
 export const Value = controlledStory(Select, storyDefs.Value);

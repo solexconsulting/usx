@@ -17,6 +17,8 @@ export interface ThemePickerProps {
   id?: string;
   name?: string;
   label?: string;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   themes?: ThemePickerOption[];
   /** Swap uses the first option for light and the second for dark. */
   variant?: ThemePickerVariant;
@@ -32,6 +34,8 @@ export default function ThemePicker({
   id,
   name,
   label = 'Theme',
+  labelClassName,
+  screenReaderOnlyLabel = true,
   themes = [],
   variant = 'default',
   popoverAlign = 'start',
@@ -44,7 +48,7 @@ export default function ThemePicker({
   const selectedValue = value ?? defaultValue ?? themes[0]?.value ?? '';
   const select = () => (
     <>
-      <Label htmlFor={fieldId} screenReaderOnly>
+      <Label htmlFor={fieldId} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
         {label}
       </Label>
       <select

@@ -16,6 +16,7 @@ const checks = Object.fromEntries(
     sectionTitle(key),
     async (group) => {
       await checkField(group, def, { tag: 'SELECT', rendersSuccessMessage: true });
+      if (def.labelClassName) await expect(group.querySelector('label')).toHaveClass(def.labelClassName);
       const select = group.querySelector('select');
       await expect(select).toHaveClass('usa-select', 'usx-select');
 

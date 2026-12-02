@@ -1,7 +1,7 @@
 {
   "name": "date-range-picker",
   "template": "date-range-picker/date-range-picker.django.html",
-  "version": 3,
+  "version": 4,
   "required": ["startId", "endId", "startLabel", "endLabel"],
   "default": {
     "startId": "event-date-start",
@@ -12,6 +12,15 @@
     "endHint": "mm/dd/yyyy"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on each rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the labels while keeping them accessible to screen readers."
+    },
     "extraAttributes": {
       "type": "object",
       "description": "Additional attributes on the USWDS enhancement target."

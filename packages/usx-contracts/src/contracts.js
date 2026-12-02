@@ -1549,12 +1549,16 @@ export const componentContracts = {
     },
     "character-count": {
       "component": "character-count",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."
@@ -4513,10 +4517,19 @@ export const componentContracts = {
     },
     "checkbox": {
       "component": "checkbox",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Unique identifier for the checkbox input"
@@ -4982,10 +4995,19 @@ export const componentContracts = {
     },
     "combobox": {
       "component": "combobox",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."
@@ -6113,12 +6135,21 @@ export const componentContracts = {
     },
     "date-picker": {
       "component": "date-picker",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."
@@ -6210,7 +6241,7 @@ export const componentContracts = {
     },
     "date-range-picker": {
       "component": "date-range-picker",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "startId",
@@ -6219,6 +6250,15 @@ export const componentContracts = {
         "endLabel"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on each rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the labels while keeping them accessible to screen readers."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."
@@ -6860,12 +6900,21 @@ export const componentContracts = {
     },
     "file-input": {
       "component": "file-input",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "id for the input. Label and hint ids are derived from this."
@@ -8307,12 +8356,16 @@ export const componentContracts = {
     },
     "input": {
       "component": "input",
-      "version": 5,
+      "version": 6,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
         "label": {
           "type": "slot",
           "default": null,
@@ -8425,7 +8478,7 @@ export const componentContracts = {
     },
     "label": {
       "component": "label",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -8838,13 +8891,22 @@ export const componentContracts = {
     },
     "memorable-date": {
       "component": "memorable-date",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id",
         "legend"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on each rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the labels while keeping them accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."
@@ -10206,13 +10268,22 @@ export const componentContracts = {
     },
     "radio-buttons": {
       "component": "radio-buttons",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "options",
         "name"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on each rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the labels while keeping them accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Base ID for the radio group. Each radio's ID will be this base plus the option's id or index."
@@ -10321,12 +10392,21 @@ export const componentContracts = {
     },
     "range-slider": {
       "component": "range-slider",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."
@@ -10472,12 +10552,21 @@ export const componentContracts = {
     },
     "search": {
       "component": "search",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Unique identifier for the search input, used for accessibility and form submission"
@@ -10627,12 +10716,21 @@ export const componentContracts = {
     },
     "select": {
       "component": "select",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
         "options"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Unique identifier for the select input, used for accessibility and form submission"
@@ -11418,10 +11516,19 @@ export const componentContracts = {
     },
     "switch": {
       "component": "switch",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Unique identifier for the switch input"
@@ -12016,12 +12123,16 @@ export const componentContracts = {
     },
     "text-area": {
       "component": "text-area",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
         "label": {
           "type": "slot",
           "default": null,
@@ -12123,12 +12234,21 @@ export const componentContracts = {
     },
     "theme-picker": {
       "component": "theme-picker",
-      "version": 6,
+      "version": 7,
       "kind": "component",
       "required": [
         "themes"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": true,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "id": {
           "type": "string",
           "description": "Element id for the value field"
@@ -12254,12 +12374,21 @@ export const componentContracts = {
     },
     "time-picker": {
       "component": "time-picker",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "id"
       ],
       "props": {
+        "labelClassName": {
+          "type": "string",
+          "description": "Additional classes on the rendered label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the label while keeping it accessible to screen readers."
+        },
         "extraAttributes": {
           "type": "object",
           "description": "Additional attributes on the USWDS enhancement target."

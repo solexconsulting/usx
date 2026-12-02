@@ -6,7 +6,7 @@
 {% if wrap_group %}
 {% form_group error=error %}
 {% if label %}
-  {% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel required=required error=error only %}{{ label }}{% endlabel %}
+  {% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel className=labelClassName required=required error=error only %}{{ label }}{% endlabel %}
 {% endif %}
 {% if hint %}
   {% hint id=field_id|add:"-hint" %}{{ hint }}{% endhint %}
@@ -28,7 +28,7 @@
 {% endform_group %}
 {% else %}
 {% if label %}
-  {% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel required=required error=error only %}{{ label }}{% endlabel %}
+  {% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel className=labelClassName required=required error=error only %}{{ label }}{% endlabel %}
 {% endif %}
 {% if hint %}
   {% hint id=field_id|add:"-hint" %}{{ hint }}{% endhint %}

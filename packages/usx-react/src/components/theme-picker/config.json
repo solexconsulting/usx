@@ -1,7 +1,7 @@
 {
   "name": "theme-picker",
   "template": "theme-picker/theme-picker.django.html",
-  "version": 6,
+  "version": 7,
   "required": ["themes"],
   "default": {
     "id": "theme-picker-1",
@@ -55,6 +55,15 @@
     "defaultValue": "default"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": true,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Element id for the value field"

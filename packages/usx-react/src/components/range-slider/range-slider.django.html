@@ -6,7 +6,7 @@
 {% if wrap_group %}
 {% form_group error=error %}
 {% if label %}
-{% label htmlFor=id required=required error=error %}{{ label }}{% endlabel %}
+{% label htmlFor=id required=required error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}
 {% endif %}
 
 {% if hint %}
@@ -35,7 +35,7 @@
 {% endform_group %}
 {% else %}
 {% if label %}
-{% label htmlFor=id required=required error=error %}{{ label }}{% endlabel %}
+{% label htmlFor=id required=required error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}
 {% endif %}
 
 {% if hint %}

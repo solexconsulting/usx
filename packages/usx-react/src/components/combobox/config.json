@@ -1,7 +1,7 @@
 {
   "name": "combobox",
   "template": "combobox/combobox.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "id": "fruit",
     "name": "fruit",
@@ -270,6 +270,15 @@
     ]
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "extraAttributes": {
       "type": "object",
       "description": "Additional attributes on the USWDS enhancement target."

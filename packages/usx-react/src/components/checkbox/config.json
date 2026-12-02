@@ -1,7 +1,7 @@
 {
   "name": "checkbox",
   "template": "checkbox/checkbox.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "id": "example-checkbox-1",
     "name": "example-1",
@@ -9,6 +9,15 @@
     "label": "Example Checkbox 1"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Unique identifier for the checkbox input"

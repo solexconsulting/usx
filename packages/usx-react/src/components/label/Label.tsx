@@ -34,7 +34,7 @@ export default function Label({
   return (
     <label
       id={id || undefined}
-      className={classOverride ? className : classes}
+      className={classOverride ? ClassNames(className, screenReaderOnly && 'usa-sr-only') : classes}
       htmlFor={htmlFor || undefined}
       {...props}
     >

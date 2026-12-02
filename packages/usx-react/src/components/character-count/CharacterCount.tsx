@@ -7,6 +7,7 @@ export interface CharacterCountProps {
   extraAttributes?: Record<string, unknown>;
   id: string;
   label?: React.ReactNode;
+  labelClassName?: string;
   max: number;
   hint?: string;
   error?: string | boolean | null;
@@ -30,6 +31,7 @@ export interface CharacterCountProps {
 export default function CharacterCount({
   id,
   label = null,
+  labelClassName,
   max,
   hint = undefined,
   error = null,
@@ -54,6 +56,7 @@ export default function CharacterCount({
   const fieldProps = {
     id: fieldId,
     label,
+    labelClassName,
     hint: hint ?? undefined,
     required,
     screenReaderOnlyLabel,

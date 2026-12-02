@@ -11,6 +11,8 @@ export interface SearchProps {
   ariaLabel?: string;
   searchKey?: string;
   label?: string;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   icon?: string;
   iconOnly?: boolean;
   buttonVariant?: ButtonProps['variant'];
@@ -29,6 +31,8 @@ export default function Search({
   ariaLabel,
   searchKey = 'q',
   label = 'Search',
+  labelClassName,
+  screenReaderOnlyLabel = true,
   icon = 'search',
   iconOnly = false,
   buttonVariant = 'primary',
@@ -76,7 +80,8 @@ export default function Search({
         <Input
           id={id}
           label={label}
-          screenReaderOnlyLabel={true}
+          labelClassName={labelClassName}
+          screenReaderOnlyLabel={screenReaderOnlyLabel}
           placeholder={placeholder ?? ''}
           {...(value != null ? { value } : { defaultValue })}
           onChange={onChange}

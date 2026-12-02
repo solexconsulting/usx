@@ -10,6 +10,8 @@ export interface RangeSliderProps extends Omit<React.InputHTMLAttributes<HTMLInp
   id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   hint?: React.ReactNode;
   error?: React.ReactNode;
   value?: number | string;
@@ -27,6 +29,8 @@ export default function RangeSlider({
   id,
   name,
   label = null,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   hint = null,
   error = null,
   disabled = false,
@@ -50,7 +54,7 @@ export default function RangeSlider({
   const content = (
     <>
       {label && (
-        <Label htmlFor={id} required={required} error={!!error}>
+        <Label htmlFor={id} required={required} error={!!error} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
           {label}
         </Label>
       )}

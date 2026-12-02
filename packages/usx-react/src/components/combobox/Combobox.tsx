@@ -14,7 +14,9 @@ export interface ComboboxProps extends Omit<React.SelectHTMLAttributes<HTMLSelec
   extraAttributes?: Record<string, unknown>;
   id: string;
   name: string;
-  label: React.ReactNode;
+  label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   disabled?: boolean;
   required?: boolean;
   hint?: React.ReactNode;
@@ -41,6 +43,8 @@ export default function Combobox({
   id,
   name,
   label,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   disabled = false,
   required = false,
   hint = null,
@@ -77,9 +81,11 @@ export default function Combobox({
 
   const content = (
     <>
-      <Label id={labelId} htmlFor={id} required={required} error={!!error}>
-        {label}
-      </Label>
+      {label && (
+        <Label id={labelId} htmlFor={id} required={required} error={!!error} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
+          {label}
+        </Label>
+      )}
 
       {hint && <Hint id={hintId}>{hint}</Hint>}
       {error && <ErrorMessage id={errorId}>{error}</ErrorMessage>}

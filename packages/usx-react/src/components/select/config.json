@@ -1,7 +1,7 @@
 {
   "name": "select",
   "template": "select/select.django.html",
-  "version": 2,
+  "version": 3,
   "required": [
     "options"
   ],
@@ -24,6 +24,15 @@
     ]
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Unique identifier for the select input, used for accessibility and form submission"

@@ -13,6 +13,8 @@ export interface DateRangePickerProps {
   endName?: string;
   startLabel: React.ReactNode;
   endLabel: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   startHint?: React.ReactNode;
   endHint?: React.ReactNode;
   startError?: React.ReactNode;
@@ -35,6 +37,8 @@ export default function DateRangePicker({
   endName,
   startLabel,
   endLabel,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   startHint = 'mm/dd/yyyy',
   endHint = 'mm/dd/yyyy',
   startError = null,
@@ -69,7 +73,7 @@ export default function DateRangePicker({
     >
       <FormGroup error={!!startError}>
         {startLabel && (
-          <Label id={startLabelId} htmlFor={startId} required={required} error={!!startError}>
+          <Label id={startLabelId} htmlFor={startId} required={required} error={!!startError} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
             {startLabel}
           </Label>
         )}
@@ -94,7 +98,7 @@ export default function DateRangePicker({
 
       <FormGroup error={!!endError}>
         {endLabel && (
-          <Label id={endLabelId} htmlFor={endId} required={required} error={!!endError}>
+          <Label id={endLabelId} htmlFor={endId} required={required} error={!!endError} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
             {endLabel}
           </Label>
         )}

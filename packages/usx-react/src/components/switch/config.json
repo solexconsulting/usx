@@ -1,7 +1,7 @@
 {
   "name": "switch",
   "template": "switch/switch.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "id": "example-switch-1",
     "name": "example-1",
@@ -9,6 +9,15 @@
     "label": "Example Switch 1"
   },
   "props": {
+    "labelClassName": {
+      "type": "string",
+      "description": "Additional classes on the rendered label."
+    },
+    "screenReaderOnlyLabel": {
+      "type": "boolean",
+      "default": false,
+      "description": "Visually hide the label while keeping it accessible to screen readers."
+    },
     "id": {
       "type": "string",
       "description": "Unique identifier for the switch input"

@@ -12,7 +12,9 @@ export interface SelectOption {
 }
 
 export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-  label: ReactNode;
+  label?: ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
   id?: string;
   name?: string;
   options?: SelectOption[];
@@ -30,6 +32,8 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 
 export default function Select({
   label,
+  labelClassName,
+  screenReaderOnlyLabel = false,
   id,
   name,
   options = [],
@@ -81,9 +85,11 @@ export default function Select({
 
   const content = (
     <>
-      <Label htmlFor={selectId} required={required} error={hasError}>
-        {label}
-      </Label>
+      {label && (
+        <Label htmlFor={selectId} required={required} error={hasError} className={labelClassName} screenReaderOnly={screenReaderOnlyLabel}>
+          {label}
+        </Label>
+      )}
       {hint && <Hint id={hintId}>{hint}</Hint>}
       {hasError && <ErrorMessage id={errorId}>{error}</ErrorMessage>}
       <select {...selectProps}>

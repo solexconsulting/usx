@@ -3,7 +3,7 @@
 {% with formGroup|default_if_none:True as wrap_group %}
 {% if wrap_group %}
 {% form_group error=error %}
-{% label id=id|add:"-label" htmlFor=id required=required error=error %}{{ label }}{% endlabel %}
+{% if label %}{% label id=id|add:"-label" htmlFor=id required=required error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}{% endif %}
 
 {% if hint %}
 {% hint id=id|add:"-hint" %}{{ hint }}{% endhint %}
@@ -30,7 +30,7 @@
 </div>
 {% endform_group %}
 {% else %}
-{% label id=id|add:"-label" htmlFor=id required=required error=error %}{{ label }}{% endlabel %}
+{% if label %}{% label id=id|add:"-label" htmlFor=id required=required error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}{% endif %}
 
 {% if hint %}
 {% hint id=id|add:"-hint" %}{{ hint }}{% endhint %}
