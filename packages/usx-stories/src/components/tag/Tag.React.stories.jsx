@@ -42,6 +42,20 @@ export const storyDefs = {
     children: 'Browse related topics',
     href: '#related-topics',
   },
+  WithTooltip: {
+    children: 'Pending',
+    tooltipProps: {
+      label: 'Awaiting review',
+      position: 'top',
+      className: 'margin-right-1',
+      bodyClassName: 'text-no-wrap',
+    },
+  },
+  LinkedWithTooltip: {
+    children: 'View details',
+    href: '#related-topics',
+    tooltipProps: { label: 'Opens related topics' },
+  },
   Primary: {
     children: 'Primary',
     color: 'primary',
@@ -141,6 +155,9 @@ export const ClickableLink = {
   name: 'Clickable link',
   args: storyDefs.ClickableLink,
 };
+
+export const WithTooltip = { name: 'With tooltip', args: storyDefs.WithTooltip };
+export const LinkedWithTooltip = { name: 'Linked with tooltip', args: storyDefs.LinkedWithTooltip };
 
 export const LinkAsTag = {
   name: 'Link styled as a tag',

@@ -15,3 +15,4 @@ const createStory = createDjangoStory({ componentName: 'tag-group' });
 
 export const Default = createStory(storyDefs.Default);
 export const Big = createStory(storyDefs.Big);
+export const WithTooltips = createStory(storyDefs.WithTooltips);

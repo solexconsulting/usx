@@ -1,6 +1,7 @@
 {# Django template for Tag #}
 {% load usx_components %}
 
+{% fragment as tag %}
 <{% if href %}a{% else %}span{% endif %}
   {% if id %}id="{{ id }}"{% endif %}
   {% if href %}href="{{ href }}"{% if target %} target="{{ target }}"{% endif %}{% if rel %} rel="{{ rel }}"{% endif %}{% endif %}
@@ -43,3 +44,10 @@
     </button>
   {% endif %}
 </{% if href %}a{% else %}span{% endif %}>
+{% endfragment %}
+
+{% if tooltipProps %}
+  {% tooltip props=tooltipProps %}{{ tag }}{% endtooltip %}
+{% else %}
+  {{ tag }}
+{% endif %}

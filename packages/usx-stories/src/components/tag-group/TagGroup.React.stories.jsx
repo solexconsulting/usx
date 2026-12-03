@@ -20,6 +20,13 @@ export const storyDefs = {
   Big: {
     tagProps: bigTags,
   },
+  WithTooltips: {
+    tagProps: [
+      { children: 'Draft', color: 'warning', tooltipProps: { label: 'Not yet submitted', position: 'top' } },
+      { children: 'In review', color: 'info', tooltipProps: { label: 'Review in progress', position: 'bottom' } },
+      { children: 'Approved', color: 'success', tooltipProps: { label: 'Ready to publish' } },
+    ],
+  },
 };
 
 export default {
@@ -32,3 +39,4 @@ export default {
 
 export const Default = { args: storyDefs.Default };
 export const Big = { args: storyDefs.Big };
+export const WithTooltips = { args: storyDefs.WithTooltips };

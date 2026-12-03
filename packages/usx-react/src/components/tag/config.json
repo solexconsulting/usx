@@ -1,7 +1,7 @@
 {
   "name": "tag",
   "template": "tag/tag.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "children": "message"
   },
@@ -51,6 +51,12 @@
     "rel": {
       "type": "string",
       "description": "Anchor relationship when href is set."
+    },
+    "tooltipProps": {
+      "type": "object",
+      "component": "tooltip",
+      "omit": ["children"],
+      "description": "Optional Tooltip props passed through unchanged. The Tag supplies the trigger element."
     },
     "extraAttributes": {
       "type": "object",

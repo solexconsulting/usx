@@ -8473,6 +8473,11 @@ export const componentContracts = {
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "className": {
           "type": "string",
           "default": "",
@@ -11943,7 +11948,7 @@ export const componentContracts = {
     },
     "tag": {
       "component": "tag",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -11992,6 +11997,14 @@ export const componentContracts = {
         "rel": {
           "type": "string",
           "description": "Anchor relationship when href is set."
+        },
+        "tooltipProps": {
+          "type": "object",
+          "component": "tooltip",
+          "omit": [
+            "children"
+          ],
+          "description": "Optional Tooltip props passed through unchanged. The Tag supplies the trigger element."
         },
         "extraAttributes": {
           "type": "object",

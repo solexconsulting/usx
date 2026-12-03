@@ -5,7 +5,7 @@
     {{ children|safe }}
   {% elif tagProps %}
     {% for tag in tagProps %}
-      {% tag id=tag.id big=tag.big color=tag.color|default:'' outline=tag.outline icon=tag.icon dismissible=tag.dismissible onDismiss=tag.onDismiss className=tag.className|default:'' %}{{ tag.children }}{% endtag %}
+      {% tag id=tag.id big=tag.big color=tag.color|default:'' outline=tag.outline icon=tag.icon dismissible=tag.dismissible onDismiss=tag.onDismiss tooltipProps=tag.tooltipProps className=tag.className|default:'' %}{{ tag.children }}{% endtag %}
     {% endfor %}
   {% endif %}
 </div>

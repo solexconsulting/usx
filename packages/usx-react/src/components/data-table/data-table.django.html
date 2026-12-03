@@ -2,7 +2,7 @@
 <div class="usx-data-table-shell" data-usx-data-table="true"{% if searchable %} data-searchable="true"{% endif %}{% if paginate %} data-paginate="true" data-page-size="{{ pageSize }}"{% endif %}{% if paginate.currentPage %} data-current-page="{{ currentPage }}"{% endif %}{% if serverTotalCount is not None %} data-total-count="{{ serverTotalCount }}"{% endif %}{% if sort.key and sort.direction %} data-initial-sort-key="{{ sort.key }}" data-initial-sort-direction="{{ sort.direction }}"{% endif %}{% if extraAttributes %}{% for attr, value in extraAttributes.items %} {{ attr }}="{% if value is True %}true{% elif value is False %}false{% else %}{{ value }}{% endif %}"{% endfor %}{% endif %}>
   {% if searchable %}
   <div class="usx-data-table__toolbar">
-    {% input id=id|add:'-search' label='Search' placeholder=searchPlaceholder|default:'Search table' defaultValue=searchQuery formGroup=False %}{% endinput %}
+    {% input id=id|add:'-search' label='Search' placeholder=searchPlaceholder|default:'Search table' defaultValue=searchQuery formGroup=True formGroupClassName='width-full' %}{% endinput %}
   </div>
   {% endif %}
   {% if scrollable or height %}<div class="usx-data-table-container--scrollable" tabindex="0"{% if height %} style="max-height: {{ height }}; overflow: auto"{% endif %}>{% endif %}

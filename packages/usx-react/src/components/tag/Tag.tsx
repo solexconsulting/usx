@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import ClassNames from 'classnames';
 import Icon from '../icon/Icon';
+import Tooltip from '../tooltip/Tooltip';
+import type { TooltipProps } from '../tooltip/Tooltip';
 
 export type TagProps = {
   id?: string;
@@ -14,6 +16,7 @@ export type TagProps = {
   href?: string;
   target?: string;
   rel?: string;
+  tooltipProps?: Omit<TooltipProps, 'children'> | null;
   extraAttributes?: Record<string, unknown>;
   className?: string;
   children?: React.ReactNode;
@@ -33,6 +36,7 @@ const Tag: React.FC<TagProps> = ({
   href,
   target,
   rel,
+  tooltipProps = null,
   extraAttributes = {},
   ...props
 }) => {
@@ -80,27 +84,17 @@ const Tag: React.FC<TagProps> = ({
     </>
   );
 
-  if (href) {
-    return (
-      <a
-        id={id}
-        href={href}
-        target={target}
-        rel={rel}
-        className={classes}
-        {...props}
-        {...extraAttributes}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return (
+  const tag = href ? (
+    <a id={id} href={href} target={target} rel={rel} className={classes} {...props} {...extraAttributes}>
+      {content}
+    </a>
+  ) : (
     <span id={id} className={classes} {...props} {...extraAttributes}>
       {content}
     </span>
   );
+
+  return tooltipProps ? <Tooltip {...tooltipProps}>{tag}</Tooltip> : tag;
 };
 
 export default Tag;

@@ -22,6 +22,8 @@ export const DismissibleWithCallback = {
   name: 'Dismissible with callback',
 };
 export const ClickableLink = { ...createStory(storyDefs.ClickableLink), name: 'Clickable link' };
+export const WithTooltip = { ...createStory(storyDefs.WithTooltip), name: 'With tooltip' };
+export const LinkedWithTooltip = { ...createStory(storyDefs.LinkedWithTooltip), name: 'Linked with tooltip' };
 export const LinkAsTag = {
   ...createDjangoStory({ componentName: 'link' })({
     href: '#related-topics',

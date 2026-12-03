@@ -12,13 +12,20 @@ export default {
 
 const checkGroup = (def) => async (group) => {
   await expect(group).toHaveClass('usx-tag-group');
-  const tags = [...group.children];
+  const items = [...group.children];
+  const tags = items.map((item) => item.matches('.usx-tooltip') ? item.querySelector(':scope > .usx-tag') : item);
   await expect(tags.map((tag) => tag.textContent.trim())).toEqual(
     def.tagProps.map((tag) => tag.children)
   );
   for (const [index, tag] of def.tagProps.entries()) {
     await expect(tags[index]).toHaveClass('usa-tag', 'usx-tag', `bg-${tag.color}`);
     await (tag.big ? expect(tags[index]) : expect(tags[index]).not).toHaveClass('usa-tag--big');
+    if (tag.tooltipProps) {
+      await expect(items[index]).toHaveClass('usx-tooltip');
+      const body = items[index].querySelector('[role="tooltip"]');
+      await expect(body).toHaveTextContent(tag.tooltipProps.label);
+      await expect(body).toHaveClass(`usa-tooltip__body--${tag.tooltipProps.position ?? 'right'}`);
+    }
   }
   // Tags sit on one line with space between them.
   for (let i = 1; i < tags.length; i++) {

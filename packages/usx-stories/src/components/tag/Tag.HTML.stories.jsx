@@ -14,7 +14,18 @@ export default {
 const hasClass = (element, name, expected) =>
   (expected ? expect(element) : expect(element).not).toHaveClass(name);
 
-const checkTag = (def) => async (tag) => {
+const checkTag = (def) => async (section) => {
+  const tag = def.tooltipProps ? section.querySelector(':scope > .usx-tag') : section;
+  if (def.tooltipProps) {
+    await expect(section).toHaveClass('usx-tooltip');
+    await expect(section.querySelector('[role="tooltip"]')).toHaveTextContent(def.tooltipProps.label);
+    await expect(section.querySelector('[role="tooltip"]')).toHaveClass(
+      `usa-tooltip__body--${def.tooltipProps.position ?? 'right'}`
+    );
+    if (def.tooltipProps.className) await expect(section).toHaveClass(def.tooltipProps.className);
+    if (def.tooltipProps.bodyClassName)
+      await expect(section.querySelector('[role="tooltip"]')).toHaveClass(def.tooltipProps.bodyClassName);
+  }
   const interactive = Boolean(def.href);
   await expect(tag).toHaveClass('usa-tag', 'usx-tag');
   await hasClass(tag, 'usa-tag--big', Boolean(def.big));
