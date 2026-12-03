@@ -97,6 +97,8 @@ export interface RowDetailsConfig {
 export type RowDetails = ((row: TableRowData) => ReactNode) | RowDetailsConfig | null | undefined;
 
 export interface PaginateConfig {
+  /** Current page of a server-provided data slice. */
+  currentPage?: number;
   pageSize?: number;
   pageSizeOptions?: number[];
   /** Total item count — enables server-side mode. */

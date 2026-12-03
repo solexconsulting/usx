@@ -4,7 +4,7 @@
 {% with formGroup|default_if_none:True as wrap_group %}
 
 {% if wrap_group %}
-{% form_group error=error %}
+{% form_group error=error className=formGroupClassName %}
 {% if label %}
   {% label htmlFor=field_id screenReaderOnly=screenReaderOnlyLabel className=labelClassName required=required error=error only %}{{ label }}{% endlabel %}
 {% endif %}

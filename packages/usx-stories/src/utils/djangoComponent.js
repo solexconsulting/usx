@@ -202,9 +202,27 @@ export function djangoComponent({ componentName }) {
 
     useEffect(() => {
       if (html && containerRef.current) {
-        containerRef.current.innerHTML = html;
-        containerRef.current.dataset.testid = 'storybook-django';
-        containerRef.current.dataset.state = 'loaded';
+        const container = containerRef.current;
+        const active = container.contains(document.activeElement) ? document.activeElement : null;
+        const input = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement ? active : null;
+        const selection = input?.selectionStart == null ? null : [input.selectionStart, input.selectionEnd];
+
+        container.innerHTML = html;
+        container.dataset.testid = 'storybook-django';
+        container.dataset.state = 'loaded';
+
+        const replacement = active?.id && container.querySelector(`#${CSS.escape(active.id)}`);
+        if (replacement) {
+          const replacementInput = replacement instanceof HTMLInputElement || replacement instanceof HTMLTextAreaElement
+            ? replacement : null;
+          if (input && replacementInput) replacementInput.value = input.value;
+          // Enhancement may reveal a control after this HTML swap.
+          requestAnimationFrame(() => {
+            if (!replacement.isConnected || document.activeElement !== document.body) return;
+            replacement.focus({ preventScroll: true });
+            if (selection && replacementInput) replacementInput.setSelectionRange(...selection);
+          });
+        }
       }
     }, [html]);
 

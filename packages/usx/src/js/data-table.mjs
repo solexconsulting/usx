@@ -21,8 +21,9 @@ function enhance(shell) {
   live.setAttribute('aria-live', 'polite');
   shell.append(live);
 
-  let query = '';
-  let page = 1;
+  const toolbar = shell.querySelector('.usx-data-table__toolbar');
+  let query = toolbar?.querySelector('input.usa-input.usx-input')?.value.trim().toLocaleLowerCase() || '';
+  let page = Math.max(1, Number(shell.dataset.currentPage) || 1);
   let pageSize = Math.max(1, Number(shell.dataset.pageSize) || 10);
   const requestedDirection = shell.dataset.initialSortDirection;
   const initialSortKey = ['asc', 'desc'].includes(requestedDirection) ? shell.dataset.initialSortKey : null;
@@ -35,7 +36,6 @@ function enhance(shell) {
   const originalOrder = new Map(rows.map((row, index) => [row, index]));
   const serverTotal = Number(shell.dataset.totalCount);
   const serverSide = shell.hasAttribute('data-total-count') && Number.isFinite(serverTotal);
-  const toolbar = shell.querySelector('.usx-data-table__toolbar');
   const pager = shell.hasAttribute('data-paginate') ? shell.querySelector('.usx-pagination') : null;
   const summary = pager?.querySelector('.usx-pagination__summary');
   const previous = pager?.querySelector('.usa-pagination__previous-page');
@@ -84,7 +84,7 @@ function enhance(shell) {
     row.querySelector('.usx-data-table__cell--selection input:checked'))
     .map((row) => row.dataset.rowKey || row.querySelector('.usx-data-table__cell--selection input').value);
   const refresh = () => {
-    const matchingBlocks = collectBlocks().filter((block) => block.some((row) =>
+    const matchingBlocks = collectBlocks().filter((block) => serverSide || block.some((row) =>
       (row.hasAttribute('data-search-value') ? row.dataset.searchValue : row.textContent)
         .toLocaleLowerCase().includes(query)));
     const matching = matchingBlocks.flat();
@@ -121,7 +121,7 @@ function enhance(shell) {
     }
     const total = serverSide ? serverTotal : count;
     const totalPages = serverSide ? Math.max(1, Math.ceil(total / pageSize)) : pages;
-    if (summary) summary.textContent = count
+    if (summary) summary.textContent = (serverSide ? total : count)
       ? `Showing ${serverSide ? (page - 1) * pageSize + 1 : first}–${serverSide ? Math.min(page * pageSize, total) : last} of ${total} items`
       : 'No rows';
     const nav = pager?.querySelector('.usx-pagination__nav');
@@ -132,7 +132,7 @@ function enhance(shell) {
       nav.dataset.usxPaginationTotalItems = String(total);
       const list = nav.querySelector('.usa-pagination__list');
       const firstPage = list?.querySelector('.usa-pagination__page-no');
-      for (let number = 1; number <= totalPages && firstPage; number++) {
+      for (let number = 1; !serverSide && number <= totalPages && firstPage; number++) {
         let item = [...list.querySelectorAll('.usa-pagination__page-no')][number - 1];
         if (!item) { item = firstPage.cloneNode(true); list.insertBefore(item, next?.closest('li') || null); }
         const link = item.querySelector('a');
@@ -143,7 +143,7 @@ function enhance(shell) {
         if (number === page) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       }
-      [...list.querySelectorAll('.usa-pagination__page-no')].forEach((item, index) => { item.hidden = index >= totalPages; });
+      if (!serverSide) [...list.querySelectorAll('.usa-pagination__page-no')].forEach((item, index) => { item.hidden = index >= totalPages; });
       for (const [link, target, disabled] of [[previous, page - 1, page === 1], [next, page + 1, page === totalPages]]) {
         if (!link) continue;
         link.dataset.usxPaginationPage = String(target);
@@ -159,7 +159,8 @@ function enhance(shell) {
     const input = toolbar.querySelector('input.usa-input.usx-input');
     if (input) {
       listen(input, 'input', () => {
-        query = input.value.trim().toLocaleLowerCase(); page = 1; refresh();
+        query = input.value.trim().toLocaleLowerCase();
+        if (!serverSide) { page = 1; refresh(); }
         emit('search', { query: input.value });
       });
     }
@@ -170,8 +171,9 @@ function enhance(shell) {
     if (sizeSelect) {
       sizeSelect.value = String(pageSize);
       listen(sizeSelect, 'change', () => {
-        pageSize = Number(sizeSelect.value); page = 1; refresh();
-        emit('page-change', { page, pageSize });
+        const nextSize = Number(sizeSelect.value);
+        if (!serverSide) { pageSize = nextSize; page = 1; refresh(); }
+        emit('page-change', { page: 1, pageSize: nextSize });
       });
     }
     listen(pager, 'click', (event) => {
@@ -181,7 +183,8 @@ function enhance(shell) {
       if (link.getAttribute('aria-disabled') === 'true') return;
       const target = Number(link.dataset.usxPaginationPage);
       if (target >= 1 && target <= pageCount) {
-        page = target; refresh(); emit('page-change', { page, pageSize });
+        if (!serverSide) { page = target; refresh(); }
+        emit('page-change', { page: target, pageSize });
       }
     });
   }

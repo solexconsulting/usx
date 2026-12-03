@@ -791,6 +791,7 @@
       placeholder="Search table"
     />
   </div>
+
   <div class="usx-data-table-container--scrollable" tabindex="0">
     <table id="django-searchable-paginated" class="usa-table usx-data-table">
       <caption class="usx-data-table__caption">
@@ -1522,6 +1523,227 @@
       </tr>
     </tbody>
   </table>
+</div>
+
+<h3 class="site-preview-heading">Backend Search and Pagination</h3>
+<div
+  class="usx-data-table-shell"
+  data-usx-data-table="true"
+  data-searchable="true"
+  data-paginate="true"
+  data-page-size="2"
+  data-current-page="1"
+  data-total-count="6"
+>
+  <div class="usx-data-table__toolbar">
+    <label class="usa-label usx-label" for="django-backend-states-search"> Search </label>
+
+    <input
+      class="usa-input usx-input"
+      id="django-backend-states-search"
+      placeholder="Search table"
+      value=""
+    />
+  </div>
+
+  <table id="django-backend-states" class="usa-table usx-data-table">
+    <caption class="usx-data-table__caption">
+      States loaded one page at a time
+    </caption>
+
+    <thead class="usx-data-table__head">
+      <tr class="usx-data-table__head-row">
+        <th scope="col" class="usx-data-table__cell" data-column-key="name">State</th>
+
+        <th
+          scope="col"
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="order"
+          style="width: 8rem"
+        >
+          Order admitted
+        </th>
+
+        <th scope="col" class="usx-data-table__cell" data-column-key="region">Region</th>
+
+        <th
+          scope="col"
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="population"
+        >
+          Population at admission
+        </th>
+      </tr>
+    </thead>
+
+    <tbody class="usx-data-table__body">
+      <tr class="usx-data-table__row" data-row-key="1" data-search-value="Hawaii 50 Pacific 632772">
+        <th
+          scope="row"
+          class="usx-data-table__cell"
+          data-column-key="name"
+          data-sort-value="Hawaii"
+        >
+          Hawaii
+        </th>
+
+        <td
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="order"
+          data-sort-value="50"
+          style="width: 8rem"
+        >
+          50
+        </td>
+
+        <td class="usx-data-table__cell" data-column-key="region" data-sort-value="Pacific">
+          Pacific
+        </td>
+
+        <td
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="population"
+          data-sort-value="632772"
+        >
+          632772
+        </td>
+      </tr>
+
+      <tr class="usx-data-table__row" data-row-key="2" data-search-value="Alaska 49 Pacific 226167">
+        <th
+          scope="row"
+          class="usx-data-table__cell"
+          data-column-key="name"
+          data-sort-value="Alaska"
+        >
+          Alaska
+        </th>
+
+        <td
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="order"
+          data-sort-value="49"
+          style="width: 8rem"
+        >
+          49
+        </td>
+
+        <td class="usx-data-table__cell" data-column-key="region" data-sort-value="Pacific">
+          Pacific
+        </td>
+
+        <td
+          class="usx-data-table__cell usx-data-table__cell--align-right"
+          data-column-key="population"
+          data-sort-value="226167"
+        >
+          226167
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="usx-pagination usx-data-table__pagination">
+    <div class="usx-pagination__container">
+      <div class="usx-pagination__container-summary">
+        <p
+          class="usa-label usx-label usx-pagination__summary"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Showing <strong>1–2</strong> of <strong>6</strong> items
+        </p>
+      </div>
+
+      <div class="usx-pagination__container-end">
+        <div class="usx-pagination__step-options">
+          <label class="usa-label usx-label" for="django-backend-states-page-size">
+            Items per page
+          </label>
+
+          <select class="usa-select usx-select" id="django-backend-states-page-size">
+            <option value="">Select an option</option>
+
+            <option value="2" selected>2</option>
+
+            <option value="3">3</option>
+          </select>
+        </div>
+
+        <nav
+          aria-label="States loaded one page at a time pages"
+          class="usa-pagination usx-pagination__nav"
+          data-usx-pagination-current-page="1"
+          data-usx-pagination-page-size="2"
+          data-usx-pagination-total-items="6"
+        >
+          <ul class="usa-pagination__list">
+            <li class="usa-pagination__item usa-pagination__arrow">
+              <a
+                href="#"
+                data-usx-pagination-page="0"
+                class="usa-pagination__link usa-pagination__previous-page display-none padding-1 margin-0"
+                aria-label="Previous page"
+                aria-disabled="true"
+                tabindex="-1"
+              >
+                <svg class="usa-icon usx-icon" aria-hidden="true" focusable="false" role="img">
+                  <use href="img/sprite.svg#navigate_before"></use>
+                </svg>
+                <span class="usa-pagination__link-text usa-sr-only">Previous</span>
+              </a>
+            </li>
+
+            <li class="usa-pagination__item usa-pagination__page-no">
+              <a
+                href="#"
+                data-usx-pagination-page="1"
+                class="usa-pagination__button usa-current"
+                aria-label="Page 1"
+                aria-current="page"
+                >1</a
+              >
+            </li>
+
+            <li class="usa-pagination__item usa-pagination__page-no">
+              <a
+                href="#"
+                data-usx-pagination-page="2"
+                class="usa-pagination__button"
+                aria-label="Page 2"
+                >2</a
+              >
+            </li>
+
+            <li class="usa-pagination__item usa-pagination__page-no">
+              <a
+                href="#"
+                data-usx-pagination-page="3"
+                class="usa-pagination__button"
+                aria-label="Page 3"
+                >3</a
+              >
+            </li>
+
+            <li class="usa-pagination__item usa-pagination__arrow">
+              <a
+                href="#"
+                data-usx-pagination-page="2"
+                class="usa-pagination__link usa-pagination__next-page padding-1 margin-0"
+                aria-label="Next page"
+              >
+                <span class="usa-pagination__link-text usa-sr-only">Next</span>
+
+                <svg class="usa-icon usx-icon" aria-hidden="true" focusable="false" role="img">
+                  <use href="img/sprite.svg#navigate_next"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
 </div>
 
 <h3 class="site-preview-heading">Population total</h3>

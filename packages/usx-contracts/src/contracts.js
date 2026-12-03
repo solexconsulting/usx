@@ -5740,7 +5740,7 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 1,
+      "version": 2,
       "kind": "component",
       "required": [
         "columns",
@@ -5914,6 +5914,10 @@ export const componentContracts = {
           "default": "Search table",
           "description": "Placeholder text for the search input."
         },
+        "searchQuery": {
+          "type": "string",
+          "description": "Initial search field value when rendering a host-provided result page."
+        },
         "scrollable": {
           "type": "boolean",
           "default": false,
@@ -6009,7 +6013,37 @@ export const componentContracts = {
         },
         "paginate": {
           "type": "object",
-          "description": "Client-side pagination with pageSize and pageSizeOptions. totalCount enables server-side paging via usx:data-table:page-change events."
+          "description": "Pagination options. Supply totalCount and currentPage when data contains one server-provided page; the host handles page-change events.",
+          "properties": {
+            "currentPage": {
+              "type": "number",
+              "default": 1,
+              "description": "Current one-based page for server-provided rows."
+            },
+            "pageSize": {
+              "type": "number",
+              "default": 10,
+              "description": "Rows per page."
+            },
+            "pageSizeOptions": {
+              "type": "array",
+              "description": "Choices for the rows-per-page selector."
+            },
+            "totalCount": {
+              "type": "number",
+              "description": "Total matching rows across all server pages. Enables server-side pagination."
+            },
+            "showStepOptions": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the rows-per-page selector."
+            },
+            "showSummary": {
+              "type": "boolean",
+              "default": true,
+              "description": "Show the current range and total row count."
+            }
+          }
         },
         "loading": {
           "type": "boolean",

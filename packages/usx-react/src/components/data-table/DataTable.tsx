@@ -43,6 +43,7 @@ export interface TableProps extends Omit<React.TableHTMLAttributes<HTMLTableElem
   caption?: React.ReactNode;
   searchable?: boolean;
   searchPlaceholder?: string;
+  searchQuery?: string;
   sortable?: boolean;
   /** Initial sort state. Subsequent changes are emitted as usx:data-table:sort events. */
   sort?: SortState | null;
@@ -84,6 +85,7 @@ function DataTable({
   caption,
   searchable = false,
   searchPlaceholder = 'Search table',
+  searchQuery,
   sortable: sortableAll = false,
   sort: initialSort,
   selectionMode = null,
@@ -156,16 +158,17 @@ function DataTable({
     <div className="usx-data-table-shell" data-usx-data-table
       data-searchable={searchable || undefined} data-paginate={!!paginate || undefined}
       data-page-size={paginate ? pageSize : undefined}
+      data-current-page={pageConfig.currentPage}
       data-initial-sort-key={initialSort?.direction ? initialSort.key || undefined : undefined}
       data-initial-sort-direction={initialSort?.direction || undefined}
       data-total-count={pageConfig.totalCount} data-infinite={infinite || undefined}
       {...extraAttributes}>
       {searchable && <div className="usx-data-table__toolbar">
-        <Input id={`${id}-search`} label="Search" formGroup={false} placeholder={searchPlaceholder} />
+        <Input id={`${id}-search`} label="Search" formGroup={true} formGroupClassName="width-full" placeholder={searchPlaceholder} defaultValue={searchQuery} />
       </div>}
       {scrollable || height ? <div className="usx-data-table-container--scrollable" tabIndex={0}
         style={height ? { maxHeight: height, overflow: 'auto' } : undefined}>{table}</div> : table}
-      {!!paginate && <Pagination className="usx-data-table__pagination" currentPage={1} pageSize={pageSize}
+      {!!paginate && <Pagination className="usx-data-table__pagination" currentPage={pageConfig.currentPage ?? 1} pageSize={pageSize}
         totalItems={pageConfig.totalCount ?? data.length}
         pageSizeOptions={pageConfig.pageSizeOptions ?? [pageSize, 10, 25, 50].filter((value, index, list) => list.indexOf(value) === index)}
         showStepOptions={pageConfig.showStepOptions !== false} showSummary={pageConfig.showSummary !== false}

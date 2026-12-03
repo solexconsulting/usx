@@ -17,6 +17,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   screenReaderOnlyLabel?: boolean;
   labelClassName?: string;
   formGroup?: boolean;
+  formGroupClassName?: string;
   className?: string;
 }
 
@@ -32,6 +33,7 @@ export default function Input({
   screenReaderOnlyLabel = false,
   labelClassName,
   formGroup = true,
+  formGroupClassName,
   className = '',
   value,
   defaultValue,
@@ -85,7 +87,7 @@ export default function Input({
   );
 
   return formGroup ? (
-    <FormGroup error={hasError}>{content}</FormGroup>
+    <FormGroup error={hasError} className={formGroupClassName}>{content}</FormGroup>
   ) : (
     content
   );

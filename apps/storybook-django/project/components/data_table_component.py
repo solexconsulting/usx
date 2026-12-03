@@ -6,6 +6,20 @@ from . import data_table_context as helper
 from .core.component import Component
 
 
+def _page_items(current: int, total: int) -> list[dict]:
+    if total <= 1:
+        return []
+    if total <= 7:
+        numbers = list(range(1, total + 1))
+    elif current < 5:
+        numbers = [1, 2, 3, 4, 5, None, total]
+    elif current > total - 4:
+        numbers = [1, None, *range(total - 4, total + 1)]
+    else:
+        numbers = [1, None, current - 1, current, current + 1, None, total]
+    return [{'type': 'ellipsis' if number is None else 'page', 'page': number} for number in numbers]
+
+
 # ── DataTableComponent ────────────────────────────────────────────────────────────
 
 class DataTableComponent(Component):
@@ -47,7 +61,7 @@ class DataTableComponent(Component):
             row_details=row_details,
         )
 
-        ctx = {**props, **table_ctx}
+        ctx = {**props, **table_ctx, 'serverTotalCount': None, 'searchQuery': props.get('searchQuery')}
         leaf_columns = table_ctx['leaf_columns']
         group_columns = (group_by_raw.get('columns') or []) if isinstance(group_by_raw, dict) else []
         group_headers = (group_by_raw.get('headers') or group_columns) if isinstance(group_by_raw, dict) else []
@@ -71,12 +85,15 @@ class DataTableComponent(Component):
         if props.get('paginate'):
             options = props['paginate'] if isinstance(props['paginate'], dict) else {}
             ctx['pageSize'] = int(options.get('pageSize') or 10)
+            ctx['currentPage'] = int(options.get('currentPage') or 1)
+            ctx['serverTotalCount'] = options.get('totalCount')
             ctx['pageSizeOptions'] = [{'value': size, 'label': str(size)}
-                                      for size in options.get('pageSizeOptions', [10, 25, 50, 100])]
-            ctx['totalItems'] = len(data)
-            ctx['totalPages'] = max(1, (len(data) + ctx['pageSize'] - 1) // ctx['pageSize'])
-            ctx['pages'] = [{'type': 'page', 'page': page}
-                            for page in range(1, ctx['totalPages'] + 1)]
+                                      for size in options.get('pageSizeOptions', list(dict.fromkeys([ctx['pageSize'], 10, 25, 50])))]
+            ctx['totalItems'] = ctx['serverTotalCount'] if ctx['serverTotalCount'] is not None else len(data)
+            ctx['totalPages'] = max(1, (ctx['totalItems'] + ctx['pageSize'] - 1) // ctx['pageSize'])
+            ctx['pages'] = _page_items(ctx['currentPage'], ctx['totalPages'])
+            ctx['showStepOptions'] = options.get('showStepOptions', True)
+            ctx['showSummary'] = options.get('showSummary', True)
         if props.get("showFooter"):
             ctx["footerValues"] = helper.compute_footer(table_ctx["leaf_columns"], data)
 

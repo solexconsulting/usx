@@ -1,3 +1,6 @@
+import React, { useEffect, useState } from 'react';
+import { expect, userEvent, waitFor } from 'storybook/test';
+import dataTable from '@solexllc/usx/js/data-table';
 import DataTable from '../../../../usx-react/src/components/data-table/DataTable.tsx';
 import config from '../../../../usx-react/src/components/data-table/config.json';
 import { buildArgTypes, componentInit } from '../../utils/storyHelpers.jsx';
@@ -11,7 +14,7 @@ export default {
   tags: ['USX', 'autodocs'],
   argTypes: generatedArgTypes,
   decorators: componentInit('dataTable'),
-  excludeStories: ['storyDefs', 'DOCUMENTS', 'STATES', 'DOC_COLUMNS', 'STATE_COLUMNS', 'Unenhanced'],
+  excludeStories: ['storyDefs', 'backendStoryProps', 'useBackendStory', 'DOCUMENTS', 'STATES', 'DOC_COLUMNS', 'STATE_COLUMNS', 'Unenhanced'],
   parameters: {
     actions: { argTypesRegex: null },
     docs: {
@@ -380,3 +383,77 @@ export const Compact = { args: storyDefs.Compact };
 export const SpanningCells = { args: storyDefs.SpanningCells };
 export const SearchablePaginated = { args: storyDefs.SearchablePaginated };
 export const RowDetails = { args: storyDefs.RowDetails };
+
+export const backendStoryProps = ({ query, page, pageSize }) => {
+  const matches = STATES.filter((state) => state.name.toLowerCase().includes(query.toLowerCase()));
+  return {
+    id: 'backend-states',
+    caption: 'States loaded one page at a time',
+    columns: STATE_COLUMNS,
+    data: matches.slice((page - 1) * pageSize, page * pageSize),
+    searchable: true,
+    searchQuery: query,
+    paginate: { currentPage: page, pageSize, totalCount: matches.length, pageSizeOptions: [2, 3] },
+  };
+};
+
+export function useBackendStory() {
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(2);
+
+  useEffect(() => {
+    const belongsToStory = (event) => event.target.querySelector('#backend-states');
+    const search = (event) => {
+      if (!belongsToStory(event)) return;
+      setQuery(event.detail.query);
+      setPage(1);
+    };
+    const changePage = (event) => {
+      if (!belongsToStory(event)) return;
+      setPage(event.detail.page);
+      setPageSize(event.detail.pageSize);
+    };
+    document.addEventListener('usx:data-table:search', search);
+    document.addEventListener('usx:data-table:page-change', changePage);
+    return () => {
+      document.removeEventListener('usx:data-table:search', search);
+      document.removeEventListener('usx:data-table:page-change', changePage);
+    };
+  }, []);
+
+  return { query, page, pageSize };
+}
+
+function BackendDataTable() {
+  const state = useBackendStory();
+
+  useEffect(() => {
+    const shell = document.getElementById('backend-states')?.closest('[data-usx-data-table]');
+    if (shell?.dataset.enhanced !== 'true') return;
+    dataTable.off(shell);
+    dataTable.init(shell);
+  }, [state.query, state.page, state.pageSize]);
+
+  return <DataTable {...backendStoryProps(state)} />;
+}
+
+export const BackendSearchAndPagination = {
+  name: 'Backend Search and Pagination',
+  parameters: { docs: { description: { story: 'The host listens for search and page-change events, then supplies the requested result page.' } } },
+  render: () => <BackendDataTable />,
+  play: async ({ canvasElement }) => {
+    const shell = () => canvasElement.querySelector('[data-usx-data-table]');
+    const rows = () => [...shell().querySelectorAll('tbody .usx-data-table__row:not([hidden])')];
+    await waitFor(() => expect(shell()).toHaveAttribute('data-enhanced', 'true'));
+    await expect(rows()).toHaveLength(2);
+    await userEvent.click(shell().querySelector('[data-usx-pagination-page="3"]'));
+    await waitFor(() => expect(rows()[0]).toHaveTextContent('Oklahoma'));
+    await userEvent.click(shell().querySelector('.usa-pagination__previous-page'));
+    await waitFor(() => expect(rows()[0]).toHaveTextContent('Arizona'));
+    await userEvent.type(shell().querySelector('.usx-data-table__toolbar input'), 'Hawaii');
+    await waitFor(() => expect(rows()).toHaveLength(1));
+    await expect(rows()[0]).toHaveTextContent('Hawaii');
+    await expect(shell().querySelector('.usx-pagination__summary')).toHaveTextContent('of 1 items');
+  },
+};
