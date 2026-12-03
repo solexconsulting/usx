@@ -19,6 +19,7 @@ export interface RangeSliderProps extends Omit<React.InputHTMLAttributes<HTMLInp
   textUnit?: string | null;
   textPreposition?: string | null;
   formGroup?: boolean;
+  formGroupClassName?: string;
 }
 
 // Enhanced by @uswds/uswds/js/usa-range at runtime (call ONLY range.init() in
@@ -43,6 +44,7 @@ export default function RangeSlider({
   textUnit = null,
   textPreposition = 'of',
   formGroup = true,
+  formGroupClassName,
   className = '',
   extraAttributes,
   ...props
@@ -80,5 +82,5 @@ export default function RangeSlider({
     </>
   );
 
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 }

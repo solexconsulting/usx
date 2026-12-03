@@ -46,6 +46,36 @@ for (const lib of [esm, cjs]) {
   const renderedCheckbox = group.props.children.props.children[0];
   assert.equal(renderedCheckbox.props.onChange, onClick);
 
+  const formFields = {
+    Input: { id: 'field', label: 'Field' },
+    Select: { id: 'field', label: 'Field', options: [{ value: 'one', label: 'One' }] },
+    Checkbox: { id: 'field', label: 'Field' },
+    Switch: { id: 'field', label: 'Field' },
+    RangeSlider: { id: 'field', label: 'Field' },
+    TextArea: { id: 'field', label: 'Field' },
+    TimePicker: { id: 'field', label: 'Field' },
+    Combobox: { id: 'field', label: 'Field', options: [{ value: 'one', label: 'One' }] },
+    FileInput: { id: 'field', label: 'Field' },
+    RadioButtons: { name: 'field', options: [{ value: 'one', label: 'One' }] },
+    DatePicker: { id: 'field', label: 'Field' },
+  };
+  for (const [name, props] of Object.entries(formFields)) {
+    const wrapped = render(lib[name], { ...props, formGroupClassName: 'custom-form-group', className: 'custom-control' });
+    assert.match(wrapped, /^<div class="usa-form-group usx-form-group custom-form-group">/, name);
+    assert.ok(wrapped.includes('custom-control'), name);
+    const unwrapped = render(lib[name], { ...props, formGroup: false, formGroupClassName: 'custom-form-group' });
+    assert.ok(!unwrapped.includes('usa-form-group'), name);
+    assert.ok(!unwrapped.includes('custom-form-group'), name);
+  }
+  assert.match(
+    render(lib.FileInput, { id: 'managed-files', multiple: true, manageIndividualFiles: true, formGroupClassName: 'custom-form-group' }),
+    /^<div class="usa-form-group usx-form-group custom-form-group">/,
+  );
+  assert.match(
+    render(lib.RadioButtons, { name: 'field', options: [{ value: 'one', label: 'One' }], fieldset: false, formGroupClassName: 'custom-form-group' }),
+    /^<div class="usa-form-group usx-form-group custom-form-group">/,
+  );
+
   const details = render(lib.Details, {
     summaryProps: {
       children: 'Grouped summary',

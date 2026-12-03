@@ -16,11 +16,15 @@
   {% endfor %}
 {% endfragment %}
 {% if fieldset == False %}
-  {{ radioOptions }}
+  {% if formGroup == False %}
+    {{ radioOptions }}
+  {% else %}
+    {% form_group error=error className=formGroupClassName %}{{ radioOptions }}{% endform_group %}
+  {% endif %}
 {% elif formGroup == False %}
   {% fieldset legend=legend|default:'Select one option' required=required hint=hint error=error id=id %}{{ radioOptions }}{% endfieldset %}
 {% else %}
-  {% form_group error=error %}{% fieldset legend=legend|default:'Select one option' required=required hint=hint error=error id=id %}{{ radioOptions }}{% endfieldset %}{% endform_group %}
+  {% form_group error=error className=formGroupClassName %}{% fieldset legend=legend|default:'Select one option' required=required hint=hint error=error id=id %}{{ radioOptions }}{% endfieldset %}{% endform_group %}
 {% endif %}
 {% endwith %}
 {% endwith %}

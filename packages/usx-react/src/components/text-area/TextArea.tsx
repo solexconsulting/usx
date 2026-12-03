@@ -19,6 +19,7 @@ export interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   error?: React.ReactNode;
   success?: React.ReactNode;
   formGroup?: boolean;
+  formGroupClassName?: string;
   className?: string;
 }
 
@@ -36,6 +37,7 @@ const TextArea: React.FC<TextAreaProps> = ({
   error = null,
   success = null,
   formGroup = true,
+  formGroupClassName,
   className = '',
   ...props
 }) => {
@@ -76,7 +78,7 @@ const TextArea: React.FC<TextAreaProps> = ({
       />
     </>
   );
-  return formGroup ? <FormGroup error={hasError}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={hasError} className={formGroupClassName}>{content}</FormGroup> : content;
 };
 
 export default TextArea;

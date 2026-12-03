@@ -281,6 +281,29 @@ export default [
       },
     ],
   },
+  ...Object.entries({
+    input: { id: 'field', label: 'Field' },
+    select: { id: 'field', label: 'Field', options: [{ value: 'one', label: 'One' }] },
+    checkbox: { id: 'field', label: 'Field', value: 'one' },
+    switch: { id: 'field', label: 'Field', value: 'one' },
+    'range-slider': { id: 'field', label: 'Field', defaultValue: 0 },
+    'text-area': { id: 'field', label: 'Field' },
+    'time-picker': { id: 'field', label: 'Field' },
+    combobox: { id: 'field', name: 'field', label: 'Field', options: [{ value: 'one', label: 'One' }] },
+    'file-input': { id: 'field', label: 'Field' },
+    'radio-buttons': { name: 'field', options: [{ value: 'one', label: 'One' }] },
+    'date-picker': { id: 'field', label: 'Field' },
+  }).map(([component, props]) => ({
+    component,
+    cases: [{ label: 'custom form group class', props: { ...props, formGroupClassName: 'parity-form-group' } }],
+  })),
+  {
+    component: 'radio-buttons',
+    cases: [{
+      label: 'custom form group class without fieldset',
+      props: { name: 'field', options: [{ value: 'one', label: 'One' }], fieldset: false, formGroupClassName: 'parity-form-group' },
+    }],
+  },
   {
     component: 'memorable-date',
     cases: [

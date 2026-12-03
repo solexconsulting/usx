@@ -24,6 +24,7 @@ export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElemen
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   required?: boolean;
   formGroup?: boolean;
+  formGroupClassName?: string;
 }
 
 export default function Checkbox({
@@ -46,6 +47,7 @@ export default function Checkbox({
   onChange,
   required = false,
   formGroup = true,
+  formGroupClassName,
   ...props
 }: CheckboxProps) {
   const hasError = !!error;
@@ -98,5 +100,5 @@ export default function Checkbox({
     </>
   );
 
-  return formGroup ? <FormGroup error={hasError}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={hasError} className={formGroupClassName}>{content}</FormGroup> : content;
 }

@@ -28,6 +28,7 @@ export interface ComboboxProps extends Omit<React.SelectHTMLAttributes<HTMLSelec
   onSearch?: (value: string) => void;
   onSelect?: (value: string, option: ComboboxOption | null) => void;
   formGroup?: boolean;
+  formGroupClassName?: string;
   className?: string;
 }
 
@@ -56,6 +57,7 @@ export default function Combobox({
   onSearch,
   onSelect,
   formGroup = true,
+  formGroupClassName,
   className = '',
   extraAttributes,
   ...props
@@ -122,5 +124,5 @@ export default function Combobox({
     </>
   );
 
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 }

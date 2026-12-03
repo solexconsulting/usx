@@ -83,6 +83,11 @@
       "default": true,
       "description": "Wrap the switch and its message in a form group. Set false inside another form group."
     },
+    "formGroupClassName": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes to apply to the form group wrapper."
+    },
     "color": {
       "type": "string",
       "description": "Color of the checked track, applied as before-{color} on the label. Defaults to primary."

@@ -19,6 +19,7 @@ export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   maxDate?: string | null;
   rangeDate?: string | null;
   formGroup?: boolean;
+  formGroupClassName?: string;
 }
 
 export default function DatePicker({
@@ -37,6 +38,7 @@ export default function DatePicker({
   maxDate = null,
   rangeDate = null,
   formGroup = true,
+  formGroupClassName,
   className = '',
   extraAttributes,
   ...props
@@ -83,6 +85,6 @@ export default function DatePicker({
     </>
   );
 
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 }
 

@@ -21,6 +21,7 @@ export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   maxTime?: string | null;
   step?: string | number | null;
   formGroup?: boolean;
+  formGroupClassName?: string;
 }
 
 export default function TimePicker({
@@ -40,6 +41,7 @@ export default function TimePicker({
   maxTime = null,
   step = null,
   formGroup = true,
+  formGroupClassName,
   className = '',
   extraAttributes,
   ...props
@@ -94,5 +96,5 @@ export default function TimePicker({
     </>
   );
 
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 }

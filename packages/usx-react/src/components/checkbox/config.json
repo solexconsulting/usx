@@ -83,6 +83,11 @@
       "default": true,
       "description": "Whether to wrap the checkbox and its message in a `.usa-form-group`. Set to `false` when composing inside another form group, as CheckboxGroup does."
     },
+    "formGroupClassName": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes to apply to the form group wrapper."
+    },
     "className": {
       "type": "string",
       "description": "Additional classes to add to the checkbox container"

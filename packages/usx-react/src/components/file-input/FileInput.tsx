@@ -30,6 +30,7 @@ export interface FileInputProps extends Omit<React.InputHTMLAttributes<HTMLInput
   onFilesChange?: ((files: File[]) => void) | null;
   defaultFiles?: FileInputDefaultFile[];
   formGroup?: boolean;
+  formGroupClassName?: string;
   extraAttributes?: Record<string, unknown>;
 }
 
@@ -65,6 +66,7 @@ export default function FileInput({
   onFilesChange = null,
   defaultFiles = [],
   formGroup = true,
+  formGroupClassName,
   extraAttributes,
   ...props
 }: FileInputProps) {
@@ -149,7 +151,7 @@ export default function FileInput({
         />
       </>
     );
-    return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+    return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
   }
 
   const content = (
@@ -179,5 +181,5 @@ export default function FileInput({
     </>
   );
 
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 }

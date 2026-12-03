@@ -29,6 +29,7 @@ export interface RadioButtonsProps extends Omit<React.HTMLAttributes<HTMLFieldSe
   value?: string;
   onChange?: React.ChangeEventHandler<HTMLInputElement>;
   formGroup?: boolean;
+  formGroupClassName?: string;
   fieldset?: boolean;
   className?: string;
 }
@@ -49,6 +50,7 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
   value,
   onChange,
   formGroup = true,
+  formGroupClassName,
   fieldset = true,
   className = '',
   ...props
@@ -96,7 +98,7 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
         {optionsMarkup}
       </Fieldset>
   ) : optionsMarkup;
-  return formGroup ? <FormGroup error={!!error}>{content}</FormGroup> : content;
+  return formGroup ? <FormGroup error={!!error} className={formGroupClassName}>{content}</FormGroup> : content;
 };
 
 export default RadioButtons;

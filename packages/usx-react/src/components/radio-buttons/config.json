@@ -93,6 +93,11 @@
       "default": true,
       "description": "Wrap the fieldset in a form group."
     },
+    "formGroupClassName": {
+      "type": "string",
+      "default": "",
+      "description": "Additional CSS classes to apply to the form group wrapper."
+    },
     "options": {
       "type": "array",
       "description": "Array of option objects: {id, value, label, ariaLabel, description, checked, disabled}"

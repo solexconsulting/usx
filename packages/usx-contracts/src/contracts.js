@@ -4595,6 +4595,11 @@ export const componentContracts = {
           "default": true,
           "description": "Whether to wrap the checkbox and its message in a `.usa-form-group`. Set to `false` when composing inside another form group, as CheckboxGroup does."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "className": {
           "type": "string",
           "description": "Additional classes to add to the checkbox container"
@@ -5085,6 +5090,11 @@ export const componentContracts = {
           "type": "boolean",
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
         },
         "className": {
           "type": "string",
@@ -6244,6 +6254,11 @@ export const componentContracts = {
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "className": {
           "type": "string",
           "default": "",
@@ -7006,6 +7021,11 @@ export const componentContracts = {
           "type": "boolean",
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
         },
         "className": {
           "type": "string",
@@ -10395,6 +10415,11 @@ export const componentContracts = {
           "default": true,
           "description": "Wrap the fieldset in a form group."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "options": {
           "type": "array",
           "description": "Array of option objects: {id, value, label, ariaLabel, description, checked, disabled}"
@@ -10531,6 +10556,11 @@ export const componentContracts = {
           "type": "boolean",
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
         },
         "className": {
           "type": "string",
@@ -10870,6 +10900,11 @@ export const componentContracts = {
           "type": "boolean",
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
         },
         "className": {
           "type": "string",
@@ -11663,6 +11698,11 @@ export const componentContracts = {
           "default": true,
           "description": "Wrap the switch and its message in a form group. Set false inside another form group."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "color": {
           "type": "string",
           "description": "Color of the checked track, applied as before-{color} on the label. Defaults to primary."
@@ -12281,6 +12321,11 @@ export const componentContracts = {
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
         },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
+        },
         "className": {
           "type": "string",
           "default": "",
@@ -12530,6 +12575,11 @@ export const componentContracts = {
           "type": "boolean",
           "default": true,
           "description": "Whether to wrap the label/hint/error/control in a `.usa-form-group`. Set to `false` when composing inside another form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional CSS classes to apply to the form group wrapper."
         },
         "className": {
           "type": "string",

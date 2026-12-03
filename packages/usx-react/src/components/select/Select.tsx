@@ -27,6 +27,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   disabled?: boolean;
   required?: boolean;
   formGroup?: boolean;
+  formGroupClassName?: string;
   className?: string;
 }
 
@@ -46,6 +47,7 @@ export default function Select({
   disabled = false,
   required = false,
   formGroup = true,
+  formGroupClassName,
   className = '',
   ...props
 }: SelectProps) {
@@ -109,7 +111,7 @@ export default function Select({
   );
 
   return formGroup ? (
-    <FormGroup error={hasError}>{content}</FormGroup>
+    <FormGroup error={hasError} className={formGroupClassName}>{content}</FormGroup>
   ) : (
     content
   );
