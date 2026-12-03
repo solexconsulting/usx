@@ -1,5 +1,15 @@
 # @solexllc/usx-django
 
+## 3.2.0
+
+### Minor Changes
+
+- [`3ae5afa`](https://github.com/solexconsulting/usx/commit/3ae5afab524c62e0638c0fcbf3f288d10b0e430a) Thanks [@olsonap](https://github.com/olsonap)! - Let DataTable hosts handle search and page changes while rendering server-provided rows.
+
+- [`2d9d851`](https://github.com/solexconsulting/usx/commit/2d9d8517d8566b855e69e5ca350547a160fa0ab4) Thanks [@olsonap](https://github.com/olsonap)! - Let Page and Section render responsive ButtonGroup actions beside their headings with configurable vertical alignment.
+
+- [`de42afc`](https://github.com/solexconsulting/usx/commit/de42afcd7a8d41bf44db035ec673eddb4add8abc) Thanks [@olsonap](https://github.com/olsonap)! - Let Tag wrap itself in Tooltip when tooltipProps are supplied.
+
 ## 3.1.0
 
 ### Minor Changes
