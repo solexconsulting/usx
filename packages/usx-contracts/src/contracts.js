@@ -25,19 +25,19 @@ export const componentContracts = {
   "packages": {
     "@solexllc/usx-contracts": {
       "registry": "npm",
-      "version": "3.0.0"
+      "version": "3.1.0"
     },
     "@solexllc/usx-react": {
       "registry": "npm",
-      "version": "3.0.0"
+      "version": "3.1.0"
     },
     "@solexllc/usx": {
       "registry": "npm",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "solex-usx-django": {
       "registry": "pypi",
-      "version": "3.0.0"
+      "version": "3.1.0"
     }
   },
   "components": {
