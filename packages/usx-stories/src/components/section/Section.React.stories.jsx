@@ -18,6 +18,26 @@ export const storyDefs = {
     headingAs: 'h3',
     children: <p>Choose a heading level that fits the surrounding page structure.</p>,
   },
+  WithActions: {
+    title: 'Application requirements and supporting documents',
+    buttonGroupProps: {
+      buttonProps: [
+        { children: 'Download checklist', href: '#checklist', variant: 'outline' },
+        { children: 'Apply now', href: '#apply', variant: 'primary' },
+      ],
+    },
+    children: <p>Review the documents needed to complete your application.</p>,
+  },
+  WithCenterAlignedActions: {
+    title: 'Program details',
+    actionsAlign: 'center',
+    buttonGroupProps: { buttonProps: [{ children: 'Edit details', type: 'button', variant: 'secondary' }] },
+    children: <p>Manage the details for this program.</p>,
+  },
+  ActionsWithoutTitle: {
+    buttonGroupProps: { buttonProps: [{ children: 'Add document', type: 'button', variant: 'primary' }] },
+    children: <p>You can add supporting documents here.</p>,
+  },
   HeadingH1: {
     title: 'Heading level 1',
     headingAs: 'h1',
@@ -71,6 +91,9 @@ export const WithoutTitle = { args: storyDefs.WithoutTitle };
 export const WithAdditionalClasses = { args: storyDefs.WithAdditionalClasses };
 
 export const WithHeadingAs = { args: storyDefs.WithHeadingAs };
+export const WithActions = { args: storyDefs.WithActions };
+export const WithCenterAlignedActions = { args: storyDefs.WithCenterAlignedActions };
+export const ActionsWithoutTitle = { args: storyDefs.ActionsWithoutTitle };
 
 export const HeadingH1 = { name: 'Heading H1', args: storyDefs.HeadingH1 };
 export const HeadingH2 = { name: 'Heading H2', args: storyDefs.HeadingH2 };

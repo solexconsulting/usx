@@ -9,10 +9,37 @@
   margin-top: 0;
 }
 
+.usx-section__header {
+  margin-bottom: 1rem;
+}
+
 .usx-section__content > :first-child {
   margin-top: 0;
 }
 
 .usx-section__content > :last-child {
   margin-bottom: 0;
+}
+
+.usx-page__header,
+.usx-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: units(2);
+
+  > :is(.usx-page__title, .usx-section__title) {
+    flex: 1 1 18rem;
+    min-width: min(100%, 18rem);
+    margin: 0;
+  }
+
+  > .usa-button-group {
+    flex-wrap: wrap;
+    max-width: 100%;
+
+    @media (width < 30em) {
+      width: 100%;
+    }
+  }
 }

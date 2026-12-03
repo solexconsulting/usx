@@ -16,14 +16,23 @@ const checkSection = (def) => async (section) => {
   await expect(section).toHaveClass('usx-section');
   if (def.className) await expect(section).toHaveClass(...def.className.split(' '));
 
-  const title = section.querySelector(':scope > .usx-section__title');
+  const header = section.querySelector(':scope > .usx-section__header');
+  const title = section.querySelector(def.buttonGroupProps?.buttonProps?.length ? ':scope > .usx-section__header > .usx-section__title' : ':scope > .usx-section__title');
   if (def.title) {
     await expect(title.tagName).toBe((def.headingAs ?? 'h2').toUpperCase());
     await expect(title).toHaveTextContent(def.title);
     // The title leads the section.
-    await expect(section.firstElementChild).toBe(title);
+    await expect((header || section).firstElementChild).toBe(title);
   } else {
     await expect(title).toBeNull();
+  }
+  if (def.buttonGroupProps?.buttonProps?.length) {
+    await expect(header).not.toBeNull();
+    const group = header.querySelector('.usa-button-group');
+    await expect(group).toHaveClass(`flex-align-self-${def.actionsAlign ?? 'start'}`);
+    await expect(group.querySelectorAll(':scope > .usa-button-group__item > .usa-button')).toHaveLength(def.buttonGroupProps.buttonProps.length);
+  } else {
+    await expect(header).toBeNull();
   }
   const content = section.querySelector(':scope > .usx-section__content');
   await expect(content).toBeTruthy();

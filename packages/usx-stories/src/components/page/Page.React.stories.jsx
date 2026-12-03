@@ -53,6 +53,23 @@ export const storyDefs = {
     tagProps: [{ children: 'Open', color: 'success' }, { children: 'Applications close June 30', color: 'cyan' }],
     description: 'Find grants that help communities plan, build, and grow.',
   },
+  WithActions: {
+    ...defaultArgs,
+    title: 'Community grant applications and supporting documents',
+    subtitle: 'Manage your application',
+    buttonGroupProps: {
+      buttonProps: [
+        { children: 'View guidance', href: '#guidance', variant: 'outline' },
+        { children: 'Start application', href: '#apply', variant: 'primary' },
+      ],
+    },
+  },
+  WithEndAlignedActions: {
+    ...defaultArgs,
+    title: 'Community grants',
+    actionsAlign: 'end',
+    buttonGroupProps: { buttonProps: [{ children: 'Apply now', href: '#apply', variant: 'primary' }] },
+  },
   WithClasses: {
     ...(config.default || {}),
     title: 'Page with extra classes',
@@ -80,4 +97,6 @@ export const WithSubtitle = { args: storyDefs.WithSubtitle };
 export const WithDescription = { args: storyDefs.WithDescription };
 export const WithTags = { args: storyDefs.WithTags };
 export const WithSummary = { args: storyDefs.WithSummary };
+export const WithActions = { args: storyDefs.WithActions };
+export const WithEndAlignedActions = { args: storyDefs.WithEndAlignedActions };
 export const WithClasses = { args: storyDefs.WithClasses };

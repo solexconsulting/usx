@@ -16,6 +16,9 @@ export const WithoutTitle = createStory(storyDefs.WithoutTitle);
 export const WithAdditionalClasses = createStory(storyDefs.WithAdditionalClasses);
 
 export const WithHeadingAs = createStory(storyDefs.WithHeadingAs);
+export const WithActions = createStory(storyDefs.WithActions);
+export const WithCenterAlignedActions = createStory(storyDefs.WithCenterAlignedActions);
+export const ActionsWithoutTitle = createStory(storyDefs.ActionsWithoutTitle);
 
 export const HeadingH1 = { ...createStory(storyDefs.HeadingH1), name: 'Heading H1' };
 export const HeadingH2 = { ...createStory(storyDefs.HeadingH2), name: 'Heading H2' };

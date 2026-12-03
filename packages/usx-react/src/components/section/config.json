@@ -1,7 +1,7 @@
 {
   "name": "section",
   "template": "section/section.django.html",
-  "version": 5,
+  "version": 6,
   "default": {
     "title": "Program details",
     "children": "<p>Review eligibility, required documents, and next steps before applying.</p>"
@@ -23,6 +23,17 @@
       ],
       "default": "h2",
       "description": "Heading element used when title is provided. Defaults to h2."
+    },
+    "buttonGroupProps": {
+      "type": "object",
+      "component": "button-group",
+      "description": "Props passed to the ButtonGroup beside the section heading."
+    },
+    "actionsAlign": {
+      "type": "select",
+      "options": ["start", "center", "end"],
+      "default": "start",
+      "description": "Vertical alignment of the action group relative to the section heading."
     },
     "children": {
       "type": "slot",

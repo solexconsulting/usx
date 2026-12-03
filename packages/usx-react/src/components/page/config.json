@@ -1,7 +1,7 @@
 {
   "name": "page",
   "template": "page/page.django.html",
-  "version": 6,
+  "version": 7,
   "required": [
     "title"
   ],
@@ -51,6 +51,17 @@
         "component": "tag",
         "description": "Props passed to each tag."
       }
+    },
+    "buttonGroupProps": {
+      "type": "object",
+      "component": "button-group",
+      "description": "Props passed to the ButtonGroup beside the page title."
+    },
+    "actionsAlign": {
+      "type": "select",
+      "options": ["start", "center", "end"],
+      "default": "start",
+      "description": "Vertical alignment of the action group relative to the page title."
     },
     "description": {
       "type": "string",

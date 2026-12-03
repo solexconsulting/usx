@@ -9234,7 +9234,7 @@ export const componentContracts = {
     },
     "page": {
       "component": "page",
-      "version": 6,
+      "version": 7,
       "kind": "component",
       "required": [
         "title"
@@ -9287,6 +9287,21 @@ export const componentContracts = {
             "component": "tag",
             "description": "Props passed to each tag."
           }
+        },
+        "buttonGroupProps": {
+          "type": "object",
+          "component": "button-group",
+          "description": "Props passed to the ButtonGroup beside the page title."
+        },
+        "actionsAlign": {
+          "type": "select",
+          "options": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "start",
+          "description": "Vertical alignment of the action group relative to the page title."
         },
         "description": {
           "type": "string",
@@ -10655,7 +10670,7 @@ export const componentContracts = {
     },
     "section": {
       "component": "section",
-      "version": 5,
+      "version": 6,
       "kind": "component",
       "required": [],
       "props": {
@@ -10675,6 +10690,21 @@ export const componentContracts = {
           ],
           "default": "h2",
           "description": "Heading element used when title is provided. Defaults to h2."
+        },
+        "buttonGroupProps": {
+          "type": "object",
+          "component": "button-group",
+          "description": "Props passed to the ButtonGroup beside the section heading."
+        },
+        "actionsAlign": {
+          "type": "select",
+          "options": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "start",
+          "description": "Vertical alignment of the action group relative to the section heading."
         },
         "children": {
           "type": "slot",

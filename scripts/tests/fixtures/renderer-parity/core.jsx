@@ -204,6 +204,21 @@ export default [
   {
     component: 'page',
     cases: [
+      {
+        label: 'title, actions, and summary',
+        props: {
+          title: 'Applications',
+          subtitle: 'Current programs',
+          actionsAlign: 'end',
+          buttonGroupProps: {
+            segmented: true,
+            buttonProps: [
+              { children: 'Guidance', href: '#guidance', variant: 'outline' },
+              { children: 'Apply', href: '#apply', variant: 'primary' },
+            ],
+          },
+        },
+      },
       { label: 'missing title with eyebrow', props: { titleId: 'missing', eyebrow: 'Orphan' } },
       ...[null, '', false, true, 0].map((title) => ({
         label: `title ${JSON.stringify(title)}`,
@@ -230,6 +245,19 @@ export default [
           eyebrow: <strong>Category &lt;one&gt;</strong>,
           titleId: 'title',
         },
+      },
+    ],
+  },
+  {
+    component: 'section',
+    cases: [
+      {
+        label: 'heading and actions',
+        props: { title: 'Documents', headingAs: 'h3', actionsAlign: 'center', buttonGroupProps: { className: 'custom-actions', buttonProps: [{ children: 'Add document', type: 'button' }] } },
+      },
+      {
+        label: 'actions without heading',
+        props: { buttonGroupProps: { buttonProps: [{ children: 'Add document', type: 'button' }] } },
       },
     ],
   },

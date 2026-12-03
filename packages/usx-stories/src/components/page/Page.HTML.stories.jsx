@@ -16,9 +16,19 @@ const checkPage = (def) => async (page) => {
   if (def.className) await expect(page).toHaveClass(...def.className.split(' '));
 
   // One h1 names the page; an eyebrow sits in it ahead of the title text.
-  const headings = page.querySelectorAll(':scope > h1.usx-page__title');
+  const header = page.querySelector(':scope > .usx-page__header');
+  const headings = page.querySelectorAll(def.buttonGroupProps?.buttonProps?.length ? ':scope > .usx-page__header > h1.usx-page__title' : ':scope > h1.usx-page__title');
   await expect(headings).toHaveLength(1);
   const title = headings[0];
+  if (def.buttonGroupProps?.buttonProps?.length) {
+    await expect(header).not.toBeNull();
+    const group = header.querySelector('.usa-button-group');
+    await expect(group).toHaveClass(`flex-align-self-${def.actionsAlign ?? 'start'}`);
+    const actions = group.querySelectorAll(':scope > .usa-button-group__item > .usa-button');
+    await expect(actions).toHaveLength(def.buttonGroupProps.buttonProps.length);
+  } else {
+    await expect(header).toBeNull();
+  }
   const eyebrow = title.querySelector('.usx-eyebrow');
   if (def.eyebrow) {
     await expect(eyebrow).toHaveTextContent(def.eyebrow);

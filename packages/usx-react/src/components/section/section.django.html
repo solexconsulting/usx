@@ -1,5 +1,6 @@
 {# Django template for Section #}
 {% load usx_components %}<section class="usx-section{% if className %} {{ className }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}{% if style %} style="{{ style|css_style }}"{% endif %}>
+  {% if buttonGroupProps.buttonProps %}<div class="usx-section__header">{% endif %}
   {% if title %}
     {% if headingAs == 'h1' %}<h1 class="usx-section__title">{{ title }}</h1>
     {% elif headingAs == 'h3' %}<h3 class="usx-section__title">{{ title }}</h3>
@@ -8,5 +9,9 @@
     {% elif headingAs == 'h6' %}<h6 class="usx-section__title">{{ title }}</h6>
     {% else %}<h2 class="usx-section__title">{{ title }}</h2>{% endif %}
   {% endif %}
+  {% if buttonGroupProps.buttonProps %}
+    {% fragment as actionsClass %}{% if buttonGroupProps.className %}{{ buttonGroupProps.className }} {% endif %}flex-align-self-{{ actionsAlign|default:'start' }}{% endfragment %}
+    {% button_group props=buttonGroupProps className=actionsClass %}{% endbutton_group %}
+  </div>{% endif %}
   <div class="usx-section__content">{% if children %}{{ children|safe }}{% endif %}</div>
 </section>
