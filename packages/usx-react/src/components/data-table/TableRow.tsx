@@ -19,6 +19,6 @@ export default function TableRow({
     selected && 'usx-data-table__row--selected',
     disabled && 'usx-data-table__row--disabled',
     clickable && !disabled && 'usx-data-table__row--clickable', className)}
-    data-row-key={rowKey} data-search-value={searchValue}
+    data-row-key={rowKey} data-search-value={searchValue} data-selected={selected ? 'true' : 'false'}
     tabIndex={clickable && !disabled ? 0 : undefined} {...props}>{children}</tr>;
 }

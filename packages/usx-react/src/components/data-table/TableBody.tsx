@@ -22,7 +22,7 @@ function DataRow({ row, rowIndex, plannedCells }: { row: TableRowData; rowIndex:
     selectedKeys, disabled, clickableRows, responsive, rowDetails, expandedRows,
   } = useTableContext();
   const key = row[primaryKey] as RowKey;
-  const selected = selectedKeys.has(key);
+  const selected = selectedKeys.has(String(key));
   const isDisabled = disabled.includes(key);
   const visibleCols = leafColumns(columns);
   const hasRowDetails = !!rowDetails;
@@ -39,9 +39,9 @@ function DataRow({ row, rowIndex, plannedCells }: { row: TableRowData; rowIndex:
     {selectionMode === 'radio'
       ? <RadioButtons name={`${id}-selection`} fieldset={false} small={true} formGroup={false}
         defaultValue={selected ? String(key) : undefined}
-        options={[{ id: selectionInputId, value: String(key), label: '', ariaLabel: `Select row ${rowIndex + 1}`, disabled: isDisabled }]} />
+        options={[{ id: selectionInputId, value: String(key), label: '', ariaLabel: `Select row ${String(key)}`, disabled: isDisabled }]} />
       : <Checkbox id={selectionInputId} name={`${id}-selection`} value={String(key)}
-        label="" ariaLabel={`Select row ${rowIndex + 1}`} small={true} formGroup={false}
+        label="" ariaLabel={`Select row ${String(key)}`} small={true} formGroup={false}
         checked={selected} disabled={isDisabled} />}
   </td>;
   const detailToggleCell = hasRowDetails && <td key="__detail-toggle__" className="usx-data-table__cell usx-data-table__cell--detail-toggle">
@@ -94,14 +94,14 @@ export type TableBodyProps = React.HTMLAttributes<HTMLTableSectionElement>;
 
 /** Complete initial rows; data-table.mjs filters, sorts, pages, and expands them. */
 export default function TableBody({ className = '', children, ...props }: TableBodyProps) {
-  const { columns, data, primaryKey, groupBy, groups, placeholder, totalCols, infinite, loading } = useTableContext();
+  const { columns, data, primaryKey, groupBy, groups, placeholder, searchQuery, totalCols, infinite, loading } = useTableContext();
   const bodyClass = classnames('usx-data-table__body', className);
   if (children) return <tbody className={bodyClass} {...props}>{children}</tbody>;
 
   const renderRows = (rows: TableRowData[]) =>
     planCells(rows, leafColumns(columns)).map(({ row, cells }, rowIndex) =>
       <DataRow key={(row[primaryKey] as RowKey) ?? rowIndex} row={row} rowIndex={rowIndex} plannedCells={cells} />);
-  const placeholderRow = data.length === 0 && placeholder && <tr className="usx-data-table__placeholder-row">
+  const placeholderRow = data.length === 0 && !searchQuery && placeholder && <tr className="usx-data-table__placeholder-row">
     <td className="usx-data-table__placeholder-cell" colSpan={totalCols}>{placeholder}</td>
   </tr>;
   const loadingRow = loading && <tr className="usx-data-table__loading-row" aria-live="polite">

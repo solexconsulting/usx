@@ -18,7 +18,7 @@
 }
 
 .usx-data-table-shell:not([data-enhanced='true']) {
-  .usx-data-table__toolbar,
+  .usx-data-table__toolbar:not(.usx-data-table__toolbar--host),
   .usx-data-table__pagination {
     display: none;
   }
@@ -330,6 +330,13 @@
   .usx-pagination__container {
     width: 100%;
   }
+}
+
+.usx-data-table__toolbar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 // Match the USWDS stacked table's mobile-lg cutoff and row structure.

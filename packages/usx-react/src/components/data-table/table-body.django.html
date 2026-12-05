@@ -43,7 +43,7 @@
 <tbody class="usx-data-table__body">
 
   {% if not data %}
-    {% if placeholder %}
+    {% if placeholder and not searchQuery %}
     <tr class="usx-data-table__placeholder-row">
       <td class="usx-data-table__placeholder-cell" colspan="{{ total_cols|default:1 }}">
         {{ placeholder }}

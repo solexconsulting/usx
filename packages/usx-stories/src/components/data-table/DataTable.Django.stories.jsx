@@ -1,9 +1,9 @@
 import React from 'react';
-import ReactMeta, { BackendSearchAndPagination as BackendReactStory, backendStoryProps, storyDefs, useBackendStory } from './DataTable.React.stories.jsx';
+import ReactMeta, { backendStoryProps, storyDefs, useBackendStory } from './DataTable.React.stories.jsx';
 import { componentInit, createDjangoStory } from '../../utils/storyHelpers.jsx';
 
 export default {
-  excludeStories: ['Unenhanced'],
+  excludeStories: ['Unenhanced', 'BackendDjangoTable'],
   title: 'Django/USX/DataTable',
   tags: ['USX', 'autodocs'],
   argTypes: ReactMeta.argTypes,
@@ -36,7 +36,7 @@ export const RowDetails = createStory({
 
 const backendStory = createStory(backendStoryProps({ query: '', page: 1, pageSize: 2 }));
 
-function BackendDjangoTable() {
+export function BackendDjangoTable() {
   return backendStory.render(backendStoryProps(useBackendStory()));
 }
 
@@ -45,5 +45,4 @@ export const BackendSearchAndPagination = {
   name: 'Backend Search and Pagination',
   parameters: { ...backendStory.parameters, docs: { description: { story: 'The host listens for search and page-change events and requests updated Django markup for each result page.' } } },
   render: () => <BackendDjangoTable />,
-  play: BackendReactStory.play,
 };

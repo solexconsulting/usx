@@ -8,7 +8,7 @@ function roots(root) {
   return [...(root.matches?.(selector) ? [root] : []), ...root.querySelectorAll(selector)];
 }
 
-function enhance(shell) {
+function enhance(shell, previousState = null) {
   if (instances.has(shell) || enhancementDisabled(shell)) return;
   const table = shell.querySelector('table.usx-data-table');
   if (!table) return;
@@ -16,32 +16,123 @@ function enhance(shell) {
   const selectAll = table.querySelector('thead input[type="checkbox"]');
   const caption = table.querySelector('caption')?.textContent.trim() || 'Data table';
   const head = [...table.querySelectorAll('thead th')];
+  const restoredAttributes = new Map();
+  const restoredProperties = new Map();
+  const restoredHtml = new Map();
+  const rememberAttribute = (element, name) => {
+    if (!element) return;
+    if (!restoredAttributes.has(element)) restoredAttributes.set(element, new Map());
+    const attributes = restoredAttributes.get(element);
+    if (!attributes.has(name)) attributes.set(name, element.getAttribute(name));
+  };
+  const rememberProperty = (element, name) => {
+    if (!element) return;
+    if (!restoredProperties.has(element)) restoredProperties.set(element, new Map());
+    const properties = restoredProperties.get(element);
+    if (!properties.has(name)) properties.set(name, element[name]);
+  };
+  const rememberHtml = (element) => {
+    if (element && !restoredHtml.has(element)) restoredHtml.set(element, element.innerHTML);
+  };
+  const setAttribute = (element, name, value) => {
+    if (!element) return;
+    rememberAttribute(element, name);
+    if (value === null) element.removeAttribute(name);
+    else element.setAttribute(name, value);
+  };
+  const setHidden = (element, value) => setAttribute(element, 'hidden', value ? '' : null);
+  const setClass = (element, name, value) => {
+    if (!element || element.classList.contains(name) === value) return;
+    rememberAttribute(element, 'class');
+    element.classList.toggle(name, value);
+  };
+  const setChecked = (input, value) => {
+    if (!input) return;
+    rememberProperty(input, 'checked');
+    input.checked = value;
+  };
+  const setValue = (input, value) => {
+    if (!input) return;
+    rememberProperty(input, 'value');
+    input.value = value;
+  };
+  const setText = (element, value) => {
+    if (!element) return;
+    rememberHtml(element);
+    element.textContent = value;
+  };
+  const originalChildren = new Map([...table.tBodies].map((body) => [body, [...body.childNodes]]));
+  const injectedPageItems = new Set();
   const live = shell.ownerDocument.createElement('div');
   live.className = 'usa-sr-only';
   live.setAttribute('aria-live', 'polite');
   shell.append(live);
 
   const toolbar = shell.querySelector('.usx-data-table__toolbar');
-  let query = toolbar?.querySelector('input.usa-input.usx-input')?.value.trim().toLocaleLowerCase() || '';
+  const searchInput = toolbar?.querySelector('input.usa-input.usx-input');
+  const searchMarkup = shell.dataset.searchQuery ?? '';
+  const searchValue = previousState?.searchMarkup === searchMarkup && previousState?.searchInput !== searchInput
+    ? previousState.searchValue : undefined;
+  if (searchInput && searchValue !== undefined) setValue(searchInput, searchValue);
+  if (searchInput && previousState && searchMarkup !== previousState.searchMarkup && searchMarkup !== previousState.lastEmittedQuery)
+    setValue(searchInput, searchMarkup);
+  let query = searchInput?.value.trim().toLocaleLowerCase() || '';
+  let lastEmittedQuery = previousState?.lastEmittedQuery ?? searchMarkup;
   let page = Math.max(1, Number(shell.dataset.currentPage) || 1);
   let pageSize = Math.max(1, Number(shell.dataset.pageSize) || 10);
   const requestedDirection = shell.dataset.initialSortDirection;
   const initialSortKey = ['asc', 'desc'].includes(requestedDirection) ? shell.dataset.initialSortKey : null;
   let sortIndex = initialSortKey
     ? head.findIndex((header) => header.dataset.columnKey === initialSortKey && header.hasAttribute('data-usx-sortable'))
-    : head.findIndex((header) => header.hasAttribute('aria-sort'));
-  let sortDirection = sortIndex < 0 ? 0 : initialSortKey
-    ? requestedDirection === 'desc' ? -1 : 1
-    : head[sortIndex].getAttribute('aria-sort') === 'descending' ? -1 : 1;
+    : -1;
+  let sortDirection = sortIndex < 0 ? 0 : requestedDirection === 'desc' ? -1 : 1;
   const originalOrder = new Map(rows.map((row, index) => [row, index]));
   const serverTotal = Number(shell.dataset.totalCount);
   const serverSide = shell.hasAttribute('data-total-count') && Number.isFinite(serverTotal);
+  const selectedMarkup = shell.getAttribute('data-selected-keys');
+  let selection;
+  try {
+    selection = previousState && previousState.selectedMarkup === selectedMarkup
+      ? new Set(previousState.selection)
+      : new Set(JSON.parse(selectedMarkup || '[]').map(String));
+  } catch {
+    selection = new Set();
+  }
+  const rowSelectionMarkup = previousState?.rowSelectionMarkup ?? new WeakMap();
+  rows.forEach((row) => {
+    const selected = row.getAttribute('data-selected');
+    if (selected !== null && rowSelectionMarkup.get(row) !== selected) {
+      const key = String(row.dataset.rowKey ?? row.querySelector('.usx-data-table__cell--selection input')?.value ?? '');
+      if (selected === 'true') selection.add(key);
+      else selection.delete(key);
+    }
+    rowSelectionMarkup.set(row, selected);
+    const input = row.querySelector('.usx-data-table__cell--selection input');
+    if (input) setChecked(input, selection.has(String(row.dataset.rowKey ?? input.value)));
+    setClass(row, 'usx-data-table__row--selected', selection.has(String(row.dataset.rowKey ?? input?.value ?? '')));
+  });
   const pager = shell.hasAttribute('data-paginate') ? shell.querySelector('.usx-pagination') : null;
   const summary = pager?.querySelector('.usx-pagination__summary');
   const previous = pager?.querySelector('.usa-pagination__previous-page');
   const next = pager?.querySelector('.usa-pagination__next-page');
   let empty;
   const listeners = [];
+  let selfObserver;
+  const observationOptions = {
+    childList: true, subtree: true, attributes: true,
+    attributeFilter: ['data-total-count', 'data-current-page', 'data-page-size',
+      'data-initial-sort-key', 'data-initial-sort-direction', 'data-selected-keys',
+      'data-search-query', 'data-search-debounce', 'data-item-singular', 'data-item-plural',
+      'data-selected'],
+  };
+  const pauseObservation = (action) => {
+    selfObserver?.disconnect();
+    try { return action(); }
+    finally { if (selfObserver) selfObserver.observe(shell, observationOptions); }
+  };
+  let searchTimer;
+  let searchFocused = previousState?.searchFocused ?? false;
+  let searchSelection = previousState?.searchSelection ?? null;
   const listen = (element, type, handler) => {
     element.addEventListener(type, handler);
     listeners.push(() => element.removeEventListener(type, handler));
@@ -77,13 +168,12 @@ function enhance(shell) {
     const enabled = rows.map((row) => row.querySelector('input[type="checkbox"]'))
       .filter((input) => input && !input.disabled && !input.closest('tr').hidden);
     const selected = enabled.filter((input) => input.checked).length;
-    selectAll.checked = enabled.length > 0 && selected === enabled.length;
+    setChecked(selectAll, enabled.length > 0 && selected === enabled.length);
+    rememberProperty(selectAll, 'indeterminate');
     selectAll.indeterminate = selected > 0 && selected < enabled.length;
   };
-  const selectedKeys = () => rows.filter((row) =>
-    row.querySelector('.usx-data-table__cell--selection input:checked'))
-    .map((row) => row.dataset.rowKey || row.querySelector('.usx-data-table__cell--selection input').value);
-  const refresh = () => {
+  const selectedKeys = () => [...selection];
+  const refresh = () => pauseObservation(() => {
     const matchingBlocks = collectBlocks().filter((block) => serverSide || block.some((row) =>
       (row.hasAttribute('data-search-value') ? row.dataset.searchValue : row.textContent)
         .toLocaleLowerCase().includes(query)));
@@ -103,72 +193,88 @@ function enhance(shell) {
     const first = serverSide ? (page - 1) * pageSize + 1 : pageBlocks.slice(0, page - 1).flat(2).length + 1;
     const last = serverSide ? Math.min(page * pageSize, serverTotal) : first + pageBlocks[page - 1].flat().length - 1;
     rows.forEach((row) => {
-      row.hidden = !visible.has(row);
+      setHidden(row, !visible.has(row));
       const detail = row.nextElementSibling;
       if (detail?.classList.contains('usx-data-table__detail-row')) {
         const button = row.querySelector('.usx-data-table__detail-toggle');
-        detail.hidden = !visible.has(row) || button?.getAttribute('aria-expanded') !== 'true';
+        setHidden(detail, !visible.has(row) || button?.getAttribute('aria-expanded') !== 'true');
       }
     });
     updateSelectAll();
     for (const header of table.querySelectorAll('.usx-data-table__group--header')) {
       const group = header.nextElementSibling;
-      header.hidden = !group?.querySelector('.usx-data-table__row:not([hidden])');
+      setHidden(header, !group?.querySelector('.usx-data-table__row:not([hidden])'));
     }
     if (empty) {
-      empty.hidden = count !== 0;
-      empty.textContent = query ? 'No matching rows.' : 'No rows to display.';
+      setHidden(empty, count !== 0 || !query);
     }
     const total = serverSide ? serverTotal : count;
     const totalPages = serverSide ? Math.max(1, Math.ceil(total / pageSize)) : pages;
-    if (summary) summary.textContent = (serverSide ? total : count)
-      ? `Showing ${serverSide ? (page - 1) * pageSize + 1 : first}–${serverSide ? Math.min(page * pageSize, total) : last} of ${total} items`
-      : 'No rows';
+    const itemLabel = total === 1 ? shell.dataset.itemSingular || 'item' : shell.dataset.itemPlural || 'items';
+    if (summary) setText(summary, (serverSide ? total : count)
+      ? `Showing ${serverSide ? (page - 1) * pageSize + 1 : first}–${serverSide ? Math.min(page * pageSize, total) : last} of ${total} ${itemLabel}`
+      : 'No rows');
     const nav = pager?.querySelector('.usx-pagination__nav');
     if (nav) {
-      nav.classList.toggle('display-none', totalPages <= 1);
-      nav.dataset.usxPaginationCurrentPage = String(page);
-      nav.dataset.usxPaginationPageSize = String(pageSize);
-      nav.dataset.usxPaginationTotalItems = String(total);
+      setClass(nav, 'display-none', totalPages <= 1);
+      setAttribute(nav, 'data-usx-pagination-current-page', String(page));
+      setAttribute(nav, 'data-usx-pagination-page-size', String(pageSize));
+      setAttribute(nav, 'data-usx-pagination-total-items', String(total));
       const list = nav.querySelector('.usa-pagination__list');
       const firstPage = list?.querySelector('.usa-pagination__page-no');
       for (let number = 1; !serverSide && number <= totalPages && firstPage; number++) {
         let item = [...list.querySelectorAll('.usa-pagination__page-no')][number - 1];
-        if (!item) { item = firstPage.cloneNode(true); list.insertBefore(item, next?.closest('li') || null); }
+        if (!item) { item = firstPage.cloneNode(true); injectedPageItems.add(item); list.insertBefore(item, next?.closest('li') || null); }
         const link = item.querySelector('a');
-        link.dataset.usxPaginationPage = String(number);
-        link.textContent = String(number);
-        link.setAttribute('aria-label', `Page ${number}`);
-        link.classList.toggle('usa-current', number === page);
-        if (number === page) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+        setAttribute(link, 'data-usx-pagination-page', String(number));
+        setText(link, String(number));
+        setAttribute(link, 'aria-label', `Page ${number}`);
+        setClass(link, 'usa-current', number === page);
+        setAttribute(link, 'aria-current', number === page ? 'page' : null);
       }
-      if (!serverSide) [...list.querySelectorAll('.usa-pagination__page-no')].forEach((item, index) => { item.hidden = index >= totalPages; });
+      if (!serverSide) [...list.querySelectorAll('.usa-pagination__page-no')].forEach((item, index) => setHidden(item, index >= totalPages));
       for (const [link, target, disabled] of [[previous, page - 1, page === 1], [next, page + 1, page === totalPages]]) {
         if (!link) continue;
-        link.dataset.usxPaginationPage = String(target);
-        link.classList.toggle('display-none', disabled);
-        link.setAttribute('aria-disabled', String(disabled));
-        link.tabIndex = disabled ? -1 : 0;
+        setAttribute(link, 'data-usx-pagination-page', String(target));
+        setClass(link, 'display-none', disabled);
+        setAttribute(link, 'aria-disabled', String(disabled));
+        setAttribute(link, 'tabindex', disabled ? '-1' : '0');
       }
     }
-    live.textContent = `${total} ${total === 1 ? 'row' : 'rows'} found. Page ${page} of ${totalPages}.`;
-  };
+    live.textContent = `${total} ${itemLabel} found. Page ${page} of ${totalPages}.`;
+  });
 
-  if (shell.hasAttribute('data-searchable') && toolbar) {
-    const input = toolbar.querySelector('input.usa-input.usx-input');
-    if (input) {
-      listen(input, 'input', () => {
-        query = input.value.trim().toLocaleLowerCase();
-        if (!serverSide) { page = 1; refresh(); }
-        emit('search', { query: input.value });
+  if (shell.hasAttribute('data-searchable') && searchInput) {
+      const emitSearch = () => {
+        clearTimeout(searchTimer);
+        lastEmittedQuery = searchInput.value;
+        emit('search', { query: searchInput.value });
+      };
+      listen(searchInput, 'focus', () => { searchFocused = true; });
+      listen(searchInput, 'blur', () => {
+        queueMicrotask(() => { if (searchInput.isConnected) searchFocused = false; });
       });
-    }
+      listen(searchInput, 'select', () => {
+        searchSelection = [searchInput.selectionStart, searchInput.selectionEnd];
+      });
+      listen(searchInput, 'input', () => {
+        query = searchInput.value.trim().toLocaleLowerCase();
+        searchSelection = [searchInput.selectionStart, searchInput.selectionEnd];
+        if (!serverSide) { page = 1; refresh(); }
+        clearTimeout(searchTimer);
+        const delay = Math.max(0, Number(shell.dataset.searchDebounce) || 0);
+        if (delay) searchTimer = setTimeout(emitSearch, delay);
+        else emitSearch();
+      });
+      listen(searchInput, 'keydown', (event) => {
+        if (event.key === 'Enter') { event.preventDefault(); emitSearch(); }
+      });
   }
 
   if (pager) {
     const sizeSelect = pager.querySelector('.usx-pagination__step-options select');
     if (sizeSelect) {
+      rememberProperty(sizeSelect, 'value');
       sizeSelect.value = String(pageSize);
       listen(sizeSelect, 'change', () => {
         const nextSize = Number(sizeSelect.value);
@@ -189,10 +295,13 @@ function enhance(shell) {
     });
   }
 
-  if (!table.querySelector('.usx-data-table__placeholder-row')) {
+  empty = shell.querySelector('.usx-data-table__empty');
+  const injectedEmpty = !empty && !table.querySelector('.usx-data-table__placeholder-row');
+  if (injectedEmpty) {
     empty = shell.ownerDocument.createElement('p');
     empty.className = 'usx-data-table__empty';
     empty.setAttribute('role', 'status');
+    empty.textContent = 'No matching rows.';
     empty.hidden = true;
     shell.append(empty);
   }
@@ -201,7 +310,7 @@ function enhance(shell) {
     const header = head[sortIndex];
     const key = header?.dataset.columnKey;
     const blocks = collectBlocks();
-    for (const body of table.tBodies) {
+    for (const body of serverSide ? [] : table.tBodies) {
       const sorted = blocks.filter((block) => block[0].parentElement === body)
         .sort((a, b) => sortDirection && key
           ? sortDirection * valueAt(a[0], sortIndex, key).localeCompare(
@@ -215,10 +324,10 @@ function enhance(shell) {
       }
     }
     rows.splice(0, rows.length, ...collectBlocks().flat());
-    head.forEach((cell) => cell.removeAttribute('aria-sort'));
-    if (header && sortDirection) header.setAttribute('aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
+    head.forEach((cell) => setAttribute(cell, 'aria-sort', null));
+    if (header && sortDirection) setAttribute(header, 'aria-sort', sortDirection === 1 ? 'ascending' : 'descending');
     for (const cell of table.querySelectorAll('tbody [data-column-key]')) {
-      cell.toggleAttribute('data-sort-active', !!key && !!sortDirection && cell.dataset.columnKey === key);
+      setAttribute(cell, 'data-sort-active', !!key && !!sortDirection && cell.dataset.columnKey === key ? '' : null);
     }
     for (const cell of head) {
       const button = cell.querySelector('.usx-data-table__sort-button');
@@ -234,7 +343,7 @@ function enhance(shell) {
     if (!header.hasAttribute('data-usx-sortable')) return;
     const key = header.dataset.columnKey;
     const label = header.textContent.trim();
-    header.dataset.sortLabel = label;
+    setAttribute(header, 'data-sort-label', label);
     const button = shell.ownerDocument.createElement('button');
     button.type = 'button';
     button.className = 'usx-data-table__sort-button';
@@ -245,39 +354,58 @@ function enhance(shell) {
     listen(button, 'click', () => {
       sortDirection = sortIndex !== index ? 1 : sortDirection === 1 ? -1 : sortDirection === -1 ? 0 : 1;
       sortIndex = sortDirection ? index : -1;
-      applySort();
+      pauseObservation(applySort);
       live.textContent = sortDirection ? `${caption} sorted by ${label} ${sortDirection === 1 ? 'ascending' : 'descending'}.`
         : `${caption} returned to its original order.`;
-      page = 1;
-      refresh();
+      if (!serverSide) { page = 1; refresh(); }
       emit('sort', { key: sortDirection ? key : null, direction: sortDirection === 1 ? 'asc' : sortDirection === -1 ? 'desc' : null });
     });
   });
   if (sortIndex >= 0) applySort();
 
+  const emitSelection = (before) => {
+    const current = selectedKeys();
+    emit('select', {
+      selectedKeys: current,
+      added: current.filter((key) => !before.has(key)),
+      removed: [...before].filter((key) => !selection.has(key)),
+    });
+  };
   if (selectAll) listen(selectAll, 'change', () => {
+    const before = new Set(selection);
     for (const row of rows) {
       if (row.hidden) continue;
       const input = row.querySelector('input[type="checkbox"]');
       if (input && !input.disabled) {
-        input.checked = selectAll.checked;
-        row.classList.toggle('usx-data-table__row--selected', input.checked);
+        const key = String(row.dataset.rowKey ?? input.value);
+        setChecked(input, selectAll.checked);
+        if (input.checked) selection.add(key);
+        else selection.delete(key);
+        setClass(row, 'usx-data-table__row--selected', input.checked);
       }
     }
     updateSelectAll();
-    emit('select', { selectedKeys: selectedKeys() });
+    emitSelection(before);
   });
   for (const input of table.querySelectorAll('tbody input[type="checkbox"], tbody input[type="radio"]')) {
     listen(input, 'change', () => {
+      const before = new Set(selection);
       if (input.type === 'radio') {
+        selection.clear();
         for (const radio of table.querySelectorAll('tbody input[type="radio"]')) {
-          radio.closest('tr')?.classList.toggle('usx-data-table__row--selected', radio.checked);
+          const row = radio.closest('tr');
+          if (radio.checked) selection.add(String(row?.dataset.rowKey ?? radio.value));
+          setClass(row, 'usx-data-table__row--selected', radio.checked);
         }
       } else {
-        input.closest('tr')?.classList.toggle('usx-data-table__row--selected', input.checked);
+        const row = input.closest('tr');
+        const key = String(row?.dataset.rowKey ?? input.value);
+        if (input.checked) selection.add(key);
+        else selection.delete(key);
+        setClass(row, 'usx-data-table__row--selected', input.checked);
         updateSelectAll();
       }
-      emit('select', { selectedKeys: selectedKeys() });
+      emitSelection(before);
     });
   }
   const activateRow = (event) => {
@@ -299,8 +427,8 @@ function enhance(shell) {
     listen(button, 'click', () => {
       const target = shell.ownerDocument.getElementById(button.getAttribute('aria-controls'));
       if (!target) return;
-      target.hidden = !target.hidden;
-      button.setAttribute('aria-expanded', String(!target.hidden));
+      setHidden(target, !target.hidden);
+      setAttribute(button, 'aria-expanded', String(!target.hidden));
       emit('group-toggle', { group: target.id, expanded: !target.hidden });
     });
   }
@@ -309,11 +437,11 @@ function enhance(shell) {
       const target = shell.ownerDocument.getElementById(button.getAttribute('aria-controls'));
       if (!target) return;
       const expanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!expanded));
+      setAttribute(button, 'aria-expanded', String(!expanded));
       if (!button.hasAttribute('data-detail-label')) {
-        button.setAttribute('aria-label', `${expanded ? 'Expand' : 'Collapse'} row details`);
+        setAttribute(button, 'aria-label', `${expanded ? 'Expand' : 'Collapse'} row details`);
       }
-      target.hidden = expanded;
+      setHidden(target, expanded);
       emit('detail-toggle', { rowKey: button.closest('tr')?.dataset.rowKey, expanded: !expanded });
     });
   }
@@ -326,11 +454,58 @@ function enhance(shell) {
     sentinelObserver.observe(sentinel);
   }
   refresh();
-  shell.dataset.enhanced = 'true';
-  instances.set(shell, () => {
-    listeners.forEach((remove) => remove()); sentinelObserver?.disconnect(); empty?.remove(); live.remove();
-    table.querySelectorAll('.usx-data-table__sort-button').forEach((button) => button.remove());
+  setAttribute(shell, 'data-enhanced', 'true');
+  const state = () => ({
+    selection: [...selection], selectedMarkup, rowSelectionMarkup,
+    lastEmittedQuery, searchMarkup, searchInput, searchValue: searchInput?.value,
+    searchFocused: searchFocused || shell.ownerDocument.activeElement === searchInput,
+    searchSelection: searchFocused || searchInput === shell.ownerDocument.activeElement
+      ? [searchInput.selectionStart, searchInput.selectionEnd] : searchSelection,
   });
+  const cleanup = ({ restoreOrder = true } = {}) => {
+    selfObserver?.disconnect();
+    clearTimeout(searchTimer);
+    listeners.forEach((remove) => remove());
+    sentinelObserver?.disconnect();
+    if (restoreOrder && !serverSide) {
+      for (const [body, children] of originalChildren) {
+        for (const child of children) if (child.parentNode === body) body.append(child);
+      }
+    }
+    for (const item of injectedPageItems) item.remove();
+    for (const [element, attributes] of restoredAttributes) {
+      for (const [name, value] of attributes) {
+        if (value === null) element.removeAttribute(name);
+        else element.setAttribute(name, value);
+      }
+    }
+    for (const [element, properties] of restoredProperties) {
+      for (const [name, value] of properties) element[name] = value;
+    }
+    for (const [element, html] of restoredHtml) element.innerHTML = html;
+    if (injectedEmpty) empty?.remove();
+    live.remove();
+    table.querySelectorAll('.usx-data-table__sort-button').forEach((button) => button.remove());
+  };
+  instances.set(shell, cleanup);
+  if (shell.dataset.observe !== 'false' && typeof MutationObserver !== 'undefined') {
+    selfObserver = new MutationObserver((records) => {
+      const changed = records.some((record) => record.type === 'attributes'
+        ? record.target === shell || record.target.matches?.('.usx-data-table__row')
+        : record.target !== live && !live.contains(record.target));
+      if (!changed) return;
+      const next = state();
+      cleanup({ restoreOrder: false });
+      instances.delete(shell);
+      enhance(shell, next);
+      const replacement = shell.querySelector('.usx-data-table__toolbar input.usa-input.usx-input');
+      if (next.searchFocused && replacement && replacement !== next.searchInput) {
+        replacement.focus({ preventScroll: true });
+        if (next.searchSelection?.[0] != null) replacement.setSelectionRange(...next.searchSelection);
+      }
+    });
+    selfObserver.observe(shell, observationOptions);
+  }
 }
 
 const dataTable = {

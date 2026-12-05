@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from . import data_table_context as helper
 from .core.component import Component
 
@@ -61,7 +63,22 @@ class DataTableComponent(Component):
             row_details=row_details,
         )
 
-        ctx = {**props, **table_ctx, 'serverTotalCount': None, 'searchQuery': props.get('searchQuery')}
+        selected = [str(key) for key in (props.get('select') or [])]
+        enabled = [row for row in data if row.get(props.get('primaryKey') or 'id') not in (props.get('disabled') or [])]
+        item_label = props.get('itemLabel') or {'singular': 'item', 'plural': 'items'}
+        ctx = {
+            **props, **table_ctx, 'serverTotalCount': None,
+            'select': selected,
+            'searchQuery': props.get('searchQuery') or '',
+            'searchLabel': props.get('searchLabel') or 'Search',
+            'searchDebounce': max(0, int(props.get('searchDebounce') or 0)),
+            'selectedKeysJson': json.dumps(selected, separators=(',', ':')),
+            'selectAllChecked': bool(enabled) and all(str(row.get(props.get('primaryKey') or 'id')) in selected for row in enabled),
+            'selectAllLabel': 'Select all rows on this page' if props.get('paginate') else 'Select all rows',
+            'itemSingular': item_label.get('singular', 'item'),
+            'itemPlural': item_label.get('plural', 'items'),
+            'noResults': props.get('noResults', 'No matching rows.'),
+        }
         leaf_columns = table_ctx['leaf_columns']
         group_columns = (group_by_raw.get('columns') or []) if isinstance(group_by_raw, dict) else []
         group_headers = (group_by_raw.get('headers') or group_columns) if isinstance(group_by_raw, dict) else []
@@ -92,8 +109,12 @@ class DataTableComponent(Component):
             ctx['totalItems'] = ctx['serverTotalCount'] if ctx['serverTotalCount'] is not None else len(data)
             ctx['totalPages'] = max(1, (ctx['totalItems'] + ctx['pageSize'] - 1) // ctx['pageSize'])
             ctx['pages'] = _page_items(ctx['currentPage'], ctx['totalPages'])
-            ctx['showStepOptions'] = options.get('showStepOptions', True)
+            available_sizes = [item['value'] for item in ctx['pageSizeOptions']]
+            ctx['showStepOptions'] = options.get('showStepOptions')
+            if ctx['showStepOptions'] is None:
+                ctx['showStepOptions'] = ctx['totalItems'] > min(available_sizes, default=float('inf'))
             ctx['showSummary'] = options.get('showSummary', True)
+            ctx['itemLabelText'] = ctx['itemSingular'] if ctx['totalItems'] == 1 else ctx['itemPlural']
         if props.get("showFooter"):
             ctx["footerValues"] = helper.compute_footer(table_ctx["leaf_columns"], data)
 

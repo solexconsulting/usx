@@ -42,7 +42,6 @@
     {% endif %}
 
     {# ── Nav + step options (right slot) ─────────────────── #}
-    {% if showStepOptions != False or unbounded or totalPages > 1 %}
     <div class="usx-pagination__container-end">
 
       {% if showStepOptions != False %}
@@ -52,7 +51,6 @@
       {% pagination_navigation currentPage=resolvedPage totalPages=totalPages pages=pages unbounded=unbounded arrowsOnly=arrowsOnly prevLabel=prevLabel|default:"Previous" nextLabel=nextLabel|default:"Next" hideLinkText=hideLinkText|default_if_none:True ariaLabel=ariaLabel|default:"Pagination" pageUrlPrefix=pageUrlPrefix pageSize=resolvedPageSize totalItems=totalItems %}{% endpagination_navigation %}
 
     </div>
-    {% endif %}
 
   </div>
 </div>

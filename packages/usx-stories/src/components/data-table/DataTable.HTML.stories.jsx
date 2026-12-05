@@ -5,6 +5,8 @@ import djangoSnapshot from '../../../../usx-react/src/components/data-table/data
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { componentInit } from '../../utils/storyHelpers.jsx';
 import { sectionElements } from '../../utils/playHelpers.js';
+import { BackendDataTable, backendPlay } from './DataTable.React.stories.jsx';
+import { BackendDjangoTable } from './DataTable.Django.stories.jsx';
 
 export default {
   title: 'HTML/USX/DataTable',
@@ -16,6 +18,18 @@ export default {
 export const Default = {
   parameters: { docs: { source: { code: markup } } },
   render: () => <div dangerouslySetInnerHTML={{ __html: markup }} />,
+};
+
+export const BackendReact = {
+  name: 'Backend React interaction',
+  render: () => <BackendDataTable />,
+  play: backendPlay,
+};
+
+export const BackendDjango = {
+  name: 'Backend Django interaction',
+  render: () => <BackendDjangoTable />,
+  play: backendPlay,
 };
 
 const findInSection = (canvas, title, selector) =>

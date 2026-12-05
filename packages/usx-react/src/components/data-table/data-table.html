@@ -1,24 +1,27 @@
-<div class="usx-data-table-shell" data-usx-data-table data-searchable data-paginate data-page-size="2">
+<div class="usx-data-table-shell" data-usx-data-table data-searchable data-search-query="" data-search-debounce="0" data-paginate data-page-size="2" data-selected-keys="[]" data-item-singular="item" data-item-plural="items">
   <div class="usx-data-table__toolbar">
-    <label class="usa-label usx-label" for="admissions-search">Search</label>
-    <input class="usa-input usx-input" id="admissions-search" placeholder="Search table">
+    <div class="usa-form-group usx-form-group width-full">
+      <label class="usa-label usx-label" for="admissions-search">Search</label>
+      <input class="usa-input usx-input" id="admissions-search" placeholder="Search table" value="">
+    </div>
   </div>
   <div class="usx-data-table-container--scrollable" tabindex="0">
     <table id="admissions" class="usa-table usx-data-table usx-data-table--striped">
       <caption class="usx-data-table__caption">State admissions</caption>
       <thead class="usx-data-table__head"><tr class="usx-data-table__head-row">
-        <th scope="col" class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-all" type="checkbox" aria-label="Select all rows"><label class="usa-checkbox__label" for="admissions-select-all"></label></div></th>
+        <th scope="col" class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-all" type="checkbox" aria-label="Select all rows on this page"><label class="usa-checkbox__label" for="admissions-select-all"></label></div></th>
         <th scope="col" data-column-key="name" data-usx-sortable>State</th>
         <th scope="col" data-column-key="order" data-usx-sortable>Order admitted</th>
         <th scope="col" data-column-key="region" data-usx-sortable>Region</th>
       </tr></thead>
       <tbody class="usx-data-table__body">
-        <tr class="usx-data-table__row"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-hawaii" type="checkbox" aria-label="Select Hawaii" name="admissions-selection" value="hawaii"><label class="usa-checkbox__label" for="admissions-select-hawaii"></label></div></td><th scope="row" data-column-key="name">Hawaii</th><td data-column-key="order" data-sort-value="50">50</td><td data-column-key="region">Pacific</td></tr>
-        <tr class="usx-data-table__row"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-alaska" type="checkbox" aria-label="Select Alaska" name="admissions-selection" value="alaska"><label class="usa-checkbox__label" for="admissions-select-alaska"></label></div></td><th scope="row" data-column-key="name">Alaska</th><td data-column-key="order" data-sort-value="49">49</td><td data-column-key="region">Pacific</td></tr>
-        <tr class="usx-data-table__row"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-arizona" type="checkbox" aria-label="Select Arizona" name="admissions-selection" value="arizona"><label class="usa-checkbox__label" for="admissions-select-arizona"></label></div></td><th scope="row" data-column-key="name">Arizona</th><td data-column-key="order" data-sort-value="48">48</td><td data-column-key="region">Southwest</td></tr>
+        <tr class="usx-data-table__row" data-row-key="hawaii" data-selected="false"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-hawaii" type="checkbox" aria-label="Select Hawaii" name="admissions-selection" value="hawaii"><label class="usa-checkbox__label" for="admissions-select-hawaii"></label></div></td><th scope="row" data-column-key="name">Hawaii</th><td data-column-key="order" data-sort-value="50">50</td><td data-column-key="region">Pacific</td></tr>
+        <tr class="usx-data-table__row" data-row-key="alaska" data-selected="false"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-alaska" type="checkbox" aria-label="Select Alaska" name="admissions-selection" value="alaska"><label class="usa-checkbox__label" for="admissions-select-alaska"></label></div></td><th scope="row" data-column-key="name">Alaska</th><td data-column-key="order" data-sort-value="49">49</td><td data-column-key="region">Pacific</td></tr>
+        <tr class="usx-data-table__row" data-row-key="arizona" data-selected="false"><td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-middle"><div class="usa-checkbox usx-checkbox usx-checkbox--small"><input class="usa-checkbox__input" id="admissions-select-arizona" type="checkbox" aria-label="Select Arizona" name="admissions-selection" value="arizona"><label class="usa-checkbox__label" for="admissions-select-arizona"></label></div></td><th scope="row" data-column-key="name">Arizona</th><td data-column-key="order" data-sort-value="48">48</td><td data-column-key="region">Southwest</td></tr>
       </tbody>
     </table>
   </div>
+  <p class="usx-data-table__empty" role="status" hidden>No matching rows.</p>
   <div class="usx-pagination usx-data-table__pagination"><div class="usx-pagination__container">
     <div class="usx-pagination__container-summary"><p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">Showing 1–2 of 3 items</p></div>
     <div class="usx-pagination__container-end">

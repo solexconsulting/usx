@@ -47,7 +47,7 @@ export type TableHeadProps = React.HTMLAttributes<HTMLTableSectionElement>;
  * Data-driven mode: pass no children; renders from the table's columns.
  */
 export default function TableHead({ className = '', children, ...props }: TableHeadProps) {
-  const { id, columns, data, primaryKey, groupHeaders, selectionMode, selectionPosition, selectionVerticalAlign, selectedKeys, disabled, allowSelectAll, rowDetails } =
+  const { id, columns, data, primaryKey, groupHeaders, selectionMode, selectionPosition, selectionVerticalAlign, selectedKeys, disabled, allowSelectAll, paginated, rowDetails } =
     useTableContext();
 
   if (children) {
@@ -64,13 +64,13 @@ export default function TableHead({ className = '', children, ...props }: TableH
   const hasRowDetails = !!rowDetails;
   const hasSelection = !!selectionMode;
   const enabled = data.filter((row) => !disabled.includes(row[primaryKey] as string | number));
-  const isAllSelected = enabled.length > 0 && enabled.every((row) => selectedKeys.has(row[primaryKey] as string | number));
+  const isAllSelected = enabled.length > 0 && enabled.every((row) => selectedKeys.has(String(row[primaryKey])));
   const selectionRowSpan = totalDepth + Number(groupHeaders.length > 0);
 
   const selectAllCell = (
     <th scope="col" rowSpan={selectionRowSpan > 1 ? selectionRowSpan : undefined} className={classnames('usx-data-table__cell', 'usx-data-table__cell--selection', `usx-data-table__cell--valign-${selectionVerticalAlign}`)}>
       {selectionMode === 'checkbox' && allowSelectAll && (
-        <Checkbox id={`${id}-select-all`} label="" ariaLabel="Select all rows" small={true} formGroup={false}
+        <Checkbox id={`${id}-select-all`} value="" label="" ariaLabel={paginated ? 'Select all rows on this page' : 'Select all rows'} small={true} formGroup={false}
           checked={isAllSelected} />
       )}
     </th>

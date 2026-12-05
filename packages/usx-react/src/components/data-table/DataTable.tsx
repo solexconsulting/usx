@@ -43,14 +43,17 @@ export interface TableProps extends Omit<React.TableHTMLAttributes<HTMLTableElem
   caption?: React.ReactNode;
   searchable?: boolean;
   searchPlaceholder?: string;
+  searchLabel?: string;
+  searchLabelHidden?: boolean;
+  searchDebounce?: number;
   searchQuery?: string;
   sortable?: boolean;
-  /** Initial sort state. Subsequent changes are emitted as usx:data-table:sort events. */
+  /** Rendered sort state. Clicks emit usx:data-table:sort for a host to re-render. */
   sort?: SortState | null;
   selectionMode?: SelectionMode;
   selectionPosition?: 'left' | 'right';
   selectionVerticalAlign?: VerticalAlign;
-  /** Initially selected keys. */
+  /** Complete selected key set, including keys on other host-provided pages. */
   select?: RowKey[] | null;
   allowSelectAll?: boolean;
   disabled?: RowKey[];
@@ -64,6 +67,12 @@ export interface TableProps extends Omit<React.TableHTMLAttributes<HTMLTableElem
   infinite?: boolean;
   loading?: boolean;
   placeholder?: React.ReactNode;
+  noResults?: React.ReactNode;
+  itemLabel?: { singular: string; plural: string };
+  /** Host controls displayed beside the search field. */
+  toolbar?: React.ReactNode;
+  /** Observe host updates inside the existing shell. Defaults to true. */
+  observe?: boolean;
   children?: React.ReactNode;
   extraAttributes?: Record<string, unknown>;
 }
@@ -85,6 +94,9 @@ function DataTable({
   caption,
   searchable = false,
   searchPlaceholder = 'Search table',
+  searchLabel = 'Search',
+  searchLabelHidden = false,
+  searchDebounce = 0,
   searchQuery,
   sortable: sortableAll = false,
   sort: initialSort,
@@ -102,6 +114,10 @@ function DataTable({
   infinite = false,
   loading = false,
   placeholder = 'No rows to display',
+  noResults = 'No matching rows.',
+  itemLabel = { singular: 'item', plural: 'items' },
+  toolbar,
+  observe = true,
   className = '',
   children,
   extraAttributes,
@@ -130,16 +146,19 @@ function DataTable({
   const detailConfig = rowDetails && typeof rowDetails === 'object' ? rowDetails : null;
   const pageConfig: PaginateConfig = paginate === true ? {} : paginate || {};
   const pageSize = pageConfig.pageSize || 10;
+  const pageSizeOptions = pageConfig.pageSizeOptions ?? [pageSize, 10, 25, 50].filter((value, index, list) => list.indexOf(value) === index);
+  const totalItems = pageConfig.totalCount ?? data.length;
+  const showStepOptions = pageConfig.showStepOptions ?? (totalItems > Math.min(...pageSizeOptions));
   const totalCols = leafColumns(resolvedColumns).length + Number(!!selectionMode) + Number(!!rowDetails);
   const contextValue: TableContextValue = {
     id, columns: resolvedColumns, data, primaryKey,
     selectionMode, selectionPosition, selectionVerticalAlign,
-    selectedKeys: new Set(initialSelection || []), allowSelectAll, disabled, clickableRows,
+    selectedKeys: new Set((initialSelection || []).map(String)), allowSelectAll, paginated: !!paginate, disabled, clickableRows,
     groupBy, groupColumns: groupConfig?.columns || [],
     groupHeaders: groupConfig?.headers || groupConfig?.columns || [],
     groupValues: groupConfig?.values || {},
     groups, expandedGroups, expandedRows: new Set(detailConfig?.expand || []),
-    rowDetails, responsive, totalCols, placeholder, infinite, loading,
+    rowDetails, responsive, totalCols, placeholder, searchQuery: searchQuery ?? '', infinite, loading,
   };
   const tableClasses = classnames(
     'usa-table', 'usx-data-table',
@@ -162,16 +181,24 @@ function DataTable({
       data-initial-sort-key={initialSort?.direction ? initialSort.key || undefined : undefined}
       data-initial-sort-direction={initialSort?.direction || undefined}
       data-total-count={pageConfig.totalCount} data-infinite={infinite || undefined}
+      data-selected-keys={JSON.stringify((initialSelection || []).map(String))}
+      data-search-query={searchable ? searchQuery ?? '' : undefined}
+      data-search-debounce={searchable ? Math.max(0, searchDebounce) : undefined}
+      data-item-singular={itemLabel.singular} data-item-plural={itemLabel.plural}
+      data-observe={observe ? undefined : 'false'} aria-busy={loading ? 'true' : undefined}
       {...extraAttributes}>
-      {searchable && <div className="usx-data-table__toolbar">
-        <Input id={`${id}-search`} label="Search" formGroup={true} formGroupClassName="width-full" placeholder={searchPlaceholder} defaultValue={searchQuery} />
+      {(searchable || toolbar) && <div className={classnames('usx-data-table__toolbar', toolbar && 'usx-data-table__toolbar--host')}>
+        {searchable && <Input id={`${id}-search`} label={searchLabel} screenReaderOnlyLabel={searchLabelHidden} formGroup={true} formGroupClassName="width-full" placeholder={searchPlaceholder} defaultValue={searchQuery ?? ''} />}
+        {toolbar && <div className="usx-data-table__toolbar-controls" role="group" aria-label="Table controls">{toolbar}</div>}
       </div>}
       {scrollable || height ? <div className="usx-data-table-container--scrollable" tabIndex={0}
         style={height ? { maxHeight: height, overflow: 'auto' } : undefined}>{table}</div> : table}
+      {searchable && <p className="usx-data-table__empty" role="status" hidden={data.length > 0 || !searchQuery}>{noResults}</p>}
       {!!paginate && <Pagination className="usx-data-table__pagination" currentPage={pageConfig.currentPage ?? 1} pageSize={pageSize}
-        totalItems={pageConfig.totalCount ?? data.length}
-        pageSizeOptions={pageConfig.pageSizeOptions ?? [pageSize, 10, 25, 50].filter((value, index, list) => list.indexOf(value) === index)}
-        showStepOptions={pageConfig.showStepOptions !== false} showSummary={pageConfig.showSummary !== false}
+        totalItems={totalItems}
+        pageSizeOptions={pageSizeOptions}
+        showStepOptions={showStepOptions} showSummary={pageConfig.showSummary !== false}
+        itemLabel={totalItems === 1 ? itemLabel.singular : itemLabel.plural}
         stepOptionsId={`${id}-page-size`} ariaLabel={`${typeof caption === 'string' ? caption : 'Data table'} pages`} />}
     </div>
   </TableContext.Provider>;

@@ -14,8 +14,9 @@ export interface TableContextValue {
   selectionMode: SelectionMode;
   selectionPosition: 'left' | 'right';
   selectionVerticalAlign: VerticalAlign;
-  selectedKeys: Set<RowKey>;
+  selectedKeys: Set<string>;
   allowSelectAll: boolean;
+  paginated: boolean;
   disabled: RowKey[];
   clickableRows: boolean;
   groupBy: GroupBy;
@@ -29,6 +30,7 @@ export interface TableContextValue {
   responsive: Responsive;
   totalCols: number;
   placeholder: ReactNode;
+  searchQuery: string;
   infinite: boolean;
   loading: boolean;
 }
@@ -37,10 +39,10 @@ export const TableContext = createContext<TableContextValue>({
   id: '', columns: [], data: [], primaryKey: 'id',
   selectionMode: null,
   selectionPosition: 'left', selectionVerticalAlign: 'middle',
-  selectedKeys: new Set(), allowSelectAll: true, disabled: [], clickableRows: false,
+  selectedKeys: new Set(), allowSelectAll: true, paginated: false, disabled: [], clickableRows: false,
   groupBy: null, groupColumns: [], groupHeaders: [], groupValues: {}, groups: null,
   expandedGroups: new Set(), expandedRows: new Set(), rowDetails: null,
-  responsive: false, totalCols: 0, placeholder: null,
+  responsive: false, totalCols: 0, placeholder: null, searchQuery: '',
   infinite: false, loading: false,
 });
 

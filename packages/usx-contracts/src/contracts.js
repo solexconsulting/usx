@@ -5750,7 +5750,7 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [
         "columns",
@@ -5924,9 +5924,25 @@ export const componentContracts = {
           "default": "Search table",
           "description": "Placeholder text for the search input."
         },
+        "searchLabel": {
+          "type": "string",
+          "default": "Search",
+          "description": "Accessible label for the search input."
+        },
+        "searchLabelHidden": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hide the search label while keeping it available to screen readers."
+        },
+        "searchDebounce": {
+          "type": "number",
+          "default": 0,
+          "description": "Milliseconds to wait after typing before emitting a search event. Enter emits immediately."
+        },
         "searchQuery": {
           "type": "string",
-          "description": "Initial search field value when rendering a host-provided result page."
+          "default": "",
+          "description": "Host-provided search query. Rendered on the shell and field so it can be cleared or replaced after a search."
         },
         "scrollable": {
           "type": "boolean",
@@ -5964,7 +5980,7 @@ export const componentContracts = {
         },
         "sort": {
           "type": "object",
-          "description": "Initial sort state: { key: string, direction: 'asc' | 'desc' | null }. Runtime changes are emitted as usx:data-table:sort events."
+          "description": "Rendered sort state: { key: string, direction: 'asc' | 'desc' | null }. Clicks emit usx:data-table:sort; hosts can re-render with the next state."
         },
         "selectionMode": {
           "type": "select",
@@ -5997,7 +6013,8 @@ export const componentContracts = {
         },
         "select": {
           "type": "array",
-          "description": "Initially selected primary key values. Runtime changes are emitted as usx:data-table:select events."
+          "default": [],
+          "description": "Full selected key set. Rendered as JSON on the shell; usx:data-table:select reports string keys including off-page keys in host mode."
         },
         "allowSelectAll": {
           "type": "boolean",
@@ -6045,8 +6062,8 @@ export const componentContracts = {
             },
             "showStepOptions": {
               "type": "boolean",
-              "default": true,
-              "description": "Show the rows-per-page selector."
+              "default": null,
+              "description": "Override automatic rows-per-page visibility. By default it is hidden when totalCount is at or below the smallest page-size option."
             },
             "showSummary": {
               "type": "boolean",
@@ -6063,6 +6080,41 @@ export const componentContracts = {
         "placeholder": {
           "type": "slot",
           "description": "Content shown when the data array is empty."
+        },
+        "noResults": {
+          "type": "slot",
+          "default": "No matching rows.",
+          "description": "Content shown when a search returns no rows, distinct from the empty-data placeholder."
+        },
+        "itemLabel": {
+          "type": "object",
+          "default": {
+            "singular": "item",
+            "plural": "items"
+          },
+          "description": "Singular and plural nouns used in the pagination summary and result announcement.",
+          "properties": {
+            "singular": {
+              "type": "string",
+              "default": "item",
+              "description": "Noun used for one item."
+            },
+            "plural": {
+              "type": "string",
+              "default": "items",
+              "description": "Noun used for multiple items."
+            }
+          }
+        },
+        "toolbar": {
+          "type": "slot",
+          "default": null,
+          "description": "Host-rendered controls displayed beside search, such as filters or bulk actions."
+        },
+        "observe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh enhancement after host changes within the shell. Set false to opt out."
         },
         "className": {
           "type": "string",
