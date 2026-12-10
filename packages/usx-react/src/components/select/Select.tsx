@@ -20,7 +20,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
   options?: SelectOption[];
   defaultValue?: string;
   value?: string;
-  placeholder?: string;
+  placeholder?: string | boolean;
   error?: string;
   success?: string;
   hint?: string;
@@ -57,6 +57,9 @@ export default function Select({
 
   const hasError = !!error;
   const hasSuccess = !!success;
+  const hasPlaceholder = placeholder !== false;
+  // Keep the required prompt selected so the browser waits for a real choice.
+  const initialValue = defaultValue ?? (required && hasPlaceholder && !props.multiple ? '' : undefined);
 
   const selectClasses = 'usa-select usx-select';
   const selectErrorClasses = 'usa-input--error';
@@ -79,7 +82,7 @@ export default function Select({
     className: combinedSelectClasses,
     disabled,
     required: required || undefined,
-    ...(value !== undefined ? { value } : { defaultValue }),
+    ...(value != null ? { value } : { defaultValue: initialValue }),
     'aria-describedby': describedByParts.length ? describedByParts.join(' ') : undefined,
     'aria-invalid': hasError ? true : undefined,
     ...props,
@@ -95,7 +98,11 @@ export default function Select({
       {hint && <Hint id={hintId}>{hint}</Hint>}
       {hasError && <ErrorMessage id={errorId}>{error}</ErrorMessage>}
       <select {...selectProps}>
-        <option value="">{placeholder}</option>
+        {hasPlaceholder && (
+          <option value="" disabled={required} hidden={required}>
+            {typeof placeholder === 'string' ? placeholder : 'Select an option'}
+          </option>
+        )}
         {options.map((option, index) => (
           <option key={index} value={option.value}>
             {option.label}

@@ -11,6 +11,12 @@ const sampleOptions = [
   { value: 'option3', label: 'Option C' },
 ];
 
+const spaceOptions = [
+  { value: 'all', label: 'All spaces' },
+  { value: 'personal', label: 'Personal' },
+  { value: 'shared', label: 'Shared' },
+];
+
 export default {
   title: 'React/USWDS/Select',
   component: Select,
@@ -21,6 +27,18 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
+  CustomPlaceholder: {
+    id: 'select-custom-placeholder', label: 'Space', options: spaceOptions, placeholder: 'Choose a space',
+  },
+  NoPlaceholder: {
+    id: 'select-no-placeholder', label: 'Filter spaces', options: spaceOptions, placeholder: false,
+  },
+  NoPlaceholderWithValue: {
+    id: 'select-no-placeholder-value', label: 'Filter spaces', options: spaceOptions, placeholder: false, value: 'all',
+  },
+  Required: {
+    id: 'select-required', label: 'Space', options: spaceOptions, required: true,
+  },
   Value: { id: 'select-value', label: 'Current selection', options: sampleOptions, value: 'option3', defaultValue: 'option2' },
   ErrorState: {
     id: 'select-error',
@@ -75,6 +93,10 @@ export const storyDefs = {
 };
 
 export const Default = { args: storyDefs.Default };
+export const CustomPlaceholder = { args: storyDefs.CustomPlaceholder };
+export const NoPlaceholder = { args: storyDefs.NoPlaceholder };
+export const NoPlaceholderWithValue = controlledStory(Select, storyDefs.NoPlaceholderWithValue);
+export const Required = { args: storyDefs.Required };
 export const ErrorState = { args: storyDefs.ErrorState };
 export const SuccessState = { args: storyDefs.SuccessState };
 export const Disabled = { args: storyDefs.Disabled };

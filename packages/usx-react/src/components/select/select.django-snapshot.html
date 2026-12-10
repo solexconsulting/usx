@@ -13,6 +13,66 @@
   </select>
 </div>
 
+<h3 class="site-preview-heading">Custom Placeholder</h3>
+<div class="usa-form-group usx-form-group">
+  <label class="usa-label usx-label" for="django-select-custom-placeholder"> Space </label>
+
+  <select class="usa-select usx-select" id="django-select-custom-placeholder">
+    <option value="">Choose a space</option>
+
+    <option value="all">All spaces</option>
+
+    <option value="personal">Personal</option>
+
+    <option value="shared">Shared</option>
+  </select>
+</div>
+
+<h3 class="site-preview-heading">No Placeholder</h3>
+<div class="usa-form-group usx-form-group">
+  <label class="usa-label usx-label" for="django-select-no-placeholder"> Filter spaces </label>
+
+  <select class="usa-select usx-select" id="django-select-no-placeholder">
+    <option value="all">All spaces</option>
+
+    <option value="personal">Personal</option>
+
+    <option value="shared">Shared</option>
+  </select>
+</div>
+
+<h3 class="site-preview-heading">No Placeholder With Value</h3>
+<div class="usa-form-group usx-form-group">
+  <label class="usa-label usx-label" for="django-select-no-placeholder-value">
+    Filter spaces
+  </label>
+
+  <select class="usa-select usx-select" id="django-select-no-placeholder-value">
+    <option value="all" selected>All spaces</option>
+
+    <option value="personal">Personal</option>
+
+    <option value="shared">Shared</option>
+  </select>
+</div>
+
+<h3 class="site-preview-heading">Required</h3>
+<div class="usa-form-group usx-form-group">
+  <label class="usa-label usx-label" for="django-select-required">
+    <abbr title="Required" class="usx-required">*</abbr> Space
+  </label>
+
+  <select class="usa-select usx-select" id="django-select-required" required>
+    <option value="" disabled hidden selected>Select an option</option>
+
+    <option value="all">All spaces</option>
+
+    <option value="personal">Personal</option>
+
+    <option value="shared">Shared</option>
+  </select>
+</div>
+
 <h3 class="site-preview-heading">Error State</h3>
 <div class="usa-form-group usx-form-group usa-form-group--error">
   <label class="usa-label usx-label usa-label--error" for="django-select-error">

@@ -5,7 +5,19 @@ export default [
   },
   {
     component: 'select',
-    cases: [{ label: 'custom hidden label', props: { id: 'choice', label: 'Choice', options: [{ value: 'a', label: 'A' }], labelClassName: 'text-bold', screenReaderOnlyLabel: true } }],
+    cases: [
+      { label: 'custom hidden label', props: { id: 'choice', label: 'Choice', options: [{ value: 'a', label: 'A' }], labelClassName: 'text-bold', screenReaderOnlyLabel: true } },
+      {
+        label: 'no placeholder with a selected value outside a FormGroup',
+        props: { id: 'space-filter', label: 'Space', options: [{ value: 'all', label: 'All spaces' }, { value: 'shared', label: 'Shared' }],
+          placeholder: false, value: 'all', formGroup: false },
+      },
+      {
+        label: 'required select with a supplied default',
+        props: { id: 'required-with-default', label: 'Space', options: [{ value: 'all', label: 'All spaces' }],
+          required: true, placeholder: 'Choose a space', defaultValue: 'all' },
+      },
+    ],
   },
   {
     component: 'switch',

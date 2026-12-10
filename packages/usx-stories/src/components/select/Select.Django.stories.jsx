@@ -14,6 +14,10 @@ export default {
 const createStory = createDjangoStory({ componentName: 'select' });
 
 export const Default = createStory(storyDefs.Default);
+export const CustomPlaceholder = createStory(storyDefs.CustomPlaceholder);
+export const NoPlaceholder = createStory(storyDefs.NoPlaceholder);
+export const NoPlaceholderWithValue = createStory(storyDefs.NoPlaceholderWithValue);
+export const Required = createStory(storyDefs.Required);
 export const ErrorState = createStory(storyDefs.ErrorState);
 export const SuccessState = createStory(storyDefs.SuccessState);
 export const Disabled = createStory(storyDefs.Disabled);

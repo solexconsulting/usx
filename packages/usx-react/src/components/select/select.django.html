@@ -1,4 +1,5 @@
 {% load usx_components %}
+{% with selectedValue=value|default_if_none:defaultValue %}
 {% if formGroup|default_if_none:True == True %}
 {% form_group error=error className=formGroupClassName %}
   {% if label %}{% label htmlFor=id required=required|default:False error=error className=labelClassName screenReaderOnly=screenReaderOnlyLabel %}{{ label }}{% endlabel %}{% endif %}
@@ -20,10 +21,10 @@
     {% endif %}
     {% if error %}aria-invalid="true"{% endif %}
   >
-    <option value="">{{ placeholder|default:'Select an option' }}</option>
+    {% if placeholder != False %}<option value=""{% if required %} disabled hidden{% endif %}{% if selectedValue == '' or required and selectedValue is None %} selected{% endif %}>{% if placeholder == True %}Select an option{% else %}{{ placeholder|default_if_none:'Select an option' }}{% endif %}</option>{% endif %}
     {% for option in options %}
-    {% with optionValue=option.value|default:option optionLabel=option.label|default:option %}
-    <option value="{{ optionValue }}" {% if value is not None and optionValue == value or value is None and optionValue == defaultValue %}selected{% endif %}>{{ optionLabel }}</option>
+    {% with optionValue=option|get_optional:'value'|default_if_none:option optionLabel=option|get_optional:'label'|default_if_none:option %}
+    <option value="{{ optionValue }}"{% if optionValue == selectedValue %} selected{% endif %}>{{ optionLabel }}</option>
     {% endwith %}
     {% endfor %}
   </select>
@@ -51,10 +52,10 @@
     {% endif %}
     {% if error %}aria-invalid="true"{% endif %}
   >
-    <option value="">{{ placeholder|default:'Select an option' }}</option>
+    {% if placeholder != False %}<option value=""{% if required %} disabled hidden{% endif %}{% if selectedValue == '' or required and selectedValue is None %} selected{% endif %}>{% if placeholder == True %}Select an option{% else %}{{ placeholder|default_if_none:'Select an option' }}{% endif %}</option>{% endif %}
     {% for option in options %}
-    {% with optionValue=option.value|default:option optionLabel=option.label|default:option %}
-    <option value="{{ optionValue }}" {% if value is not None and optionValue == value or value is None and optionValue == defaultValue %}selected{% endif %}>{{ optionLabel }}</option>
+    {% with optionValue=option|get_optional:'value'|default_if_none:option optionLabel=option|get_optional:'label'|default_if_none:option %}
+    <option value="{{ optionValue }}"{% if optionValue == selectedValue %} selected{% endif %}>{{ optionLabel }}</option>
     {% endwith %}
     {% endfor %}
   </select>
@@ -62,3 +63,4 @@
   <span class="usa-success-message">{{ success }}</span>
   {% endif %}
 {% endif %}
+{% endwith %}

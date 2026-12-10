@@ -10786,7 +10786,7 @@ export const componentContracts = {
     },
     "select": {
       "component": "select",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "options"
@@ -10828,9 +10828,12 @@ export const componentContracts = {
           "description": "Current selected option. Takes precedence over defaultValue."
         },
         "placeholder": {
-          "type": "string",
+          "type": [
+            "string",
+            "boolean"
+          ],
           "default": "Select an option",
-          "description": "Placeholder text for the first option"
+          "description": "Text for the first, empty option. true uses the default text. false omits the placeholder so the browser selects the first option when neither value nor defaultValue is supplied."
         },
         "onChange": {
           "type": "string",
@@ -10860,7 +10863,7 @@ export const componentContracts = {
         "required": {
           "type": "boolean",
           "default": false,
-          "description": "Whether the select input is required, meaning that the user must select an option before submitting the form"
+          "description": "Enable native required validation. A rendered placeholder is disabled and hidden in the menu and remains initially selected when no value or defaultValue is supplied."
         },
         "disabled": {
           "type": "boolean",
