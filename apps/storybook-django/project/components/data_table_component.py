@@ -8,20 +8,6 @@ from . import data_table_context as helper
 from .core.component import Component
 
 
-def _page_items(current: int, total: int) -> list[dict]:
-    if total <= 1:
-        return []
-    if total <= 7:
-        numbers = list(range(1, total + 1))
-    elif current < 5:
-        numbers = [1, 2, 3, 4, 5, None, total]
-    elif current > total - 4:
-        numbers = [1, None, *range(total - 4, total + 1)]
-    else:
-        numbers = [1, None, current - 1, current, current + 1, None, total]
-    return [{'type': 'ellipsis' if number is None else 'page', 'page': number} for number in numbers]
-
-
 # ── DataTableComponent ────────────────────────────────────────────────────────────
 
 class DataTableComponent(Component):
@@ -104,17 +90,10 @@ class DataTableComponent(Component):
             ctx['pageSize'] = int(options.get('pageSize') or 10)
             ctx['currentPage'] = int(options.get('currentPage') or 1)
             ctx['serverTotalCount'] = options.get('totalCount')
-            ctx['pageSizeOptions'] = [{'value': size, 'label': str(size)}
-                                      for size in options.get('pageSizeOptions', list(dict.fromkeys([ctx['pageSize'], 10, 25, 50])))]
+            ctx['pageSizeOptions'] = options.get('pageSizeOptions', list(dict.fromkeys([ctx['pageSize'], 10, 25, 50])))
             ctx['totalItems'] = ctx['serverTotalCount'] if ctx['serverTotalCount'] is not None else len(data)
-            ctx['totalPages'] = max(1, (ctx['totalItems'] + ctx['pageSize'] - 1) // ctx['pageSize'])
-            ctx['pages'] = _page_items(ctx['currentPage'], ctx['totalPages'])
-            available_sizes = [item['value'] for item in ctx['pageSizeOptions']]
             ctx['showStepOptions'] = options.get('showStepOptions')
-            if ctx['showStepOptions'] is None:
-                ctx['showStepOptions'] = ctx['totalItems'] > min(available_sizes, default=float('inf'))
             ctx['showSummary'] = options.get('showSummary', True)
-            ctx['itemLabelText'] = ctx['itemSingular'] if ctx['totalItems'] == 1 else ctx['itemPlural']
         if props.get("showFooter"):
             ctx["footerValues"] = helper.compute_footer(table_ctx["leaf_columns"], data)
 

@@ -1,5 +1,5 @@
 <h3 class="site-preview-heading">Default</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -127,8 +127,8 @@
   </div>
 </div>
 
-<h3 class="site-preview-heading">Callback Links</h3>
-<div class="usx-pagination">
+<h3 class="site-preview-heading">Event Links</h3>
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -138,11 +138,11 @@
 
     <div class="usx-pagination__container-end">
       <div class="usx-pagination__step-options">
-        <label class="usa-label usx-label" for="django-pagination-callback-links-step-options">
+        <label class="usa-label usx-label" for="django-pagination-event-links-step-options">
           Items per page
         </label>
 
-        <select class="usa-select usx-select" id="django-pagination-callback-links-step-options">
+        <select class="usa-select usx-select" id="django-pagination-event-links-step-options">
           <option value="">Select an option</option>
 
           <option value="10" selected>10</option>
@@ -265,7 +265,7 @@
 <h3 class="site-preview-heading">Hash Links</h3>
 <div class="pagination-hash-example">
   <div>
-    <div class="usx-pagination">
+    <div class="usx-pagination" data-usx-pagination-page-size="10">
       <div class="usx-pagination__container">
         <div class="usx-pagination__container-summary">
           <p
@@ -378,13 +378,20 @@
 
 <h3 class="site-preview-heading">Async Results</h3>
 <div class="pagination-async-example">
-  <p role="status" aria-live="polite">Showing page 1</p>
-  <ul class="pagination-async-example__results">
-    <li>Record 1</li>
-    <li>Record 2</li>
+  <ul class="usa-card-group" aria-busy="false">
+    <li class="usa-card tablet:grid-col-6">
+      <div class="usa-card__container">
+        <div class="usa-card__header"><h3 class="usa-card__heading">Record 1</h3></div>
+      </div>
+    </li>
+    <li class="usa-card tablet:grid-col-6">
+      <div class="usa-card__container">
+        <div class="usa-card__header"><h3 class="usa-card__heading">Record 2</h3></div>
+      </div>
+    </li>
   </ul>
   <div>
-    <div class="usx-pagination">
+    <div class="usx-pagination" data-usx-pagination-page-size="2">
       <div class="usx-pagination__container">
         <div class="usx-pagination__container-summary">
           <p
@@ -392,7 +399,7 @@
             aria-live="polite"
             aria-atomic="true"
           >
-            Showing <strong>1–10</strong> of <strong>42</strong> items
+            Showing <strong>1–2</strong> of <strong>8</strong> cards
           </p>
         </div>
 
@@ -405,13 +412,11 @@
             <select class="usa-select usx-select" id="django-pagination-async-results-step-options">
               <option value="">Select an option</option>
 
-              <option value="10" selected>10</option>
+              <option value="2" selected>2</option>
 
-              <option value="25">25</option>
+              <option value="4">4</option>
 
-              <option value="50">50</option>
-
-              <option value="100">100</option>
+              <option value="8">8</option>
             </select>
           </div>
 
@@ -419,8 +424,8 @@
             aria-label="Pagination"
             class="usa-pagination usx-pagination__nav"
             data-usx-pagination-current-page="1"
-            data-usx-pagination-page-size="10"
-            data-usx-pagination-total-items="42"
+            data-usx-pagination-page-size="2"
+            data-usx-pagination-total-items="8"
           >
             <ul class="usa-pagination__list">
               <li class="usa-pagination__item usa-pagination__arrow">
@@ -480,16 +485,6 @@
                 >
               </li>
 
-              <li class="usa-pagination__item usa-pagination__page-no">
-                <a
-                  href="?page=5"
-                  data-usx-pagination-page="5"
-                  class="usa-pagination__button"
-                  aria-label="Page 5"
-                  >5</a
-                >
-              </li>
-
               <li class="usa-pagination__item usa-pagination__arrow">
                 <a
                   href="?page=2"
@@ -513,7 +508,7 @@
 </div>
 
 <h3 class="site-preview-heading">Unbounded</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-end">
       <div class="usx-pagination__step-options">
@@ -626,7 +621,7 @@
 </div>
 
 <h3 class="site-preview-heading">No Step Options</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -743,7 +738,7 @@
 </div>
 
 <h3 class="site-preview-heading">Navigation Only</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-end">
       <nav
@@ -848,7 +843,7 @@
 </div>
 
 <h3 class="site-preview-heading">Spanish Locale</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -977,7 +972,7 @@
 </div>
 
 <h3 class="site-preview-heading">Few Pages</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1080,7 +1075,7 @@
 </div>
 
 <h3 class="site-preview-heading">Single Page</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1088,30 +1083,12 @@
       </p>
     </div>
 
-    <div class="usx-pagination__container-end">
-      <div class="usx-pagination__step-options">
-        <label class="usa-label usx-label" for="django-pagination-single-page-step-options">
-          Items per page
-        </label>
-
-        <select class="usa-select usx-select" id="django-pagination-single-page-step-options">
-          <option value="">Select an option</option>
-
-          <option value="10" selected>10</option>
-
-          <option value="25">25</option>
-
-          <option value="50">50</option>
-
-          <option value="100">100</option>
-        </select>
-      </div>
-    </div>
+    <div class="usx-pagination__container-end"></div>
   </div>
 </div>
 
 <h3 class="site-preview-heading">No Results</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1119,30 +1096,12 @@
       </p>
     </div>
 
-    <div class="usx-pagination__container-end">
-      <div class="usx-pagination__step-options">
-        <label class="usa-label usx-label" for="django-pagination-no-results-step-options">
-          Items per page
-        </label>
-
-        <select class="usa-select usx-select" id="django-pagination-no-results-step-options">
-          <option value="">Select an option</option>
-
-          <option value="10" selected>10</option>
-
-          <option value="25">25</option>
-
-          <option value="50">50</option>
-
-          <option value="100">100</option>
-        </select>
-      </div>
-    </div>
+    <div class="usx-pagination__container-end"></div>
   </div>
 </div>
 
 <h3 class="site-preview-heading">First Page</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1279,7 +1238,7 @@
 </div>
 
 <h3 class="site-preview-heading">Last Page</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1416,7 +1375,7 @@
 </div>
 
 <h3 class="site-preview-heading">Arrows Only</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1486,7 +1445,7 @@
 </div>
 
 <h3 class="site-preview-heading">Arrows Only (no summary or step options)</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-end">
       <nav
@@ -1532,7 +1491,7 @@
 </div>
 
 <h3 class="site-preview-heading">Icon Only Arrows</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">
@@ -1661,7 +1620,7 @@
 </div>
 
 <h3 class="site-preview-heading">With Summary And Step Options</h3>
-<div class="usx-pagination">
+<div class="usx-pagination" data-usx-pagination-page-size="10">
   <div class="usx-pagination__container">
     <div class="usx-pagination__container-summary">
       <p class="usa-label usx-label usx-pagination__summary" aria-live="polite" aria-atomic="true">

@@ -148,7 +148,6 @@ function DataTable({
   const pageSize = pageConfig.pageSize || 10;
   const pageSizeOptions = pageConfig.pageSizeOptions ?? [pageSize, 10, 25, 50].filter((value, index, list) => list.indexOf(value) === index);
   const totalItems = pageConfig.totalCount ?? data.length;
-  const showStepOptions = pageConfig.showStepOptions ?? (totalItems > Math.min(...pageSizeOptions));
   const totalCols = leafColumns(resolvedColumns).length + Number(!!selectionMode) + Number(!!rowDetails);
   const contextValue: TableContextValue = {
     id, columns: resolvedColumns, data, primaryKey,
@@ -197,8 +196,8 @@ function DataTable({
       {!!paginate && <Pagination className="usx-data-table__pagination" currentPage={pageConfig.currentPage ?? 1} pageSize={pageSize}
         totalItems={totalItems}
         pageSizeOptions={pageSizeOptions}
-        showStepOptions={showStepOptions} showSummary={pageConfig.showSummary !== false}
-        itemLabel={totalItems === 1 ? itemLabel.singular : itemLabel.plural}
+        showStepOptions={pageConfig.showStepOptions} showSummary={pageConfig.showSummary !== false}
+        itemLabel={itemLabel}
         stepOptionsId={`${id}-page-size`} ariaLabel={`${typeof caption === 'string' ? caption : 'Data table'} pages`} />}
     </div>
   </TableContext.Provider>;

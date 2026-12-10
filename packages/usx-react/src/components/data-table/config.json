@@ -1,7 +1,7 @@
 {
   "name": "data-table",
   "template": "data-table/data-table.django.html",
-  "version": 3,
+  "version": 4,
   "required": [
     "columns",
     "data"
@@ -336,7 +336,7 @@
     },
     "paginate": {
       "type": "object",
-      "description": "Pagination options. Supply totalCount and currentPage when data contains one server-provided page; the host handles page-change events.",
+      "description": "Pagination options. Supply totalCount and currentPage for server-provided rows. The pager emits the cancelable usx:pagination:page-change event with { page, pageSize }.",
       "properties": {
         "currentPage": {
           "type": "number",

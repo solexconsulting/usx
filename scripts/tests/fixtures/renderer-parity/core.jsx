@@ -87,12 +87,21 @@ export default [
     component: 'pagination',
     cases: [
       {
-        label: 'one page keeps summary and page size without navigation',
-        props: { currentPage: 1, pageSize: 10, totalItems: 8, totalPages: 1, pages: [], stepOptionsId: 'one-page-size' },
+        label: 'one page keeps summary and hides page size',
+        props: { currentPage: 1, pageSize: 10, totalItems: 8, stepOptionsId: 'one-page-size' },
       },
       {
-        label: 'zero results keeps summary and page size without navigation',
-        props: { currentPage: 1, pageSize: 10, totalItems: 0, totalPages: 0, pages: [], stepOptionsId: 'empty-page-size' },
+        label: 'zero results keeps summary and hides page size',
+        props: { currentPage: 1, pageSize: 10, totalItems: 0, stepOptionsId: 'empty-page-size' },
+      },
+      {
+        label: 'force page size options and use the singular label',
+        props: { currentPage: 1, pageSize: 10, totalItems: 1, stepOptionsId: 'forced-page-size',
+          showStepOptions: true, itemLabel: { singular: 'card', plural: 'cards' } },
+      },
+      {
+        label: 'generate links from host inputs without a supplied page list',
+        props: { currentPage: 6, pageSize: 10, totalItems: 100, stepOptionsId: 'host-page-size' },
       },
     ],
   },

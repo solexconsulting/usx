@@ -165,3 +165,73 @@ test('DataTable client sort restores source order on off', { skip: !browserPath 
     await browser.close();
   }
 });
+
+test('Pagination and DataTable emit one cancelable request and preserve native links', { skip: !browserPath }, async () => {
+  const browser = await chromium.launch({ executablePath: browserPath, args: ['--no-sandbox'] });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(5000);
+    const table = markup
+      .replace(' data-total-count="4"', '')
+      .replace('data-page-size="2"', 'data-page-size="1"')
+      .replace('<select><option', '<select><option value="1">1</option><option')
+      .replace('class="usx-pagination"', 'class="usx-pagination usx-data-table__pagination"')
+      .replace('class="usa-pagination__next-page" data-usx-pagination-page="2"></a>', 'class="usa-pagination__next-page" data-usx-pagination-page="2">Next</a>');
+    await page.route('http://usx.test/*', (route) => {
+      const pathName = new URL(route.request().url()).pathname;
+      if (pathName === '/') return route.fulfill({ contentType: 'text/html', body: `<main>${table}
+        <div class="usx-pagination">
+          <nav class="usx-pagination__nav" data-usx-pagination-page-size="2">
+            <a href="#page-2" data-usx-pagination-page="2">Open page 2</a>
+            <a href="#" data-usx-pagination-page="3">Request page 3</a>
+          </nav>
+        </div>
+      </main>` });
+      if (!['/pagination.mjs', '/data-table.mjs', '/enhancement.mjs'].includes(pathName)) return route.abort();
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: fs.readFileSync(path.join(root, 'packages/usx/src/js', pathName), 'utf8'),
+      });
+    });
+    await page.goto('http://usx.test/');
+    await page.evaluate(async () => {
+      const { default: pagination } = await import('/pagination.mjs');
+      const { default: dataTable } = await import('/data-table.mjs');
+      window.pagination = pagination;
+      dataTable.init();
+      pagination.on();
+      pagination.init(document.querySelector('main'));
+      window.requests = [];
+      document.querySelector('main').addEventListener('usx:pagination:page-change', (event) => {
+        window.requests.push([event.detail, event.cancelable]);
+        if (window.cancelRequest) event.preventDefault();
+      });
+    });
+
+    await page.getByText('Open page 2').click();
+    assert.equal(new URL(page.url()).hash, '#page-2');
+    await page.getByText('Request page 3').click();
+    assert.equal(new URL(page.url()).hash, '#page-2');
+    await page.evaluate(() => { window.cancelRequest = true; });
+    await page.locator('.usx-data-table__pagination .usa-pagination__next-page').click();
+    const current = page.locator('.usx-data-table__pagination [aria-current="page"]');
+    assert.equal(await current.textContent(), '1');
+    await page.evaluate(() => { window.cancelRequest = false; });
+    await page.locator('.usx-data-table__pagination .usa-pagination__next-page').click();
+    assert.equal(await current.textContent(), '2');
+    assert.deepEqual(await page.evaluate(() => window.requests), [
+      [{ page: 2, pageSize: 2 }, true],
+      [{ page: 3, pageSize: 2 }, true],
+      [{ page: 2, pageSize: 1 }, true],
+      [{ page: 2, pageSize: 1 }, true],
+    ]);
+    await page.evaluate(() => {
+      window.pagination.off();
+      window.pagination.off(document.querySelector('main'));
+    });
+    await page.getByText('Request page 3').click();
+    assert.equal(await page.evaluate(() => window.requests.length), 4);
+  } finally {
+    await browser.close();
+  }
+});

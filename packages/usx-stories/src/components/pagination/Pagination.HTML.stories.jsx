@@ -1,21 +1,51 @@
 import React from 'react';
 import reactSnapshot from '../../../../usx-react/src/components/pagination/pagination.react-snapshot.html?raw';
 import djangoSnapshot from '../../../../usx-react/src/components/pagination/pagination.django-snapshot.html?raw';
-import { expect } from 'storybook/test';
-import { storyDefs } from './Pagination.React.stories.jsx';
+import markup from '../../../../usx-react/src/components/pagination/pagination.html?raw';
+import { expect, userEvent, waitFor } from 'storybook/test';
+import { AsyncResults as ReactResults, storyDefs } from './Pagination.React.stories.jsx';
+import { AsyncResults as DjangoResults } from './Pagination.Django.stories.jsx';
+import { componentInit } from '../../utils/storyHelpers.jsx';
 import { createAllVariantsPlay, sectionTitle, snapshotId } from '../../utils/playHelpers.js';
 
 export default {
   title: 'HTML/USWDS/Pagination',
   tags: ['USWDS', 'autodocs'],
+  decorators: componentInit('pagination'),
 };
+
+export const Default = {
+  parameters: { docs: { source: { code: markup } } },
+  render: () => <div dangerouslySetInnerHTML={{ __html: markup }} />,
+};
+
+const checkBackend = async ({ canvasElement }) => {
+  const current = () => [...canvasElement.querySelectorAll('[aria-current="page"]')].map((link) => link.textContent);
+  const heading = () => canvasElement.querySelector('.usa-card__heading');
+  const summary = () => canvasElement.querySelector('.usx-pagination__summary');
+  await waitFor(() => expect(current()).toEqual(['1']));
+  await userEvent.click(canvasElement.querySelector('[aria-label="Page 2"]'));
+  await waitFor(() => expect(current()).toEqual(['2']));
+  await expect(heading()).toHaveTextContent('Record 3');
+  await expect(summary()).toHaveTextContent('Showing 3–4 of 8 cards');
+  await userEvent.click(canvasElement.querySelector('.usa-pagination__next-page'));
+  await waitFor(() => expect(current()).toEqual(['3']));
+  await expect(heading()).toHaveTextContent('Record 5');
+  await userEvent.selectOptions(canvasElement.querySelector('.usx-pagination__step-options select'), '4');
+  await waitFor(() => expect(current()).toEqual(['1']));
+  await expect(summary()).toHaveTextContent('Showing 1–4 of 8 cards');
+  await expect(canvasElement.querySelectorAll('.usa-card')).toHaveLength(4);
+};
+
+export const BackendReact = { ...ReactResults, play: checkBackend };
+export const BackendDjango = { ...DjangoResults, play: checkBackend };
 
 const ellipsis = '…';
 const pageSequences = {
   Default: [1, ellipsis, 9, 10, 11, ellipsis, 24],
-  CallbackLinks: [1, 2, 3, 4, 5, ellipsis, 10],
+  EventLinks: [1, 2, 3, 4, 5, ellipsis, 10],
   HashLinks: [1, 2, 3],
-  AsyncResults: [1, 2, 3, 4, 5],
+  AsyncResults: [1, 2, 3, 4],
   Unbounded: [1, ellipsis, 4, 5, 6, ellipsis],
   NoStepOptions: [1, 2, 3, 4, 5, ellipsis, 10],
   NavigationOnly: [1, ellipsis, 4, 5, 6, ellipsis, 10],
@@ -33,7 +63,9 @@ const pageSequences = {
 
 const checkNavigation = (section, def, key) => async () => {
   const nav = section.matches('nav') ? section : section.querySelector('nav.usa-pagination');
-  if (def.totalPages !== undefined && def.totalPages <= 1) {
+  const size = def.pageSize ?? def.initialPageSize ?? 10;
+  const last = def.totalItems === undefined || def.unbounded ? undefined : Math.max(1, Math.ceil(def.totalItems / size));
+  if (last === 1) {
     await expect(nav).toBeNull();
     return;
   }
@@ -42,9 +74,8 @@ const checkNavigation = (section, def, key) => async () => {
   await expect(Boolean(nav.classList.contains('usx-pagination__arrows-only'))).toBe(Boolean(def.arrowsOnly));
   const page = def.currentPage ?? def.initialPage;
   await expect(nav).toHaveAttribute('data-usx-pagination-current-page', String(page));
-  await expect(nav).toHaveAttribute('data-usx-pagination-page-size', String(def.pageSize ?? def.initialPageSize ?? 10));
+  await expect(nav).toHaveAttribute('data-usx-pagination-page-size', String(size));
   await expect(nav).toHaveAttribute('data-usx-pagination-total-items', String(def.totalItems ?? ''));
-  const last = def.totalPages;
   const prefix = def.pageUrlPrefix;
   const hrefFor = (number) => prefix?.startsWith('#')
     ? new RegExp(`^#(?:react-|django-)?${prefix.slice(1)}${number}$`)
@@ -86,7 +117,7 @@ const checkStepOptions = async (section, def) => {
   const select = block.querySelector('select');
   await expect(select.id).toMatch(snapshotId(def.stepOptionsId));
   await expect(select).toHaveAccessibleName('Items per page');
-  await expect([...select.options].map((option) => option.value)).toEqual(['', '10', '25', '50', '100']);
+  await expect([...select.options].map((option) => option.value)).toEqual(['', ...(def.pageSizeOptions ?? [10, 25, 50, 100]).map(String)]);
   await expect(select.value).toBe(String(def.pageSize ?? def.initialPageSize ?? 10));
 };
 
@@ -96,7 +127,8 @@ const checkSummary = async (section, def) => {
   const size = def.pageSize ?? def.initialPageSize ?? 10;
   await expect(summary).toHaveAttribute('aria-live', 'polite');
   await expect(summary).toHaveAttribute('aria-atomic', 'true');
-  await expect(summary).toHaveTextContent(`Showing ${def.totalItems === 0 ? 0 : ((page - 1) * size) + 1}–${Math.min(page * size, def.totalItems)} of ${def.totalItems} ${def.itemLabel ?? 'items'}`);
+  const label = def.totalItems === 1 ? def.itemLabel?.singular ?? 'item' : def.itemLabel?.plural ?? 'items';
+  await expect(summary).toHaveTextContent(`Showing ${def.totalItems === 0 ? 0 : ((page - 1) * size) + 1}–${Math.min(page * size, def.totalItems)} of ${def.totalItems} ${label}`);
 };
 
 const checks = Object.fromEntries(Object.entries(storyDefs).map(([key, def]) => [
@@ -111,15 +143,15 @@ const checks = Object.fromEntries(Object.entries(storyDefs).map(([key, def]) => 
     }
     if (key === 'AsyncResults') {
       await expect(section).toHaveClass('pagination-async-example');
-      await expect(section.querySelector('[role="status"]')).toHaveTextContent('Showing page 1');
-      await expect([...section.querySelectorAll('.pagination-async-example__results li')].map((item) => item.textContent)).toEqual(['Record 1', 'Record 2']);
+      await expect([...section.querySelectorAll('.usa-card__heading')].map((item) => item.textContent)).toEqual(['Record 1', 'Record 2']);
       section = section.querySelector('.usx-pagination');
     }
     await expect(section).toHaveClass('usx-pagination');
     await expect(section.querySelector('.usx-pagination__container')).not.toBeNull();
     await checkNavigation(section, { ...def, hideLinkText: def.hideLinkText ?? true }, key)();
     const hasSummary = def.showSummary !== false && typeof def.totalItems === 'number';
-    const hasSteps = def.showStepOptions !== false;
+    const hasSteps = def.showStepOptions ??
+      (def.totalItems === undefined || def.totalItems > Math.min(...(def.pageSizeOptions ?? [10, 25, 50, 100])));
     await expect(Boolean(section.querySelector('.usx-pagination__summary'))).toBe(hasSummary);
     await expect(Boolean(section.querySelector('.usx-pagination__step-options'))).toBe(hasSteps);
     if (hasSummary) await checkSummary(section, def);

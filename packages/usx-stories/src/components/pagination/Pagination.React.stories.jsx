@@ -1,8 +1,8 @@
 import config from '../../../../usx-react/src/components/pagination/config.json';
-import React, { useState } from 'react';
+import React from 'react';
 import Pagination from '../../../../usx-react/src/components/pagination/Pagination.tsx';
-import { getPageItems, getUnboundedPageItems } from '../../../../usx-react/src/components/pagination-navigation/PaginationNavigation.tsx';
-import { demoRows, fetchDemoRows, pageFromClick, sizeFromChange } from './asyncDemo.js';
+import BackendResults from './BackendResults.jsx';
+import { componentInit } from '../../utils/storyHelpers.jsx';
 import { consumerSetup } from '../../utils/consumerSetup.jsx';
 
 export default {
@@ -10,6 +10,7 @@ export default {
   component: Pagination,
   tags: ['USWDS', 'autodocs'],
   excludeStories: ['storyDefs'],
+  decorators: componentInit('pagination'),
   argTypes: {
     totalItems: { control: 'number' },
     initialPage: { control: 'number' },
@@ -19,7 +20,7 @@ export default {
     showSummary: { control: 'boolean' },
     prevLabel: { control: 'text' },
     nextLabel: { control: 'text' },
-    itemLabel: { control: 'text' },
+    itemLabel: { control: 'object' },
   },
 };
 
@@ -27,28 +28,25 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
-  CallbackLinks: {
+  EventLinks: {
     totalItems: 100,
     initialPage: 2,
     initialPageSize: 10,
     currentPage: 2,
-    totalPages: 10,
   },
   HashLinks: {
     totalItems: 30,
     initialPage: 1,
     initialPageSize: 10,
     currentPage: 1,
-    totalPages: 3,
     pageUrlPrefix: '#pagination-hash-page-',
   },
   AsyncResults: {
-    totalItems: 42,
-    initialPage: 1,
-    initialPageSize: 10,
+    totalItems: 8,
     currentPage: 1,
-    pageSize: 10,
-    totalPages: 5,
+    pageSize: 2,
+    pageSizeOptions: [2, 4, 8],
+    itemLabel: { singular: 'card', plural: 'cards' },
     pageUrlPrefix: '?page=',
   },
   Unbounded: {
@@ -64,7 +62,6 @@ export const storyDefs = {
     showStepOptions: false,
     initialPageSize: 10,
     currentPage: 3,
-    totalPages: 10,
     pageUrlPrefix: '?page=',
   },
   NavigationOnly: {
@@ -74,7 +71,6 @@ export const storyDefs = {
     showSummary: false,
     initialPageSize: 10,
     currentPage: 5,
-    totalPages: 10,
     pageUrlPrefix: '?page=',
   },
   SpanishLocale: {
@@ -82,42 +78,35 @@ export const storyDefs = {
     initialPage: 10,
     initialPageSize: 10,
     currentPage: 10,
-    totalPages: 24,
     pageUrlPrefix: '?pagina=',
     ariaLabel: 'Paginación',
     prevLabel: 'Anterior',
     nextLabel: 'Siguiente',
-    itemLabel: 'elementos',
+    itemLabel: { singular: 'elemento', plural: 'elementos' },
     showSummary: true,
-    firstItem: 91,
-    lastItem: 100,
   },
   FewPages: {
     totalItems: 25,
     initialPage: 1,
     initialPageSize: 10,
     currentPage: 1,
-    totalPages: 3,
     pageUrlPrefix: '?page=',
   },
   SinglePage: {
     totalItems: 8,
     currentPage: 1,
     pageSize: 10,
-    totalPages: 1,
   },
   NoResults: {
     totalItems: 0,
     currentPage: 1,
     pageSize: 10,
-    totalPages: 0,
   },
   FirstPage: {
     totalItems: 240,
     initialPage: 1,
     initialPageSize: 10,
     currentPage: 1,
-    totalPages: 24,
     pageUrlPrefix: '?page=',
   },
   LastPage: {
@@ -125,7 +114,6 @@ export const storyDefs = {
     initialPage: 10,
     initialPageSize: 10,
     currentPage: 10,
-    totalPages: 10,
     pageUrlPrefix: '?page=',
   },
   ArrowsOnly: {
@@ -133,7 +121,6 @@ export const storyDefs = {
     initialPage: 5,
     initialPageSize: 10,
     currentPage: 5,
-    totalPages: 10,
     pageUrlPrefix: '?page=',
     arrowsOnly: true,
   },
@@ -142,7 +129,6 @@ export const storyDefs = {
     initialPage: 5,
     initialPageSize: 10,
     currentPage: 5,
-    totalPages: 10,
     pageUrlPrefix: '?page=',
     arrowsOnly: true,
     showSummary: false,
@@ -153,7 +139,6 @@ export const storyDefs = {
     initialPage: 10,
     initialPageSize: 10,
     currentPage: 10,
-    totalPages: 24,
     pageUrlPrefix: '?page=',
     hideLinkText: true,
   },
@@ -162,25 +147,16 @@ export const storyDefs = {
     initialPage: 10,
     initialPageSize: 10,
     currentPage: 10,
-    totalPages: 24,
     pageUrlPrefix: '?page=',
     showSummary: true,
-    firstItem: 91,
-    lastItem: 100,
     showStepOptions: true,
     pageSize: 10,
     pageSizeOptions: [10, 25, 50, 100],
   },
 };
 
-// Django renders server-side, so it is handed the page list React computes itself.
 for (const [key, def] of Object.entries(storyDefs)) {
   def.stepOptionsId = `pagination-${key.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}-step-options`;
-  if (def.currentPage) {
-    def.pages = def.totalPages != null
-      ? getPageItems(def.currentPage, def.totalPages)
-      : getUnboundedPageItems(def.currentPage);
-  }
 }
 
 // ── Full component stories ─────────────────────────────────────────────────
@@ -189,22 +165,16 @@ export const Default = {
   args: storyDefs.Default,
 };
 
-export const CallbackLinks = {
-  args: storyDefs.CallbackLinks,
+export const EventLinks = {
+  args: storyDefs.EventLinks,
   decorators: [
     consumerSetup((root) => {
-      const click = (event) => {
-        const nav = event.target.closest('nav.usx-pagination__nav');
-        if (!nav) return;
-        const request = pageFromClick(event, nav);
-        if (!request) return;
+      const request = (event) => {
         event.preventDefault();
-        window.exampleEventTrigger?.(
-          event.target.closest('[data-usx-pagination-page]').getAttribute('aria-label')
-        );
+        window.exampleEventTrigger?.(`Page ${event.detail.page}`);
       };
-      root.addEventListener('click', click);
-      return () => root.removeEventListener('click', click);
+      root.addEventListener('usx:pagination:page-change', request);
+      return () => root.removeEventListener('usx:pagination:page-change', request);
     }),
   ],
 };
@@ -222,48 +192,10 @@ export const HashLinks = {
   parameters: { docs: { description: { story: 'Native fragment links navigate to matching page sections without any Pagination JavaScript.' } } },
 };
 
-function AsyncResultsRender(args) {
-  const [page, setPage] = useState(1);
-  const [size, setSize] = useState(10);
-  const [rows, setRows] = useState(() => demoRows(1, 10));
-  const [status, setStatus] = useState('Showing page 1');
-  const onPageChange = async (nextPage, nextSize) => {
-    setStatus(`Loading page ${nextPage}`);
-    const nextRows = await fetchDemoRows(nextPage, nextSize, args.totalItems);
-    setRows(nextRows);
-    setPage(nextPage);
-    setSize(nextSize);
-    setStatus(`Showing page ${nextPage}`);
-  };
-  const handleClick = (event) => {
-    const request = pageFromClick(event, event.currentTarget);
-    if (!request) return;
-    event.preventDefault();
-    if (request.page !== page) void onPageChange(request.page, request.pageSize);
-  };
-  const handleChange = (event) => {
-    const request = sizeFromChange(event, event.currentTarget);
-    if (request) void onPageChange(request.page, request.pageSize);
-  };
-  return (
-    <div className="pagination-async-example" onClick={handleClick} onChange={handleChange}>
-      <p role="status" aria-live="polite">{status}</p>
-      <ul className="pagination-async-example__results">{rows.map((row) => <li key={row}>{row}</li>)}</ul>
-      <div>
-        <Pagination
-          {...args}
-          currentPage={page}
-          pageSize={size}
-        />
-      </div>
-    </div>
-  );
-}
-
 export const AsyncResults = {
   args: storyDefs.AsyncResults,
-  render: AsyncResultsRender,
-  parameters: { docs: { description: { story: 'Consumer code handles link clicks and page-size changes on the surrounding element, fetches result data, then supplies currentPage and pageSize. Pagination renders markup only.' } } },
+  render: (args) => <BackendResults args={args} renderPager={(props) => <Pagination {...props} />} />,
+  parameters: { docs: { description: { story: 'The host cancels the page-change event, fetches a page of cards, and renders the new page and page size.' } } },
 };
 
 export const Unbounded = {

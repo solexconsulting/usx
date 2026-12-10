@@ -1,15 +1,15 @@
 import config from '../../../../usx-react/src/components/pagination/config.json';
-import { buildArgTypes, createDjangoStory } from '../../utils/storyHelpers.jsx';
+import { buildArgTypes, componentInit, createDjangoStory } from '../../utils/storyHelpers.jsx';
 import { storyDefs } from './Pagination.React.stories.jsx';
-import { getPageItems } from '../../../../usx-react/src/components/pagination-navigation/PaginationNavigation.tsx';
 import { consumerSetup } from '../../utils/consumerSetup.jsx';
-import { fetchComponentHtml, useDjangoRenderedHtml } from '../../utils/djangoComponent.js';
-import { demoRows, fetchDemoRows, pageFromClick, sizeFromChange } from './asyncDemo.js';
+import { useDjangoRenderedHtml } from '../../utils/djangoComponent.js';
+import BackendResults from './BackendResults.jsx';
 import React from 'react';
 
 export default {
   title: 'Django/USWDS/Pagination',
   tags: ['USWDS', 'autodocs'],
+  decorators: componentInit('pagination'),
   argTypes: buildArgTypes(config.props || {}),
 };
 
@@ -20,21 +20,17 @@ const toDjangoArgs = (args) => Object.fromEntries(
 );
 
 export const Default = createStory(toDjangoArgs(storyDefs.Default));
-const callbackStory = createStory(toDjangoArgs(storyDefs.CallbackLinks));
-export const CallbackLinks = {
-  ...callbackStory,
+const eventStory = createStory(toDjangoArgs(storyDefs.EventLinks));
+export const EventLinks = {
+  ...eventStory,
   decorators: [
     consumerSetup((root) => {
-      const click = (event) => {
-        const nav = event.target.closest('nav.usx-pagination__nav');
-        if (!nav) return;
-        const link = event.target.closest?.('a[href="#"]');
-        if (!link || !nav.contains(link) || link.getAttribute('aria-disabled') === 'true') return;
+      const request = (event) => {
         event.preventDefault();
-        window.exampleEventTrigger?.(link.getAttribute('aria-label'));
+        window.exampleEventTrigger?.(`Page ${event.detail.page}`);
       };
-      root.addEventListener('click', click);
-      return () => root.removeEventListener('click', click);
+      root.addEventListener('usx:pagination:page-change', request);
+      return () => root.removeEventListener('usx:pagination:page-change', request);
     }),
   ],
 };
@@ -63,109 +59,13 @@ export const HashLinks = {
   parameters: { docs: { description: { story: 'Native fragment links navigate to matching page sections without any Pagination JavaScript.' } } },
 };
 
-function AsyncResultsStory(args) {
-  const { html, error } = useDjangoRenderedHtml('pagination', toDjangoArgs(args));
-  if (error)
-    return (
-      <div className="usa-error-message usx-error-message">Error rendering component: {error}</div>
-    );
-  return (
-    <div className="pagination-async-example">
-      <p role="status" aria-live="polite">
-        Showing page 1
-      </p>
-      <ul className="pagination-async-example__results">
-        {demoRows(1, 10).map((row) => (
-          <li key={row}>{row}</li>
-        ))}
-      </ul>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-    </div>
-  );
-}
-
+const backendPager = createStory({});
 export const AsyncResults = {
   args: storyDefs.AsyncResults,
-  render: (args) => <AsyncResultsStory {...args} />,
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'Consumer code handles page links and the page-size select, fetches data and freshly rendered Django Pagination HTML, then replaces only the component node. Pagination renders markup only.',
-      },
-    },
-  },
-  decorators: [
-    consumerSetup((root, args) => {
-      let pending = false;
-      const load = async ({ page, pageSize }) => {
-        const example = root.querySelector('.pagination-async-example');
-        if (pending) return;
-        pending = true;
-        const status = example.querySelector('[role="status"]');
-        status.textContent = `Loading page ${page}`;
-        try {
-          const totalPages = Math.ceil(args.totalItems / pageSize);
-          const nextArgs = toDjangoArgs({
-            ...args,
-            currentPage: page,
-            pageSize,
-            totalPages,
-            pages: getPageItems(page, totalPages),
-          });
-          const [rows, html] = await Promise.all([
-            fetchDemoRows(page, pageSize, args.totalItems),
-            fetchComponentHtml('pagination', nextArgs),
-          ]);
-          const list = example.querySelector('.pagination-async-example__results');
-          list.replaceChildren(
-            ...rows.map((text) => {
-              const item = list.ownerDocument.createElement('li');
-              item.textContent = text;
-              return item;
-            })
-          );
-          const template = example.ownerDocument.createElement('template');
-          template.innerHTML = html;
-          const current = example.querySelector('.usx-pagination');
-          const replacement = template.content.querySelector('.usx-pagination');
-          if (!current || !replacement) throw new Error('Pagination HTML is missing');
-          current.replaceWith(replacement);
-          status.textContent = `Showing page ${page}`;
-        } catch (error) {
-          status.textContent = 'Unable to load results';
-          throw error;
-        } finally {
-          pending = false;
-        }
-      };
-      const click = (event) => {
-        const example = event.target.closest('.pagination-async-example');
-        if (!example) return;
-        const request = pageFromClick(event, example);
-        if (!request) return;
-        event.preventDefault();
-        if (
-          request.page !==
-          Number(example.querySelector('nav.usx-pagination__nav')?.dataset.usxPaginationCurrentPage)
-        )
-          void load(request);
-      };
-      const change = (event) => {
-        const example = event.target.closest('.pagination-async-example');
-        if (!example) return;
-        const request = sizeFromChange(event, example);
-        if (request) void load(request);
-      };
-      root.addEventListener('click', click);
-      root.addEventListener('change', change);
-      return () => {
-        root.removeEventListener('click', click);
-        root.removeEventListener('change', change);
-      };
-    }),
-  ],
+  render: (args) => <BackendResults args={args} renderPager={(props) => backendPager.render(toDjangoArgs(props))} />,
+  parameters: { docs: { description: { story: 'The host cancels the page-change event, fetches a page of cards, and renders the updated pager through Django.' } } },
 };
+
 export const Unbounded = createStory(toDjangoArgs(storyDefs.Unbounded));
 export const NoStepOptions = createStory(toDjangoArgs(storyDefs.NoStepOptions));
 export const NavigationOnly = createStory(toDjangoArgs(storyDefs.NavigationOnly));

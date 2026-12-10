@@ -1,42 +1,20 @@
 {% load usx_components %}
-{% with resolvedPage=currentPage|default:initialPage|default:1 resolvedPageSize=pageSize|default:initialPageSize|default:10 %}
 {% if renderPart == 'navigation' %}
-  {% pagination_navigation currentPage=resolvedPage totalPages=totalPages pages=pages unbounded=unbounded arrowsOnly=arrowsOnly prevLabel=prevLabel|default:"Previous" nextLabel=nextLabel|default:"Next" hideLinkText=hideLinkText|default_if_none:True ariaLabel=ariaLabel|default:"Pagination" pageUrlPrefix=pageUrlPrefix pageSize=resolvedPageSize totalItems=totalItems %}{% endpagination_navigation %}
+  {% pagination_navigation currentPage=currentPage totalPages=totalPages pages=pages unbounded=unbounded arrowsOnly=arrowsOnly prevLabel=prevLabel|default:"Previous" nextLabel=nextLabel|default:"Next" hideLinkText=hideLinkText|default_if_none:True ariaLabel=ariaLabel|default:"Pagination" pageUrlPrefix=pageUrlPrefix pageSize=pageSize totalItems=totalItems %}{% endpagination_navigation %}
 {% elif renderPart == 'step-options' %}
-  {% pagination_step_options pageSize=resolvedPageSize pageSizeOptions=pageSizeOptions label=stepOptionsLabel|default:"Items per page" id=stepOptionsId %}{% endpagination_step_options %}
+  {% if showStepOptions %}{% pagination_step_options pageSize=pageSize pageSizeOptions=pageSizeOptions label=stepOptionsLabel|default:"Items per page" id=stepOptionsId %}{% endpagination_step_options %}{% endif %}
 {% elif renderPart == 'summary' %}
-  {% pagination_summary firstItem=firstItem lastItem=lastItem currentPage=resolvedPage pageSize=resolvedPageSize totalItems=totalItems itemLabel=itemLabel|default:"items" %}{% endpagination_summary %}
+  {% if totalItems is not None %}{% pagination_summary currentPage=currentPage pageSize=pageSize totalItems=totalItems itemLabel=itemLabel %}{% endpagination_summary %}{% endif %}
 {% else %}
 
-{# Django template for Pagination #}
-{# ─────────────────────────────────────────────────────────── #}
-{# Required props:                                             #}
-{#   currentPage   – current 1-based page number              #}
-{#   pages         – list of {type, page} dicts pre-computed  #}
-{#                   server-side (see Paginator helper)        #}
-{# Common optional props:                                      #}
-{#   totalPages    – omit for unbounded mode                   #}
-{#   unbounded     – true when total pages is unknown          #}
-{#   arrowsOnly    – hide page number buttons                  #}
-{#   prevLabel     – default "Previous"                        #}
-{#   nextLabel     – default "Next"                            #}
-{#   hideLinkText  – sr-only the prev/next labels              #}
-{#   ariaLabel     – nav aria-label, default "Pagination"      #}
-{#   pageUrlPrefix – URL prefix for page links, e.g. "?page=" #}
-{#   showSummary   – display "Showing X–Y of Z items"         #}
-{#   firstItem, lastItem, totalItems, itemLabel                #}
-{#   showStepOptions – display items-per-page selector        #}
-{#   pageSize, pageSizeOptions (list), stepOptionsLabel        #}
-{#   className     – extra classes on the outer wrapper        #}
-{# ─────────────────────────────────────────────────────────── #}
-<div class="usx-pagination{% if className %} {{ className }}{% endif %}">
+<div class="usx-pagination{% if className %} {{ className }}{% endif %}" data-usx-pagination-page-size="{{ pageSize }}">
   <div class="usx-pagination__container">
 
     {# ── Summary (left slot) ───────────────────────────────── #}
     {% if totalItems is not None %}
-      {% if showSummary != False and showSummary != "false" %}
+      {% if showSummary != False %}
       <div class="usx-pagination__container-summary">
-        {% pagination_summary firstItem=firstItem lastItem=lastItem currentPage=resolvedPage pageSize=resolvedPageSize totalItems=totalItems itemLabel=itemLabel|default:"items" %}{% endpagination_summary %}
+        {% pagination_summary currentPage=currentPage pageSize=pageSize totalItems=totalItems itemLabel=itemLabel %}{% endpagination_summary %}
       </div>
       {% endif %}
     {% endif %}
@@ -44,15 +22,14 @@
     {# ── Nav + step options (right slot) ─────────────────── #}
     <div class="usx-pagination__container-end">
 
-      {% if showStepOptions != False %}
-      {% pagination_step_options pageSize=resolvedPageSize pageSizeOptions=pageSizeOptions label=stepOptionsLabel|default:"Items per page" id=stepOptionsId %}{% endpagination_step_options %}
+      {% if showStepOptions %}
+      {% pagination_step_options pageSize=pageSize pageSizeOptions=pageSizeOptions label=stepOptionsLabel|default:"Items per page" id=stepOptionsId %}{% endpagination_step_options %}
       {% endif %}
 
-      {% pagination_navigation currentPage=resolvedPage totalPages=totalPages pages=pages unbounded=unbounded arrowsOnly=arrowsOnly prevLabel=prevLabel|default:"Previous" nextLabel=nextLabel|default:"Next" hideLinkText=hideLinkText|default_if_none:True ariaLabel=ariaLabel|default:"Pagination" pageUrlPrefix=pageUrlPrefix pageSize=resolvedPageSize totalItems=totalItems %}{% endpagination_navigation %}
+      {% pagination_navigation currentPage=currentPage totalPages=totalPages pages=pages unbounded=unbounded arrowsOnly=arrowsOnly prevLabel=prevLabel|default:"Previous" nextLabel=nextLabel|default:"Next" hideLinkText=hideLinkText|default_if_none:True ariaLabel=ariaLabel|default:"Pagination" pageUrlPrefix=pageUrlPrefix pageSize=pageSize totalItems=totalItems %}{% endpagination_navigation %}
 
     </div>
 
   </div>
 </div>
 {% endif %}
-{% endwith %}

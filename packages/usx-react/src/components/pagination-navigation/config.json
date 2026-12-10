@@ -1,7 +1,7 @@
 {
   "name": "pagination-navigation",
   "template": "pagination-navigation/pagination-navigation.django.html",
-  "version": 1,
+  "version": 2,
   "kind": "subcomponent",
   "parents": [
     "pagination"
@@ -114,16 +114,6 @@
     "totalItems": {
       "type": "number",
       "description": "Total number of items (for summary)"
-    },
-    "onPageChange": {
-      "type": "function",
-      "description": "React-only callback for client-side page navigation.",
-      "renderers": {
-        "django": {
-          "supported": false,
-          "description": "Django renders links; the host handles navigation."
-        }
-      }
     },
     "className": {
       "type": "string",

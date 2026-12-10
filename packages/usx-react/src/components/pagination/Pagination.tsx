@@ -19,15 +19,13 @@ export interface PaginationProps {
   ariaLabel?: string;
   prevLabel?: string;
   nextLabel?: string;
-  itemLabel?: string;
+  itemLabel?: { singular: string; plural: string };
   showStepOptions?: boolean;
   showSummary?: boolean;
   hideLinkText?: boolean;
   arrowsOnly?: boolean;
   pageUrlPrefix?: string;
   className?: string;
-  onPageChange?: (page: number) => void;
-  onPageSizeChange?: (size: number) => void;
 }
 
 export default function Pagination({
@@ -44,15 +42,13 @@ export default function Pagination({
   ariaLabel = 'Pagination',
   prevLabel = 'Previous',
   nextLabel = 'Next',
-  itemLabel = 'items',
-  showStepOptions = true,
+  itemLabel = { singular: 'item', plural: 'items' },
+  showStepOptions,
   showSummary = true,
   hideLinkText = true,
   arrowsOnly = false,
   pageUrlPrefix,
   className = '',
-  onPageChange,
-  onPageSizeChange,
 }: PaginationProps) {
   const currentPage = page ?? initialPage;
   const pageSize = size ?? initialPageSize;
@@ -64,6 +60,9 @@ export default function Pagination({
 
   // showSummary defaults to true when totalItems is provided
   const displaySummary = showSummary !== undefined ? showSummary : totalItems !== undefined;
+  const displayStepOptions = showStepOptions ??
+    (totalItems === undefined || totalItems > Math.min(...pageSizeOptions));
+  const summaryLabel = totalItems === 1 ? itemLabel.singular : itemLabel.plural;
 
   const classes = ClassNames('usx-pagination', className);
 
@@ -79,7 +78,6 @@ export default function Pagination({
       hideLinkText={hideLinkText}
       arrowsOnly={arrowsOnly}
       pageUrlPrefix={pageUrlPrefix}
-      onPageChange={onPageChange}
     />
   );
   const stepOptions = (
@@ -88,7 +86,6 @@ export default function Pagination({
       pageSizeOptions={pageSizeOptions}
       label={stepOptionsLabel}
       id={stepOptionsId}
-      onPageSizeChange={onPageSizeChange}
     />
   );
   const summary = typeof totalItems === 'number' ? (
@@ -96,20 +93,20 @@ export default function Pagination({
       currentPage={currentPage}
       pageSize={pageSize}
       totalItems={totalItems}
-      itemLabel={itemLabel}
+      itemLabel={summaryLabel}
     />
   ) : null;
 
   if (renderPart === 'navigation') return navigation;
-  if (renderPart === 'step-options') return stepOptions;
+  if (renderPart === 'step-options') return displayStepOptions ? stepOptions : null;
   if (renderPart === 'summary') return summary;
 
   return (
-    <div className={classes}>
+    <div className={classes} data-usx-pagination-page-size={pageSize}>
       <PaginationContainer
         summary={displaySummary ? summary : null}
         navigation={navigation}
-        stepOptions={showStepOptions ? stepOptions : null}
+        stepOptions={displayStepOptions ? stepOptions : null}
       />
     </div>
   );

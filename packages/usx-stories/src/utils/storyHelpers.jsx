@@ -95,6 +95,7 @@ const componentLoaders = {
     languageSelector: () => import('@uswds/uswds/js/usa-language-selector'),
     modal: () => import('@uswds/uswds/js/usa-modal').then(({ default: modal }) => unmarkedInitializer(modal, '.usa-modal[id]')),
     range: () => import('@uswds/uswds/js/usa-range').then(({ default: component }) => unmarkedInitializer(component, '.usa-range')),
+    pagination: () => import('@solexllc/usx/js/pagination'),
     popover: () => import('@solexllc/usx/js/popover'),
     swap: () => import('@solexllc/usx/js/swap'),
     tabs: () => import('@solexllc/usx/js/tabs'),

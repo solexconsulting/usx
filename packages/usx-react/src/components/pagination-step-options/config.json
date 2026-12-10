@@ -1,7 +1,7 @@
 {
   "name": "pagination-step-options",
   "template": "pagination-step-options/pagination-step-options.django.html",
-  "version": 2,
+  "version": 3,
   "kind": "subcomponent",
   "parents": [
     "pagination"
@@ -37,16 +37,6 @@
       "items": {
         "type": "number",
         "description": "Selectable page size."
-      }
-    },
-    "onPageSizeChange": {
-      "type": "function",
-      "description": "React-only callback when the page size changes.",
-      "renderers": {
-        "django": {
-          "supported": false,
-          "description": "Django renders the select; the host handles changes."
-        }
       }
     },
     "className": {

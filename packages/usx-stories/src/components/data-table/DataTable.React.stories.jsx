@@ -412,7 +412,7 @@ export function useBackendStory() {
   const [selected, setSelected] = useState([]);
 
   useEffect(() => {
-    const belongsToStory = (event) => event.target.querySelector('#backend-states');
+    const belongsToStory = (event) => event.target.closest('[data-usx-data-table]')?.querySelector('#backend-states');
     const search = (event) => {
       if (!belongsToStory(event)) return;
       setQuery(event.detail.query);
@@ -433,12 +433,12 @@ export function useBackendStory() {
       setSelected(event.detail.selectedKeys);
     };
     document.addEventListener('usx:data-table:search', search);
-    document.addEventListener('usx:data-table:page-change', changePage);
+    document.addEventListener('usx:pagination:page-change', changePage);
     document.addEventListener('usx:data-table:sort', changeSort);
     document.addEventListener('usx:data-table:select', changeSelection);
     return () => {
       document.removeEventListener('usx:data-table:search', search);
-      document.removeEventListener('usx:data-table:page-change', changePage);
+      document.removeEventListener('usx:pagination:page-change', changePage);
       document.removeEventListener('usx:data-table:sort', changeSort);
       document.removeEventListener('usx:data-table:select', changeSelection);
     };
@@ -480,5 +480,5 @@ export const backendPlay = async ({ canvasElement }) => {
     await expect(rows()[0]).toHaveTextContent('Hawaii');
     await expect(shell().querySelector('.usx-pagination__summary')).toHaveTextContent('of 1 state');
     await expect(shell().querySelector('.usx-pagination__step-options')).toBeNull();
-    await expect(document.activeElement).toBe(shell().querySelector('.usx-data-table__toolbar input'));
+    await waitFor(() => expect(shell().querySelector('.usx-data-table__toolbar input')).toHaveFocus());
 };

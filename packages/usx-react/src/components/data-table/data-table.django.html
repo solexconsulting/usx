@@ -15,5 +15,5 @@
   </table>
   {% if scrollable or height %}</div>{% endif %}
   {% if searchable %}<p class="usx-data-table__empty" role="status"{% if data or not searchQuery %} hidden{% endif %}>{{ noResults }}</p>{% endif %}
-{% if paginate %}{% pagination currentPage=currentPage pageSize=pageSize pageSizeOptions=pageSizeOptions totalItems=totalItems totalPages=totalPages pages=pages showStepOptions=showStepOptions showSummary=showSummary itemLabel=itemLabelText stepOptionsId=id|add:'-page-size' ariaLabel=caption|default:'Data table'|add:' pages' className='usx-data-table__pagination' %}{% endpagination %}{% endif %}
+{% if paginate %}{% pagination currentPage=currentPage pageSize=pageSize pageSizeOptions=pageSizeOptions totalItems=totalItems showStepOptions=showStepOptions showSummary=showSummary itemLabel=itemLabel stepOptionsId=id|add:'-page-size' ariaLabel=caption|default:'Data table'|add:' pages' className='usx-data-table__pagination' %}{% endpagination %}{% endif %}
 </div>

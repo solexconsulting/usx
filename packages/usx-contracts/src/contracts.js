@@ -5750,7 +5750,7 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "columns",
@@ -6040,7 +6040,7 @@ export const componentContracts = {
         },
         "paginate": {
           "type": "object",
-          "description": "Pagination options. Supply totalCount and currentPage when data contains one server-provided page; the host handles page-change events.",
+          "description": "Pagination options. Supply totalCount and currentPage for server-provided rows. The pager emits the cancelable usx:pagination:page-change event with { page, pageSize }.",
           "properties": {
             "currentPage": {
               "type": "number",
@@ -9449,7 +9449,7 @@ export const componentContracts = {
     },
     "pagination": {
       "component": "pagination",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "subcomponents": [
         "pagination-navigation",
@@ -9483,33 +9483,6 @@ export const componentContracts = {
           "type": "number",
           "description": "Current 1-based page number to render. Consumers supply a new value after loading data."
         },
-        "totalPages": {
-          "type": "number",
-          "description": "Total page count — omit for unbounded mode"
-        },
-        "pages": {
-          "type": "array",
-          "default": [],
-          "description": "Pre-computed list of page items: [{type: 'page', page: N} | {type: 'ellipsis'}]. Compute server-side with Django's Paginator.",
-          "items": {
-            "type": "object",
-            "description": "Page item — { type: 'page', page } or { type: 'ellipsis' }.",
-            "properties": {
-              "type": {
-                "type": "select",
-                "options": [
-                  "page",
-                  "ellipsis"
-                ],
-                "description": "Item kind."
-              },
-              "page": {
-                "type": "number",
-                "description": "Page number (present when type is \"page\")."
-              }
-            }
-          }
-        },
         "unbounded": {
           "type": "boolean",
           "default": false,
@@ -9542,32 +9515,37 @@ export const componentContracts = {
         },
         "pageUrlPrefix": {
           "type": "string",
-          "description": "Optional URL or fragment prefix appended with the page number, e.g. '?page=' or '#page-'. The browser follows these links without Pagination JavaScript; the application must provide the target page or element and render the active page state. Omit for literal '#' placeholders handled by consumer code."
+          "description": "Optional URL or fragment prefix appended with the page number. The browser follows links unless a host cancels usx:pagination:page-change. Omit for event-only paging."
         },
         "showSummary": {
           "type": "boolean",
           "description": "Show the 'Showing X–Y of Z items' summary"
-        },
-        "firstItem": {
-          "type": "number",
-          "description": "First item number on the current page (for summary)"
-        },
-        "lastItem": {
-          "type": "number",
-          "description": "Last item number on the current page (for summary)"
         },
         "totalItems": {
           "type": "number",
           "description": "Total number of items (for summary)"
         },
         "itemLabel": {
-          "type": "string",
-          "default": "items",
-          "description": "Noun for items in the summary (e.g. 'results', 'records')"
+          "type": "object",
+          "default": {
+            "singular": "item",
+            "plural": "items"
+          },
+          "description": "Nouns for the visible summary and live announcement.",
+          "properties": {
+            "singular": {
+              "type": "string",
+              "description": "Noun for a total of one."
+            },
+            "plural": {
+              "type": "string",
+              "description": "Noun for zero or multiple items."
+            }
+          }
         },
         "showStepOptions": {
           "type": "boolean",
-          "description": "Show the items-per-page selector"
+          "description": "Override automatic selector visibility. By default the selector is hidden when totalItems is at or below the smallest pageSizeOptions value."
         },
         "pageSize": {
           "type": "number",
@@ -9596,14 +9574,6 @@ export const componentContracts = {
           "type": "string",
           "description": "HTML id for the step options select element"
         },
-        "onPageChange": {
-          "type": "function",
-          "description": "React-only callback for client-side page navigation."
-        },
-        "onPageSizeChange": {
-          "type": "function",
-          "description": "React-only callback when the page size changes."
-        },
         "className": {
           "type": "string",
           "default": "",
@@ -9630,45 +9600,14 @@ export const componentContracts = {
           "initialPage": 10,
           "initialPageSize": 10,
           "currentPage": 10,
-          "totalPages": 24,
           "pageUrlPrefix": "?page=",
-          "stepOptionsId": "pagination-default-step-options",
-          "pages": [
-            {
-              "type": "page",
-              "page": 1
-            },
-            {
-              "type": "ellipsis",
-              "key": "ellipsis-start"
-            },
-            {
-              "type": "page",
-              "page": 9
-            },
-            {
-              "type": "page",
-              "page": 10
-            },
-            {
-              "type": "page",
-              "page": 11
-            },
-            {
-              "type": "ellipsis",
-              "key": "ellipsis-end"
-            },
-            {
-              "type": "page",
-              "page": 24
-            }
-          ]
+          "stepOptionsId": "pagination-default-step-options"
         }
       }
     },
     "pagination-navigation": {
       "component": "pagination-navigation",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "pagination"
@@ -9762,16 +9701,6 @@ export const componentContracts = {
           "type": "number",
           "description": "Total number of items (for summary)"
         },
-        "onPageChange": {
-          "type": "function",
-          "description": "React-only callback for client-side page navigation.",
-          "renderers": {
-            "django": {
-              "supported": false,
-              "description": "Django renders links; the host handles navigation."
-            }
-          }
-        },
         "className": {
           "type": "string",
           "default": "",
@@ -9817,7 +9746,7 @@ export const componentContracts = {
     },
     "pagination-step-options": {
       "component": "pagination-step-options",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "pagination"
@@ -9852,16 +9781,6 @@ export const componentContracts = {
           "items": {
             "type": "number",
             "description": "Selectable page size."
-          }
-        },
-        "onPageSizeChange": {
-          "type": "function",
-          "description": "React-only callback when the page size changes.",
-          "renderers": {
-            "django": {
-              "supported": false,
-              "description": "Django renders the select; the host handles changes."
-            }
           }
         },
         "className": {
