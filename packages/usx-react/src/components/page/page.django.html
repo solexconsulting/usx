@@ -8,11 +8,17 @@
     {% fragment as actionsClass %}{% if buttonGroupProps.className %}{{ buttonGroupProps.className }} {% endif %}flex-align-self-{{ actionsAlign|default:'start' }}{% endfragment %}
     {% button_group props=buttonGroupProps className=actionsClass %}{% endbutton_group %}
   </div>{% endif %}
-  {% if subtitle or description or tagProps %}
+  {% if subtitle and subtitle is not True or subtitle == 0 and subtitle is not False or description and description is not True or description == 0 and description is not False or tagProps %}
   <div class="usx-page__summary">
-    {% if subtitle %}<p class="usx-page__subtitle">{{ subtitle }}</p>{% endif %}
+    {% if subtitle and subtitle is not True or subtitle == 0 and subtitle is not False %}
+      {% if subtitleAs == 'div' %}<div class="usx-page__subtitle">{{ subtitle }}</div>
+      {% else %}<p class="usx-page__subtitle">{{ subtitle }}</p>{% endif %}
+    {% endif %}
     {% if tagProps %}<div class="usx-tag-group usx-page__tags">{% for tag in tagProps %}{% tag props=tag %}{{ tag.children|safe }}{% endtag %}{% endfor %}</div>{% endif %}
-    {% if description %}<p class="usx-page__description">{{ description }}</p>{% endif %}
+    {% if description and description is not True or description == 0 and description is not False %}
+      {% if descriptionAs == 'div' %}<div class="usx-page__description">{{ description }}</div>
+      {% else %}<p class="usx-page__description">{{ description }}</p>{% endif %}
+    {% endif %}
   </div>
   {% endif %}
   <div class="usx-page__content">{% if children %}{{ children|safe }}{% endif %}</div>

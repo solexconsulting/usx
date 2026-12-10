@@ -1,4 +1,5 @@
 import React from 'react';
+import markup from '../../../../usx-react/src/components/page/page.html?raw';
 import reactSnapshot from '../../../../usx-react/src/components/page/page.react-snapshot.html?raw';
 import djangoSnapshot from '../../../../usx-react/src/components/page/page.django-snapshot.html?raw';
 import { expect } from 'storybook/test';
@@ -8,6 +9,11 @@ import { createAllVariantsPlay, sectionTitle } from '../../utils/playHelpers.js'
 export default {
   title: 'HTML/USX/Page',
   tags: ['USX', 'autodocs'],
+};
+
+export const Default = {
+  parameters: { docs: { source: { code: markup } } },
+  render: () => <div dangerouslySetInnerHTML={{ __html: markup }} />,
 };
 
 const checkPage = (def) => async (page) => {
@@ -44,8 +50,21 @@ const checkPage = (def) => async (page) => {
     await expect(summary).not.toBeNull();
     for (const field of ['subtitle', 'description']) {
       const item = summary.querySelector(`.usx-page__${field}`);
-      if (def[field]) await expect(item).toHaveTextContent(def[field]);
-      else await expect(item).toBeNull();
+      if (def[field]) {
+        await expect(item.tagName).toBe(def[`${field}As`] === 'div' ? 'DIV' : 'P');
+        if (typeof def[field] === 'string') await expect(item).toHaveTextContent(def[field]);
+      } else {
+        await expect(item).toBeNull();
+      }
+    }
+    if (def === storyDefs.WithRichSummary) {
+      const description = summary.querySelector('.usx-page__description');
+      const link = description.querySelector('a');
+      await expect(link).toHaveAccessibleName('Site / Deep 1');
+      await expect(link).toHaveAttribute('href', '/site/deep-1');
+      await expect(description.querySelectorAll(':scope > p')).toHaveLength(2);
+      await expect(description.querySelector('code')).toHaveTextContent('guides/overview.md');
+      await expect(summary.querySelector('.usx-page__subtitle em')).toHaveTextContent('Guidance for readers');
     }
     const tags = summary.querySelectorAll('.usx-page__tags .usx-tag');
     await expect(tags).toHaveLength(def.tagProps?.length || 0);

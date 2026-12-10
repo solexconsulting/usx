@@ -40,6 +40,19 @@ export const storyDefs = {
     title: 'Program overview',
     description: 'Explore available services, eligibility, and the steps to apply.',
   },
+  WithRichSummary: {
+    ...defaultArgs,
+    title: 'Program guidance',
+    subtitleAs: 'div',
+    subtitle: <em>Guidance for readers</em>,
+    descriptionAs: 'div',
+    description: (
+      <>
+        <p>Belongs to <a href="/site/deep-1">Site / Deep 1</a></p>
+        <p>Open <code>guides/overview.md</code> for more detail.</p>
+      </>
+    ),
+  },
   WithTags: {
     ...defaultArgs,
     title: 'Program updates',
@@ -95,6 +108,7 @@ export const WithLongContent = { args: storyDefs.WithLongContent };
 export const WithEyebrow = { args: storyDefs.WithEyebrow };
 export const WithSubtitle = { args: storyDefs.WithSubtitle };
 export const WithDescription = { args: storyDefs.WithDescription };
+export const WithRichSummary = { args: storyDefs.WithRichSummary };
 export const WithTags = { args: storyDefs.WithTags };
 export const WithSummary = { args: storyDefs.WithSummary };
 export const WithActions = { args: storyDefs.WithActions };

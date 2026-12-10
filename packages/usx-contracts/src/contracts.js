@@ -9345,7 +9345,7 @@ export const componentContracts = {
     },
     "page": {
       "component": "page",
-      "version": 7,
+      "version": 8,
       "kind": "component",
       "required": [
         "title"
@@ -9387,8 +9387,17 @@ export const componentContracts = {
           "description": "Optional eyebrow text rendered above the page title inside the h1."
         },
         "subtitle": {
-          "type": "string",
-          "description": "Short subtitle displayed beneath the page title."
+          "type": "slot",
+          "description": "Optional summary subtitle beneath the title. Accepts plain text, React nodes, or a rendered Django fragment. Set subtitleAs to div for block content."
+        },
+        "subtitleAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Element that wraps the subtitle."
         },
         "tagProps": {
           "type": "array",
@@ -9415,8 +9424,17 @@ export const componentContracts = {
           "description": "Vertical alignment of the action group relative to the page title."
         },
         "description": {
-          "type": "string",
-          "description": "Brief page description displayed beneath the tags."
+          "type": "slot",
+          "description": "Optional description beneath the tags. Accepts plain text, React nodes, or a rendered Django fragment. Set descriptionAs to div for block content."
+        },
+        "descriptionAs": {
+          "type": "select",
+          "options": [
+            "p",
+            "div"
+          ],
+          "default": "p",
+          "description": "Element that wraps the description."
         },
         "children": {
           "type": "slot",

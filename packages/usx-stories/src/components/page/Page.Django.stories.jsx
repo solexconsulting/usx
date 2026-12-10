@@ -16,6 +16,7 @@ export const WithLongContent = createStory(storyDefs.WithLongContent);
 export const WithEyebrow = createStory(storyDefs.WithEyebrow);
 export const WithSubtitle = createStory(storyDefs.WithSubtitle);
 export const WithDescription = createStory(storyDefs.WithDescription);
+export const WithRichSummary = createStory(storyDefs.WithRichSummary);
 export const WithTags = createStory(storyDefs.WithTags);
 export const WithSummary = createStory(storyDefs.WithSummary);
 export const WithActions = createStory(storyDefs.WithActions);

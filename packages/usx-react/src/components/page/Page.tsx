@@ -8,8 +8,10 @@ export interface PageProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   title: Exclude<React.ReactNode, null | undefined | boolean>;
   titleId?: string;
   eyebrow?: React.ReactNode;
-  subtitle?: string;
-  description?: string;
+  subtitle?: React.ReactNode;
+  subtitleAs?: 'p' | 'div';
+  description?: React.ReactNode;
+  descriptionAs?: 'p' | 'div';
   tagProps?: TagProps[];
   buttonGroupProps?: ButtonGroupProps;
   actionsAlign?: 'start' | 'center' | 'end';
@@ -24,7 +26,9 @@ export default function Page({
   titleId = undefined,
   eyebrow = null,
   subtitle = undefined,
+  subtitleAs = 'p',
   description = undefined,
+  descriptionAs = 'p',
   tagProps = undefined,
   buttonGroupProps = undefined,
   actionsAlign = 'start',
@@ -35,7 +39,11 @@ export default function Page({
   className = '',
   ...props
 }: PageProps) {
-  const hasSummary = Boolean(subtitle || description || tagProps?.length);
+  const hasSubtitle = (Boolean(subtitle) && subtitle !== true) || subtitle === 0;
+  const hasDescription = (Boolean(description) && description !== true) || description === 0;
+  const hasSummary = hasSubtitle || hasDescription || Boolean(tagProps?.length);
+  const SubtitleTag = subtitleAs === 'div' ? 'div' : 'p';
+  const DescriptionTag = descriptionAs === 'div' ? 'div' : 'p';
   const classes = ClassNames('usx-page', className);
   const hasTitle = (Boolean(title) && typeof title !== 'boolean') || title === 0;
   const hasActions = Boolean(buttonGroupProps?.buttonProps?.length);
@@ -64,9 +72,9 @@ export default function Page({
       ) : heading}
       {hasSummary && (
         <div className="usx-page__summary">
-          {subtitle && <p className="usx-page__subtitle">{subtitle}</p>}
+          {hasSubtitle && <SubtitleTag className="usx-page__subtitle">{subtitle}</SubtitleTag>}
           {tagProps?.length ? <TagGroup className="usx-page__tags" tagProps={tagProps} /> : null}
-          {description && <p className="usx-page__description">{description}</p>}
+          {hasDescription && <DescriptionTag className="usx-page__description">{description}</DescriptionTag>}
         </div>
       )}
       <div className="usx-page__content">{children}</div>
