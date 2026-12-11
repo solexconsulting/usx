@@ -1,5 +1,23 @@
 # @solexllc/usx-contracts
 
+## 4.0.0
+
+### Major Changes
+
+- [`0f4b709`](https://github.com/solexconsulting/usx/commit/0f4b709ade18935f7f81dbca98831390905e18c8) Thanks [@olsonap](https://github.com/olsonap)! - Listen for the cancelable `usx:pagination:page-change` event on standalone Pagination and DataTable. It replaces the React callback props and the previous DataTable paging event. URL navigation is still available.
+
+  Set `currentPage`, `pageSize`, and `totalItems` on Pagination. Both renderers calculate the page links and summary range from those props. Pass an `itemLabel` object with `singular` and `plural` nouns for a custom summary. The page size selector hides automatically for small result sets.
+
+### Minor Changes
+
+- [`53d9856`](https://github.com/solexconsulting/usx/commit/53d9856a097f18b46170805f12b89807958a1254) Thanks [@olsonap](https://github.com/olsonap)! - Add `formGroupClassName` to form fields that support `formGroup`, allowing custom classes on the form group wrapper in React and Django.
+
+- [`9f30997`](https://github.com/solexconsulting/usx/commit/9f30997e389459217962a65bf72f03eacf859eae) Thanks [@olsonap](https://github.com/olsonap)! - Add self-refreshing host-driven DataTable markup and enhancement, including cross-page selection, host-authoritative sorting, debounced search, controlled query updates, customizable labels and empty states, and a toolbar slot. Fix host mode sorting and selection synchronization, and make `off()` restore enhancer changes.
+
+- [`0bdd4b3`](https://github.com/solexconsulting/usx/commit/0bdd4b38dcd1004023aaa4b5ed8ab6b286797399) Thanks [@olsonap](https://github.com/olsonap)! - Allow formatted subtitles and descriptions in Page. Use `subtitleAs="div"` or `descriptionAs="div"` for block content in React or Django. Both slots default to paragraph wrappers and keep their existing summary styles.
+
+- [`2ff9e1e`](https://github.com/solexconsulting/usx/commit/2ff9e1ea520557ba04ed77434c73087018227c56) Thanks [@olsonap](https://github.com/olsonap)! - Allow Select to omit its empty placeholder option with `placeholder={false}` in React or `placeholder=False` in Django. Required selects with a placeholder keep the initial prompt disabled and hidden in the menu while native validation waits for a real choice.
+
 ## 3.2.0
 
 ### Minor Changes
