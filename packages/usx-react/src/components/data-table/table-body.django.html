@@ -25,7 +25,7 @@
 {# ── Grouped mode: render one <tbody> per group (no nested tables) ───────── #}
 {% if groups %}
   {% for group in groups %}
-    {% table_group tableId=tableId groupKey=group.key label=group.key rows=group.rows groupCells=group.groupCells leaf_columns=leaf_columns total_cols=total_cols primaryKey=primaryKey select=select disabled=disabled selectionMode=selectionMode selectionPosition=selectionPosition selectionVerticalAlign=selectionVerticalAlign onClickRow=onClickRow rowUrlField=rowUrlField rowDetails=rowDetails rowDetailTemplate=rowDetailTemplate rowDetailField=rowDetailField expandedRows=expandedRows responsive=responsive defaultExpanded=defaultExpanded groupRowClassName=groupRowClassName %}{% endtable_group %}
+    {% table_group tableId=tableId groupKey=group.key label=group.key rows=group.rows groupCells=group.groupCells leaf_columns=leaf_columns total_cols=total_cols primaryKey=primaryKey select=select disabled=disabled selectionMode=selectionMode selectionPosition=selectionPosition selectionVerticalAlign=selectionVerticalAlign onClickRow=onClickRow rowUrlField=rowUrlField rowDetails=rowDetails rowDetailTemplate=rowDetailTemplate rowDetailField=rowDetailField expandedRows=expandedRows responsive=responsive expanded=group.expanded groupRowClassName=groupRowClassName %}{% endtable_group %}
   {% endfor %}
 
   {% if loading %}

@@ -10,7 +10,7 @@ export interface ComboboxOption {
   label: string;
 }
 
-export interface ComboboxProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'onSelect' | 'defaultValue'> {
+export interface ComboboxProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'onSelect' | 'defaultValue' | 'value'> {
   extraAttributes?: Record<string, unknown>;
   id: string;
   name: string;
@@ -22,7 +22,7 @@ export interface ComboboxProps extends Omit<React.SelectHTMLAttributes<HTMLSelec
   hint?: React.ReactNode;
   placeholder?: string;
   defaultValue?: string | null;
-  value?: string;
+  value?: string | null;
   error?: React.ReactNode;
   options?: ComboboxOption[];
   onSearch?: (value: string) => void;
@@ -65,6 +65,7 @@ export default function Combobox({
   const labelId = `${id}-label`;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
+  const initialValue = value ?? defaultValue;
 
   const handleChange = onSelect
     ? (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -103,13 +104,14 @@ export default function Combobox({
           )
         }
         {...(placeholder ? { 'data-placeholder': placeholder } : {})}
-        {...((value ?? defaultValue) ? { 'data-default-value': value ?? defaultValue } : {})}
+        data-default-value={initialValue || undefined}
         {...(onSearch ? { onInput: handleInput } : {})}
       >
         <select
           className={classNames('usa-select', 'usx-select')}
           id={id}
           name={name}
+          defaultValue={initialValue ?? undefined}
           disabled={disabled}
           required={required}
           aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}

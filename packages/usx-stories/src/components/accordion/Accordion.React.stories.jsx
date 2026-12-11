@@ -44,7 +44,7 @@ const items1 = [
 
 export const storyDefs = {
   Default: config.default,
-  Unenhanced: { ...config.default, id: 'accordion-unenhanced', items: config.default.items.map((item, index) => ({ ...item, id: `accordion-unenhanced-${index}`, expanded: index === 0 })), extraAttributes: { 'data-enhanced': 'true' } },
+  Unenhanced: { ...config.default, id: 'accordion-unenhanced', items: config.default.items.map((item, index) => ({ ...item, id: `accordion-unenhanced-${index}`, defaultExpanded: index === 0 })), extraAttributes: { 'data-enhanced': 'true' } },
   Bordered: {
     id: 'accordion-bordered',
     items: items1,
@@ -82,7 +82,7 @@ export const storyDefs = {
     items: items1.map((item, index) => ({
       ...item,
       id: `accordion-initially-expanded-${item.id}`,
-      expanded: index === 0,
+      defaultExpanded: index === 0,
       handleToggle: fn(),
     })),
   },

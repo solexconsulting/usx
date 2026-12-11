@@ -1,7 +1,7 @@
 {
   "name": "accordion-item",
   "template": "accordion-item/accordion-item.django.html",
-  "version": 2,
+  "version": 3,
   "kind": "subcomponent",
   "parents": ["accordion"],
   "required": ["id", "title"],
@@ -23,10 +23,10 @@
       "type": "slot",
       "description": "Content of the accordion panel."
     },
-    "expanded": {
+    "defaultExpanded": {
       "type": "boolean",
       "default": false,
-      "description": "Whether the panel starts expanded."
+      "description": "Initial USWDS accordion panel state. Update a mounted accordion through its accordion controls."
     },
     "headingAs": {
       "type": "select",

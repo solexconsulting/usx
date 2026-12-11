@@ -1,7 +1,7 @@
 {
   "name": "time-picker",
   "template": "time-picker/time-picker.django.html",
-  "version": 4,
+  "version": 5,
   "required": ["id"],
   "default": {
     "id": "appointment-time",
@@ -60,12 +60,12 @@
     },
     "defaultValue": {
       "type": "string",
-      "description": "Initial value shown in the time picker (e.g. \"1:00pm\"). Sets the value attribute on the input."
+      "description": "Initial time text read when USWDS creates the enhanced time picker."
     },
     "value": {
       "type": "string",
       "default": null,
-      "description": "Current time field value. Takes precedence over defaultValue."
+      "description": "Time text used when USWDS initializes the picker. Takes precedence over defaultValue."
     },
     "minTime": {
       "type": "string",

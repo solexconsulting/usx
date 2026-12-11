@@ -3,6 +3,20 @@ import React from 'react';
 // Focused regressions supplement every component's contract example.
 export default [
   {
+    component: 'swap',
+    cases: [
+      {
+        label: 'label checkbox initially checked',
+        props: { inputDefaultChecked: true },
+      },
+      {
+        label: 'explicit false overrides the default checkbox state',
+        props: { inputChecked: false, inputDefaultChecked: true },
+        reactProps: { inputProps: { onChange: () => {} } },
+      },
+    ],
+  },
+  {
     component: 'summary',
     cases: [
       ...[null, false, true, 0, ''].map((children) => ({
@@ -111,7 +125,7 @@ export default [
       {
         label: 'custom heading and expanded panel',
         props: {
-          id: 'item', title: 'Details', children: 'Item content', expanded: true,
+          id: 'item', title: 'Details', children: 'Item content', defaultExpanded: true,
           headingAs: 'h2', headingClassName: 'custom-heading', contentClassName: 'custom-content',
         },
       },
@@ -147,7 +161,7 @@ export default [
           contentClassName: 'group-content',
           items: [
             { title: 'First', children: 'First body' },
-            { id: 'second', title: 'Second', children: 'Second body', expanded: true },
+            { id: 'second', title: 'Second', children: 'Second body', defaultExpanded: true },
           ],
         },
       },

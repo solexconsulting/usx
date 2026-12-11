@@ -1,7 +1,7 @@
 {
   "name": "data-table",
   "template": "data-table/data-table.django.html",
-  "version": 4,
+  "version": 5,
   "required": [
     "columns",
     "data"
@@ -323,11 +323,11 @@
     },
     "groupBy": {
       "type": "object",
-      "description": "Group rows by a property. String shorthand or object: { property, expand, defaultExpanded, headers, columns, rowClassName, values }. headers defines an optional top band; columns defines group-row cells. Both sets of colSpans must cover visible data columns. rowClassName accepts bg-* and text-* USX utilities."
+      "description": "Group rows by a property. String shorthand or object { property, expand, defaultExpanded, headers, columns, rowClassName, values }. Re-render expand to set expanded group keys. defaultExpanded seeds groups when no expand list is supplied. headers defines an optional top band and columns defines group-row cells. Both sets of colSpans must cover the visible data columns. rowClassName accepts bg-* and text-* USX utilities."
     },
     "rowDetails": {
       "type": "object",
-      "description": "Expandable row details. React accepts a render callback; Django uses rowDetailField with rowDetails enabled."
+      "description": "Expandable rows. Re-render rowDetails.expand with the keys to open. React accepts a render callback; Django uses rowDetailField or rowDetailTemplate."
     },
     "showFooter": {
       "type": "boolean",
@@ -405,11 +405,6 @@
       "type": "string",
       "default": "",
       "description": "Additional CSS classes applied to the <table> element."
-    },
-    "expandedRows": {
-      "type": "array",
-      "default": [],
-      "description": "Django only. List of primary-key values whose detail rows are open on initial render. Mirrors the React rowDetails.expand controlled prop."
     },
     "rowDetailTemplate": {
       "type": "string",

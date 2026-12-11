@@ -4,8 +4,8 @@
 <tr class="usx-data-table__row{% if pk_string in select %} usx-data-table__row--selected{% endif %}{% if pk in disabled %} usx-data-table__row--disabled{% endif %}{% if onClickRow and not pk in disabled %} usx-data-table__row--clickable{% endif %}{% if row.rowProps.className %} {{ row.rowProps.className }}{% endif %}" data-row-key="{{ pk }}" data-search-value="{{ row.usxSearchText }}" data-selected="{% if pk_string in select %}true{% else %}false{% endif %}"{% if row.rowProps.backgroundColor or row.rowProps.color %} style="{% if row.rowProps.backgroundColor %}--usx-data-table-row-bg: {{ row.rowProps.backgroundColor }};{% endif %}{% if row.rowProps.color %} color: {{ row.rowProps.color }};{% endif %}"{% endif %}>
   {% if rowDetails and rowDetails != 'null' %}
   <td class="usx-data-table__cell usx-data-table__cell--detail-toggle">
-    {% with isExpanded=expandedRows|contains:pk %}
-      {% dict aria_expanded=isExpanded aria_controls=tableId|add:'-row-detail-'|add:pk_string aria_label=isExpanded|yesno:'Collapse row details,Expand row details' as detailAttributes %}
+    {% with isExpanded=expandedRows|contains:pk_string %}
+      {% dict aria_expanded=isExpanded data_expanded=isExpanded aria_controls=tableId|add:'-row-detail-'|add:pk_string aria_label=isExpanded|yesno:'Collapse row details,Expand row details' as detailAttributes %}
       {% button variant='unstyled' className='usx-data-table__detail-toggle' extraAttributes=detailAttributes %}
         {% icon name='expand_more' size=2 staticBaseUrl=staticBaseUrl %}{% endicon %}
       {% endbutton %}
@@ -16,11 +16,11 @@
   {% if selectionMode and selectionMode != 'null' and selectionPosition != 'right' %}
   <td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-{{ selectionVerticalAlign }}">
     {% if selectionMode == 'radio' %}
-      {% dict id=tableId|add:'-select-'|add:pk_string value=pk_string label='' ariaLabel=row.usxSelectionLabel checked=select|contains:pk_string disabled=disabled|contains:pk as option %}
+      {% dict id=tableId|add:'-select-'|add:pk_string value=pk_string label='' ariaLabel=row.usxSelectionLabel defaultChecked=select|contains:pk_string disabled=disabled|contains:pk as option %}
       {% make_list option as options %}
       {% radio_buttons name=tableId|add:'-selection' options=options fieldset=False small=True formGroup=False %}{% endradio_buttons %}
     {% else %}
-      {% checkbox id=tableId|add:'-select-'|add:pk_string name=tableId|add:'-selection' value=pk_string label='' ariaLabel=row.usxSelectionLabel checked=select|contains:pk_string disabled=disabled|contains:pk small=True formGroup=False %}{% endcheckbox %}
+      {% checkbox id=tableId|add:'-select-'|add:pk_string name=tableId|add:'-selection' value=pk_string label='' ariaLabel=row.usxSelectionLabel defaultChecked=select|contains:pk_string disabled=disabled|contains:pk small=True formGroup=False %}{% endcheckbox %}
     {% endif %}
   </td>
   {% endif %}
@@ -40,17 +40,17 @@
   {% if selectionMode and selectionMode != 'null' and selectionPosition == 'right' %}
   <td class="usx-data-table__cell usx-data-table__cell--selection usx-data-table__cell--valign-{{ selectionVerticalAlign }}">
     {% if selectionMode == 'radio' %}
-      {% dict id=tableId|add:'-select-'|add:pk_string value=pk_string label='' ariaLabel=row.usxSelectionLabel checked=select|contains:pk_string disabled=disabled|contains:pk as option %}
+      {% dict id=tableId|add:'-select-'|add:pk_string value=pk_string label='' ariaLabel=row.usxSelectionLabel defaultChecked=select|contains:pk_string disabled=disabled|contains:pk as option %}
       {% make_list option as options %}
       {% radio_buttons name=tableId|add:'-selection' options=options fieldset=False small=True formGroup=False %}{% endradio_buttons %}
     {% else %}
-      {% checkbox id=tableId|add:'-select-'|add:pk_string name=tableId|add:'-selection' value=pk_string label='' ariaLabel=row.usxSelectionLabel checked=select|contains:pk_string disabled=disabled|contains:pk small=True formGroup=False %}{% endcheckbox %}
+      {% checkbox id=tableId|add:'-select-'|add:pk_string name=tableId|add:'-selection' value=pk_string label='' ariaLabel=row.usxSelectionLabel defaultChecked=select|contains:pk_string disabled=disabled|contains:pk small=True formGroup=False %}{% endcheckbox %}
     {% endif %}
   </td>
   {% endif %}
 </tr>
 {% if rowDetails and rowDetails != 'null' %}
-<tr id="{{ tableId }}-row-detail-{{ pk }}" class="usx-data-table__detail-row"{% if not pk in expandedRows %} hidden{% endif %}>
+<tr id="{{ tableId }}-row-detail-{{ pk }}" class="usx-data-table__detail-row"{% if not pk_string in expandedRows %} hidden{% endif %}>
   <td colspan="{{ total_cols|default:1 }}" class="usx-data-table__detail-cell">{% if rowDetailField %}{{ row|get_item:rowDetailField }}{% endif %}</td>
 </tr>
 {% endif %}

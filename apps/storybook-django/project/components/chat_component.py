@@ -591,8 +591,12 @@ class ChatComposerComponent(Component):
     props_file = 'chat-composer/config.json'
 
     def get_context(self, props):
+        value = props.get('value')
+        if value is None:
+            value = props.get('defaultValue') or ''
         return {
             **props,
+            'value': value,
             'emojiMenuItems': _emoji_menu_items(props.get('emojiPack')),
-            'hasText': bool(str(props.get('value') or '').strip()),
+            'hasText': bool(str(value).strip()),
         }

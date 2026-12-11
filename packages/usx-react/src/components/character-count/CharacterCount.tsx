@@ -16,6 +16,7 @@ export interface CharacterCountProps {
   required?: boolean;
   screenReaderOnlyLabel?: boolean;
   placeholder?: string;
+  value?: string;
   defaultValue?: string;
   textArea?: boolean;
   className?: string;
@@ -43,6 +44,7 @@ export default function CharacterCount({
   textArea = false,
   className = '',
   extraAttributes,
+  value,
   defaultValue = '',
   ...props
 }: CharacterCountProps) {
@@ -69,6 +71,7 @@ export default function CharacterCount({
     className: 'usa-character-count__field',
     'aria-describedby': [infoId, hintId, errorId].filter(Boolean).join(' '),
     ...props,
+    value,
     ...extraAttributes,
     defaultValue,
   };

@@ -1,7 +1,7 @@
 {
   "name": "switch",
   "template": "switch/switch.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
     "id": "example-switch-1",
     "name": "example-1",
@@ -37,7 +37,7 @@
     "checked": {
       "type": "boolean",
       "default": null,
-      "description": "Whether the switch is checked"
+      "description": "Whether the switch is checked. Takes precedence over defaultChecked."
     },
     "defaultChecked": {
       "type": "boolean",

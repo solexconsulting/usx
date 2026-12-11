@@ -43,7 +43,7 @@ export const componentContracts = {
   "components": {
     "accordion": {
       "component": "accordion",
-      "version": 5,
+      "version": 6,
       "kind": "component",
       "subcomponents": [
         "accordion-item"
@@ -66,7 +66,7 @@ export const componentContracts = {
         "items": {
           "type": "array",
           "default": [],
-          "description": "Accordion items. The parent supplies the heading element and heading/content classes for every item.",
+          "description": "Accordion items. Use defaultExpanded to seed an open panel.",
           "items": {
             "type": "object",
             "description": "Props for one accordion item. If id is omitted, the accordion id and item index are used.",
@@ -159,7 +159,7 @@ export const componentContracts = {
     },
     "accordion-item": {
       "component": "accordion-item",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "accordion"
@@ -181,10 +181,10 @@ export const componentContracts = {
           "type": "slot",
           "description": "Content of the accordion panel."
         },
-        "expanded": {
+        "defaultExpanded": {
           "type": "boolean",
           "default": false,
-          "description": "Whether the panel starts expanded."
+          "description": "Initial USWDS accordion panel state. Update a mounted accordion through its accordion controls."
         },
         "headingAs": {
           "type": "select",
@@ -3173,7 +3173,7 @@ export const componentContracts = {
     },
     "chat-composer": {
       "component": "chat-composer",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3188,8 +3188,13 @@ export const componentContracts = {
         },
         "value": {
           "type": "string",
+          "default": null,
+          "description": "Initial message text. Takes precedence over defaultValue."
+        },
+        "defaultValue": {
+          "type": "string",
           "default": "",
-          "description": "Initial message text."
+          "description": "Initial message text when value is omitted."
         },
         "formAction": {
           "type": "string",
@@ -4517,7 +4522,7 @@ export const componentContracts = {
     },
     "checkbox": {
       "component": "checkbox",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -4549,7 +4554,7 @@ export const componentContracts = {
         "checked": {
           "type": "boolean",
           "default": null,
-          "description": "Whether the checkbox is checked"
+          "description": "Whether the checkbox is checked. Takes precedence over defaultChecked."
         },
         "defaultChecked": {
           "type": "boolean",
@@ -4639,7 +4644,7 @@ export const componentContracts = {
     },
     "checkbox-group": {
       "component": "checkbox-group",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "name"
@@ -4682,7 +4687,7 @@ export const componentContracts = {
         },
         "checkboxProps": {
           "type": "array",
-          "description": "Checkbox props. Item values override group name, tile, and small defaults; omitted IDs use the group id or name plus the item index.",
+          "description": "Checkbox props. An item's checked value takes precedence over its defaultChecked value. Item values override group name, tile, and small defaults. Omitted IDs use the group ID or name plus the item index.",
           "items": {
             "type": "object",
             "component": "checkbox",
@@ -5000,7 +5005,7 @@ export const componentContracts = {
     },
     "combobox": {
       "component": "combobox",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -5049,12 +5054,12 @@ export const componentContracts = {
         },
         "defaultValue": {
           "type": "string",
-          "description": "Default selected value"
+          "description": "Initial option value read when USWDS creates the enhanced combobox."
         },
         "value": {
           "type": "string",
           "default": null,
-          "description": "Option used to initialize the USWDS combo box, taking precedence over defaultValue."
+          "description": "Option value used when USWDS initializes the combobox. Takes precedence over defaultValue."
         },
         "error": {
           "type": "slot",
@@ -5750,7 +5755,7 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "columns",
@@ -6027,11 +6032,11 @@ export const componentContracts = {
         },
         "groupBy": {
           "type": "object",
-          "description": "Group rows by a property. String shorthand or object: { property, expand, defaultExpanded, headers, columns, rowClassName, values }. headers defines an optional top band; columns defines group-row cells. Both sets of colSpans must cover visible data columns. rowClassName accepts bg-* and text-* USX utilities."
+          "description": "Group rows by a property. String shorthand or object { property, expand, defaultExpanded, headers, columns, rowClassName, values }. Re-render expand to set expanded group keys. defaultExpanded seeds groups when no expand list is supplied. headers defines an optional top band and columns defines group-row cells. Both sets of colSpans must cover the visible data columns. rowClassName accepts bg-* and text-* USX utilities."
         },
         "rowDetails": {
           "type": "object",
-          "description": "Expandable row details. React accepts a render callback; Django uses rowDetailField with rowDetails enabled."
+          "description": "Expandable rows. Re-render rowDetails.expand with the keys to open. React accepts a render callback; Django uses rowDetailField or rowDetailTemplate."
         },
         "showFooter": {
           "type": "boolean",
@@ -6120,11 +6125,6 @@ export const componentContracts = {
           "type": "string",
           "default": "",
           "description": "Additional CSS classes applied to the <table> element."
-        },
-        "expandedRows": {
-          "type": "array",
-          "default": [],
-          "description": "Django only. List of primary-key values whose detail rows are open on initial render. Mirrors the React rowDetails.expand controlled prop."
         },
         "rowDetailTemplate": {
           "type": "string",
@@ -6231,7 +6231,7 @@ export const componentContracts = {
     },
     "date-picker": {
       "component": "date-picker",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "id"
@@ -6282,12 +6282,12 @@ export const componentContracts = {
         },
         "defaultValue": {
           "type": "string",
-          "description": "Initial date (yyyy-mm-dd). Sets data-default-value on the usa-date-picker wrapper."
+          "description": "Initial date (yyyy-mm-dd) read when USWDS creates the enhanced date picker."
         },
         "value": {
           "type": "string",
           "default": null,
-          "description": "Date used to initialize the USWDS date picker, taking precedence over defaultValue."
+          "description": "Date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultValue."
         },
         "minDate": {
           "type": "string",
@@ -6342,7 +6342,7 @@ export const componentContracts = {
     },
     "date-range-picker": {
       "component": "date-range-picker",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "startId",
@@ -6418,21 +6418,21 @@ export const componentContracts = {
         },
         "defaultStartDate": {
           "type": "string",
-          "description": "Initial start date (yyyy-mm-dd). Sets data-default-value on the start usa-date-picker wrapper."
+          "description": "Initial start date (yyyy-mm-dd) read when USWDS creates the enhanced inputs."
         },
         "startDate": {
           "type": "string",
           "default": null,
-          "description": "Start date used to initialize the USWDS date picker, taking precedence over defaultStartDate."
+          "description": "Start date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultStartDate."
         },
         "defaultEndDate": {
           "type": "string",
-          "description": "Initial end date (yyyy-mm-dd). Sets data-default-value on the end usa-date-picker wrapper."
+          "description": "Initial end date (yyyy-mm-dd) read when USWDS creates the enhanced inputs."
         },
         "endDate": {
           "type": "string",
           "default": null,
-          "description": "End date used to initialize the USWDS date picker, taking precedence over defaultEndDate."
+          "description": "End date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultEndDate."
         },
         "minDate": {
           "type": "string",
@@ -6475,7 +6475,7 @@ export const componentContracts = {
     },
     "details": {
       "component": "details",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -6503,7 +6503,7 @@ export const componentContracts = {
         "open": {
           "type": "boolean",
           "default": false,
-          "description": "Whether the native disclosure is initially open."
+          "description": "Native disclosure state. Change the open attribute on the mounted details to set its visibility."
         },
         "name": {
           "type": "string",
@@ -9002,7 +9002,7 @@ export const componentContracts = {
     },
     "memorable-date": {
       "component": "memorable-date",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "id",
@@ -10331,7 +10331,7 @@ export const componentContracts = {
     },
     "radio-buttons": {
       "component": "radio-buttons",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "options",
@@ -10388,7 +10388,7 @@ export const componentContracts = {
         },
         "value": {
           "type": "string",
-          "description": "Controlled selected value in React."
+          "description": "Selected option value. Takes precedence over defaultValue and options[].defaultChecked."
         },
         "onChange": {
           "type": "function",
@@ -10411,7 +10411,7 @@ export const componentContracts = {
         },
         "options": {
           "type": "array",
-          "description": "Array of option objects: {id, value, label, ariaLabel, description, checked, disabled}"
+          "description": "Array of option objects {id, value, label, ariaLabel, description, defaultChecked, disabled}. An option's defaultChecked only seeds the initial selection."
         },
         "className": {
           "type": "string",
@@ -11504,7 +11504,7 @@ export const componentContracts = {
     },
     "swap": {
       "component": "swap",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [],
       "props": {
@@ -11564,7 +11564,13 @@ export const componentContracts = {
         },
         "inputChecked": {
           "type": "boolean",
-          "description": "Whether generated checkbox is initially checked"
+          "default": null,
+          "description": "Whether the label-mode checkbox is checked. Takes precedence over inputDefaultChecked."
+        },
+        "inputDefaultChecked": {
+          "type": "boolean",
+          "default": null,
+          "description": "Initial checked state of the label-mode checkbox when inputChecked is omitted."
         },
         "inputProps": {
           "type": "object",
@@ -11612,7 +11618,7 @@ export const componentContracts = {
     },
     "switch": {
       "component": "switch",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [],
       "props": {
@@ -11644,7 +11650,7 @@ export const componentContracts = {
         "checked": {
           "type": "boolean",
           "default": null,
-          "description": "Whether the switch is checked"
+          "description": "Whether the switch is checked. Takes precedence over defaultChecked."
         },
         "defaultChecked": {
           "type": "boolean",
@@ -12488,7 +12494,7 @@ export const componentContracts = {
     },
     "time-picker": {
       "component": "time-picker",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "id"
@@ -12544,12 +12550,12 @@ export const componentContracts = {
         },
         "defaultValue": {
           "type": "string",
-          "description": "Initial value shown in the time picker (e.g. \"1:00pm\"). Sets the value attribute on the input."
+          "description": "Initial time text read when USWDS creates the enhanced time picker."
         },
         "value": {
           "type": "string",
           "default": null,
-          "description": "Current time field value. Takes precedence over defaultValue."
+          "description": "Time text used when USWDS initializes the picker. Takes precedence over defaultValue."
         },
         "minTime": {
           "type": "string",

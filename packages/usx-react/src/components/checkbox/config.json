@@ -1,7 +1,7 @@
 {
   "name": "checkbox",
   "template": "checkbox/checkbox.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "id": "example-checkbox-1",
     "name": "example-1",
@@ -37,7 +37,7 @@
     "checked": {
       "type": "boolean",
       "default": null,
-      "description": "Whether the checkbox is checked"
+      "description": "Whether the checkbox is checked. Takes precedence over defaultChecked."
     },
     "defaultChecked": {
       "type": "boolean",

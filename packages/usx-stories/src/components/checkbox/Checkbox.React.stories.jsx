@@ -47,7 +47,7 @@ export const storyDefs = {
   },
   DisabledChecked: {
     ...getArgs(7),
-    checked: true,
+    defaultChecked: true,
     disabled: true,
   },
   DisabledTile: {
@@ -57,7 +57,7 @@ export const storyDefs = {
   },
   DisabledCheckedTile: {
     ...getArgs(9),
-    checked: true,
+    defaultChecked: true,
     tile: true,
     disabled: true,
   },
@@ -78,7 +78,7 @@ export const storyDefs = {
   SmallCheckedDisabled: {
     ...getArgs(13),
     small: true,
-    checked: true,
+    defaultChecked: true,
     disabled: true,
   },
   SmallTileDisabled: {
@@ -91,7 +91,7 @@ export const storyDefs = {
   SmallCheckedTileDisabled: {
     ...getArgs(15),
     small: true,
-    checked: true,
+    defaultChecked: true,
     tile: true,
     disabled: true,
     description: 'This is additional descriptive text for the checkbox.',

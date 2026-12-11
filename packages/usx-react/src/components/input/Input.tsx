@@ -8,6 +8,8 @@ import FormGroup from '../form-group/FormGroup';
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: ReactNode;
   id: string;
+  value?: InputHTMLAttributes<HTMLInputElement>['value'];
+  defaultValue?: InputHTMLAttributes<HTMLInputElement>['defaultValue'];
   placeholder?: string;
   error?: string | boolean;
   success?: string | boolean;

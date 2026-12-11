@@ -64,20 +64,19 @@ export default function Checkbox({
 
   const content = (
     <>
-      <div className={divClasses} {...props}>
+      <div className={divClasses}>
         <input
+          {...props}
           className={inputClasses}
           id={id}
           type="checkbox"
           name={name}
           value={value}
-          aria-label={ariaLabel || undefined}
-          {...(checked !== undefined && onChange
-            ? { checked }
-            : { defaultChecked: checked ?? defaultChecked })}
+          aria-label={ariaLabel || props['aria-label']}
+          {...(checked != null ? { checked } : { defaultChecked })}
+          onChange={onChange}
           disabled={disabled}
           required={required}
-          {...(onChange ? { onChange } : {})}
         />
         <Label
           className={ClassNames('usa-checkbox__label', labelClassName)}

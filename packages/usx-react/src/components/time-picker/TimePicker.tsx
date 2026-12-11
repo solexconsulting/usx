@@ -6,7 +6,7 @@ import Hint from '../hint/Hint';
 import ErrorMessage from '../error-message/ErrorMessage';
 import FormGroup from '../form-group/FormGroup';
 
-export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'step'> {
+export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'value' | 'step'> {
   id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
@@ -16,7 +16,7 @@ export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   error?: React.ReactNode;
   ariaDisabled?: boolean;
   defaultValue?: string | null;
-  value?: string;
+  value?: string | null;
   minTime?: string | null;
   maxTime?: string | null;
   step?: string | number | null;
@@ -86,7 +86,7 @@ export default function TimePicker({
           name={name || id}
           type="text"
           aria-describedby={describedBy}
-          {...(value !== undefined ? { value } : { defaultValue: defaultValue || undefined })}
+          defaultValue={value ?? defaultValue ?? undefined}
           disabled={disabled}
           aria-disabled={!disabled && ariaDisabled ? 'true' : undefined}
           required={required}

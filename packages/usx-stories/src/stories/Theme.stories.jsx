@@ -1446,7 +1446,7 @@ function Showcase({ resolved }) {
           name="theme-check-1"
           value="1"
           label="Normal checkbox option (checked)"
-          checked={true}
+          defaultChecked
           formGroup={false}
         />
         <Checkbox
@@ -1454,7 +1454,6 @@ function Showcase({ resolved }) {
           name="theme-check-2"
           value="1"
           label="Normal checkbox option (unchecked)"
-          checked={false}
           formGroup={false}
         />
         <Checkbox
@@ -1462,7 +1461,7 @@ function Showcase({ resolved }) {
           name="theme-check-3"
           value="1"
           label="Tile checkbox option"
-          checked={true}
+          defaultChecked
           tile={true}
           description="A checkbox with a description and tile styling."
           formGroup={false}
@@ -1498,7 +1497,7 @@ function Showcase({ resolved }) {
           name="theme-switch-on"
           value="on"
           label="Switch on"
-          checked
+          defaultChecked
           formGroup={false}
         />
         <Switch
@@ -1506,7 +1505,7 @@ function Showcase({ resolved }) {
           name="theme-switch-tile"
           value="tile"
           label="Tile switch"
-          checked
+          defaultChecked
           tile
           description="Switches use the same tile and color tokens as checkboxes."
           formGroup={false}

@@ -1,7 +1,8 @@
 import React from 'react';
 import reactSnapshot from '../../../../usx-react/src/components/swap/swap.react-snapshot.html?raw';
 import djangoSnapshot from '../../../../usx-react/src/components/swap/swap.django-snapshot.html?raw';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import Swap from '../../../../usx-react/src/components/swap/Swap.tsx';
 import { storyDefs } from './Swap.React.stories.jsx';
 import { createAllVariantsPlay } from '../../utils/playHelpers.js';
 import { componentInit } from '../../utils/storyHelpers.jsx';
@@ -72,17 +73,19 @@ const checkSwap = (def) => async (swap) => {
   const flips = def.variant === 'flip';
   const turn = () => [on, off].map((element) => getComputedStyle(element).transform);
   const before = turn();
-  if (!flips) await waitFor(() => expect([visible(on), visible(off)]).toEqual([false, true]));
+  const initiallyChecked = def.inputChecked ?? def.inputDefaultChecked ?? false;
+  await expect(input.checked).toBe(initiallyChecked);
+  if (!flips) await waitFor(() => expect([visible(on), visible(off)]).toEqual([initiallyChecked, !initiallyChecked]));
 
   // Clicking flips the checkbox and which content shows, and clicking again flips it back.
   await userEvent.click(swap);
-  await expect(input).toBeChecked();
+  await expect(input.checked).toBe(!initiallyChecked);
   if (flips) await waitFor(() => expect(turn()).not.toEqual(before));
-  else await waitFor(() => expect([visible(on), visible(off)]).toEqual([true, false]));
+  else await waitFor(() => expect([visible(on), visible(off)]).toEqual([!initiallyChecked, initiallyChecked]));
   await userEvent.click(swap);
-  await expect(input).not.toBeChecked();
+  await expect(input.checked).toBe(initiallyChecked);
   if (flips) await waitFor(() => expect(turn()).toEqual(before));
-  else await waitFor(() => expect([visible(on), visible(off)]).toEqual([false, true]));
+  else await waitFor(() => expect([visible(on), visible(off)]).toEqual([initiallyChecked, !initiallyChecked]));
 };
 
 const play = createAllVariantsPlay(
@@ -117,4 +120,16 @@ export const AllVariantsDjango = {
     return <div dangerouslySetInnerHTML={{ __html: djangoSnapshot }} />;
   },
   play,
+};
+
+export const ButtonClickCallback = {
+  args: { ...storyDefs['Button - Text'], onClick: fn() },
+  render: (args) => <Swap {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const button = canvasElement.querySelector('button.usx-swap');
+    await waitFor(() => expect(button).toHaveAttribute('data-enhanced', 'true'));
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  },
 };

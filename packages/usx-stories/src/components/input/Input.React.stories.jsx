@@ -13,16 +13,20 @@ export default {
   excludeStories: ['storyDefs'],
 };
 
+const previewPlaceholder = { placeholder: inputConfig.default.placeholder };
+
 export const storyDefs = {
   Default: inputConfig.default,
-  Value: { id: 'input-value', label: 'Current value', value: 'Current value', defaultValue: 'Ignored default' },
-  DefaultValue: { id: 'input-default-value', label: 'Initial value', defaultValue: 'Editable initial value' },
+  Value: { ...previewPlaceholder, id: 'input-value', label: 'Current value', value: 'Current value', defaultValue: 'Ignored default' },
+  DefaultValue: { ...previewPlaceholder, id: 'input-default-value', label: 'Initial value', defaultValue: 'Editable initial value' },
   WithHint: {
+    ...previewPlaceholder,
     id: 'example-input-2',
     label: 'Input with hint',
     hint: 'Enter your full legal name.',
   },
   Required: {
+    ...previewPlaceholder,
     id: 'example-input-3',
     label: 'Required input',
     required: true,
@@ -34,26 +38,31 @@ export const storyDefs = {
     placeholder: 'Search…',
   },
   ErrorState: {
+    ...previewPlaceholder,
     id: 'example-input-5',
     label: 'Error state input',
     error: 'Enter a valid email address.',
   },
   ErrorStateNoMessage: {
+    ...previewPlaceholder,
     id: 'example-input-6',
     label: 'Error state (no message)',
     error: true,
   },
   SuccessState: {
+    ...previewPlaceholder,
     id: 'example-input-7',
     label: 'Success state input',
     success: 'Your email address has been accepted.',
   },
   SuccessStateNoMessage: {
+    ...previewPlaceholder,
     id: 'example-input-8',
     label: 'Success state (no message)',
     success: true,
   },
   Disabled: {
+    ...previewPlaceholder,
     id: 'example-input-9',
     label: 'Disabled input',
     disabled: true,

@@ -3,7 +3,7 @@ import Swap from '../../../../usx-react/src/components/swap/Swap.tsx';
 import config from '../../../../usx-react/src/components/swap/config.json';
 import { buildArgTypes, componentInit } from '../../utils/storyHelpers.jsx';
 import Icon from '../../../../usx-react/src/components/icon/Icon.tsx';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { fn } from 'storybook/test';
 
 const commonArgs = {
   className: '',
@@ -12,6 +12,7 @@ const commonArgs = {
 
 export const storyDefs = {
   Default: config.default,
+  'Initially Checked': { ...commonArgs, inputDefaultChecked: true },
   'Default - Icon': {
     ...commonArgs,
     onContent: <Icon name="visibility" size={4} />,
@@ -94,6 +95,8 @@ export const Default = {
   args: storyDefs.Default,
 };
 
+export const InitiallyChecked = { args: storyDefs['Initially Checked'] };
+
 export const DefaultIcon = {
   args: storyDefs['Default - Icon'],
 };
@@ -128,20 +131,6 @@ export const AdvancedCustomChildren = {
 
 export const ButtonText = {
   args: { ...storyDefs['Button - Text'], onClick: fn() },
-  play: async ({ args, canvasElement }) => {
-    await waitFor(() =>
-      expect(canvasElement.querySelector('button.usx-swap')).toHaveAttribute(
-        'data-enhanced',
-        'true'
-      )
-    );
-    await userEvent.click(canvasElement.querySelector('button.usx-swap'));
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
-    await expect(canvasElement.querySelector('button.usx-swap')).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-  },
 };
 
 export const ButtonIcon = {

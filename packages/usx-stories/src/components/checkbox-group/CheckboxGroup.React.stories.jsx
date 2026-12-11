@@ -38,10 +38,10 @@ export const storyDefs = {
   WithInitialChecks: {
     id: 'historical-figures-initial-checks',
     name: 'historical-figures-initial-checks',
-    legend: 'Initial and current checks',
+    legend: 'Initially checked options',
     checkboxProps: [
       { ...options[0], defaultChecked: true },
-      { ...options[1], checked: true },
+      { ...options[1], defaultChecked: true },
       options[2],
     ],
   },

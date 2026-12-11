@@ -15,6 +15,8 @@ export interface SwapProps extends React.HTMLAttributes<HTMLElement> {
   onContent?: React.ReactNode;
   offContent?: React.ReactNode;
   includeInput?: boolean;
+  inputChecked?: boolean;
+  inputDefaultChecked?: boolean;
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
   onClassName?: string;
   offClassName?: string;
@@ -31,6 +33,8 @@ const Swap: React.FC<SwapProps> = ({
   onContent = 'ON',
   offContent = 'OFF',
   includeInput = true,
+  inputChecked,
+  inputDefaultChecked,
   inputProps = {},
   onClassName = '',
   offClassName = '',
@@ -45,11 +49,15 @@ const Swap: React.FC<SwapProps> = ({
   );
   const onClasses = ClassNames('usx-swap-on', onClassName);
   const offClasses = ClassNames('usx-swap-off', offClassName);
+  const { checked: nativeChecked, defaultChecked: nativeDefaultChecked, ...inputAttributes } = inputProps;
+  const checked = inputChecked ?? nativeChecked;
+  const defaultChecked = inputDefaultChecked ?? nativeDefaultChecked;
 
   const content = children || (
     <>
       {as === 'label' && includeInput ? (
-        <input type="checkbox" autoComplete="off" {...inputProps} />
+        <input type="checkbox" autoComplete="off" {...inputAttributes}
+          {...(checked != null ? { checked } : { defaultChecked })} />
       ) : null}
       <span className={onClasses}>{onContent}</span>
       <span className={offClasses}>{offContent}</span>

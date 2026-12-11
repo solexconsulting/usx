@@ -31,3 +31,4 @@ export const WithError = createStory(storyDefs.WithError);
 export const MinMaxDate = createStory(storyDefs.MinMaxDate);
 
 export const WithValues = createStory(storyDefs.WithValues);
+export const WithClearedStart = createStory(storyDefs.WithClearedStart);

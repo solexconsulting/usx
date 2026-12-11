@@ -151,7 +151,7 @@ for (const lib of [esm, cjs]) {
   ));
 
   const itemProps = {
-    id: 'item', title: 'Details', children: 'Item content', expanded: true, headingAs: 'h2',
+    id: 'item', title: 'Details', children: 'Item content', defaultExpanded: true, headingAs: 'h2',
     headingClassName: 'custom-heading', contentClassName: 'custom-content', handleToggle: onClick,
   };
   const item = render(lib.AccordionItem, itemProps);

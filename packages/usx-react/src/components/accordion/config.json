@@ -1,7 +1,7 @@
 {
   "name": "accordion",
   "template": "accordion/accordion.django.html",
-  "version": 5,
+  "version": 6,
   "default": {
     "id": "accordion-default",
     "items": [
@@ -36,7 +36,7 @@
     "items": {
       "type": "array",
       "default": [],
-      "description": "Accordion items. The parent supplies the heading element and heading/content classes for every item.",
+      "description": "Accordion items. Use defaultExpanded to seed an open panel.",
       "items": {
         "type": "object",
         "description": "Props for one accordion item. If id is omitted, the accordion id and item index are used.",

@@ -156,7 +156,7 @@ function DataTable({
     groupBy, groupColumns: groupConfig?.columns || [],
     groupHeaders: groupConfig?.headers || groupConfig?.columns || [],
     groupValues: groupConfig?.values || {},
-    groups, expandedGroups, expandedRows: new Set(detailConfig?.expand || []),
+    groups, expandedGroups, expandedRows: new Set(detailConfig?.expand?.map(String) || []),
     rowDetails, responsive, totalCols, placeholder, searchQuery: searchQuery ?? '', infinite, loading,
   };
   const tableClasses = classnames(

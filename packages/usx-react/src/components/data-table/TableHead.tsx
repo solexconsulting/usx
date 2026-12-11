@@ -71,7 +71,7 @@ export default function TableHead({ className = '', children, ...props }: TableH
     <th scope="col" rowSpan={selectionRowSpan > 1 ? selectionRowSpan : undefined} className={classnames('usx-data-table__cell', 'usx-data-table__cell--selection', `usx-data-table__cell--valign-${selectionVerticalAlign}`)}>
       {selectionMode === 'checkbox' && allowSelectAll && (
         <Checkbox id={`${id}-select-all`} value="" label="" ariaLabel={paginated ? 'Select all rows on this page' : 'Select all rows'} small={true} formGroup={false}
-          checked={isAllSelected} />
+          defaultChecked={isAllSelected} />
       )}
     </th>
   );

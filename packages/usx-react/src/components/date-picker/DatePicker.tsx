@@ -5,7 +5,7 @@ import Hint from '../hint/Hint';
 import ErrorMessage from '../error-message/ErrorMessage';
 import FormGroup from '../form-group/FormGroup';
 
-export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue'> {
+export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'defaultValue' | 'value'> {
   id: string;
   extraAttributes?: Record<string, unknown>;
   label?: React.ReactNode;
@@ -14,7 +14,7 @@ export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   hint?: React.ReactNode;
   error?: React.ReactNode;
   defaultValue?: string | null;
-  value?: string;
+  value?: string | null;
   minDate?: string | null;
   maxDate?: string | null;
   rangeDate?: string | null;
@@ -47,6 +47,7 @@ export default function DatePicker({
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  const initialDate = value ?? defaultValue;
 
   const content = (
     <>
@@ -60,7 +61,7 @@ export default function DatePicker({
       <div
         {...extraAttributes}
         className={classNames('usa-date-picker', 'usx-date-picker', className)}
-        {...((value ?? defaultValue) ? { 'data-default-value': value ?? defaultValue } : {})}
+        data-default-value={initialDate || undefined}
         {...(minDate ? { 'data-min-date': minDate } : {})}
         {...(maxDate ? { 'data-max-date': maxDate } : {})}
         {...(rangeDate ? { 'data-range-date': rangeDate } : {})}

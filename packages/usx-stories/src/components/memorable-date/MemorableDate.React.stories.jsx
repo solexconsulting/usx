@@ -13,28 +13,44 @@ export default {
   excludeStories: ['storyDefs'],
 };
 
+const example = { ...config.default, legend: 'Date of Birth' };
+
 export const storyDefs = {
-  Default: config.default,
-  WithValues: { id: 'memorable-date-values', month: '6', day: '20', year: '1990', defaultMonth: '5', defaultDay: '19', defaultYear: '1989' },
+  Default: example,
+  WithValues: {
+    ...example,
+    id: 'memorable-date-values',
+    month: '6',
+    day: '20',
+    year: '1990',
+    defaultMonth: '5',
+    defaultDay: '19',
+    defaultYear: '1989',
+  },
   Disabled: {
+    ...example,
     id: 'memorable-date-disabled',
     disabled: true,
   },
   AriaDisabled: {
+    ...example,
     id: 'memorable-date-aria-disabled',
     ariaDisabled: true,
   },
   Required: {
+    ...example,
     id: 'memorable-date-required',
     required: true,
   },
   WithDefaultValues: {
+    ...example,
     id: 'memorable-date-default-value',
     defaultMonth: '5',
     defaultDay: '22',
     defaultYear: '1990',
   },
   WithError: {
+    ...example,
     id: 'memorable-date-error',
     defaultDay: '32',
     defaultYear: '1990',

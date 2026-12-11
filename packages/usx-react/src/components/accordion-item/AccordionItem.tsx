@@ -7,7 +7,7 @@ export interface AccordionItemProps {
     title: React.ReactNode;
     id: string;
     children?: React.ReactNode;
-    expanded?: boolean;
+    defaultExpanded?: boolean;
     headingClassName?: string;
     contentClassName?: string;
     headingAs?: AccordionHeadingAs;
@@ -18,7 +18,7 @@ export default function AccordionItem({
     title,
     id,
     children,
-    expanded = false,
+    defaultExpanded = false,
     headingClassName,
     contentClassName,
     headingAs = 'h3',
@@ -34,7 +34,7 @@ export default function AccordionItem({
                 <button
                     type="button"
                     className="usa-accordion__button"
-                    aria-expanded={expanded}
+                    aria-expanded={defaultExpanded}
                     aria-controls={`${id}-content`}
                     onClick={handleToggle}>
                     {title}
@@ -44,7 +44,7 @@ export default function AccordionItem({
                 id={`${id}-content`}
                 aria-labelledby={`${id}-heading`}
                 className={contentClasses}
-                hidden={!expanded}>
+                hidden={!defaultExpanded}>
                 {children}
             </div>
         </>

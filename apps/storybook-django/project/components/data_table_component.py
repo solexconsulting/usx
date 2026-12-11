@@ -40,7 +40,9 @@ class DataTableComponent(Component):
             group_by = group_by_raw or None
 
         selection_mode = props.get("selectionMode") or None
-        row_details = bool(props.get("rowDetails"))
+        detail_config = props.get("rowDetails")
+        row_details = bool(detail_config)
+        expanded_rows = (detail_config.get("expand") or []) if isinstance(detail_config, dict) else []
         table_ctx = helper.build_table_context(
             columns,
             data,
@@ -55,6 +57,7 @@ class DataTableComponent(Component):
         ctx = {
             **props, **table_ctx, 'serverTotalCount': None,
             'select': selected,
+            'expandedRows': [str(key) for key in expanded_rows],
             'searchQuery': props.get('searchQuery') or '',
             'searchLabel': props.get('searchLabel') or 'Search',
             'searchDebounce': max(0, int(props.get('searchDebounce') or 0)),
@@ -71,13 +74,16 @@ class DataTableComponent(Component):
         group_values = group_by_raw.get('values') or {} if isinstance(group_by_raw, dict) else {}
         if table_ctx['groups']:
             groups = []
+            expanded_groups = group_by_raw.get('expand') if isinstance(group_by_raw, dict) else None
+            expanded_keys = set(map(str, expanded_groups)) if expanded_groups is not None else None
             for group in table_ctx['groups']:
                 cells = []
                 for index, column in enumerate(group_columns):
                     raw = group_values.get(group['key'], {}).get(column['key'], group['key'] if index == 0 else '')
                     options = raw if isinstance(raw, dict) else {}
                     cells.append({'column': column, 'value': options.get('value', raw), 'options': options})
-                groups.append({**group, 'rows': helper.plan_cells(group['rows'], leaf_columns, props.get('primaryKey') or 'id'), 'groupCells': cells})
+                expanded = default_expanded if expanded_keys is None else str(group['key']) in expanded_keys
+                groups.append({**group, 'rows': helper.plan_cells(group['rows'], leaf_columns, props.get('primaryKey') or 'id'), 'groupCells': cells, 'expanded': expanded})
             ctx['groups'] = groups
         else:
             ctx['data'] = helper.plan_cells(table_ctx['data'], leaf_columns, props.get('primaryKey') or 'id')
@@ -96,9 +102,5 @@ class DataTableComponent(Component):
             ctx['showSummary'] = options.get('showSummary', True)
         if props.get("showFooter"):
             ctx["footerValues"] = helper.compute_footer(table_ctx["leaf_columns"], data)
-
-        # Pass defaultExpanded for grouped stories
-        if group_by:
-            ctx["defaultExpanded"] = default_expanded
 
         return ctx

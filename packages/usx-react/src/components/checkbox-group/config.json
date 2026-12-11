@@ -1,7 +1,7 @@
 {
   "name": "checkbox-group",
   "template": "checkbox-group/checkbox-group.django.html",
-  "version": 4,
+  "version": 5,
   "required": ["name"],
   "default": {
     "id": "historical-figures",
@@ -65,7 +65,7 @@
     },
     "checkboxProps": {
       "type": "array",
-      "description": "Checkbox props. Item values override group name, tile, and small defaults; omitted IDs use the group id or name plus the item index.",
+      "description": "Checkbox props. An item's checked value takes precedence over its defaultChecked value. Item values override group name, tile, and small defaults. Omitted IDs use the group ID or name plus the item index.",
       "items": {
         "type": "object",
         "component": "checkbox",

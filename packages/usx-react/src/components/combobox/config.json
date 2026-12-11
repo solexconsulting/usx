@@ -1,7 +1,7 @@
 {
   "name": "combobox",
   "template": "combobox/combobox.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "id": "fruit",
     "name": "fruit",
@@ -315,12 +315,12 @@
     },
     "defaultValue": {
       "type": "string",
-      "description": "Default selected value"
+      "description": "Initial option value read when USWDS creates the enhanced combobox."
     },
     "value": {
       "type": "string",
       "default": null,
-      "description": "Option used to initialize the USWDS combo box, taking precedence over defaultValue."
+      "description": "Option value used when USWDS initializes the combobox. Takes precedence over defaultValue."
     },
     "error": {
       "type": "slot",

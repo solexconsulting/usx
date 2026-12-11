@@ -73,7 +73,7 @@ const fruitOptions = [
 
 export const storyDefs = {
   Default: config.default,
-  WithValue: { id: 'fruit-value', name: 'fruit-value', label: 'Current fruit', value: 'peach', defaultValue: 'mango', options: fruitOptions },
+  WithValue: { id: 'fruit-value', name: 'fruit-value', label: 'Prefilled fruit', value: 'peach', defaultValue: 'mango', options: fruitOptions },
   Unenhanced: { ...config.default, id: 'fruit-unenhanced', name: 'fruit-unenhanced', extraAttributes: { 'data-enhanced': 'true' } },
   Disabled: {
     id: 'fruit-disabled',

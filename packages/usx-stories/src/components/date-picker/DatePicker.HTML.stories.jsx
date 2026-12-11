@@ -57,9 +57,10 @@ const checkPicker = (def) => async (group) => {
   await expect(calendar).toBeEmptyDOMElement();
   await expect(calendar.hidden).toBe(true);
 
-  if (def.value ?? def.defaultValue) {
-    await expect(internal.value).toBe(def.value ?? def.defaultValue);
-    await expect(external.value).toBe(toDisplay(def.value ?? def.defaultValue));
+  const initialDate = def.value ?? def.defaultValue;
+  if (initialDate) {
+    await expect(internal.value).toBe(initialDate);
+    await expect(external.value).toBe(toDisplay(initialDate));
   } else {
     await expect(external.value).toBe('');
   }

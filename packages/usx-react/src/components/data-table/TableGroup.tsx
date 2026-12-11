@@ -7,7 +7,7 @@ export interface TableGroupProps extends React.HTMLAttributes<HTMLTableSectionEl
   label: React.ReactNode;
   groupKey: string;
   rows?: TableRowData[];
-  /** Initial expanded state; runtime toggles are owned by data-table.mjs. */
+  /** Rendered expansion state. The enhancer applies changes on the mounted table. */
   expanded?: boolean;
   colSpan?: number;
 }
@@ -47,7 +47,7 @@ export default function TableGroup({
             style={{ backgroundColor: options?.backgroundColor || column.backgroundColor,
               color: options?.color || column.color }}>
             {index === 0
-              ? <button type="button" className="usx-data-table__group-toggle" aria-expanded={isExpanded}
+              ? <button type="button" className="usx-data-table__group-toggle" aria-expanded={isExpanded} data-expanded={isExpanded}
                 aria-controls={contentId}>{content ?? label}</button>
               : align === 'center' ? <div className="usx-data-table__cell-content">{content ?? null}</div> : content ?? null}
           </Tag>;

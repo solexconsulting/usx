@@ -63,6 +63,8 @@ export default function DateRangePicker({
   const endHintId = endHint ? `${endId}-hint` : undefined;
   const endErrorId = endError ? `${endId}-error` : undefined;
   const endDescribedBy = [endHintId, endErrorId].filter(Boolean).join(' ') || undefined;
+  const initialStartDate = startDate ?? defaultStartDate;
+  const initialEndDate = endDate ?? defaultEndDate;
 
   return (
     <div
@@ -82,7 +84,7 @@ export default function DateRangePicker({
         <div
           data-enhanced={extraAttributes?.['data-enhanced'] === 'true' ? 'true' : undefined}
           className="usa-date-picker usx-date-picker"
-          {...((startDate ?? defaultStartDate) ? { 'data-default-value': startDate ?? defaultStartDate } : {})}
+          data-default-value={initialStartDate || undefined}
         >
           <input
             className="usa-input usx-input"
@@ -107,7 +109,7 @@ export default function DateRangePicker({
         <div
           data-enhanced={extraAttributes?.['data-enhanced'] === 'true' ? 'true' : undefined}
           className="usa-date-picker usx-date-picker"
-          {...((endDate ?? defaultEndDate) ? { 'data-default-value': endDate ?? defaultEndDate } : {})}
+          data-default-value={initialEndDate || undefined}
         >
           <input
             className="usa-input usx-input"

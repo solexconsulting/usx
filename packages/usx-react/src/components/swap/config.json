@@ -1,7 +1,7 @@
 {
   "name": "swap",
   "template": "swap/swap.django.html",
-  "version": 3,
+  "version": 4,
   "default": {
     "className": "",
     "variant": "default",
@@ -62,7 +62,13 @@
     },
     "inputChecked": {
       "type": "boolean",
-      "description": "Whether generated checkbox is initially checked"
+      "default": null,
+      "description": "Whether the label-mode checkbox is checked. Takes precedence over inputDefaultChecked."
+    },
+    "inputDefaultChecked": {
+      "type": "boolean",
+      "default": null,
+      "description": "Initial checked state of the label-mode checkbox when inputChecked is omitted."
     },
     "inputProps": {
       "type": "object",

@@ -10,7 +10,7 @@ export interface RadioOption {
   label: React.ReactNode;
   ariaLabel?: string;
   description?: React.ReactNode;
-  checked?: boolean;
+  defaultChecked?: boolean;
   disabled?: boolean;
 }
 
@@ -70,11 +70,9 @@ const RadioButtons: React.FC<RadioButtonsProps> = ({
           name={name}
           value={opt.value}
           aria-label={opt.ariaLabel}
-          {...(value !== undefined && onChange
+          {...(value != null
             ? { checked: value === opt.value }
-            : { defaultChecked: (value ?? defaultValue) !== undefined
-                ? (value ?? defaultValue) === opt.value
-                : !!opt.checked })}
+            : { defaultChecked: defaultValue != null ? defaultValue === opt.value : opt.defaultChecked })}
           onChange={onChange}
           disabled={!!opt.disabled}
         />

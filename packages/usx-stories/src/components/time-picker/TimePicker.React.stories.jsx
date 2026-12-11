@@ -23,7 +23,7 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
-  WithValue: { ...config.default, id: 'appointment-time-value', name: 'appointment-time-value', label: 'Current time', value: '2:30pm', defaultValue: '1:00pm' },
+  WithValue: { ...config.default, id: 'appointment-time-value', name: 'appointment-time-value', label: 'Prefilled time', value: '2:30pm', defaultValue: '1:00pm' },
   Unenhanced: { ...config.default, id: 'appointment-time-unenhanced', name: 'appointment-time-unenhanced', extraAttributes: { 'data-enhanced': 'true' } },
   Disabled: {
     id: 'appointment-time-disabled',

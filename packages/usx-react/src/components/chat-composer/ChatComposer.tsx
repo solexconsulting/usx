@@ -16,7 +16,8 @@ export interface ChatComposerEmoji {
 
 export interface ChatComposerProps {
   id: string;
-  value?: string;
+  value?: string | null;
+  defaultValue?: string;
   formAction?: string;
   disabled?: boolean;
   allowAttachments?: boolean;
@@ -34,7 +35,8 @@ export interface ChatComposerProps {
 
 export default function ChatComposer({
   id,
-  value = '',
+  value,
+  defaultValue,
   formAction,
   disabled = false,
   allowAttachments = false,
@@ -48,6 +50,8 @@ export default function ChatComposer({
   requireRecipients = false,
   threadRootId,
 }: ChatComposerProps) {
+  const initialValue = value ?? defaultValue ?? '';
+
   return (
     <form
       id={`${id}-composer`}
@@ -112,7 +116,7 @@ export default function ChatComposer({
         screenReaderOnlyLabel
         formGroup={false}
         name="message"
-        defaultValue={value}
+        defaultValue={initialValue}
         disabled={disabled}
         placeholder={isThread ? 'Reply in thread' : 'Write a message'}
         rows={2}
@@ -203,7 +207,7 @@ export default function ChatComposer({
           className="usx-chat__send"
           iconProps={[{ name: 'send' }]}
           disabled={
-            disabled || !value.trim() || (requireRecipients && !recipientId && !recipientIds.length)
+            disabled || !initialValue.trim() || (requireRecipients && !recipientId && !recipientIds.length)
           }
         >{isThread ? 'Send reply' : 'Send'}</Button>
       </div>

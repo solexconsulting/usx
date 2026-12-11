@@ -1,7 +1,7 @@
 {
   "name": "date-range-picker",
   "template": "date-range-picker/date-range-picker.django.html",
-  "version": 4,
+  "version": 5,
   "required": ["startId", "endId", "startLabel", "endLabel"],
   "default": {
     "startId": "event-date-start",
@@ -79,21 +79,21 @@
     },
     "defaultStartDate": {
       "type": "string",
-      "description": "Initial start date (yyyy-mm-dd). Sets data-default-value on the start usa-date-picker wrapper."
+      "description": "Initial start date (yyyy-mm-dd) read when USWDS creates the enhanced inputs."
     },
     "startDate": {
       "type": "string",
       "default": null,
-      "description": "Start date used to initialize the USWDS date picker, taking precedence over defaultStartDate."
+      "description": "Start date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultStartDate."
     },
     "defaultEndDate": {
       "type": "string",
-      "description": "Initial end date (yyyy-mm-dd). Sets data-default-value on the end usa-date-picker wrapper."
+      "description": "Initial end date (yyyy-mm-dd) read when USWDS creates the enhanced inputs."
     },
     "endDate": {
       "type": "string",
       "default": null,
-      "description": "End date used to initialize the USWDS date picker, taking precedence over defaultEndDate."
+      "description": "End date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultEndDate."
     },
     "minDate": {
       "type": "string",

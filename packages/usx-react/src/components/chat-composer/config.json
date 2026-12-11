@@ -1,7 +1,7 @@
 {
   "name": "chat-composer",
   "template": "chat-composer/chat-composer.django.html",
-  "version": 1,
+  "version": 2,
   "kind": "subcomponent",
   "parents": ["chat"],
   "required": [
@@ -35,8 +35,13 @@
     },
     "value": {
       "type": "string",
+      "default": null,
+      "description": "Initial message text. Takes precedence over defaultValue."
+    },
+    "defaultValue": {
+      "type": "string",
       "default": "",
-      "description": "Initial message text."
+      "description": "Initial message text when value is omitted."
     },
     "formAction": {
       "type": "string",

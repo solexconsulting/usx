@@ -85,6 +85,11 @@ markup present when it runs, while HTML inserted later needs the relevant
 USWDS module's `init(root)`. See Storybook's **Documentation → USX React →
 JavaScript Enhancement** guide.
 
+Django form props set the initial values of the rendered controls. The browser
+handles editing and submission after mounting. See the
+[component state reference](../../docs/component-state.md) for initial defaults
+and components with their own state protocol.
+
 Ordinary template variables are escaped. Props that intentionally accept HTML
 or JavaScript handlers must contain trusted content, not unsanitized user input.
 

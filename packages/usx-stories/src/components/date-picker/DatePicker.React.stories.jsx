@@ -23,7 +23,7 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
-  WithValue: { ...config.default, id: 'date-picker-value', name: 'date-picker-value', label: 'Current date', value: '2021-06-20', defaultValue: '2020-05-22' },
+  WithValue: { ...config.default, id: 'date-picker-value', name: 'date-picker-value', label: 'Prefilled date', value: '2021-06-20', defaultValue: '2020-05-22' },
   Unenhanced: { ...config.default, id: 'appointment-date-unenhanced', name: 'appointment-date-unenhanced', extraAttributes: { 'data-enhanced': 'true' } },
   Disabled: {
     id: 'appointment-date-disabled',

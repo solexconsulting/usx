@@ -25,7 +25,7 @@ const checks = Object.fromEntries(Object.entries(storyDefs).filter(([key]) => !k
   const box = section.querySelector('.usa-combo-box.usx-combo-box');
   await waitFor(() => expect(box).toHaveAttribute('data-enhanced', 'true'));
   await expect(Boolean(box.classList.contains('usx-combo-box--error'))).toBe(Boolean(def.error));
-  await expect(box.getAttribute('data-default-value')).toBe(def.value ?? def.defaultValue ?? null);
+  await expect(box.getAttribute('data-default-value')).toBe((def.value ?? def.defaultValue) || null);
   await expect(box.getAttribute('data-placeholder')).toBe(def.placeholder ?? null);
   const input = box.querySelector('input.usa-combo-box__input');
   const select = box.querySelector('select.usa-combo-box__select');

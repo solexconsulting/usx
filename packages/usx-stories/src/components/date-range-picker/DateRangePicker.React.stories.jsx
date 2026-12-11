@@ -23,7 +23,23 @@ export default {
 
 export const storyDefs = {
   Default: config.default,
-  WithValues: { startId: 'event-date-value-start', endId: 'event-date-value-end', startLabel: 'Event start date', endLabel: 'Event end date', startHint: 'mm/dd/yyyy', endHint: 'mm/dd/yyyy', startDate: '2021-06-20', endDate: '2021-06-27', defaultStartDate: '2020-05-22', defaultEndDate: '2020-05-29' },
+  WithValues: {
+    ...config.default,
+    startId: 'event-date-value-start',
+    endId: 'event-date-value-end',
+    startDate: '2021-06-20',
+    endDate: '2021-06-27',
+    defaultStartDate: '2020-05-22',
+    defaultEndDate: '2020-05-29',
+  },
+  WithClearedStart: {
+    ...config.default,
+    startId: 'event-date-cleared-start',
+    endId: 'event-date-cleared-end',
+    startDate: '',
+    defaultStartDate: '2020-05-22',
+    defaultEndDate: '2020-05-29',
+  },
   Unenhanced: { ...config.default, startId: 'event-date-start-unenhanced', endId: 'event-date-end-unenhanced', extraAttributes: { 'data-enhanced': 'true' } },
   Disabled: {
     startId: 'event-date-disabled-start',
@@ -84,3 +100,4 @@ export const WithError = { args: storyDefs.WithError };
 export const MinMaxDate = { args: storyDefs.MinMaxDate };
 
 export const WithValues = { args: storyDefs.WithValues };
+export const WithClearedStart = { args: storyDefs.WithClearedStart };

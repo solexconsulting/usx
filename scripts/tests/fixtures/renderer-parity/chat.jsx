@@ -61,6 +61,8 @@ const samples = {
   'chat-composer': [
     { id: 'parity' },
     { id: 'parity', value: 'Draft', allowAttachments: true, allowFormatting: true },
+    { id: 'parity', defaultValue: 'Starting draft' },
+    { id: 'parity', value: '', defaultValue: 'Starting draft' },
   ],
   'chat-directory': [
     { id: 'directory', currentUserId: 'user' },

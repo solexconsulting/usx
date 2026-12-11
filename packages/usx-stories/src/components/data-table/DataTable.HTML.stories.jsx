@@ -212,6 +212,15 @@ const checkBehavior = async ({ canvasElement, step }) => {
     await userEvent.click(groupButton);
     await expect(groupButton).toHaveAttribute('aria-expanded', 'true');
     await expect(groupContent).not.toHaveAttribute('hidden');
+    await userEvent.click(groupButton);
+    groupButton.dataset.expanded = 'true';
+    await waitFor(() => expect(groupButton).toHaveAttribute('aria-expanded', 'true'));
+    await expect(groupContent).toBeVisible();
+    const groupEvents = [];
+    groupTable.closest('[data-usx-data-table]').addEventListener('usx:data-table:group-toggle', (event) => groupEvents.push(event.detail));
+    await userEvent.click(groupButton);
+    await expect(groupEvents).toEqual([{ group: groupContent.id, expanded: false }]);
+    await expect(groupContent).not.toBeVisible();
 
     const details = tableFor(canvasElement, 'Row Details');
     const detailButton = details.querySelector('.usx-data-table__detail-toggle');
@@ -220,6 +229,16 @@ const checkBehavior = async ({ canvasElement, step }) => {
     await userEvent.click(detailButton);
     await expect(detailButton).toHaveAttribute('aria-expanded', 'true');
     await expect(panel).not.toHaveAttribute('hidden');
+    await userEvent.click(detailButton);
+    detailButton.dataset.expanded = 'true';
+    await waitFor(() => expect(detailButton).toHaveAttribute('aria-expanded', 'true'));
+    await expect(detailButton).toHaveAccessibleName('Collapse row details');
+    await expect(panel).toBeVisible();
+    const detailEvents = [];
+    details.closest('[data-usx-data-table]').addEventListener('usx:data-table:detail-toggle', (event) => detailEvents.push(event.detail));
+    await userEvent.click(detailButton);
+    await expect(detailEvents).toEqual([{ rowKey: detailButton.closest('tr').dataset.rowKey, expanded: false }]);
+    await expect(panel).not.toBeVisible();
   });
 };
 

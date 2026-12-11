@@ -19,7 +19,7 @@
         {% if disabled %}disabled{% elif ariaDisabled %}aria-disabled="true"{% endif %}
         {% if required %}required{% endif %}
       >
-        <option value="">- Select -</option>
+        <option value=""{% if required %} disabled hidden{% endif %}{% if month == '' or month is None and defaultMonth == '' or required and month is None and defaultMonth is None %} selected{% endif %}>- Select -</option>
         <option value="1" {% if month is not None and month == "1" or month is None and defaultMonth == "1" %}selected{% endif %}>January</option>
         <option value="2" {% if month is not None and month == "2" or month is None and defaultMonth == "2" %}selected{% endif %}>February</option>
         <option value="3" {% if month is not None and month == "3" or month is None and defaultMonth == "3" %}selected{% endif %}>March</option>

@@ -26,7 +26,7 @@ function DataRow({ row, rowIndex, plannedCells }: { row: TableRowData; rowIndex:
   const isDisabled = disabled.includes(key);
   const visibleCols = leafColumns(columns);
   const hasRowDetails = !!rowDetails;
-  const isExpanded = expandedRows.has(key);
+  const isExpanded = expandedRows.has(String(key));
   const renderDetail = typeof rowDetails === 'function' ? rowDetails : rowDetails?.render;
   const expandLabel = rowDetails && typeof rowDetails === 'object' ? rowDetails.expandLabel : undefined;
   const totalCols = visibleCols.length + Number(!!selectionMode) + Number(hasRowDetails);
@@ -42,11 +42,11 @@ function DataRow({ row, rowIndex, plannedCells }: { row: TableRowData; rowIndex:
         options={[{ id: selectionInputId, value: String(key), label: '', ariaLabel: `Select row ${String(key)}`, disabled: isDisabled }]} />
       : <Checkbox id={selectionInputId} name={`${id}-selection`} value={String(key)}
         label="" ariaLabel={`Select row ${String(key)}`} small={true} formGroup={false}
-        checked={selected} disabled={isDisabled} />}
+        defaultChecked={selected} disabled={isDisabled} />}
   </td>;
   const detailToggleCell = hasRowDetails && <td key="__detail-toggle__" className="usx-data-table__cell usx-data-table__cell--detail-toggle">
     <Button variant="unstyled" className="usx-data-table__detail-toggle"
-      aria-expanded={isExpanded} aria-controls={`${id}-row-detail-${key}`}
+      aria-expanded={isExpanded} data-expanded={isExpanded} aria-controls={`${id}-row-detail-${key}`}
       data-detail-label={expandLabel ? 'custom' : undefined}
       aria-label={expandLabel ? typeof expandLabel === 'function' ? expandLabel(row) : expandLabel
         : `${isExpanded ? 'Collapse' : 'Expand'} row details`}

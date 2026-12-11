@@ -1,7 +1,7 @@
 {
   "name": "details",
   "template": "details/details.django.html",
-  "version": 4,
+  "version": 5,
   "default": {
     "summaryProps": {
       "children": "Help finding your reference number"
@@ -28,7 +28,7 @@
     "open": {
       "type": "boolean",
       "default": false,
-      "description": "Whether the native disclosure is initially open."
+      "description": "Native disclosure state. Change the open attribute on the mounted details to set its visibility."
     },
     "name": {
       "type": "string",

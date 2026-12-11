@@ -57,7 +57,7 @@ const checkRange = (def) => async (range) => {
     [start, def.startId, def.startLabel, def.startHint, def.startError, def.startDate ?? def.defaultStartDate],
     [end, def.endId, def.endLabel, def.endHint, def.endError, def.endDate ?? def.defaultEndDate],
   ];
-  for (const [side, id, label, hint, error, defaultValue] of sides) {
+  for (const [side, id, label, hint, error, initialDate] of sides) {
     await expect(side.external.id).toMatch(snapshotId(id));
     await expect(side.external).toHaveAccessibleName(new RegExp(`${label}$`));
     const hintElement = side.group.querySelector('.usa-hint');
@@ -71,9 +71,9 @@ const checkRange = (def) => async (range) => {
       Boolean(def.required)
     );
     await expect(side.calendar().hidden).toBe(true);
-    if (defaultValue) {
-      await expect(side.internal.value).toBe(defaultValue);
-      await expect(side.external.value).toBe(toDisplay(defaultValue));
+    if (initialDate) {
+      await expect(side.internal.value).toBe(initialDate);
+      await expect(side.external.value).toBe(toDisplay(initialDate));
     } else {
       await expect(side.external.value).toBe('');
     }

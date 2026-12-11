@@ -123,7 +123,7 @@ function enhance(shell, previousState = null) {
     attributeFilter: ['data-total-count', 'data-current-page', 'data-page-size',
       'data-initial-sort-key', 'data-initial-sort-direction', 'data-selected-keys',
       'data-search-query', 'data-search-debounce', 'data-item-singular', 'data-item-plural',
-      'data-selected'],
+      'data-selected', 'data-expanded'],
   };
   const pauseObservation = (action) => {
     selfObserver?.disconnect();
@@ -430,26 +430,30 @@ function enhance(shell, previousState = null) {
   };
   listen(table, 'click', activateRow);
   listen(table, 'keydown', activateRow);
-  for (const button of table.querySelectorAll('.usx-data-table__group-toggle[aria-controls]')) {
-    listen(button, 'click', () => {
-      const target = shell.ownerDocument.getElementById(button.getAttribute('aria-controls'));
-      if (!target) return;
-      setHidden(target, !target.hidden);
-      setAttribute(button, 'aria-expanded', String(!target.hidden));
-      emit('group-toggle', { group: target.id, expanded: !target.hidden });
-    });
-  }
-  for (const button of table.querySelectorAll('.usx-data-table__detail-toggle[aria-controls]')) {
-    listen(button, 'click', () => {
-      const target = shell.ownerDocument.getElementById(button.getAttribute('aria-controls'));
-      if (!target) return;
-      const expanded = button.getAttribute('aria-expanded') === 'true';
-      setAttribute(button, 'aria-expanded', String(!expanded));
-      if (!button.hasAttribute('data-detail-label')) {
-        setAttribute(button, 'aria-label', `${expanded ? 'Expand' : 'Collapse'} row details`);
+  const expansion = new Map();
+  const disclosureSelector = ':is(.usx-data-table__group-toggle, .usx-data-table__detail-toggle)[aria-controls]';
+  for (const button of table.querySelectorAll(disclosureSelector)) {
+    const target = shell.ownerDocument.getElementById(button.getAttribute('aria-controls'));
+    if (!target || !table.contains(target)) continue;
+    const detail = button.classList.contains('usx-data-table__detail-toggle');
+    const markup = button.getAttribute('data-expanded');
+    const previous = previousState?.expansion.get(button);
+    let expanded = previous?.markup === markup
+      ? previous.expanded : (markup ?? button.getAttribute('aria-expanded')) === 'true';
+    const show = (open) => {
+      expanded = open;
+      expansion.set(button, { markup, expanded });
+      setAttribute(button, 'aria-expanded', String(open));
+      setHidden(target, !open);
+      if (detail && !button.hasAttribute('data-detail-label')) {
+        setAttribute(button, 'aria-label', `${open ? 'Collapse' : 'Expand'} row details`);
       }
-      setHidden(target, expanded);
-      emit('detail-toggle', { rowKey: button.closest('tr')?.dataset.rowKey, expanded: !expanded });
+    };
+    show(expanded);
+    listen(button, 'click', () => {
+      show(!expanded);
+      if (detail) emit('detail-toggle', { rowKey: button.closest('tr')?.dataset.rowKey, expanded });
+      else emit('group-toggle', { group: target.id, expanded });
     });
   }
   let sentinelObserver;
@@ -463,7 +467,7 @@ function enhance(shell, previousState = null) {
   refresh();
   setAttribute(shell, 'data-enhanced', 'true');
   const state = () => ({
-    selection: [...selection], selectedMarkup, rowSelectionMarkup,
+    selection: [...selection], selectedMarkup, rowSelectionMarkup, expansion,
     lastEmittedQuery, searchMarkup, searchInput, searchValue: searchInput?.value,
     searchFocused: searchFocused || shell.ownerDocument.activeElement === searchInput,
     searchSelection: searchFocused || searchInput === shell.ownerDocument.activeElement
@@ -498,7 +502,7 @@ function enhance(shell, previousState = null) {
   if (shell.dataset.observe !== 'false' && typeof MutationObserver !== 'undefined') {
     selfObserver = new MutationObserver((records) => {
       const changed = records.some((record) => record.type === 'attributes'
-        ? record.target === shell || record.target.matches?.('.usx-data-table__row')
+        ? record.target === shell || record.target.matches?.('.usx-data-table__row') || record.target.matches?.(disclosureSelector)
         : record.target !== live && !live.contains(record.target));
       if (!changed) return;
       const next = state();
@@ -516,7 +520,7 @@ function enhance(shell, previousState = null) {
 }
 
 const dataTable = {
-  init(root = document.body) { roots(root).forEach(enhance); },
+  init(root = document.body) { roots(root).forEach((shell) => enhance(shell)); },
   on(root = document.body) {
     if (observers.has(root)) return;
     dataTable.init(root);

@@ -13,6 +13,7 @@ export default {
 const createStory = createDjangoStory({ componentName: 'swap' });
 
 export const Default = createStory(storyDefs.Default);
+export const InitiallyChecked = createStory(storyDefs['Initially Checked']);
 export const DefaultIcon = createStory(storyDefs['Default - Icon']);
 export const ActiveAlwaysOn = createStory(storyDefs['Active - Always On']);
 export const RotateText = createStory(storyDefs['Rotate - Text']);

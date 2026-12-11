@@ -24,7 +24,7 @@
     {% if error %}{{ id }}-error{% endif %}"{% endif %}
   >
     {% for option in options %}
-    <option value="{{ option.value }}">{{ option.label }}</option>
+    <option value="{{ option.value }}"{% if value is not None and option.value == value or value is None and defaultValue is not None and option.value == defaultValue %} selected{% endif %}>{{ option.label }}</option>
     {% endfor %}
   </select>
 </div>
@@ -51,7 +51,7 @@
     {% if error %}{{ id }}-error{% endif %}"{% endif %}
   >
     {% for option in options %}
-    <option value="{{ option.value }}">{{ option.label }}</option>
+    <option value="{{ option.value }}"{% if value is not None and option.value == value or value is None and defaultValue is not None and option.value == defaultValue %} selected{% endif %}>{{ option.label }}</option>
     {% endfor %}
   </select>
 </div>

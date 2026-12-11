@@ -6,6 +6,8 @@ This repository builds styles and wrappers on top of USWDS conventions. The plat
 
 The repository is organized as a monorepo so teams can define design tokens once and reuse them across framework packages, documentation apps, and implementation examples.
 
+The [component state reference](docs/component-state.md) describes controlled React props, initial Django values, and state managed by component enhancers.
+
 ## Asset Deployment
 
 `usxBaseUrl` is the static asset root, independent of the application's router

@@ -10,6 +10,7 @@ export const storyDefs = {
     recipientIds: ['agent', 'specialist'],
     requireRecipients: true,
     value: 'Can we review the application together?',
+    defaultValue: 'I would like to follow up.',
     emojiPack: [],
   },
   Default: { id: 'composer-default', emojiPack: config.default.emojiPack },

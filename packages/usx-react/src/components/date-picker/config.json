@@ -1,7 +1,7 @@
 {
   "name": "date-picker",
   "template": "date-picker/date-picker.django.html",
-  "version": 4,
+  "version": 5,
   "required": ["id"],
   "default": {
     "id": "appointment-date",
@@ -55,12 +55,12 @@
     },
     "defaultValue": {
       "type": "string",
-      "description": "Initial date (yyyy-mm-dd). Sets data-default-value on the usa-date-picker wrapper."
+      "description": "Initial date (yyyy-mm-dd) read when USWDS creates the enhanced date picker."
     },
     "value": {
       "type": "string",
       "default": null,
-      "description": "Date used to initialize the USWDS date picker, taking precedence over defaultValue."
+      "description": "Date (yyyy-mm-dd) used when USWDS initializes the picker. Takes precedence over defaultValue."
     },
     "minDate": {
       "type": "string",
