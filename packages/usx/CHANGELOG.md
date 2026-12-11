@@ -1,5 +1,11 @@
 # @solexllc/usx
 
+## 2.1.1
+
+### Patch Changes
+
+- [`b4ef35d`](https://github.com/solexconsulting/usx/commit/b4ef35d00a89f18d708a8f614bc16f22c27045fd) Thanks [@olsonap](https://github.com/olsonap)! - Place Toggle below its label and hint while fitting the list to its options by default. Apply width utilities to the list with `className` and to an individual option with `options[].className`.
+
 ## 2.1.0
 
 ### Minor Changes

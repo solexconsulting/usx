@@ -1,5 +1,13 @@
 # @solexllc/usx-django
 
+## 5.1.0
+
+### Minor Changes
+
+- [`ac30c48`](https://github.com/solexconsulting/usx/commit/ac30c483ba6c52c8be8affed3f214ea0b05e0de0) Thanks [@olsonap](https://github.com/olsonap)! - Add a visible label slot, optional visually hidden label, and accessible hint to Toggle. Existing `ariaLabel` values still name controls that omit a label. Toggle uses the standard form group wrapper by default and accepts `formGroup` and `formGroupClassName` for layout.
+
+- [`b4ef35d`](https://github.com/solexconsulting/usx/commit/b4ef35d00a89f18d708a8f614bc16f22c27045fd) Thanks [@olsonap](https://github.com/olsonap)! - Place Toggle below its label and hint while fitting the list to its options by default. Apply width utilities to the list with `className` and to an individual option with `options[].className`.
+
 ## 5.0.0
 
 ### Major Changes
