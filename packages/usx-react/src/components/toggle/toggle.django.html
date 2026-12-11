@@ -1,6 +1,12 @@
 {% load usx_components %}
 {% spaceless %}
-<ul id="{{ id }}" class="usx-toggle usa-button-group{% if variant == 'icon' %} usx-toggle--icon{% endif %}{% if className %} {{ className }}{% endif %}" role="radiogroup" aria-label="{% firstof ariaLabel name 'Choose an option' %}"{% if disabled %} aria-disabled="true"{% endif %}{% if required %} aria-required="true"{% endif %}>
+{% with labelId=id|add:"-label" hintId=id|add:"-hint" %}
+{% fragment as toggleContent %}
+{% if label is not None and label is not True and label is not False and label != '' %}
+  <div id="{{ labelId }}" class="usa-label usx-label{% if screenReaderOnlyLabel %} usa-sr-only{% endif %}{% if labelClassName %} {{ labelClassName }}{% endif %}">{{ label }}</div>
+{% endif %}
+{% if hint %}{% hint id=hintId %}{{ hint }}{% endhint %}{% endif %}
+<ul id="{{ id }}" class="usx-toggle usa-button-group{% if variant == 'icon' %} usx-toggle--icon{% endif %}{% if className %} {{ className }}{% endif %}" role="radiogroup"{% if label is not None and label is not True and label is not False and label != '' %} aria-labelledby="{{ labelId }}"{% else %} aria-label="{% firstof ariaLabel name 'Choose an option' %}"{% endif %}{% if hint %} aria-describedby="{{ hintId }}"{% endif %}{% if disabled %} aria-disabled="true"{% endif %}{% if required %} aria-required="true"{% endif %}>
     {% for option in options %}
       {% if option.items %}
         {% with itemValue=option.value itemLabel=option.label itemIcon=option.icon itemDisabled=option.disabled itemChecked=option.checked %}
@@ -13,4 +19,11 @@
       {% endif %}
     {% endfor %}
 </ul>
+{% endfragment %}
+{% if formGroup != False %}
+  {% form_group className=formGroupClassName %}{{ toggleContent }}{% endform_group %}
+{% else %}
+  {{ toggleContent }}
+{% endif %}
+{% endwith %}
 {% endspaceless %}

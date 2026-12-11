@@ -23,12 +23,35 @@ export default {
   }],
 };
 
-const checkToggle = (def) => async (section) => {
+const checkToggle = (def, accessibleName = def.label ?? def.ariaLabel) => async (section) => {
   const group = section.matches('ul.usx-toggle') ? section : section.querySelector('ul.usx-toggle');
   await expect(group).not.toBeNull();
   await expect(group.id).toMatch(snapshotId(def.id));
   await expect(group).toHaveAttribute('role', 'radiogroup');
-  await expect(group).toHaveAccessibleName(def.ariaLabel);
+  await expect(group).toHaveAccessibleName(accessibleName);
+  const formGroup = group.closest('.usx-form-group');
+  await expect(Boolean(formGroup)).toBe(def.formGroup !== false);
+  if (def.formGroupClassName) await expect(formGroup).toHaveClass(def.formGroupClassName);
+  if (def.label) {
+    const labelId = `${group.id}-label`;
+    const label = group.ownerDocument.getElementById(labelId);
+    await expect(group).toHaveAttribute('aria-labelledby', labelId);
+    await expect(group).not.toHaveAttribute('aria-label');
+    await expect(label).toHaveClass('usa-label', 'usx-label');
+    if (def.labelClassName) await expect(label).toHaveClass(def.labelClassName);
+    if (def.screenReaderOnlyLabel) await expect(label).toHaveClass('usa-sr-only');
+    else {
+      await expect(label).not.toHaveClass('usa-sr-only');
+      await expect(label).toBeVisible();
+    }
+  } else {
+    await expect(group).toHaveAttribute('aria-label', def.ariaLabel);
+    await expect(group).not.toHaveAttribute('aria-labelledby');
+  }
+  if (def.hint) {
+    await expect(group).toHaveAttribute('aria-describedby', `${group.id}-hint`);
+    await expect(group).toHaveAccessibleDescription(def.hint);
+  }
   await (def.variant === 'icon' ? expect(group) : expect(group).not).toHaveClass('usx-toggle--icon');
   if (def.disabled) await expect(group).toHaveAttribute('aria-disabled', 'true');
   else await expect(group).not.toHaveAttribute('aria-disabled');
@@ -69,6 +92,9 @@ const checkToggle = (def) => async (section) => {
 
 const checks = {
   Default: checkToggle(storyDefs.Default),
+  'Visible Label': checkToggle(storyDefs.VisibleLabel, 'Show pages'),
+  'Hidden Label': checkToggle(storyDefs.HiddenLabel),
+  'With Hint': checkToggle(storyDefs.WithHint),
   Icon: checkToggle(storyDefs.IconVariant),
   'Totally Disabled': checkToggle(storyDefs.TotallyDisabled),
   'Partially Disabled': checkToggle(storyDefs.PartiallyDisabled),
@@ -120,6 +146,13 @@ const play = async (context) => {
     const primitiveGroup = within(sectionFor(context.canvasElement, 'Primitive Options'));
     await userEvent.click(primitiveGroup.getByText('5', { selector: 'span' }));
     await expect(primitiveGroup.getByRole('radio', { name: '5' })).toBeChecked();
+
+    const labeledGroup = within(sectionFor(context.canvasElement, 'Visible Label'));
+    await userEvent.click(labeledGroup.getByText('Active', { selector: 'span' }));
+    await userEvent.keyboard('{ArrowRight}');
+    const drafts = labeledGroup.getByRole('radio', { name: 'Drafts' });
+    await expect(drafts).toHaveFocus();
+    await expect(drafts).toBeChecked();
 
     const disabledGroup = sectionFor(context.canvasElement, 'Totally Disabled');
     await expect([...disabledGroup.querySelectorAll('input:checked')]).toHaveLength(0);

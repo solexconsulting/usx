@@ -1,124 +1,279 @@
 <h3 class="site-preview-heading">Default</h3>
-<ul
-  id="django-alignment"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Text alignment"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-alignment-option-0"
-      type="radio"
-      name="toggle-example"
-      value="left"
-    /><label
-      for="django-alignment-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Left</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-alignment-option-1"
-      type="radio"
-      name="toggle-example"
-      value="center"
-      checked="checked"
-    /><label
-      for="django-alignment-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Center</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-alignment-option-2"
-      type="radio"
-      name="toggle-example"
-      value="right"
-    /><label
-      for="django-alignment-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Right</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="django-alignment"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Text alignment"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-alignment-option-0"
+        type="radio"
+        name="toggle-example"
+        value="left"
+      /><label
+        for="django-alignment-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Left</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-alignment-option-1"
+        type="radio"
+        name="toggle-example"
+        value="center"
+        checked="checked"
+      /><label
+        for="django-alignment-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Center</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-alignment-option-2"
+        type="radio"
+        name="toggle-example"
+        value="right"
+      /><label
+        for="django-alignment-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Right</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Visible Label</h3>
+<div class="usa-form-group usx-form-group margin-bottom-2">
+  <div id="django-show-pages-label" class="usa-label usx-label text-bold">
+    <strong>Show pages</strong>
+  </div>
+  <ul
+    id="django-show-pages"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="django-show-pages-label"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-show-pages-option-0"
+        type="radio"
+        name="show-pages"
+        value="Active"
+        checked="checked"
+      /><label
+        for="django-show-pages-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Active</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-show-pages-option-1"
+        type="radio"
+        name="show-pages"
+        value="Drafts"
+      /><label
+        for="django-show-pages-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Drafts</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-show-pages-option-2"
+        type="radio"
+        name="show-pages"
+        value="Published"
+      /><label
+        for="django-show-pages-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Published</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-show-pages-option-3"
+        type="radio"
+        name="show-pages"
+        value="Archived"
+      /><label
+        for="django-show-pages-option-3"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Archived</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Hidden Label</h3>
+<div class="usa-form-group usx-form-group">
+  <div id="django-preview-version-label" class="usa-label usx-label usa-sr-only">
+    Preview version
+  </div>
+  <ul
+    id="django-preview-version"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="django-preview-version-label"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-preview-version-option-0"
+        type="radio"
+        name="preview-version"
+        value="Latest saved"
+        checked="checked"
+      /><label
+        for="django-preview-version-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Latest saved</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-preview-version-option-1"
+        type="radio"
+        name="preview-version"
+        value="Live version"
+      /><label
+        for="django-preview-version-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Live version</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">With Hint</h3>
+<div class="usa-form-group usx-form-group">
+  <div id="django-activity-period-label" class="usa-label usx-label">Activity period</div>
+  <span class="usa-hint usx-hint" id="django-activity-period-hint"
+    >Choose the period to show in the report.</span
+  >
+  <ul
+    id="django-activity-period"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="django-activity-period-label"
+    aria-describedby="django-activity-period-hint"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-activity-period-option-0"
+        type="radio"
+        name="activity-period"
+        value="Week"
+        checked="checked"
+      /><label
+        for="django-activity-period-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Week</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-activity-period-option-1"
+        type="radio"
+        name="activity-period"
+        value="Month"
+      /><label
+        for="django-activity-period-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Month</span></label
+      >
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Icon</h3>
-<ul
-  id="django-transport-mode"
-  class="usx-toggle usa-button-group usx-toggle--icon"
-  role="radiogroup"
-  aria-label="Transport mode"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-transport-mode-option-0"
-      type="radio"
-      name="transport-mode"
-      value="bike"
-    /><label
-      for="django-transport-mode-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Bike"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="django-transport-mode"
+    class="usx-toggle usa-button-group usx-toggle--icon"
+    role="radiogroup"
+    aria-label="Transport mode"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-transport-mode-option-0"
+        type="radio"
+        name="transport-mode"
+        value="bike"
+      /><label
+        for="django-transport-mode-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Bike"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="img/sprite.svg#directions_bike"></use></svg
+        ><span class="usa-sr-only">Bike</span></label
       >
-        <use href="img/sprite.svg#directions_bike"></use></svg
-      ><span class="usa-sr-only">Bike</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-transport-mode-option-1"
-      type="radio"
-      name="transport-mode"
-      value="bus"
-      checked="checked"
-    /><label
-      for="django-transport-mode-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Bus"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-transport-mode-option-1"
+        type="radio"
+        name="transport-mode"
+        value="bus"
+        checked="checked"
+      /><label
+        for="django-transport-mode-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Bus"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="img/sprite.svg#directions_bus"></use></svg
+        ><span class="usa-sr-only">Bus</span></label
       >
-        <use href="img/sprite.svg#directions_bus"></use></svg
-      ><span class="usa-sr-only">Bus</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-transport-mode-option-2"
-      type="radio"
-      name="transport-mode"
-      value="flight"
-    /><label
-      for="django-transport-mode-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Flight"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-transport-mode-option-2"
+        type="radio"
+        name="transport-mode"
+        value="flight"
+      /><label
+        for="django-transport-mode-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Flight"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="img/sprite.svg#flight"></use></svg
+        ><span class="usa-sr-only">Flight</span></label
       >
-        <use href="img/sprite.svg#flight"></use></svg
-      ><span class="usa-sr-only">Flight</span></label
-    >
-  </li>
-</ul>
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Controlled</h3>
 <ul
@@ -171,149 +326,155 @@
 <p>Selected: option2</p>
 
 <h3 class="site-preview-heading">Totally Disabled</h3>
-<ul
-  id="django-disabled-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Unavailable choices"
-  aria-disabled="true"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-disabled-toggle-option-0"
-      type="radio"
-      name="disabled-toggle"
-      value="option1"
-      disabled="disabled"
-    /><label
-      for="django-disabled-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 1</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-disabled-toggle-option-1"
-      type="radio"
-      name="disabled-toggle"
-      value="option2"
-      disabled="disabled"
-    /><label
-      for="django-disabled-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 2</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-disabled-toggle-option-2"
-      type="radio"
-      name="disabled-toggle"
-      value="option3"
-      disabled="disabled"
-    /><label
-      for="django-disabled-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 3</span></label
-    >
-  </li>
-</ul>
-
-<h3 class="site-preview-heading">Partially Disabled</h3>
-<ul
-  id="django-partially-disabled-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Available choices"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-partially-disabled-toggle-option-0"
-      type="radio"
-      name="partially-disabled-toggle"
-      value="option1"
-      checked="checked"
-    /><label
-      for="django-partially-disabled-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Option 1</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-partially-disabled-toggle-option-1"
-      type="radio"
-      name="partially-disabled-toggle"
-      value="option2"
-      disabled="disabled"
-    /><label
-      for="django-partially-disabled-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 2</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-partially-disabled-toggle-option-2"
-      type="radio"
-      name="partially-disabled-toggle"
-      value="option3"
-    /><label
-      for="django-partially-disabled-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Option 3</span></label
-    >
-  </li>
-</ul>
-
-<h3 class="site-preview-heading">Required</h3>
-<form>
+<div class="usa-form-group usx-form-group">
   <ul
-    id="django-required-toggle"
+    id="django-disabled-toggle"
     class="usx-toggle usa-button-group"
     role="radiogroup"
-    aria-label="Delivery method"
-    aria-required="true"
+    aria-label="Unavailable choices"
+    aria-disabled="true"
   >
     <li class="usa-button-group__item" role="presentation">
       <input
         class="usx-toggle__input"
-        id="django-required-toggle-option-0"
+        id="django-disabled-toggle-option-0"
         type="radio"
-        name="delivery"
-        value="Email"
-        required="required"
+        name="disabled-toggle"
+        value="option1"
+        disabled="disabled"
       /><label
-        for="django-required-toggle-option-0"
+        for="django-disabled-toggle-option-0"
         class="usa-button usx-button usa-button--primary usx-toggle__button"
-        ><span>Email</span></label
+        aria-disabled="true"
+        ><span>Option 1</span></label
       >
     </li>
     <li class="usa-button-group__item" role="presentation">
       <input
         class="usx-toggle__input"
-        id="django-required-toggle-option-1"
+        id="django-disabled-toggle-option-1"
         type="radio"
-        name="delivery"
-        value="Post"
-        required="required"
+        name="disabled-toggle"
+        value="option2"
+        disabled="disabled"
       /><label
-        for="django-required-toggle-option-1"
+        for="django-disabled-toggle-option-1"
         class="usa-button usx-button usa-button--primary usx-toggle__button"
-        ><span>Post</span></label
+        aria-disabled="true"
+        ><span>Option 2</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-disabled-toggle-option-2"
+        type="radio"
+        name="disabled-toggle"
+        value="option3"
+        disabled="disabled"
+      /><label
+        for="django-disabled-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        aria-disabled="true"
+        ><span>Option 3</span></label
       >
     </li>
   </ul>
+</div>
+
+<h3 class="site-preview-heading">Partially Disabled</h3>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="django-partially-disabled-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Available choices"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-partially-disabled-toggle-option-0"
+        type="radio"
+        name="partially-disabled-toggle"
+        value="option1"
+        checked="checked"
+      /><label
+        for="django-partially-disabled-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Option 1</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-partially-disabled-toggle-option-1"
+        type="radio"
+        name="partially-disabled-toggle"
+        value="option2"
+        disabled="disabled"
+      /><label
+        for="django-partially-disabled-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        aria-disabled="true"
+        ><span>Option 2</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-partially-disabled-toggle-option-2"
+        type="radio"
+        name="partially-disabled-toggle"
+        value="option3"
+      /><label
+        for="django-partially-disabled-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Option 3</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Required</h3>
+<form>
+  <div class="usa-form-group usx-form-group">
+    <ul
+      id="django-required-toggle"
+      class="usx-toggle usa-button-group"
+      role="radiogroup"
+      aria-label="Delivery method"
+      aria-required="true"
+    >
+      <li class="usa-button-group__item" role="presentation">
+        <input
+          class="usx-toggle__input"
+          id="django-required-toggle-option-0"
+          type="radio"
+          name="delivery"
+          value="Email"
+          required="required"
+        /><label
+          for="django-required-toggle-option-0"
+          class="usa-button usx-button usa-button--primary usx-toggle__button"
+          ><span>Email</span></label
+        >
+      </li>
+      <li class="usa-button-group__item" role="presentation">
+        <input
+          class="usx-toggle__input"
+          id="django-required-toggle-option-1"
+          type="radio"
+          name="delivery"
+          value="Post"
+          required="required"
+        /><label
+          for="django-required-toggle-option-1"
+          class="usa-button usx-button usa-button--primary usx-toggle__button"
+          ><span>Post</span></label
+        >
+      </li>
+    </ul>
+  </div>
   <div class="margin-top-2">
     <button class="usa-button usx-button usa-button--primary" type="submit">Submit</button>
     <button class="usa-button usx-button usa-button--outline" type="reset">Reset</button>
@@ -321,99 +482,103 @@
 </form>
 
 <h3 class="site-preview-heading">Numeric</h3>
-<ul
-  id="django-numeric-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Items per page"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-numeric-toggle-option-0"
-      type="radio"
-      name="page-size"
-      value="0"
-      checked="checked"
-    /><label
-      for="django-numeric-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>0</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-numeric-toggle-option-1"
-      type="radio"
-      name="page-size"
-      value="10"
-    /><label
-      for="django-numeric-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>10</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-numeric-toggle-option-2"
-      type="radio"
-      name="page-size"
-      value="25"
-    /><label
-      for="django-numeric-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>25</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="django-numeric-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Items per page"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-numeric-toggle-option-0"
+        type="radio"
+        name="page-size"
+        value="0"
+        checked="checked"
+      /><label
+        for="django-numeric-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>0</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-numeric-toggle-option-1"
+        type="radio"
+        name="page-size"
+        value="10"
+      /><label
+        for="django-numeric-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>10</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-numeric-toggle-option-2"
+        type="radio"
+        name="page-size"
+        value="25"
+      /><label
+        for="django-numeric-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>25</span></label
+      >
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Primitive Options</h3>
-<ul
-  id="django-primitive-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Simple choices"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-primitive-toggle-option-0"
-      type="radio"
-      name="simple-choice"
-      value="Small"
-    /><label
-      for="django-primitive-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Small</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-primitive-toggle-option-1"
-      type="radio"
-      name="simple-choice"
-      value="0"
-      checked="checked"
-    /><label
-      for="django-primitive-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>0</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      id="django-primitive-toggle-option-2"
-      type="radio"
-      name="simple-choice"
-      value="5"
-    /><label
-      for="django-primitive-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>5</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="django-primitive-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Simple choices"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-primitive-toggle-option-0"
+        type="radio"
+        name="simple-choice"
+        value="Small"
+      /><label
+        for="django-primitive-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Small</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-primitive-toggle-option-1"
+        type="radio"
+        name="simple-choice"
+        value="0"
+        checked="checked"
+      /><label
+        for="django-primitive-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>0</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        id="django-primitive-toggle-option-2"
+        type="radio"
+        name="simple-choice"
+        value="5"
+      /><label
+        for="django-primitive-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>5</span></label
+      >
+    </li>
+  </ul>
+</div>

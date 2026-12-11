@@ -5,6 +5,29 @@ import { buildArgTypes } from '../../utils/storyHelpers.jsx';
 
 export const storyDefs = {
   Default: config.default,
+  VisibleLabel: {
+    id: 'show-pages',
+    label: <strong>Show pages</strong>,
+    labelClassName: 'text-bold',
+    ariaLabel: 'Page status',
+    options: ['Active', 'Drafts', 'Published', 'Archived'],
+    defaultValue: 'Active',
+    formGroupClassName: 'margin-bottom-2',
+  },
+  HiddenLabel: {
+    id: 'preview-version',
+    label: 'Preview version',
+    screenReaderOnlyLabel: true,
+    options: ['Latest saved', 'Live version'],
+    defaultValue: 'Latest saved',
+  },
+  WithHint: {
+    id: 'activity-period',
+    label: 'Activity period',
+    hint: 'Choose the period to show in the report.',
+    options: ['Week', 'Month'],
+    defaultValue: 'Week',
+  },
   IconVariant: {
     id: 'transport-mode',
     ariaLabel: 'Transport mode',
@@ -20,6 +43,7 @@ export const storyDefs = {
   Controlled: {
     id: 'controlled-toggle',
     ariaLabel: 'Controlled selection',
+    formGroup: false,
     options: [
       { value: 'option1', label: 'Option 1' },
       { value: 'option2', label: 'Option 2' },
@@ -89,6 +113,9 @@ export default {
 };
 
 export const Default = { args: storyDefs.Default };
+export const VisibleLabel = { args: storyDefs.VisibleLabel };
+export const HiddenLabel = { args: storyDefs.HiddenLabel };
+export const WithHint = { args: storyDefs.WithHint };
 export const Icon = { args: storyDefs.IconVariant };
 export const Controlled = {
   args: storyDefs.Controlled,

@@ -1,5 +1,7 @@
 import React, { useId } from 'react';
 import ClassNames from 'classnames';
+import FormGroup from '../form-group/FormGroup';
+import Hint from '../hint/Hint';
 import Icon from '../icon/Icon';
 
 export interface ToggleOption {
@@ -17,10 +19,16 @@ export interface ToggleProps extends Omit<React.HTMLAttributes<HTMLUListElement>
   defaultValue?: string | number;
   onChange?: (value: string | number) => void;
   name?: string;
+  label?: React.ReactNode;
+  labelClassName?: string;
+  screenReaderOnlyLabel?: boolean;
+  hint?: string;
   ariaLabel?: string;
   variant?: 'text' | 'icon';
   disabled?: boolean;
   required?: boolean;
+  formGroup?: boolean;
+  formGroupClassName?: string;
 }
 
 export default function Toggle({
@@ -30,20 +38,31 @@ export default function Toggle({
   onChange,
   name,
   id,
+  label,
+  labelClassName,
+  screenReaderOnlyLabel = false,
+  hint,
   ariaLabel,
   variant = 'text',
   disabled = false,
   required = false,
+  formGroup = true,
+  formGroupClassName,
   className,
   'aria-label': nativeAriaLabel,
   'aria-labelledby': labelledBy,
+  'aria-describedby': describedBy,
   ...props
 }: ToggleProps) {
   const instanceId = useId();
   const groupId = id || `toggle-${instanceId}`;
   const groupName = name || groupId;
+  const labelId =
+    label != null && typeof label !== 'boolean' && label !== '' ? `${groupId}-label` : undefined;
+  const hintId = hint ? `${groupId}-hint` : undefined;
+  const accessibleLabelId = labelId ?? labelledBy;
   const controlled = value !== undefined;
-  return (
+  const group = (
     <ul
       {...props}
       id={groupId}
@@ -54,10 +73,11 @@ export default function Toggle({
         className
       )}
       role="radiogroup"
-      aria-labelledby={labelledBy}
+      aria-labelledby={accessibleLabelId}
       aria-label={
-        labelledBy ? undefined : ariaLabel || nativeAriaLabel || name || 'Choose an option'
+        accessibleLabelId ? undefined : ariaLabel || nativeAriaLabel || name || 'Choose an option'
       }
+      aria-describedby={[hintId, describedBy].filter(Boolean).join(' ') || undefined}
       aria-disabled={disabled || undefined}
       aria-required={required || undefined}
     >
@@ -106,4 +126,21 @@ export default function Toggle({
       })}
     </ul>
   );
+
+  const content = (
+    <>
+      {labelId && (
+        <div
+          id={labelId}
+          className={ClassNames('usa-label', 'usx-label', screenReaderOnlyLabel && 'usa-sr-only', labelClassName)}
+        >
+          {label}
+        </div>
+      )}
+      {hint && <Hint id={hintId}>{hint}</Hint>}
+      {group}
+    </>
+  );
+
+  return formGroup ? <FormGroup className={formGroupClassName}>{content}</FormGroup> : content;
 }

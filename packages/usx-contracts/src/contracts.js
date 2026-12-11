@@ -12610,7 +12610,7 @@ export const componentContracts = {
     },
     "toggle": {
       "component": "toggle",
-      "version": 3,
+      "version": 4,
       "kind": "component",
       "required": [
         "options"
@@ -12689,9 +12689,39 @@ export const componentContracts = {
           "type": "string",
           "description": "Additional classes for the toggle list"
         },
+        "label": {
+          "type": "slot",
+          "default": null,
+          "description": "Visible label and accessible name for the radio group."
+        },
+        "labelClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional classes on the label."
+        },
+        "screenReaderOnlyLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Visually hides the label while keeping it available to assistive technology."
+        },
+        "hint": {
+          "type": "string",
+          "default": null,
+          "description": "Hint text associated with the group through aria-describedby."
+        },
         "ariaLabel": {
           "type": "string",
-          "description": "Accessible name for the radio group. Defaults to name when omitted."
+          "description": "Accessible name when label is omitted. Defaults to name or Choose an option."
+        },
+        "formGroup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Wraps the label, hint, and radio group in a form group."
+        },
+        "formGroupClassName": {
+          "type": "string",
+          "default": "",
+          "description": "Additional classes on the form group wrapper."
         },
         "required": {
           "type": "boolean",

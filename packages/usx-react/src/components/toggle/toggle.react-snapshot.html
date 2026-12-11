@@ -1,124 +1,279 @@
 <h3 class="site-preview-heading">Default</h3>
-<ul
-  id="react-alignment"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Text alignment"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-alignment-option-0"
-      name="toggle-example"
-      value="left"
-    /><label
-      for="react-alignment-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Left</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-alignment-option-1"
-      name="toggle-example"
-      checked=""
-      value="center"
-    /><label
-      for="react-alignment-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Center</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-alignment-option-2"
-      name="toggle-example"
-      value="right"
-    /><label
-      for="react-alignment-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Right</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="react-alignment"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Text alignment"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-alignment-option-0"
+        name="toggle-example"
+        value="left"
+      /><label
+        for="react-alignment-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Left</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-alignment-option-1"
+        name="toggle-example"
+        checked=""
+        value="center"
+      /><label
+        for="react-alignment-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Center</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-alignment-option-2"
+        name="toggle-example"
+        value="right"
+      /><label
+        for="react-alignment-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Right</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Visible Label</h3>
+<div class="usa-form-group usx-form-group margin-bottom-2">
+  <div id="react-show-pages-label" class="usa-label usx-label text-bold">
+    <strong>Show pages</strong>
+  </div>
+  <ul
+    id="react-show-pages"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="react-show-pages-label"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-show-pages-option-0"
+        name="show-pages"
+        checked=""
+        value="Active"
+      /><label
+        for="react-show-pages-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Active</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-show-pages-option-1"
+        name="show-pages"
+        value="Drafts"
+      /><label
+        for="react-show-pages-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Drafts</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-show-pages-option-2"
+        name="show-pages"
+        value="Published"
+      /><label
+        for="react-show-pages-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Published</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-show-pages-option-3"
+        name="show-pages"
+        value="Archived"
+      /><label
+        for="react-show-pages-option-3"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Archived</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Hidden Label</h3>
+<div class="usa-form-group usx-form-group">
+  <div id="react-preview-version-label" class="usa-label usx-label usa-sr-only">
+    Preview version
+  </div>
+  <ul
+    id="react-preview-version"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="react-preview-version-label"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-preview-version-option-0"
+        name="preview-version"
+        checked=""
+        value="Latest saved"
+      /><label
+        for="react-preview-version-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Latest saved</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-preview-version-option-1"
+        name="preview-version"
+        value="Live version"
+      /><label
+        for="react-preview-version-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Live version</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">With Hint</h3>
+<div class="usa-form-group usx-form-group">
+  <div id="react-activity-period-label" class="usa-label usx-label">Activity period</div>
+  <span class="usa-hint usx-hint" id="react-activity-period-hint"
+    >Choose the period to show in the report.</span
+  >
+  <ul
+    id="react-activity-period"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-labelledby="react-activity-period-label"
+    aria-describedby="react-activity-period-hint"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-activity-period-option-0"
+        name="activity-period"
+        checked=""
+        value="Week"
+      /><label
+        for="react-activity-period-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Week</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-activity-period-option-1"
+        name="activity-period"
+        value="Month"
+      /><label
+        for="react-activity-period-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Month</span></label
+      >
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Icon</h3>
-<ul
-  id="react-transport-mode"
-  class="usx-toggle usa-button-group usx-toggle--icon"
-  role="radiogroup"
-  aria-label="Transport mode"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-transport-mode-option-0"
-      name="transport-mode"
-      value="bike"
-    /><label
-      for="react-transport-mode-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Bike"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="react-transport-mode"
+    class="usx-toggle usa-button-group usx-toggle--icon"
+    role="radiogroup"
+    aria-label="Transport mode"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-transport-mode-option-0"
+        name="transport-mode"
+        value="bike"
+      /><label
+        for="react-transport-mode-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Bike"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="/img/sprite.svg#directions_bike"></use></svg
+        ><span class="usa-sr-only">Bike</span></label
       >
-        <use href="/img/sprite.svg#directions_bike"></use></svg
-      ><span class="usa-sr-only">Bike</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-transport-mode-option-1"
-      name="transport-mode"
-      checked=""
-      value="bus"
-    /><label
-      for="react-transport-mode-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Bus"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-transport-mode-option-1"
+        name="transport-mode"
+        checked=""
+        value="bus"
+      /><label
+        for="react-transport-mode-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Bus"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="/img/sprite.svg#directions_bus"></use></svg
+        ><span class="usa-sr-only">Bus</span></label
       >
-        <use href="/img/sprite.svg#directions_bus"></use></svg
-      ><span class="usa-sr-only">Bus</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-transport-mode-option-2"
-      name="transport-mode"
-      value="flight"
-    /><label
-      for="react-transport-mode-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      title="Flight"
-      ><svg
-        class="usa-icon usx-icon usx-toggle__icon"
-        aria-hidden="true"
-        focusable="false"
-        role="img"
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-transport-mode-option-2"
+        name="transport-mode"
+        value="flight"
+      /><label
+        for="react-transport-mode-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        title="Flight"
+        ><svg
+          class="usa-icon usx-icon usx-toggle__icon"
+          aria-hidden="true"
+          focusable="false"
+          role="img"
+        >
+          <use href="/img/sprite.svg#flight"></use></svg
+        ><span class="usa-sr-only">Flight</span></label
       >
-        <use href="/img/sprite.svg#flight"></use></svg
-      ><span class="usa-sr-only">Flight</span></label
-    >
-  </li>
-</ul>
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Controlled</h3>
 <ul
@@ -171,149 +326,155 @@
 <p>Selected: option2</p>
 
 <h3 class="site-preview-heading">Totally Disabled</h3>
-<ul
-  id="react-disabled-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Unavailable choices"
-  aria-disabled="true"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-disabled-toggle-option-0"
-      name="disabled-toggle"
-      disabled=""
-      value="option1"
-    /><label
-      for="react-disabled-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 1</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-disabled-toggle-option-1"
-      name="disabled-toggle"
-      disabled=""
-      value="option2"
-    /><label
-      for="react-disabled-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 2</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-disabled-toggle-option-2"
-      name="disabled-toggle"
-      disabled=""
-      value="option3"
-    /><label
-      for="react-disabled-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 3</span></label
-    >
-  </li>
-</ul>
-
-<h3 class="site-preview-heading">Partially Disabled</h3>
-<ul
-  id="react-partially-disabled-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Available choices"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-partially-disabled-toggle-option-0"
-      name="partially-disabled-toggle"
-      checked=""
-      value="option1"
-    /><label
-      for="react-partially-disabled-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Option 1</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-partially-disabled-toggle-option-1"
-      name="partially-disabled-toggle"
-      disabled=""
-      value="option2"
-    /><label
-      for="react-partially-disabled-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      aria-disabled="true"
-      ><span>Option 2</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-partially-disabled-toggle-option-2"
-      name="partially-disabled-toggle"
-      value="option3"
-    /><label
-      for="react-partially-disabled-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Option 3</span></label
-    >
-  </li>
-</ul>
-
-<h3 class="site-preview-heading">Required</h3>
-<form>
+<div class="usa-form-group usx-form-group">
   <ul
-    id="react-required-toggle"
+    id="react-disabled-toggle"
     class="usx-toggle usa-button-group"
     role="radiogroup"
-    aria-label="Delivery method"
-    aria-required="true"
+    aria-label="Unavailable choices"
+    aria-disabled="true"
   >
     <li class="usa-button-group__item" role="presentation">
       <input
         class="usx-toggle__input"
         type="radio"
-        id="react-required-toggle-option-0"
-        name="delivery"
-        required=""
-        value="Email"
+        id="react-disabled-toggle-option-0"
+        name="disabled-toggle"
+        disabled=""
+        value="option1"
       /><label
-        for="react-required-toggle-option-0"
+        for="react-disabled-toggle-option-0"
         class="usa-button usx-button usa-button--primary usx-toggle__button"
-        ><span>Email</span></label
+        aria-disabled="true"
+        ><span>Option 1</span></label
       >
     </li>
     <li class="usa-button-group__item" role="presentation">
       <input
         class="usx-toggle__input"
         type="radio"
-        id="react-required-toggle-option-1"
-        name="delivery"
-        required=""
-        value="Post"
+        id="react-disabled-toggle-option-1"
+        name="disabled-toggle"
+        disabled=""
+        value="option2"
       /><label
-        for="react-required-toggle-option-1"
+        for="react-disabled-toggle-option-1"
         class="usa-button usx-button usa-button--primary usx-toggle__button"
-        ><span>Post</span></label
+        aria-disabled="true"
+        ><span>Option 2</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-disabled-toggle-option-2"
+        name="disabled-toggle"
+        disabled=""
+        value="option3"
+      /><label
+        for="react-disabled-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        aria-disabled="true"
+        ><span>Option 3</span></label
       >
     </li>
   </ul>
+</div>
+
+<h3 class="site-preview-heading">Partially Disabled</h3>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="react-partially-disabled-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Available choices"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-partially-disabled-toggle-option-0"
+        name="partially-disabled-toggle"
+        checked=""
+        value="option1"
+      /><label
+        for="react-partially-disabled-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Option 1</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-partially-disabled-toggle-option-1"
+        name="partially-disabled-toggle"
+        disabled=""
+        value="option2"
+      /><label
+        for="react-partially-disabled-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        aria-disabled="true"
+        ><span>Option 2</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-partially-disabled-toggle-option-2"
+        name="partially-disabled-toggle"
+        value="option3"
+      /><label
+        for="react-partially-disabled-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Option 3</span></label
+      >
+    </li>
+  </ul>
+</div>
+
+<h3 class="site-preview-heading">Required</h3>
+<form>
+  <div class="usa-form-group usx-form-group">
+    <ul
+      id="react-required-toggle"
+      class="usx-toggle usa-button-group"
+      role="radiogroup"
+      aria-label="Delivery method"
+      aria-required="true"
+    >
+      <li class="usa-button-group__item" role="presentation">
+        <input
+          class="usx-toggle__input"
+          type="radio"
+          id="react-required-toggle-option-0"
+          name="delivery"
+          required=""
+          value="Email"
+        /><label
+          for="react-required-toggle-option-0"
+          class="usa-button usx-button usa-button--primary usx-toggle__button"
+          ><span>Email</span></label
+        >
+      </li>
+      <li class="usa-button-group__item" role="presentation">
+        <input
+          class="usx-toggle__input"
+          type="radio"
+          id="react-required-toggle-option-1"
+          name="delivery"
+          required=""
+          value="Post"
+        /><label
+          for="react-required-toggle-option-1"
+          class="usa-button usx-button usa-button--primary usx-toggle__button"
+          ><span>Post</span></label
+        >
+      </li>
+    </ul>
+  </div>
   <div class="margin-top-2">
     <button class="usa-button usx-button usa-button--primary" type="submit">Submit</button>
     <button class="usa-button usx-button usa-button--outline" type="reset">Reset</button>
@@ -321,99 +482,103 @@
 </form>
 
 <h3 class="site-preview-heading">Numeric</h3>
-<ul
-  id="react-numeric-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Items per page"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-numeric-toggle-option-0"
-      name="page-size"
-      checked=""
-      value="0"
-    /><label
-      for="react-numeric-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>0</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-numeric-toggle-option-1"
-      name="page-size"
-      value="10"
-    /><label
-      for="react-numeric-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>10</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-numeric-toggle-option-2"
-      name="page-size"
-      value="25"
-    /><label
-      for="react-numeric-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>25</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="react-numeric-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Items per page"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-numeric-toggle-option-0"
+        name="page-size"
+        checked=""
+        value="0"
+      /><label
+        for="react-numeric-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>0</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-numeric-toggle-option-1"
+        name="page-size"
+        value="10"
+      /><label
+        for="react-numeric-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>10</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-numeric-toggle-option-2"
+        name="page-size"
+        value="25"
+      /><label
+        for="react-numeric-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>25</span></label
+      >
+    </li>
+  </ul>
+</div>
 
 <h3 class="site-preview-heading">Primitive Options</h3>
-<ul
-  id="react-primitive-toggle"
-  class="usx-toggle usa-button-group"
-  role="radiogroup"
-  aria-label="Simple choices"
->
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-primitive-toggle-option-0"
-      name="simple-choice"
-      value="Small"
-    /><label
-      for="react-primitive-toggle-option-0"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>Small</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-primitive-toggle-option-1"
-      name="simple-choice"
-      checked=""
-      value="0"
-    /><label
-      for="react-primitive-toggle-option-1"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>0</span></label
-    >
-  </li>
-  <li class="usa-button-group__item" role="presentation">
-    <input
-      class="usx-toggle__input"
-      type="radio"
-      id="react-primitive-toggle-option-2"
-      name="simple-choice"
-      value="5"
-    /><label
-      for="react-primitive-toggle-option-2"
-      class="usa-button usx-button usa-button--primary usx-toggle__button"
-      ><span>5</span></label
-    >
-  </li>
-</ul>
+<div class="usa-form-group usx-form-group">
+  <ul
+    id="react-primitive-toggle"
+    class="usx-toggle usa-button-group"
+    role="radiogroup"
+    aria-label="Simple choices"
+  >
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-primitive-toggle-option-0"
+        name="simple-choice"
+        value="Small"
+      /><label
+        for="react-primitive-toggle-option-0"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>Small</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-primitive-toggle-option-1"
+        name="simple-choice"
+        checked=""
+        value="0"
+      /><label
+        for="react-primitive-toggle-option-1"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>0</span></label
+      >
+    </li>
+    <li class="usa-button-group__item" role="presentation">
+      <input
+        class="usx-toggle__input"
+        type="radio"
+        id="react-primitive-toggle-option-2"
+        name="simple-choice"
+        value="5"
+      /><label
+        for="react-primitive-toggle-option-2"
+        class="usa-button usx-button usa-button--primary usx-toggle__button"
+        ><span>5</span></label
+      >
+    </li>
+  </ul>
+</div>
