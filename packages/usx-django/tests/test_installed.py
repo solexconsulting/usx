@@ -99,7 +99,7 @@ class InstalledPackageTests(SimpleTestCase):
         self.assertEqual(manifest["accordion"]["props"]["items"]["items"]["component"], "accordion-item")
         self.assertIn("accordion_item", register.tags)
         html = render_component("accordion-item", {
-            "id": "item", "title": "Title", "children": "Content", "expanded": True, "headingAs": "h2",
+            "id": "item", "title": "Title", "children": "Content", "defaultExpanded": True, "headingAs": "h2",
         })
         self.assertIn('<h2 id="item-heading"', html)
         self.assertIn('aria-controls="item-content"', html)
@@ -108,11 +108,13 @@ class InstalledPackageTests(SimpleTestCase):
         html = render_component("accordion", {
             "id": "group", "headingAs": "h4", "headingClassName": "group-heading",
             "contentClassName": "group-content",
-            "items": [{"title": "Title", "children": "Content", "headingAs": "h2",
+            "items": [{"title": "Title", "children": "Content", "defaultExpanded": True, "headingAs": "h2",
                        "headingClassName": "item-heading", "contentClassName": "item-content"}],
         })
         self.assertIn('<h4 id="group-0-heading" class="usa-accordion__heading group-heading">', html)
         self.assertIn('id="group-0-content"', html)
+        self.assertIn('aria-expanded="true"', html)
+        self.assertNotIn("hidden", html)
         self.assertIn("usa-accordion__content usa-prose group-content", html)
         self.assertNotIn("item-heading", html)
         self.assertNotIn("item-content", html)
