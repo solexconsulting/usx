@@ -15,6 +15,7 @@ export const Default = createStory(storyDefs.Default);
 export const VisibleLabel = createStory(storyDefs.VisibleLabel);
 export const HiddenLabel = createStory(storyDefs.HiddenLabel);
 export const WithHint = createStory(storyDefs.WithHint);
+export const CustomWidths = createStory(storyDefs.CustomWidths);
 export const Icon = createStory(storyDefs.IconVariant);
 const controlled = createStory(storyDefs.Controlled);
 const ControlledExample = (args) => {

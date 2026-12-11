@@ -9,6 +9,7 @@ export interface ToggleOption {
   label?: React.ReactNode;
   icon?: string;
   disabled?: boolean;
+  className?: string;
 }
 
 export interface ToggleProps extends Omit<React.HTMLAttributes<HTMLUListElement>, 'onChange'> {
@@ -90,7 +91,7 @@ export default function Toggle({
         const inputId = `${groupId}-option-${index}`;
         const iconOnly = variant === 'icon' && Boolean(opt.icon);
         return (
-          <li key={inputId} className="usa-button-group__item" role="presentation">
+          <li key={inputId} className={ClassNames('usa-button-group__item', opt.className)} role="presentation">
             <input
               className="usx-toggle__input"
               type="radio"

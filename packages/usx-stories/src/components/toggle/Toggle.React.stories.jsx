@@ -28,6 +28,16 @@ export const storyDefs = {
     options: ['Week', 'Month'],
     defaultValue: 'Week',
   },
+  CustomWidths: {
+    id: 'toggle-widths',
+    label: 'Preview version',
+    className: 'width-full tablet:width-mobile',
+    options: [
+      { value: 'saved', label: 'Latest saved', className: 'width-15' },
+      { value: 'live', label: 'Live version', className: 'width-card' },
+    ],
+    defaultValue: 'saved',
+  },
   IconVariant: {
     id: 'transport-mode',
     ariaLabel: 'Transport mode',
@@ -116,6 +126,7 @@ export const Default = { args: storyDefs.Default };
 export const VisibleLabel = { args: storyDefs.VisibleLabel };
 export const HiddenLabel = { args: storyDefs.HiddenLabel };
 export const WithHint = { args: storyDefs.WithHint };
+export const CustomWidths = { args: storyDefs.CustomWidths };
 export const Icon = { args: storyDefs.IconVariant };
 export const Controlled = {
   args: storyDefs.Controlled,

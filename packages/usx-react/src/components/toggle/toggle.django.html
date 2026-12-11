@@ -9,7 +9,7 @@
 <ul id="{{ id }}" class="usx-toggle usa-button-group{% if variant == 'icon' %} usx-toggle--icon{% endif %}{% if className %} {{ className }}{% endif %}" role="radiogroup"{% if label is not None and label is not True and label is not False and label != '' %} aria-labelledby="{{ labelId }}"{% else %} aria-label="{% firstof ariaLabel name 'Choose an option' %}"{% endif %}{% if hint %} aria-describedby="{{ hintId }}"{% endif %}{% if disabled %} aria-disabled="true"{% endif %}{% if required %} aria-required="true"{% endif %}>
     {% for option in options %}
       {% if option.items %}
-        {% with itemValue=option.value itemLabel=option.label itemIcon=option.icon itemDisabled=option.disabled itemChecked=option.checked %}
+        {% with itemValue=option.value itemLabel=option.label itemIcon=option.icon itemDisabled=option.disabled itemChecked=option.checked itemClassName=option.className %}
           {% include 'toggle/_option.django.html' %}
         {% endwith %}
       {% else %}

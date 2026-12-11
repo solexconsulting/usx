@@ -23,3 +23,9 @@ continue to name the group when `label` is omitted.
 Toggle wraps the label, hint, and options in a form group. Use
 `formGroupClassName` to style that wrapper. Set `formGroup={false}` in React
 or `formGroup=False` in Django when placing Toggle in an existing form group.
+
+The list starts below the label and hint and fits the options by default.
+Use `className="width-full"` to fill the available width or a fixed-width utility
+such as `width-mobile`. Set `className` on an option object to size that option.
+For example, `{ value: "live", label: "Live version", className: "width-15" }`
+applies the width to the list item, and the button fills it.

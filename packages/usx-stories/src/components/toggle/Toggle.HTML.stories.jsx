@@ -27,6 +27,7 @@ const checkToggle = (def, accessibleName = def.label ?? def.ariaLabel) => async 
   const group = section.matches('ul.usx-toggle') ? section : section.querySelector('ul.usx-toggle');
   await expect(group).not.toBeNull();
   await expect(group.id).toMatch(snapshotId(def.id));
+  if (def.className) await expect(group).toHaveClass(def.className);
   await expect(group).toHaveAttribute('role', 'radiogroup');
   await expect(group).toHaveAccessibleName(accessibleName);
   const formGroup = group.closest('.usx-form-group');
@@ -64,6 +65,7 @@ const checkToggle = (def, accessibleName = def.label ?? def.ariaLabel) => async 
   for (const [index, item] of items.entries()) {
     const rawOption = def.options[index];
     const option = typeof rawOption === 'object' ? rawOption : { value: rawOption, label: rawOption };
+    if (option.className) await expect(item).toHaveClass(option.className);
     const optionValue = option.value ?? option.label ?? index;
     const optionLabel = String(option.label ?? optionValue);
     const value = String(optionValue);
@@ -95,6 +97,7 @@ const checks = {
   'Visible Label': checkToggle(storyDefs.VisibleLabel, 'Show pages'),
   'Hidden Label': checkToggle(storyDefs.HiddenLabel),
   'With Hint': checkToggle(storyDefs.WithHint),
+  'Custom Widths': checkToggle(storyDefs.CustomWidths),
   Icon: checkToggle(storyDefs.IconVariant),
   'Totally Disabled': checkToggle(storyDefs.TotallyDisabled),
   'Partially Disabled': checkToggle(storyDefs.PartiallyDisabled),
@@ -117,6 +120,25 @@ const testPartiallyDisabled = async ({ canvasElement }) => {
 
 const play = async (context) => {
   await createAllVariantsPlay(checks)(context);
+  await context.step('Default and utility widths', async () => {
+    const hinted = sectionFor(context.canvasElement, 'With Hint');
+    const hint = hinted.querySelector('.usa-hint');
+    const defaultGroup = hinted.querySelector('.usx-toggle');
+    await expect(defaultGroup.getBoundingClientRect().top).toBeGreaterThanOrEqual(hint.getBoundingClientRect().bottom - 1);
+    await expect(defaultGroup.getBoundingClientRect().width).toBeLessThan(hinted.clientWidth);
+
+    const custom = sectionFor(context.canvasElement, 'Custom Widths');
+    const group = custom.querySelector('.usx-toggle');
+    const view = group.ownerDocument.defaultView;
+    const rem = Number.parseFloat(view.getComputedStyle(group.ownerDocument.documentElement).fontSize);
+    const groupWidth = view.matchMedia('(min-width: 40em)').matches ? 20 * rem : custom.clientWidth;
+    await expect(group.getBoundingClientRect().width).toBeCloseTo(groupWidth, 0);
+    for (const [index, item] of [...group.children].entries()) {
+      const itemWidth = item.getBoundingClientRect().width;
+      await expect(itemWidth).toBeCloseTo([7.5, 10][index] * rem, 0);
+      await expect(item.querySelector('label').getBoundingClientRect().width).toBeCloseTo(itemWidth, 0);
+    }
+  });
   if ([...context.canvasElement.querySelectorAll('h3.site-preview-heading')].some((heading) => heading.textContent === 'Controlled')) {
     const [group, readout] = sectionElements(context.canvasElement, 'Controlled');
     await context.step('Controlled initial state', async () => {

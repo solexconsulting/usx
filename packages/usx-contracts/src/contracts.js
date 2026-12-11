@@ -12610,7 +12610,7 @@ export const componentContracts = {
     },
     "toggle": {
       "component": "toggle",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "required": [
         "options"
@@ -12622,7 +12622,7 @@ export const componentContracts = {
         },
         "options": {
           "type": "array",
-          "description": "Options as strings, numbers, or objects with value, label, icon, and disabled. Use distinct values and a label for every icon option.",
+          "description": "Options as strings, numbers, or objects with value, label, icon, disabled, and className. Use distinct values and a label for every icon option.",
           "items": {
             "type": [
               "object",
@@ -12649,6 +12649,10 @@ export const componentContracts = {
               "disabled": {
                 "type": "boolean",
                 "description": "Disable this option."
+              },
+              "className": {
+                "type": "string",
+                "description": "Additional classes on the list item, including width utilities. The option button fills the item."
               }
             }
           }
@@ -12687,7 +12691,7 @@ export const componentContracts = {
         },
         "className": {
           "type": "string",
-          "description": "Additional classes for the toggle list"
+          "description": "Additional classes for the toggle list. Use width utilities to override its default fit-content width."
         },
         "label": {
           "type": "slot",
