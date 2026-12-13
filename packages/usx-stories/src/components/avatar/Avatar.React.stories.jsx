@@ -55,27 +55,31 @@ export const storyDefs = {
     variant: 'initials',
     value: 'GW',
     alt: 'George Washington',
-    className: 'usx-avatar--size-sm',
+    size: 'sm',
     contentClassName: 'bg-primary-lighter text-primary-darker',
+  },
+  ImageAvatarSmall: {
+    ...baseArgs,
+    size: 'sm',
   },
   ImageAvatarMedium: {
     ...baseArgs,
-    className: 'usx-avatar--size-md',
+    size: 'md',
   },
   ImageAvatarLarge: {
     ...baseArgs,
-    className: 'usx-avatar--size-lg',
+    size: 'lg',
   },
   ImageAvatarExtraLarge: {
     ...baseArgs,
-    className: 'usx-avatar--size-xl',
+    size: 'xl',
   },
   InitialsAvatarMedium: {
     href: '#',
     variant: 'initials',
     value: 'AB',
     alt: 'Alex Brown',
-    className: 'usx-avatar--size-md',
+    size: 'md',
     contentClassName: 'bg-primary-lighter text-primary-darker',
   },
   InitialsAvatarLarge: {
@@ -83,7 +87,7 @@ export const storyDefs = {
     variant: 'initials',
     value: 'AB',
     alt: 'Alex Brown',
-    className: 'usx-avatar--size-lg',
+    size: 'lg',
     contentClassName: 'bg-primary-lighter text-primary-darker',
   },
   InitialsAvatarExtraLarge: {
@@ -91,7 +95,7 @@ export const storyDefs = {
     variant: 'initials',
     value: 'AB',
     alt: 'Alex Brown',
-    className: 'usx-avatar--size-xl',
+    size: 'xl',
     contentClassName: 'bg-primary-lighter text-primary-darker',
   },
   IconAvatarPerson: {
@@ -120,7 +124,7 @@ export const storyDefs = {
     variant: 'icon',
     value: 'person',
     alt: 'Person',
-    className: 'usx-avatar--size-lg',
+    size: 'lg',
     contentClassName: 'bg-primary-lighter text-base-darkest',
   },
   StatusSuccess: {
@@ -170,7 +174,7 @@ export const storyDefs = {
     variant: 'initials',
     value: 'AB',
     alt: 'Alex Brown',
-    className: 'usx-avatar--size-sm',
+    size: 'sm',
     contentClassName: 'bg-primary-lighter text-primary-darker',
     statusRingColor: 'accent-warm',
     statusLabel: 'Requires action',
@@ -215,6 +219,7 @@ export const AvatarWithCustomTooltip = { args: storyDefs.AvatarWithCustomTooltip
 export const InitialsAvatar = { args: storyDefs.InitialsAvatar };
 export const NonInteractive = { args: storyDefs.NonInteractive };
 export const InitialsAvatarSmall = { args: storyDefs.InitialsAvatarSmall };
+export const ImageAvatarSmall = { args: storyDefs.ImageAvatarSmall };
 export const ImageAvatarMedium = { args: storyDefs.ImageAvatarMedium };
 export const ImageAvatarLarge = { args: storyDefs.ImageAvatarLarge };
 export const ImageAvatarExtraLarge = { args: storyDefs.ImageAvatarExtraLarge };

@@ -1,7 +1,7 @@
 {
   "name": "avatar-group",
   "template": "avatar-group/avatar-group.django.html",
-  "version": 1,
+  "version": 2,
   "default": {
     "avatarProps": [
       {
@@ -33,7 +33,7 @@
       "description": "Array of avatars rendered by the group.",
       "items": {
         "type": "object",
-        "description": "Avatar item. Accepts Avatar props, including variant, value, and status. The initials and initialsClassName aliases remain available; variant defaults to image when src is present and initials otherwise.",
+        "description": "Avatar item. Accepts Avatar props, including size, variant, value, and status. The initials and initialsClassName aliases remain available; variant defaults to image when src is present and initials otherwise.",
         "component": "avatar",
         "omit": [],
         "properties": {

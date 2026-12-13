@@ -23,6 +23,7 @@ const checkGroup = (def) => async (group) => {
     await expect(content).toHaveTextContent(avatar.value);
     await expect(links[index]).toHaveAccessibleName(avatar.alt);
     if (avatar.shape) await expect(content).toHaveClass(`usx-${avatar.shape}`);
+    if (avatar.size) await expect(links[index]).toHaveClass(`usx-avatar--size-${avatar.size}`);
     const tooltip = links[index].parentElement.querySelector('[role="tooltip"]');
     if (avatar.tooltipProps) await expect(tooltip).toHaveTextContent(avatar.tooltipProps.label);
     else await expect(tooltip).toBeNull();
@@ -45,6 +46,13 @@ const play = async (context) => {
       Object.entries(storyDefs).map(([key, def]) => [sectionTitle(key), checkGroup(def)])
     )
   )(context);
+  await context.step('Mixed sizes scale within a group', async () => {
+    const group = sectionFor(context.canvasElement, 'Mixed Sizes');
+    const [small, medium, extraLarge] = [...group.querySelectorAll('.usx-avatar')]
+      .map((avatar) => avatar.getBoundingClientRect().width);
+    await expect(small).toBeLessThan(medium);
+    await expect(medium).toBeLessThan(extraLarge);
+  });
   await context.step('Mixed avatars', async () => {
     const group = sectionFor(context.canvasElement, 'Mixed avatars');
     await expect(group).toHaveClass('usx-avatar-group', 'usx-avatar-group--overlap');

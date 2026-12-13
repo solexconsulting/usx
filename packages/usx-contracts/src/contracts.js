@@ -395,7 +395,7 @@ export const componentContracts = {
     },
     "avatar": {
       "component": "avatar",
-      "version": 2,
+      "version": 3,
       "kind": "component",
       "required": [],
       "props": {
@@ -423,6 +423,17 @@ export const componentContracts = {
         "value": {
           "type": "string",
           "description": "Value for non-image avatars. Initials text when variant='initials', icon name when variant='icon'."
+        },
+        "size": {
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": null,
+          "description": "Avatar size. Uses medium when omitted. Small, medium, large, and extra large are 2.5, 3, 4, and 5 rem square."
         },
         "shape": {
           "type": "select",
@@ -490,7 +501,7 @@ export const componentContracts = {
     },
     "avatar-group": {
       "component": "avatar-group",
-      "version": 1,
+      "version": 2,
       "kind": "component",
       "required": [],
       "props": {
@@ -499,7 +510,7 @@ export const componentContracts = {
           "description": "Array of avatars rendered by the group.",
           "items": {
             "type": "object",
-            "description": "Avatar item. Accepts Avatar props, including variant, value, and status. The initials and initialsClassName aliases remain available; variant defaults to image when src is present and initials otherwise.",
+            "description": "Avatar item. Accepts Avatar props, including size, variant, value, and status. The initials and initialsClassName aliases remain available; variant defaults to image when src is present and initials otherwise.",
             "component": "avatar",
             "omit": [],
             "properties": {

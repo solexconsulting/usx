@@ -18,6 +18,7 @@ export const Default = createStory(toDjangoArgs(storyDefs.Default));
 export const RoundedAvatarGroup = createStory(toDjangoArgs(storyDefs.RoundedAvatarGroup));
 export const CircleAvatarGroup = createStory(toDjangoArgs(storyDefs.CircleAvatarGroup));
 export const OverlappingAvatars = createStory(toDjangoArgs(storyDefs.OverlappingAvatars));
+export const MixedSizes = createStory(toDjangoArgs(storyDefs.MixedSizes));
 export const StackedAvatars = createStory(toDjangoArgs(storyDefs.StackedAvatars));
 export const OverlappingStackedAvatars = createStory(
   toDjangoArgs(storyDefs.OverlappingStackedAvatars)

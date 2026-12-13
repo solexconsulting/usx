@@ -22,6 +22,13 @@ export const storyDefs = {
     avatarProps: circleAvatars,
     overlap: true,
   },
+  MixedSizes: {
+    avatarProps: circleAvatars.map((avatar, index) => ({
+      ...avatar,
+      size: ['sm', 'md', 'xl'][index],
+    })),
+    overlap: true,
+  },
   StackedAvatars: {
     avatarProps: circleAvatars,
     stacked: true,
@@ -58,6 +65,7 @@ export const Default = { args: storyDefs.Default };
 export const RoundedAvatarGroup = { args: storyDefs.RoundedAvatarGroup };
 export const CircleAvatarGroup = { args: storyDefs.CircleAvatarGroup };
 export const OverlappingAvatars = { args: storyDefs.OverlappingAvatars };
+export const MixedSizes = { args: storyDefs.MixedSizes };
 export const StackedAvatars = { args: storyDefs.StackedAvatars };
 export const OverlappingStackedAvatars = { args: storyDefs.OverlappingStackedAvatars };
 export const OverlappingRoundedAvatars = { args: storyDefs.OverlappingRoundedAvatars };

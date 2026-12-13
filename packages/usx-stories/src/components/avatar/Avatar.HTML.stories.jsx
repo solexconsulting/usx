@@ -20,6 +20,7 @@ export default {
 
 const linkOf = (section) => (section.matches('a') ? section : section.querySelector('a'));
 const radiusOf = (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius);
+const sizesInRem = { sm: 2.5, md: 3, lg: 4, xl: 5 };
 
 const checkAvatar = (def) => async (section) => {
   const statusLabel = def.statusLabel?.trim();
@@ -67,9 +68,15 @@ const checkAvatar = (def) => async (section) => {
   }
   if (statusLabel && !def.href) await expect(link).toHaveAttribute('role', 'img');
   if (statusLabel) await expect(link).not.toHaveAttribute('title');
-  // Avatars stay square whatever the size or shape.
+  for (const size of Object.keys(sizesInRem)) {
+    const expectation = expect(link);
+    await (def.size === size ? expectation : expectation.not).toHaveClass(`usx-avatar--size-${size}`);
+  }
+  const rootFontSize = parseFloat(getComputedStyle(link.ownerDocument.documentElement).fontSize);
+  const expectedSize = sizesInRem[def.size ?? 'md'] * rootFontSize;
   const { width, height } = link.getBoundingClientRect();
-  await expect(Math.abs(width - height)).toBeLessThan(1);
+  await expect(width).toBeCloseTo(expectedSize, 0);
+  await expect(height).toBeCloseTo(expectedSize, 0);
 
   if (def.tooltipProps) {
     await expect(section).toHaveClass('usx-tooltip');
@@ -96,22 +103,8 @@ const widthOf = (canvasElement, key) =>
 
 const play = async (context) => {
   await createAllVariantsPlay(checks)(context);
-  await context.step('Sizes and shapes scale', async () => {
+  await context.step('Shape and status ring rounding', async () => {
     const { canvasElement } = context;
-    for (const kind of ['ImageAvatar', 'InitialsAvatar']) {
-      const widths = ['Medium', 'Large', 'ExtraLarge'].map((size) =>
-        widthOf(canvasElement, `${kind}${size}`)
-      );
-      await expect(widths[0]).toBeLessThan(widths[1]);
-      await expect(widths[1]).toBeLessThan(widths[2]);
-    }
-    await expect(widthOf(canvasElement, 'InitialsAvatarSmall')).toBeLessThan(
-      widthOf(canvasElement, 'InitialsAvatarMedium')
-    );
-    await expect(widthOf(canvasElement, 'IconAvatarLarge')).toBeGreaterThan(
-      widthOf(canvasElement, 'IconAvatarPerson')
-    );
-
     const img = (key) => linkOf(sectionFor(canvasElement, sectionTitle(key))).querySelector('img');
     await expect(radiusOf(img('ImageAvatarMedium'))).toBe(0);
     await expect(radiusOf(img('MediumRoundedAvatar'))).toBeGreaterThan(0);

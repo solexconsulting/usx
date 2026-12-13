@@ -21,6 +21,7 @@ export interface AvatarProps extends Omit<
   alt?: string | null;
   variant?: 'image' | 'initials' | 'icon';
   value?: string | null;
+  size?: 'sm' | 'md' | 'lg' | 'xl' | null;
   shape?: null | 'circle' | 'rounded-sm' | 'rounded-md' | 'rounded-lg' | 'rounded-xl';
   /** Existing border utility color name used for the 4px status ring. */
   statusRingColor?: string | null;
@@ -38,6 +39,7 @@ export default function Avatar({
   alt = null,
   variant = 'image',
   value = null,
+  size = null,
   shape = null,
   statusRingColor = null,
   statusLabel = null,
@@ -59,6 +61,7 @@ export default function Avatar({
     ringColor && `border-${ringColor}`,
     ringColor &&
       (shape ? shapeClassMap[shape] : isInitialsVariant || isIconVariant ? 'usx-circle' : null),
+    size && `usx-avatar--size-${size}`,
     className
   );
   const imgClasses = classNames(

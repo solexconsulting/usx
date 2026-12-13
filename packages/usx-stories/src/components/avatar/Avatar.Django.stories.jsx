@@ -31,6 +31,7 @@ export const AvatarWithCustomTooltip = createStory(toDjangoArgs(storyDefs.Avatar
 export const InitialsAvatar = createStory(toDjangoArgs(storyDefs.InitialsAvatar));
 export const NonInteractive = createStory(toDjangoArgs(storyDefs.NonInteractive));
 export const InitialsAvatarSmall = createStory(toDjangoArgs(storyDefs.InitialsAvatarSmall));
+export const ImageAvatarSmall = createStory(toDjangoArgs(storyDefs.ImageAvatarSmall));
 export const ImageAvatarMedium = createStory(toDjangoArgs(storyDefs.ImageAvatarMedium));
 export const ImageAvatarLarge = createStory(toDjangoArgs(storyDefs.ImageAvatarLarge));
 export const ImageAvatarExtraLarge = createStory(toDjangoArgs(storyDefs.ImageAvatarExtraLarge));

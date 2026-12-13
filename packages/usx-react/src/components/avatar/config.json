@@ -1,7 +1,7 @@
 {
   "name": "avatar",
   "template": "avatar/avatar.django.html",
-  "version": 2,
+  "version": 3,
   "default": {
     "href": "https://google.com/search?q=Statue+of+Liberty",
     "variant": "initials",
@@ -30,6 +30,12 @@
     "value": {
       "type": "string",
       "description": "Value for non-image avatars. Initials text when variant='initials', icon name when variant='icon'."
+    },
+    "size": {
+      "type": "select",
+      "options": ["sm", "md", "lg", "xl"],
+      "default": null,
+      "description": "Avatar size. Uses medium when omitted. Small, medium, large, and extra large are 2.5, 3, 4, and 5 rem square."
     },
     "shape": {
       "type": "select",
