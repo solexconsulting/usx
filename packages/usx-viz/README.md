@@ -23,8 +23,8 @@ pnpm add @solexllc/usx-viz @solexllc/usx-theme @uswds/uswds
 | `pkg:@solexllc/usx-viz/scss`   | Sass entry point for configuring USX theme variables.                                                  |
 
 See **Visualizations / Documentation / Getting Started** in Storybook for setup,
-chart lifecycle, theming, and composition. Each catalog story has a source panel
-with the options for that example.
+chart lifecycle, theming, and composition. Use each catalog story’s **Controls**
+panel to edit its options and data. Its source panel shows the starting example.
 
 ## Mount a chart
 

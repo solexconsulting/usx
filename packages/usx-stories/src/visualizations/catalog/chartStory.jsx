@@ -1,5 +1,6 @@
 import React from 'react';
 import ChartPreview from '../ChartPreview';
+import { chartControls } from './chartControls.js';
 
 export function chartStory(
   options,
@@ -14,8 +15,8 @@ export function chartStory(
   const layout = mountOptions ? ', ' + JSON.stringify(mountOptions, null, 2) : '';
 
   return {
+    ...chartControls(options, mountOptions),
     parameters: {
-      controls: { disable: true },
       docs: {
         description: { story: description },
         source: {
@@ -35,6 +36,22 @@ export function chartStory(
         },
       },
     },
-    render: () => <ChartPreview options={options} mountOptions={mountOptions} />,
+    render: ({ explorer, dataDisclosure, tooltip, selectOnClick, ...settings }) => {
+      for (const name of ['locale', 'sizeLabel', 'status']) {
+        if (settings[name] === '') delete settings[name];
+      }
+
+      return (
+        <ChartPreview
+          options={{ type: options.type, ...settings }}
+          mountOptions={{
+            explorer,
+            dataDisclosure,
+            tooltip,
+            selectOnClick: explorer && selectOnClick,
+          }}
+        />
+      );
+    },
   };
 }
