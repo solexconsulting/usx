@@ -21,7 +21,7 @@ export const Overview = {
       </p>
 
       <h2>Packages</h2>
-      <p>This repository (<code>USX</code>) publishes four scoped npm packages and a Django package:</p>
+      <p>The USX repository includes the following packages.</p>
       <table className="usa-table usx-table usa-table--borderless" style={{ width: '100%' }}>
         <thead>
           <tr>
@@ -65,6 +65,19 @@ export const Overview = {
           <tr>
             <td><code>solex-usx-django</code></td>
             <td>Django template tags for USX components. See <strong>Documentation/USX Django → Overview</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>@solexllc/usx-viz</code></td>
+            <td>
+              Browser-based D3 charts with USX theming, keyboard exploration, and data tables.
+              See{' '}
+              <a
+                href="./?path=/story/visualizations-documentation-getting-started--getting-started"
+                target="_top"
+              >
+                Visualizations → Documentation → Getting Started
+              </a>.
+            </td>
           </tr>
         </tbody>
       </table>

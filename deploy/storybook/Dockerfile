@@ -15,6 +15,7 @@ COPY packages/usx-theme/package.json          packages/usx-theme/
 COPY packages/usx/package.json             packages/usx/
 COPY packages/usx-stories/package.json     packages/usx-stories/
 COPY packages/usx-uswds-fixes/package.json packages/usx-uswds-fixes/
+COPY packages/usx-viz/package.json         packages/usx-viz/
 COPY apps/storybook/package.json           apps/storybook/
 
 RUN pnpm install --frozen-lockfile

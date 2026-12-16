@@ -1,0 +1,58 @@
+{
+  "name": "@solexllc/usx-viz",
+  "version": "0.1.0",
+  "description": "Accessible, framework-agnostic USX data visualizations built with D3.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solexconsulting/usx.git",
+    "directory": "packages/usx-viz"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./parts": {
+      "types": "./dist/parts.d.ts",
+      "import": "./dist/parts.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./usx.css": "./dist/usx.css",
+    "./scss": {
+      "sass": "./src/styles.scss"
+    }
+  },
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "files": [
+    "dist",
+    "src/styles.scss",
+    "ACCESSIBILITY.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm clean && tsc -p tsconfig.json && sass --pkg-importer=node --no-source-map src/styles.scss:dist/styles.css src/usx.scss:dist/usx.css",
+    "test": "pnpm --filter @solexllc/usx-theme build && pnpm build && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@solexllc/usx": "workspace:*",
+    "@solexllc/usx-theme": "workspace:*",
+    "@uswds/uswds": "^3.14.0",
+    "d3": "^7.9.0"
+  },
+  "devDependencies": {
+    "@types/d3": "^7.4.3",
+    "axe-core": "^4.11.1",
+    "playwright-core": "1.63.0",
+    "sass": "^1.98.0",
+    "typescript": "^6.0.3",
+    "vite": "6.4.1"
+  }
+}

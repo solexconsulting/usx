@@ -1,0 +1,12 @@
+/* The mobile drawer is mounted outside the manager's viewport-sized layout. */
+@supports (height: 100dvh) {
+  #storybook-mobile-menu {
+    position: fixed;
+    inset-block: 20dvh auto;
+    height: 80dvh;
+  }
+}
+
+#storybook-mobile-menu #storybook-explorer-menu {
+  padding-block-end: calc(20px + env(safe-area-inset-bottom, 0px));
+}

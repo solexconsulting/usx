@@ -63,6 +63,7 @@ export const PRESETS = {
   },
   Sunset: {
     'color-primary': '#d84315',
+    'button-outline-text': 'var(--usx-color-primary-darker)',
     'color-primary-lighter': '#F7BCA2',
     'color-secondary': '#6a1b9a',
     'color-accent-cool': '#ff8a65',
@@ -78,6 +79,7 @@ export const PRESETS = {
   },
   Ocean: {
     'color-primary': '#0891b2',
+    'button-outline-text': 'var(--usx-color-primary-dark)',
     'color-secondary': '#4338ca',
     'color-accent-cool': '#67e8f9',
     'color-accent-warm': '#fb923c',

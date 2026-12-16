@@ -1,0 +1,400 @@
+@use 'sass:list';
+@use 'pkg:@solexllc/usx-theme/variables' as *;
+
+@function token($name, $value, $fallback) {
+  @return usx-when($value, $value, var(--usx-#{$name}, #{$fallback}));
+}
+
+@function typography($name, $value, $hook) {
+  @return usx-when($hook, $value, var(--usx-#{$name}, #{$value}));
+}
+
+$page-ink: token(text-ink, $usx-text-ink, #1b1b1b);
+$page-surface: token(surface-1, $usx-surface-1, #fff);
+$ink: var(--usx-viz-ink, #{$page-ink});
+$surface: var(--usx-viz-surface, #{$page-surface});
+$focus: token(color-focus, $usx-color-focus, #2491ff);
+$focus-ring-width: 0.25rem;
+$button-focus-outset: $focus-ring-width + 0.25rem;
+$selection: var(--usx-viz-selection, #{$focus});
+$hover-stroke: color-mix(in srgb, #{$focus} 45%, #{$ink});
+$primary: token(color-primary, $usx-color-primary, #005ea2);
+$muted-surface: color-mix(in srgb, #{$ink} 8%, #{$surface});
+$divider: token(color-border-subtle, $usx-color-border-subtle, #dfe1e2);
+
+$heading-family: typography(
+  font-family-heading,
+  $usx-font-family-heading,
+  $usx-font-family-heading-var
+);
+$body-size: typography(font-size-base, $usx-font-size-base, $usx-font-size-base-var);
+$bold: typography(font-weight-bold, $usx-font-weight-bold, $usx-font-weight-bold-var);
+$annotation-size: calc(#{$body-size} * 0.87);
+$small: token(spacing-sm, $usx-spacing-sm, 0.5rem);
+$medium: token(spacing-md, $usx-spacing-md, 1rem);
+$large: token(spacing-lg, $usx-spacing-lg, 1.5rem);
+
+// Native component styles take precedence. Standalone chart text also reads the local theme.
+:where(.usx-viz, .usx-viz-part) {
+  color: $ink;
+  font-family: typography(font-family, $usx-font-family, $usx-font-family-var);
+  font-size: $body-size;
+  line-height: typography(line-height-base, $usx-line-height-base, $usx-line-height-base-var);
+  overflow-wrap: anywhere;
+}
+
+.usx-viz-part[hidden],
+:is(.usx-viz, .usx-viz-part) [hidden] {
+  display: none;
+}
+
+.usx-viz__title,
+.usx-viz__metric-number {
+  font-family: $heading-family;
+  font-weight: $bold;
+  line-height: typography(
+    line-height-heading,
+    $usx-line-height-heading,
+    $usx-line-height-heading-var
+  );
+}
+
+.usx-viz__title {
+  font-size: typography(font-size-h4, $usx-font-size-h4, $usx-font-size-h4-var);
+}
+
+.usx-viz__legend {
+  gap: $small $large;
+  margin-block-end: $medium;
+}
+
+.usx-viz__bars,
+.usx-viz__legend-entry,
+.usx-viz__map-tools,
+.usx-viz__scale-legend,
+.usx-viz__step-controls {
+  gap: $small;
+}
+
+.usx-viz__legend-swatch {
+  flex: none;
+}
+
+.usx-viz__bars,
+.usx-viz__fields {
+  display: grid;
+}
+
+.usx-viz__fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.usx-viz__fields,
+.usx-viz__metric {
+  gap: $small $medium;
+}
+
+:where(.usx-viz__bars:not(.usx-viz__comparisons)) > .usx-viz__bar-row[data-viz-selected] {
+  outline: $focus-ring-width solid $selection;
+  outline-offset: -$focus-ring-width;
+}
+
+.usx-viz__bar-row:is([data-viz-selected], [data-viz-hovered]),
+.usx-viz__bar[data-viz-track] {
+  background-color: $muted-surface;
+}
+
+.usx-viz__bar-labels,
+.usx-viz__bar-scale {
+  column-gap: $small;
+}
+
+.usx-viz__bar-scale {
+  padding-inline: $small;
+}
+
+.usx-viz__axis-label,
+.usx-viz__axis,
+.usx-viz__bar-scale,
+.usx-viz__heat-value,
+.usx-viz__notes,
+.usx-viz__preview,
+.usx-viz__scale-legend,
+.usx-viz__scroll-hint {
+  font-size: $annotation-size;
+}
+
+// D3 sets a sans-serif presentation attribute on generated axes.
+.usx-viz__axis {
+  fill: currentcolor;
+  font-family: inherit;
+}
+
+.usx-viz__axis-label,
+.usx-viz__bar-value,
+.usx-viz__heat-value,
+.usx-viz__reading-value {
+  font-weight: $bold;
+}
+
+.usx-viz__field-label,
+.usa-legend:is(.usx-viz__explorer-heading, .usx-viz__map-legend) {
+  color: $ink;
+}
+
+.usx-viz__chart-svg,
+.usx-viz__line-chart,
+.usx-viz__plot--scroll {
+  direction: ltr;
+}
+
+.usx-viz__plot--selectable :is([data-viz-row][data-viz-series], .usx-viz__observation-hit) {
+  cursor: pointer;
+}
+
+.usx-viz__preview {
+  block-size: 1lh;
+  color: color-mix(in srgb, #{$ink} 75%, #{$surface});
+  text-overflow: ellipsis;
+}
+
+.usa-table.usx-viz__table caption {
+  color: $ink;
+}
+
+// Add an edge when the USX focus color is close to the chart surface.
+@media (forced-colors: none) {
+  :is(
+    .usx-viz__plot,
+    .usx-viz__select,
+    .usx-viz__table-scroll,
+    .usx-viz__disclosure
+  ):focus-visible {
+    box-shadow: 0 0 0 calc(#{$focus-ring-width} + 1px) $ink;
+  }
+
+  :is(.usx-viz__map-controls .usx-button, .usx-viz__step):focus-visible {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      outline: 1px solid $ink;
+      outline-offset: $button-focus-outset;
+      pointer-events: none;
+      content: '';
+    }
+  }
+}
+
+.usa-fieldset.usx-viz__map-controls {
+  margin-block-end: $medium;
+}
+
+.usx-viz__map-interactive {
+  touch-action: pan-y;
+
+  &[data-viz-map-zoomed] {
+    cursor: grab;
+    touch-action: none;
+  }
+}
+
+.usx-viz__baseline,
+.usx-viz__line {
+  stroke: currentcolor;
+}
+
+.usx-viz__area,
+.usx-viz__mark {
+  fill: currentcolor;
+}
+
+.usx-viz__area {
+  opacity: 0.2;
+}
+
+.usx-viz__line,
+.usx-viz__hatch {
+  fill: none;
+}
+
+.usx-viz__line,
+.usx-viz__metric-target {
+  stroke-width: 2.5;
+}
+
+.usx-viz__gridlines {
+  color: color-mix(in srgb, #{$ink} 25%, #{$surface});
+}
+
+.usx-viz__group-guide {
+  fill: color-mix(in srgb, #{$selection} 12%, #{$surface});
+}
+
+.usx-viz__line-guide {
+  stroke: $selection;
+  stroke-dasharray: 3 4;
+}
+
+.usx-viz__hatch {
+  stroke: $surface;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.usx-viz__reference {
+  stroke-dasharray: 7 4;
+}
+
+.usx-viz__reference,
+.usx-viz__map-base,
+.usx-viz__metric-target {
+  stroke: $ink;
+}
+
+.usx-viz__metric-track,
+.usx-viz__shade {
+  stroke: $divider;
+}
+
+.usx-viz__shade {
+  --usx-viz-shade: #{color-mix(
+      in srgb,
+      color-mix(in srgb, $primary 20%, $ink) var(--usx-viz-intensity),
+      $surface
+    )};
+
+  background-color: var(--usx-viz-shade);
+  fill: var(--usx-viz-shade);
+}
+
+.usx-viz__map-base,
+.usx-viz__metric-track,
+.usx-viz__shade--missing {
+  fill: $muted-surface;
+}
+
+.usx-viz__shade--missing {
+  stroke-dasharray: 2 2;
+}
+
+.usx-viz__heat-value {
+  color: $ink;
+  fill: currentcolor;
+  pointer-events: none;
+}
+
+.usx-viz__heat-value[data-light-text='true'] {
+  color: $surface;
+}
+
+.usx-viz__metric-number {
+  fill: $ink;
+  font-size: typography(font-size-h2, $usx-font-size-h2, $usx-font-size-h2-var);
+}
+
+.usx-viz__mark--on-selection:not([data-viz-selected], [data-viz-hovered]) {
+  visibility: hidden;
+}
+
+:is(.usx-viz__column, .usx-viz__mark, .usx-viz__shade, .usx-viz__map-base):is(
+  [data-viz-hovered],
+  [data-viz-selected]
+) {
+  // SVG centers the stroke. The mark's clip path leaves only the inner half.
+  stroke: $hover-stroke;
+  stroke-width: 4px;
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+
+  &[data-viz-selected] {
+    stroke: $selection;
+    stroke-width: $focus-ring-width * 2;
+  }
+}
+
+.usx-viz__metric-target[data-viz-hovered] {
+  stroke: $hover-stroke;
+}
+
+.usx-viz__metric-target[data-viz-selected] {
+  stroke: $selection;
+}
+
+.usx-viz__baseline,
+.usx-viz__line,
+.usx-viz__line-guide,
+.usx-viz__map-geometry path {
+  vector-effect: non-scaling-stroke;
+}
+
+$series-colors:
+  $primary, token(color-secondary, $usx-color-secondary, #d83933),
+  token(color-accent-cool, $usx-color-accent-cool, #00bde3),
+  token(color-accent-warm, $usx-color-accent-warm, #fa9441),
+  token(color-success, $usx-color-success, #00a91c), token(color-base, $usx-color-base, #71767a);
+
+// Blend series colors toward the foreground to support light and dark surfaces.
+@for $index from 1 through list.length($series-colors) {
+  .usx-viz__series--#{$index} {
+    color: color-mix(in srgb, #{list.nth($series-colors, $index)} 50%, #{$ink});
+  }
+}
+
+@media (width < 36rem) {
+  :is(.usx-viz__visual-area, .usx-viz__plot-component) > .usa-fieldset.usx-viz__map-controls {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: max(env(safe-area-inset-top, 0px), var(--usx-viz-map-sticky-offset, 0px));
+    margin-block-end: $small;
+    padding-block: calc(#{$button-focus-outset} + 1px) 0.25rem;
+    border-block-end: 1px solid $divider;
+    background: $surface;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(.usx-viz, .usx-viz-part) {
+    --usx-viz-selection: Highlight;
+  }
+
+  .usx-viz__axis,
+  .usx-viz__baseline,
+  .usx-viz__column,
+  .usx-viz__line {
+    color: CanvasText;
+  }
+
+  .usx-viz__gridlines {
+    color: GrayText;
+  }
+
+  .usx-viz__line-guide {
+    stroke: CanvasText;
+  }
+
+  .usx-viz__hatch {
+    stroke: Canvas;
+  }
+
+  .usx-viz__group-guide {
+    fill: none;
+    stroke: Highlight;
+  }
+
+  .usx-viz__shade,
+  .usx-viz__map-base,
+  .usx-viz__metric-track {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .usx-viz__mark,
+  .usx-viz__heat-value,
+  .usx-viz__heat-value[data-light-text='true'] {
+    color: CanvasText;
+    fill: CanvasText;
+  }
+}

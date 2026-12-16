@@ -390,6 +390,9 @@ export const themeManifest = [
   component('clickable-focus', 'var(--usx-color-focus)'),
   component('clickable-text-hover', '#005ea2'),
   component('misc-banner-focus', '#9bdaf1'),
+  component('button-outline-text', 'var(--usx-color-primary)'),
+  component('button-outline-text-hover', 'var(--usx-color-primary-hover)'),
+  component('button-outline-text-active', 'var(--usx-color-primary-active)'),
   // Per-component overrides of the shared border roles (see above).
   component('checkable-tile-border', 'var(--usx-color-border-muted)'),
   component('task-list-border', 'var(--usx-color-border-subtle)'),
