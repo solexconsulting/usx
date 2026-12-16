@@ -663,9 +663,12 @@ $usx-button-base-border: null !default;
 $usx-button-outline-bg: null !default;
 $usx-button-outline-bg-hover: null !default;
 $usx-button-outline-bg-active: null !default;
-$usx-button-outline-text: $usx-color-primary !default;
-$usx-button-outline-text-hover: $usx-color-primary-hover !default;
-$usx-button-outline-text-active: $usx-color-primary-active !default;
+$usx-button-outline-text-var: null !default;
+$usx-button-outline-text-hover-var: null !default;
+$usx-button-outline-text-active-var: null !default;
+$usx-button-outline-text: usx-var($usx-button-outline-text-var, $usx-color-primary) !default;
+$usx-button-outline-text-hover: usx-var($usx-button-outline-text-hover-var, $usx-color-primary-hover) !default;
+$usx-button-outline-text-active: usx-var($usx-button-outline-text-active-var, $usx-color-primary-active) !default;
 $usx-button-outline-box-shadow: 0 0 0 $usx-button-outline-border-width currentcolor inset !default;
 
 // ── Component tokens: Avatar Group (custom; defaults baked in SCSS) ─────────

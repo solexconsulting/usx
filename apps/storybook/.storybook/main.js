@@ -93,6 +93,7 @@ export default {
           '../../../packages/usx/src',
           '../../../packages/usx-uswds-fixes/src',
           '../../../packages/usx-react/src',
+          '../../../packages/usx-viz/src',
         ].map((p) => fileURLToPath(new URL(p, import.meta.url)));
         for (const dir of watchDirs) server.watcher.add(dir);
 

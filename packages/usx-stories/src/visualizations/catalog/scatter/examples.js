@@ -1,0 +1,78 @@
+const observations = [
+  { id: '1', label: 'North', x: 3, y: 26, size: 132, series: 'urban' },
+  { id: '2', label: 'South', x: 4, y: 18, size: 76, series: 'regional' },
+  { id: '3', label: 'East', x: 5, y: 23, size: 103, series: 'urban' },
+  { id: '4', label: 'West', x: 5.5, y: 15, size: 92, series: 'regional' },
+  { id: '5', label: 'Central', x: 7, y: 13, size: 168, series: 'urban' },
+  { id: '6', label: 'Lakeside', x: 8, y: 12, size: 117, series: 'regional' },
+];
+
+const scatter = {
+  type: 'scatter',
+  title: 'Staffing and wait time by office',
+  summary: 'Offices with more staff tended to report shorter waits.',
+  xLabel: 'Staff on duty',
+  valueLabel: 'Wait in minutes',
+  sizeLabel: 'Applications processed',
+  series: [
+    { id: 'urban', label: 'Urban' },
+    { id: 'regional', label: 'Regional' },
+  ],
+  data: observations,
+};
+
+export const scatterExamples = {
+  scatter: { ...scatter, series: undefined, data: observations.map(({ series, ...row }) => row) },
+  categorizedScatter: scatter,
+  bubble: { ...scatter, variant: 'bubble' },
+  trendLine: { ...scatter, trendLine: true },
+  multiCountyBubble: {
+    type: 'scatter',
+    variant: 'bubble',
+    trendLine: true,
+    title: 'Staffing, wait times, and workload across 24 offices',
+    summary:
+      'Wait times generally fell as staffing increased. The busiest office also had one of the shortest waits.',
+    xLabel: 'Staff on duty',
+    valueLabel: 'Wait in minutes',
+    sizeLabel: 'Monthly visits',
+    series: [
+      { id: 'urban', label: 'Urban' },
+      { id: 'suburban', label: 'Suburban' },
+      { id: 'rural', label: 'Rural' },
+    ],
+    data: [
+      ['urban', 'Capitol', 19, 10, 1480],
+      ['urban', 'Midtown', 15, 18, 1210],
+      ['urban', 'University', 12, 24, 1080],
+      ['urban', 'South End', 11, 21, 930],
+      ['urban', 'Harbor', 14, 19, 1110],
+      ['urban', 'West Market', 17, 16, 1380],
+      ['urban', 'Union Station', 16, 23, 1300],
+      ['urban', 'East Commons', 13, 22, 1020],
+      ['suburban', 'Brookfield', 13, 17, 940],
+      ['suburban', 'Meadow Park', 12, 19, 870],
+      ['suburban', 'Brighton', 8, 28, 710],
+      ['suburban', 'Lake Park', 7, 30, 600],
+      ['suburban', 'Westhaven', 11, 23, 810],
+      ['suburban', 'Glenwood', 10, 19, 780],
+      ['suburban', 'River Crossing', 9, 32, 680],
+      ['suburban', 'Pinehurst', 12, 14, 920],
+      ['rural', 'North Valley', 5, 35, 400],
+      ['rural', 'Oak Ridge', 4, 32, 330],
+      ['rural', 'Prairie Junction', 5, 40, 290],
+      ['rural', 'Silver Creek', 6, 22, 440],
+      ['rural', 'Milltown', 7, 26, 520],
+      ['rural', 'Maple Falls', 4, 43, 280],
+      ['rural', 'Cedar County', 6, 20, 390],
+      ['rural', 'Round Lake', 3, 45, 180],
+    ].map(([series, label, x, y, size], index) => ({
+      id: 'office-' + (index + 1),
+      label,
+      x,
+      y,
+      size,
+      series,
+    })),
+  },
+};

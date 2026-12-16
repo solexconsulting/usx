@@ -147,13 +147,6 @@ for (const [name, parent] of Object.entries({
   }
 }
 
-for (const [selector, token] of [
-  ['.usx-card .usa-card__container', '--usx-font-family'],
-  ['.usx-card .usa-card__heading', '--usx-font-family-heading'],
-]) {
-  const rule = `${selector} {\n  font-family: var(${token});\n}`;
-  if (!themedCss.includes(rule)) errors.push(`${selector} must use ${token}`);
-}
 for (const selector of ['.usa-card.usx-card > .usa-card__container', '.usa-card.usx-card.usa-card--flag.usa-card--media-right', '.usa-card__media--inset .usa-card__img']) {
   if (!themedCss.includes(selector)) errors.push(`missing themed card selector: ${selector}`);
 }
@@ -191,6 +184,9 @@ function expectDeclaration(rules, label, selector, property, expected) {
 
 const defaultRules = cssRules(defaultCss);
 const themedRules = cssRules(themedCss);
+expectDeclaration(themedRules, 'themed card', '.usx-card .usa-card__container', 'font-family', 'var(--usx-font-family)');
+expectDeclaration(themedRules, 'themed card heading', '.usx-card .usa-card__heading', 'font-family', 'var(--usx-font-family-heading)');
+expectDeclaration(themedRules, 'themed card heading', '.usx-card .usa-card__heading', 'font-weight', 'var(--usx-font-weight-bold)');
 for (const [name, value] of [['input-bg', 'var(--usx-surface-1)'], ['input-text', 'var(--usx-text-ink)'], ['input-placeholder', 'var(--usx-text-subtle)']]) {
   if (byName.get(name)?.defaultValue !== value) errors.push(`${name} must follow its surface or text role`);
 }

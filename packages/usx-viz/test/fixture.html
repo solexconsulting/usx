@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>USX visualization fixture</title>
+    <style>
+      main > div {
+        background-color: var(--usx-surface-1, #fff);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Service dashboard</h1>
+      <div id="bar"><p id="host-content">Report period January to March</p></div>
+      <div id="line"></div>
+      <div id="grouped"></div>
+      <div id="catalog"></div>
+    </main>
+    <script type="module" src="./fixture.js"></script>
+  </body>
+</html>

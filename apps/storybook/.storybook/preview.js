@@ -47,6 +47,30 @@ function withThemePreset(Story, context) {
 const preview = {
   decorators: [withThemePreset],
   parameters: {
+    options: {
+      storySort: (a, b) => {
+        const catalog = 'Visualizations/Catalog/';
+        const aInCatalog = a.title.startsWith(catalog);
+        const bInCatalog = b.title.startsWith(catalog);
+        if (!aInCatalog || !bInCatalog) return Number(aInCatalog) - Number(bInCatalog);
+        const families = [
+          'Bars',
+          'Lines',
+          'Areas',
+          'Dots and Lollipops',
+          'Part to Whole',
+          'Distributions',
+          'Scatter and Bubble',
+          'Heatmaps',
+          'Maps',
+          'Metrics',
+        ];
+        return (
+          families.indexOf(a.title.slice(catalog.length)) -
+          families.indexOf(b.title.slice(catalog.length))
+        );
+      },
+    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {

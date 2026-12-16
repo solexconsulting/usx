@@ -29,6 +29,7 @@ Reusable libraries that power the platform:
 - `usx-contracts/` (`@solexllc/usx-contracts`): generated CMS contract manifest aggregated from every component's `config.json` — see [packages/usx-contracts/README.md](packages/usx-contracts/README.md)
 - `usx-django/` (`solex-usx-django` on PyPI): installable Django templates, block tags, and component contracts; see [packages/usx-django/README.md](packages/usx-django/README.md) for installation and publishing
 - `usx-stories/` (`@solexllc/usx-stories`): Storybook stories and story-rendering helpers (dev-infra only, not published)
+- [@solexllc/usx-viz](packages/usx-viz/README.md) provides a catalog of browser-only D3 charts with USX theming and accessible data views.
 
 ### `apps/`
 
@@ -131,7 +132,7 @@ to npm. See [Django release setup](packages/usx-django/README.md#building-and-pu
 for the one-time PyPI Trusted Publisher configuration.
 
 1. **Describe your change.** After making a change to a publishable package
-   (`usx`, `usx-contracts`, `usx-react`, `usx-theme`, `usx-uswds-fixes`, or `usx-django`), run:
+   (`usx`, `usx-contracts`, `usx-react`, `usx-theme`, `usx-uswds-fixes`, `usx-viz`, or `usx-django`), run:
 
    ```bash
    pnpm changeset
