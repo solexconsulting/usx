@@ -43,7 +43,7 @@ export function chartStory(
 
       return (
         <ChartPreview
-          options={{ type: options.type, ...settings }}
+          options={{ ...settings, type: options.type }}
           mountOptions={{
             explorer,
             dataDisclosure,

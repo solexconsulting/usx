@@ -11,11 +11,15 @@ export const permits = [
   { category: 'April', tickLabel: 'Apr', values: { online: 114, office: 21, mail: 8 } },
 ];
 
-export const categories = {
-  title: 'Permit applications by month and channel',
+const permitContent = {
   summary: 'Online submissions increased each month from January through April.',
-  categoryLabel: 'Month',
   valueLabel: 'Applications',
+};
+
+export const categories = {
+  ...permitContent,
+  title: 'Permit applications by month and channel',
+  categoryLabel: 'Month',
   series: channels,
   data: permits,
 };
@@ -23,10 +27,11 @@ export const categories = {
 export const months = permits.map((_, index) => '2026-0' + (index + 1) + '-01');
 
 export const time = {
-  ...categories,
+  ...permitContent,
   title: 'Permit submissions over time',
   dateLabel: 'Month',
   dateFormat: 'month',
+  series: channels,
   data: permits.map(({ values }, index) => ({ date: months[index], values })),
 };
 

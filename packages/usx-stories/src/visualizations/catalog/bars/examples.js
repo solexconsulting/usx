@@ -1,9 +1,11 @@
 import { categories, channels, permits } from '../permitData.js';
 
 const single = {
-  ...categories,
   type: 'bar',
   title: 'Online permit applications by month',
+  summary: categories.summary,
+  categoryLabel: categories.categoryLabel,
+  valueLabel: categories.valueLabel,
   data: permits.map(({ category, tickLabel, values }) => ({
     category,
     tickLabel,

@@ -115,13 +115,23 @@ export async function testCatalog(browserTest) {
 
       for (const [key, example] of Object.entries(metricExamples)) {
         const layout = metricLayouts[key];
-        await page.evaluate(({ key, layout }) => window.fixture.showCatalogExample(key, layout), {
-          key,
-          layout,
-        });
+        const editedValue = key === 'kpi' ? 912 : undefined;
+        await page.evaluate(
+          ({ key, layout, editedValue }) => {
+            const { catalogOptions, showCatalogExample } = window.fixture;
+            const chart = showCatalogExample(key, layout);
+            if (editedValue !== undefined)
+              chart.update({ ...catalogOptions(key), value: editedValue });
+          },
+          { key, layout, editedValue }
+        );
 
         const chart = host.getByRole('figure', { name: example.title });
-        assert.ok((await chart.ariaSnapshot()).includes(example.summary), key);
+        const accessibilityTree = await chart.ariaSnapshot();
+        assert.ok(accessibilityTree.includes(example.summary), key);
+        if (editedValue !== undefined) {
+          assert.ok(accessibilityTree.includes(String(editedValue)), key);
+        }
         assert.equal(await host.locator('.usa-card, .usa-card__container').count(), 0, key);
         assert.equal(await chart.getByRole('group', { name: 'Explore chart' }).count(), 0, key);
         assert.equal(await chart.locator('[data-viz-selected], .usx-viz__preview').count(), 0, key);

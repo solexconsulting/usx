@@ -2,6 +2,36 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, mountChart } from '../../../usx-viz/src/index';
 import '../../../usx-viz/src/styles.scss';
 
+function sameChartOptions(previous, next) {
+  const keys = Object.keys(next);
+  return (
+    keys.length === Object.keys(previous).length &&
+    keys.every((key) => Object.hasOwn(previous, key) && Object.is(previous[key], next[key]))
+  );
+}
+
+function updatePreview(host, mounted, options, layout) {
+  const previous = mounted.current;
+  const controller = previous?.chart.controller ?? createChart(options);
+  let chart = previous?.chart;
+  let dataOpen = previous?.dataOpen ?? false;
+
+  if (previous && !sameChartOptions(previous.options, options)) {
+    controller.update(options);
+  }
+
+  if (previous?.layout !== layout) {
+    dataOpen = chart?.element.querySelector('details')?.open ?? dataOpen;
+    chart?.destroy();
+    mounted.current = null;
+    chart = mountChart(host, controller, layout);
+    const disclosure = chart.element.querySelector('details');
+    if (disclosure) disclosure.open = dataOpen;
+  }
+
+  mounted.current = { chart, options, layout, dataOpen };
+}
+
 export default function ChartPreview({
   options,
   mountOptions: { explorer, dataDisclosure, tooltip, selectOnClick } = {},
@@ -24,15 +54,7 @@ export default function ChartPreview({
 
   useEffect(() => {
     try {
-      const previous = mounted.current;
-      if (previous?.layout === layout) {
-        previous.chart.update(options);
-      } else {
-        const controller = createChart(options);
-        previous?.chart.destroy();
-        mounted.current = null;
-        mounted.current = { chart: mountChart(host.current, controller, layout), layout };
-      }
+      updatePreview(host.current, mounted, options, layout);
       setError(null);
     } catch (error) {
       setError(error instanceof Error ? error.message : String(error));

@@ -11,11 +11,11 @@ import {
   mountChartFigure,
   mountChartLegend,
   mountChartMapControls,
-  mountChartPlot,
   type ChartDisclosurePart,
   type ChartPart,
 } from './parts.js';
 import { bindPart } from './components/part.js';
+import { mountPlot } from './components/plot.js';
 import type { ChartInteractionOptions } from './components/plot-interactions.js';
 import { allLayers } from './rendering/layers.js';
 
@@ -86,14 +86,19 @@ export function mountChart(
     );
     children.push(mountChartLegend(visual, controller));
     children.push(mountChartAxisLabel(visual, controller, { axis: 'value' }));
-    const plot = mountChartPlot(visual, controller, {
-      layers: explorer || selectOnClick ? undefined : layersWithoutSelection,
-      selectOnClick,
-      tooltip,
-      decorative: true,
-      mapControls: false,
-      focusFallback,
-    });
+    const plot = mountPlot(
+      visual,
+      controller,
+      {
+        layers: explorer || selectOnClick ? undefined : layersWithoutSelection,
+        selectOnClick,
+        tooltip,
+        decorative: true,
+        mapControls: false,
+        focusFallback,
+      },
+      { exposeMetricReading: !explorer }
+    );
     children.push(plot);
     const mapControls = mountChartMapControls(visualArea, plot.mapNavigation, { focusFallback });
     visualArea.prepend(mapControls.element);

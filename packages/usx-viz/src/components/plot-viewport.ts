@@ -1,6 +1,11 @@
 import type { createMapNavigation } from '../charts/map/navigation.js';
 import { drawPlot, type SelectionGuide } from '../charts/render.js';
-import { chartState, observeChart, type ChartController } from '../controller.js';
+import {
+  chartState,
+  observeChart,
+  type ChartController,
+  type ChartSnapshot,
+} from '../controller.js';
 import type { Model } from '../model.js';
 import { axisTextScale } from '../rendering/axes.js';
 import type { PlotLayers } from '../rendering/layers.js';
@@ -12,6 +17,7 @@ interface PlotViewport {
   plot: HTMLDivElement;
   hint: HTMLParagraphElement;
   summary?: HTMLParagraphElement;
+  exposeMetricReading: boolean;
   focusFallback: () => HTMLElement | null;
 }
 
@@ -30,8 +36,12 @@ function scrollsHorizontally(model: Model): boolean {
   );
 }
 
-function describePlot(viewport: PlotViewport, hasData: boolean, title: string, hadFocus: boolean) {
-  const { plot, hint, summary, focusFallback } = viewport;
+function describePlot(
+  viewport: PlotViewport,
+  { hasData, title, type }: ChartSnapshot,
+  hadFocus: boolean
+) {
+  const { plot, hint, summary, exposeMetricReading, focusFallback } = viewport;
   const overflows =
     hasData &&
     plot.classList.contains('usx-viz__plot--scroll') &&
@@ -55,7 +65,8 @@ function describePlot(viewport: PlotViewport, hasData: boolean, title: string, h
     plot.setAttribute('aria-label', title);
     plot.setAttribute('aria-describedby', summary.id);
   } else {
-    plot.setAttribute('aria-hidden', 'true');
+    if (exposeMetricReading && type === 'metric') plot.removeAttribute('aria-hidden');
+    else plot.setAttribute('aria-hidden', 'true');
     plot.removeAttribute('role');
     plot.removeAttribute('aria-label');
     plot.removeAttribute('aria-describedby');
@@ -97,7 +108,7 @@ export function observePlot(
 
   function redraw(preserveMapView = false) {
     const { activeElement } = plot.getRootNode() as Document | ShadowRoot;
-    const { hasData, title } = state.snapshot;
+    const { hasData } = state.snapshot;
     if (!summary) container.hidden = !hasData;
     plot.hidden = !hasData;
     interactions?.clearPreview();
@@ -118,7 +129,7 @@ export function observePlot(
     interactions?.afterDraw();
     map.setCanvas(typeof drawing === 'object' ? drawing : undefined, preserveMapView);
     highlightSelection();
-    describePlot(viewport, hasData, title, activeElement === plot);
+    describePlot(viewport, state.snapshot, activeElement === plot);
 
     observedLabel = plot.querySelector('svg text:not(:empty)');
     labelLength = observedLabel?.getComputedTextLength();

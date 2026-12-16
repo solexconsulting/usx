@@ -32,6 +32,14 @@ export interface ChartPlotPart extends ChartPart<HTMLDivElement> {
 export function mountChartPlot(
   host: HTMLElement,
   chart: ChartController,
+  options?: ChartPlotOptions
+): ChartPlotPart {
+  return mountPlot(host, chart, options);
+}
+
+export function mountPlot(
+  host: HTMLElement,
+  chart: ChartController,
   {
     width,
     layers = [...allLayers],
@@ -40,7 +48,8 @@ export function mountChartPlot(
     tooltip,
     selectOnClick = decorative,
     focusFallback,
-  }: ChartPlotOptions = {}
+  }: ChartPlotOptions = {},
+  { exposeMetricReading = false } = {}
 ): ChartPlotPart {
   chartState(chart);
   if (width !== undefined && (!Number.isFinite(width) || width < 1)) {
@@ -112,7 +121,7 @@ export function mountChartPlot(
 
     stopObserving = observePlot(
       chart,
-      { container, plot, hint, summary, focusFallback: getFocusFallback },
+      { container, plot, hint, summary, exposeMetricReading, focusFallback: getFocusFallback },
       { id, width, layers: enabled, map, interactions }
     );
 
