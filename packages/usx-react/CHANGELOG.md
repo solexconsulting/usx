@@ -1,5 +1,11 @@
 # @solexllc/usx-react
 
+## 5.2.0
+
+### Minor Changes
+
+- [`a464993`](https://github.com/solexconsulting/usx/commit/a4649931c10574867c5fc51cc03095c850d8a245) Thanks [@olsonap](https://github.com/olsonap)! - Add the Avatar `size` prop for the existing `sm`, `md`, `lg`, and `xl` sizes in React and Django. Set `size` on individual items in AvatarGroup's `avatarProps` to mix sizes within a group.
+
 ## 5.1.0
 
 ### Minor Changes
