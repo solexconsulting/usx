@@ -53,7 +53,8 @@ jobs:
   build-django:
     name: Build Django release
     needs: release
-    if: needs.release.outputs.has-changesets == 'false'
+    # Changesets reports this before npm publishing. A missing output still blocks Django.
+    if: ${{ !cancelled() && needs.release.outputs.has-changesets == 'false' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -100,7 +101,8 @@ jobs:
   publish-django:
     name: Publish Django to PyPI
     needs: build-django
-    if: needs.build-django.outputs.publish == 'true'
+    # Override the implicit success check on the npm ancestor, but require a tested artifact.
+    if: ${{ !cancelled() && needs.build-django.result == 'success' && needs.build-django.outputs.publish == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: pypi

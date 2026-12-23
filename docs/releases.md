@@ -17,7 +17,12 @@ The private `usx-django` workspace tracks the PyPI release of `solex-usx-django`
 
 1. A push to `main` with pending changesets runs the [release workflow](../.github/workflows/release.yml). It opens or updates **Version Packages**. `pnpm version-packages` applies the changesets, syncs Django's `pyproject.toml` and regenerates the manifest.
 2. Review that PR before merging. With no pending changesets, CI builds the workspace, publishes missing npm versions through OIDC and creates GitHub releases. The Django job verifies the wheel in isolation and publishes missing distributions through PyPI Trusted Publishing.
-3. Retry interrupted releases by rerunning the workflow. Existing distributions are skipped. Restart the Storybook dev server after a release merge to refresh **Start here → Release Notes**.
+3. Check the npm and Django job results separately. Once Changesets confirms there are no pending changesets, Django can proceed even if npm publishing fails. PyPI publication still requires a successful Django build and wheel test.
+4. Retry interrupted releases by rerunning the workflow. Existing distributions are skipped. Restart the Storybook dev server after a release merge to refresh **Start here → Release Notes**.
+
+## npm publishing
+
+Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) separately for each public package with owner `solexconsulting`, repository `usx` and workflow `release.yml`. For a 404 during publication, check the exact package name, its availability under the organization and its publisher settings. A successful publish of another package in the same workflow only verifies that package’s configuration.
 
 ## PyPI setup
 
