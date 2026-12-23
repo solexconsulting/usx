@@ -1,7 +1,8 @@
 {
   "name": "code",
+  "aliases": ["code block", "code snippet", "preformatted code"],
   "template": "code/code.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": ["@solexllc/usx/js/copy-to-clipboard"],
   "required": [
     "lines"

@@ -1,7 +1,8 @@
 {
   "name": "hint",
+  "aliases": ["help text", "helper text", "field instructions"],
   "template": "hint/hint.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "id": "hint-1",

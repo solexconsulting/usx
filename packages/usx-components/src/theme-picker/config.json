@@ -1,7 +1,8 @@
 {
   "name": "theme-picker",
+  "aliases": ["theme selector", "theme switcher", "color scheme picker"],
   "template": "theme-picker/theme-picker.django.html",
-  "version": 8,
+  "version": 9,
   "enhancements": ["@solexllc/usx/js/theme-picker", "@solexllc/usx/js/popover"],
   "required": ["themes"],
   "default": {

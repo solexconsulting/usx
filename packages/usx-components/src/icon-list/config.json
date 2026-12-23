@@ -1,7 +1,8 @@
 {
   "name": "icon-list",
+  "aliases": ["list with icons", "icon bullets", "illustrated list"],
   "template": "icon-list/icon-list.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "items": [

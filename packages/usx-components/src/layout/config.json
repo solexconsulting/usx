@@ -1,7 +1,8 @@
 {
   "name": "layout",
+  "aliases": ["page layout", "sidebar layout", "column layout"],
   "template": "layout/layout.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@solexllc/usx/js/layout"],
   "default": {
     "variant": "single-column",

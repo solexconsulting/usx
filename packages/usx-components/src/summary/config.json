@@ -1,7 +1,8 @@
 {
   "name": "summary",
+  "aliases": ["disclosure trigger", "expandable heading", "details summary"],
   "template": "summary/summary.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "children": "Help finding your reference number"

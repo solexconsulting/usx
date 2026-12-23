@@ -1,7 +1,8 @@
 {
   "name": "task-list",
+  "aliases": ["to-do list", "task checklist", "task tracker"],
   "template": "task-list/task-list.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "required": [
     "tasks"

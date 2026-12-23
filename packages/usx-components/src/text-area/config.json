@@ -1,7 +1,8 @@
 {
   "name": "text-area",
+  "aliases": ["textarea", "multiline input", "multiline text field"],
   "template": "text-area/text-area.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "required": ["id"],
   "default": {

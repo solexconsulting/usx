@@ -1,7 +1,8 @@
 {
   "name": "callout",
+  "aliases": ["aside", "highlighted note", "inset text"],
   "template": "callout/callout.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "children": "Related information goes here."

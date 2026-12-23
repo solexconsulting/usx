@@ -1,7 +1,8 @@
 {
   "name": "sidenav",
+  "aliases": ["side navigation", "sidebar navigation", "side menu", "vertical navigation"],
   "template": "sidenav/sidenav.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "required": [
     "items"

@@ -1,7 +1,8 @@
 {
   "name": "process-list",
+  "aliases": ["step list", "process steps", "step-by-step instructions"],
   "template": "process-list/process-list.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "default": {
     "items": [

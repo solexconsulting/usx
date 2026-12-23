@@ -1,7 +1,8 @@
 {
   "name": "alert",
+  "aliases": ["notification", "inline notice", "feedback message"],
   "template": "alert/alert.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "heading": "Default alert",

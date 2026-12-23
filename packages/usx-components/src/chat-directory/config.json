@@ -1,7 +1,8 @@
 {
   "name": "chat-directory",
+  "aliases": ["conversation list", "contact list", "recipient picker"],
   "template": "chat-directory/chat-directory.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "required": ["id", "currentUserId"],
   "kind": "subcomponent",

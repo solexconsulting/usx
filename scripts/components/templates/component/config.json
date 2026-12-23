@@ -1,5 +1,6 @@
 {
   "name": "{{kebab}}",
+  "aliases": [],
   "template": "{{kebab}}/{{kebab}}.django.html",
   "version": 1,
   "enhancements": [],

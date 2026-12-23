@@ -1,7 +1,8 @@
 {
   "name": "popover",
+  "aliases": ["popup panel", "flyout", "dropdown menu"],
   "template": "popover/popover.django.html",
-  "version": 8,
+  "version": 9,
   "enhancements": ["@solexllc/usx/js/popover"],
   "required": [
     "id"

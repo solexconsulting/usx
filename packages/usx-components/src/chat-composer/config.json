@@ -1,7 +1,8 @@
 {
   "name": "chat-composer",
+  "aliases": ["message input", "reply box", "message editor"],
   "template": "chat-composer/chat-composer.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "kind": "subcomponent",
   "parents": ["chat"],

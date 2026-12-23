@@ -1,7 +1,8 @@
 {
   "name": "chat-history",
+  "aliases": ["message history", "load older messages", "previous messages"],
   "template": "chat-history/chat-history.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": ["@solexllc/usx/js/chat"],
   "kind": "subcomponent",
   "parents": ["chat"],

@@ -1,7 +1,8 @@
 {
   "name": "calendar-date",
+  "aliases": ["date badge", "date block", "event date"],
   "template": "calendar-date/calendar-date.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "required": ["datetime"],
   "default": {

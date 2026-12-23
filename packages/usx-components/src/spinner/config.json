@@ -1,7 +1,8 @@
 {
   "name": "spinner",
+  "aliases": ["loader", "loading indicator", "progress spinner"],
   "template": "spinner/spinner.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "default": {
     "size": 3

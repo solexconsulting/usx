@@ -1,7 +1,8 @@
 {
   "name": "error-message",
+  "aliases": ["validation message", "field error", "inline error"],
   "template": "error-message/error-message.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "id": "error-1",

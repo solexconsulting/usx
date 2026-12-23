@@ -1,7 +1,8 @@
 {
   "name": "banner",
+  "aliases": ["government banner", "official website banner", "gov banner"],
   "template": "banner/banner.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": ["@uswds/uswds/js/usa-banner"],
   "default": {
     "id": "gov-banner-default"

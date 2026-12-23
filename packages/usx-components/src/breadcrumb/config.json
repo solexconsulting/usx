@@ -1,7 +1,8 @@
 {
   "name": "breadcrumb",
+  "aliases": ["breadcrumbs", "breadcrumb trail", "navigation path"],
   "template": "breadcrumb/breadcrumb.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "items": [

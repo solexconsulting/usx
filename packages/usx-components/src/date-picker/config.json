@@ -1,7 +1,8 @@
 {
   "name": "date-picker",
+  "aliases": ["datepicker", "calendar picker", "date input"],
   "template": "date-picker/date-picker.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": ["@uswds/uswds/js/usa-date-picker"],
   "required": ["id"],
   "default": {

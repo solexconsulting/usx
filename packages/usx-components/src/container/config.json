@@ -1,7 +1,8 @@
 {
   "name": "container",
+  "aliases": ["wrapper", "flex container", "grid container"],
   "template": "container/container.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "className": "maxw-tablet margin-x-auto",

@@ -1,7 +1,8 @@
 {
   "name": "select",
+  "aliases": ["dropdown", "drop-down list", "select menu", "select box"],
   "template": "select/select.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "required": [
     "options"

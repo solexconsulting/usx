@@ -73,7 +73,7 @@ export function ComponentGuidance({ name, renderer, part = false }) {
   }
   for (const { component } of entry.alternatives) related.delete(component);
   return (
-    <section data-guidance={name}>
+    <section data-guidance={name} className="bg-base-darkest padding-2">
       {!part && <h2 id="design-guidance">Design guidance</h2>}
       <p>{entry.overview}</p>
       <Advice heading={Heading} title="When to use" items={entry.whenToUse} />

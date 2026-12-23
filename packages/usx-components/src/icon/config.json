@@ -1,7 +1,8 @@
 {
   "name": "icon",
+  "aliases": ["symbol", "glyph", "pictogram"],
   "template": "icon/icon.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "name": "accessibility_new",

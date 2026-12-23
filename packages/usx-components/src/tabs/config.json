@@ -1,7 +1,8 @@
 {
   "name": "tabs",
+  "aliases": ["tab bar", "tabbed navigation", "tab panels"],
   "template": "tabs/tabs.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": ["@solexllc/usx/js/tabs"],
   "required": ["ariaLabel", "items"],
   "default": {

@@ -1,7 +1,8 @@
 {
   "name": "section",
+  "aliases": ["content section", "page section", "content block"],
   "template": "section/section.django.html",
-  "version": 7,
+  "version": 8,
   "enhancements": [],
   "default": {
     "title": "Program details",

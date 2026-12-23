@@ -1,7 +1,8 @@
 {
   "name": "card",
+  "aliases": ["content tile", "preview card", "content card"],
   "template": "card/card.django.html",
-  "version": 7,
+  "version": 8,
   "enhancements": ["@solexllc/usx/js/carousel"],
   "default": {
     "title": "Card Title",

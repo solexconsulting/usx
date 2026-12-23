@@ -1,7 +1,8 @@
 {
   "name": "pagination-summary",
+  "aliases": ["result count", "page range", "results summary"],
   "template": "pagination-summary/pagination-summary.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "kind": "subcomponent",
   "parents": [

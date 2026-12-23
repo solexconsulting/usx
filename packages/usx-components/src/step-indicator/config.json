@@ -1,7 +1,8 @@
 {
   "name": "step-indicator",
+  "aliases": ["stepper", "progress tracker", "progress steps"],
   "template": "step-indicator/step-indicator.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "required": [
     "steps"

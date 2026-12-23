@@ -1,7 +1,8 @@
 {
   "name": "pagination-step-options",
+  "aliases": ["page size selector", "items per page", "rows per page"],
   "template": "pagination-step-options/pagination-step-options.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@solexllc/usx/js/pagination"],
   "kind": "subcomponent",
   "parents": [

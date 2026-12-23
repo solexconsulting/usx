@@ -1,7 +1,8 @@
 {
   "name": "indicator",
+  "aliases": ["notification badge", "badge overlay", "corner badge"],
   "template": "indicator/indicator.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "items": [

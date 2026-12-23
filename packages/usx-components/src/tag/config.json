@@ -1,7 +1,8 @@
 {
   "name": "tag",
+  "aliases": ["badge", "chip", "category label"],
   "template": "tag/tag.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "default": {
     "children": "message"

@@ -1,7 +1,8 @@
 {
   "name": "status",
+  "aliases": ["status dot", "status indicator", "presence indicator"],
   "template": "status/status.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "default": {},
   "props": {

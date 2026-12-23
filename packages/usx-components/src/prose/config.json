@@ -1,7 +1,8 @@
 {
   "name": "prose",
+  "aliases": ["rich text", "body copy", "formatted text"],
   "template": "prose/prose.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "default": {
     "as": "div",

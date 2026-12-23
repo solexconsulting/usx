@@ -1,7 +1,8 @@
 {
   "name": "table",
+  "aliases": ["HTML table", "tabular data", "simple table"],
   "template": "table/table.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-table"],
   "required": [],
   "default": {

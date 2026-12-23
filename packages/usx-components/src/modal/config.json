@@ -1,7 +1,8 @@
 {
   "name": "modal",
+  "aliases": ["dialog", "modal dialog", "popup", "lightbox"],
   "template": "modal/modal.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@uswds/uswds/js/usa-modal"],
   "required": ["id", "heading"],
   "default": {

@@ -1,7 +1,8 @@
 {
   "name": "chat-attachments",
+  "aliases": ["message attachments", "attachment list", "shared files"],
   "template": "chat-attachments/chat-attachments.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": [],
   "kind": "subcomponent",
   "parents": ["chat-bubble"],

@@ -1,7 +1,8 @@
 {
   "name": "image",
+  "aliases": ["picture", "photo", "illustration"],
   "template": "image/image.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "required": [
     "src"

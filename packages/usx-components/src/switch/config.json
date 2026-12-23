@@ -1,7 +1,8 @@
 {
   "name": "switch",
+  "aliases": ["toggle switch", "on/off switch", "binary switch"],
   "template": "switch/switch.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "required": ["id"],
   "default": {

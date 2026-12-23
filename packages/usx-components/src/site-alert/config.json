@@ -1,7 +1,8 @@
 {
   "name": "site-alert",
+  "aliases": ["sitewide alert", "global notification", "announcement banner"],
   "template": "site-alert/site-alert.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "default": {
     "variant": "info"

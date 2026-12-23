@@ -1,7 +1,8 @@
 {
   "name": "file-input",
+  "aliases": ["file upload", "file picker", "file chooser"],
   "template": "file-input/file-input.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@uswds/uswds/js/usa-file-input", "@solexllc/usx/js/file-input"],
   "required": ["id"],
   "default": {

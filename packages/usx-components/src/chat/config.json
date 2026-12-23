@@ -1,7 +1,8 @@
 {
   "name": "chat",
+  "aliases": ["conversation", "messaging", "live chat"],
   "template": "chat/chat.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "required": ["id", "currentUserId"],
   "default": {

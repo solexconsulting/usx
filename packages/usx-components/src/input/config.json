@@ -1,7 +1,8 @@
 {
   "name": "input",
+  "aliases": ["text field", "text input", "textbox", "single-line input"],
   "template": "input/input.django.html",
-  "version": 7,
+  "version": 8,
   "enhancements": [],
   "required": ["id"],
   "default": {

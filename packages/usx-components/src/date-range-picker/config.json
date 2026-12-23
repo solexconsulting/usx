@@ -1,7 +1,8 @@
 {
   "name": "date-range-picker",
+  "aliases": ["date range", "start and end dates", "date interval picker"],
   "template": "date-range-picker/date-range-picker.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": ["@uswds/uswds/js/usa-date-picker", "@uswds/uswds/js/usa-date-range-picker"],
   "required": ["startId", "endId"],
   "default": {

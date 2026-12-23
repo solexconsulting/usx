@@ -1,7 +1,8 @@
 {
   "name": "combobox",
+  "aliases": ["combo box", "autocomplete", "typeahead", "searchable select", "searchable dropdown"],
   "template": "combobox/combobox.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@uswds/uswds/js/usa-combo-box"],
   "required": ["id"],
   "default": {

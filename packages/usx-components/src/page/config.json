@@ -1,7 +1,8 @@
 {
   "name": "page",
+  "aliases": ["page wrapper", "main content", "page container"],
   "template": "page/page.django.html",
-  "version": 9,
+  "version": 10,
   "enhancements": [],
   "required": [
     "title"

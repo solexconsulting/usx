@@ -1,7 +1,8 @@
 {
   "name": "tag-group",
+  "aliases": ["tag list", "chip group", "filter chips"],
   "template": "tag-group/tag-group.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "tagProps": [

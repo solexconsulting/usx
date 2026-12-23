@@ -1,7 +1,8 @@
 {
   "name": "accordion",
+  "aliases": ["collapsible panels", "expandable sections", "disclosure group"],
   "template": "accordion/accordion.django.html",
-  "version": 7,
+  "version": 8,
   "enhancements": ["@uswds/uswds/js/usa-accordion"],
   "default": {
     "id": "accordion-default",

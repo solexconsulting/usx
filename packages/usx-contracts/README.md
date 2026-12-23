@@ -6,7 +6,7 @@ Install `@solexllc/usx-contracts` with `pnpm add @solexllc/usx-contracts`. The m
 import { componentContracts } from '@solexllc/usx-contracts';
 
 const button = componentContracts.components.button;
-const { kind, version, props, required, enhancements, renderers } = button;
+const { aliases, kind, version, props, required, enhancements, renderers } = button;
 ```
 
 For plain JSON, use `@solexllc/usx-contracts/contracts.json`. In Python, use `usx_django.get_contracts()`.
@@ -38,6 +38,7 @@ The root contains `library` (`usx`), `schemaVersion`, `packages` and `components
 | Field | Meaning |
 | --- | --- |
 | `component`, `version` | Lookup key and individual contract version |
+| `aliases` | Alternative names for search, such as `dialog` for `modal` and `typeahead` for `combobox`. Older manifests may omit this array. Use `component` for references and rendering. |
 | `kind` | `component` or `subcomponent` |
 | `parents`, `subcomponents` | Optional lists of named composition relationships |
 | `enhancements` | Optional direct browser modules in initialization order |
@@ -193,6 +194,6 @@ Keep the complete manifest with saved content. To reproduce it, pin those releas
 
 ## Development
 
-Edit each component's [source config](../usx-components/README.md#edit-and-verify). Omit `kind` for reusable components. Declare `"kind": "subcomponent"` and nonempty `parents` for parts. Generation derives the reverse links and renderer bindings. Review the scaffold's empty enhancement list whenever adding behavior.
+Edit each component's [source config](../usx-components/README.md#edit-and-verify). Omit `kind` for reusable components. Declare `"kind": "subcomponent"` and nonempty `parents` for parts. Generation derives the reverse links and renderer bindings. Fill the scaffold’s `aliases` array with common alternative names and abbreviations. Review the scaffold's empty enhancement list whenever adding behavior.
 
 Use a frozen pnpm install. The generator reads installed USWDS metadata, workspace package versions and Django project metadata. Run `pnpm --filter @solexllc/usx-contracts build` to regenerate `src/contracts.js` and emit `dist/component-contracts.json` and the guidance exports. Run `pnpm generate:django` to embed the same manifest in Python.

@@ -1,7 +1,8 @@
 {
   "name": "clickable",
+  "aliases": ["clickable area", "link wrapper", "button wrapper"],
   "template": "clickable/clickable.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "href": "https://google.com",

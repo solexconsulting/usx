@@ -1,7 +1,8 @@
 {
   "name": "identifier",
+  "aliases": ["agency identifier", "government identifier", "agency footer"],
   "template": "identifier/identifier.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "required": ["domain"],
   "default": {

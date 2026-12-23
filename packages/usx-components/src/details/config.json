@@ -1,7 +1,8 @@
 {
   "name": "details",
+  "aliases": ["disclosure", "expandable content", "collapsible panel"],
   "template": "details/details.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "default": {
     "summaryProps": {

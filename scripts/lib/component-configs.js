@@ -216,6 +216,7 @@ export function buildContractManifest(configs) {
     }
     components[name] = {
       component: name,
+      aliases: config.aliases,
       version: config.version,
       kind: config.kind || 'component',
       ...(config.parents ? { parents: config.parents } : {}),

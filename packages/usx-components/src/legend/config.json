@@ -1,7 +1,8 @@
 {
   "name": "legend",
+  "aliases": ["fieldset title", "group label", "question heading"],
   "template": "legend/legend.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "children": "Legend Text"

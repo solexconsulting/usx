@@ -1,7 +1,8 @@
 {
   "name": "tooltip",
+  "aliases": ["tool tip", "hover text", "hover hint"],
   "template": "tooltip/tooltip.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "required": ["label"],
   "default": {

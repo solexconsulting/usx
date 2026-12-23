@@ -1,7 +1,8 @@
 {
   "name": "search",
+  "aliases": ["search box", "search bar", "search field", "search form"],
   "template": "search/search.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "required": ["id"],
   "default": {

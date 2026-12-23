@@ -1,7 +1,8 @@
 {
   "name": "time-picker",
+  "aliases": ["timepicker", "time input", "time selector"],
   "template": "time-picker/time-picker.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": ["@uswds/uswds/js/usa-combo-box", "@uswds/uswds/js/usa-time-picker"],
   "required": ["id"],
   "default": {

@@ -1,7 +1,8 @@
 {
   "name": "toggle",
+  "aliases": ["segmented control", "toggle button group", "mode selector"],
   "template": "toggle/toggle.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "required": [
     "options"

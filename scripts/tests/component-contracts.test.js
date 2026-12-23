@@ -45,6 +45,14 @@ test('the public JSON export and the JavaScript manifest describe the same relea
   assert.deepEqual(requireContracts('@solexllc/usx-contracts/contracts.json'), manifest);
 });
 
+test('every component and subcomponent publishes its search aliases under the canonical key', () => {
+  for (const [name, config] of configs) {
+    assert.ok(config.aliases.length, name);
+    assert.deepEqual(manifest.components[name].aliases, config.aliases, name);
+    assert.ok(!config.aliases.includes(name), name);
+  }
+});
+
 test('direct enhancements resolve through public exports, including independently staged USX modules', async () => {
   const resolve = createRequire(path.join(REPO_ROOT, 'packages/usx/package.json')).resolve;
   const modules = new Set();
@@ -105,9 +113,12 @@ test('document ID definitions include nested panels and exclude references, grou
   }
 });
 
-test('metadata schema rejects malformed enhancements and identifier roles', () => {
+test('metadata schema rejects malformed aliases, enhancements and identifier roles', () => {
   const validate = new Ajv().compile(JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8')));
   const config = structuredClone(configs.get('popover'));
+  for (const aliases of [null, 'flyout', [1], [''], ['  '], ['flyout '], ['flyout', 'flyout']]) {
+    assert.equal(validate({ ...config, aliases }), false);
+  }
   for (const enhancements of [null, 'popover', ['../popover.mjs'], ['', 1], [...config.enhancements, ...config.enhancements]]) {
     assert.equal(validate({ ...config, enhancements }), false);
   }
@@ -221,21 +232,21 @@ test('corrected contracts describe composition and actual renderer differences',
   const { button, layout, alert, icon } = manifest.components;
   const siteAlert = manifest.components['site-alert'];
   const modal = manifest.components.modal;
-  assert.equal(button.version, 5);
-  assert.equal(layout.version, 4);
-  assert.equal(alert.version, 4);
+  assert.equal(button.version, 6);
+  assert.equal(layout.version, 5);
+  assert.equal(alert.version, 5);
   assert.deepEqual(alert.props.textAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(alert.props, 'text'), false);
-  assert.equal(siteAlert.version, 6);
+  assert.equal(siteAlert.version, 7);
   assert.equal(siteAlert.props.sticky.default, false);
   assert.deepEqual(siteAlert.props.alertTextAs.options, ['p', 'div']);
   assert.equal(siteAlert.props.children.type, 'slot');
   assert.equal(Object.hasOwn(siteAlert.props, 'alertText'), false);
   assert.equal(Object.hasOwn(siteAlert.props, 'alertContent'), false);
-  assert.equal(modal.version, 5);
+  assert.equal(modal.version, 6);
   assert.deepEqual(modal.props.descriptionAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(modal.props, 'description'), false);
-  assert.equal(icon.version, 4);
+  assert.equal(icon.version, 5);
   assert.ok(button.props.variant.options.includes('unstyled'));
   assert.equal(button.props.tighten.default, false);
   assert.equal(button.props.children.type, 'slot');

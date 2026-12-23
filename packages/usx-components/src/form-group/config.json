@@ -1,7 +1,8 @@
 {
   "name": "form-group",
+  "aliases": ["form field", "field wrapper", "input group"],
   "template": "form-group/form-group.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "children": "<div class=\"usa-form-group usx-form-group\"><label class=\"usa-label usx-label\" for=\"form-group-default-input\">Form group label</label><input id=\"form-group-default-input\" class=\"usa-input usx-input\" placeholder=\"Type here\"/></div>"

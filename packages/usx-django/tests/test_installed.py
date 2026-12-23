@@ -40,6 +40,7 @@ class InstalledPackageTests(SimpleTestCase):
         self.assertEqual(set(manifest["components"]), set(get_all_components()))
         for name, component in get_all_components().items():
             with self.subTest(component=name):
+                self.assertTrue(manifest["components"][name]["aliases"])
                 self.assertEqual(component.load_props(), manifest["components"][name]["props"])
                 self.assertTrue(name.replace("-", "_") in register.tags, f"Missing tag: {name}")
 

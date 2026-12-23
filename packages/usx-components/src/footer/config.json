@@ -1,7 +1,8 @@
 {
   "name": "footer",
+  "aliases": ["page footer", "site footer", "footer navigation"],
   "template": "footer/footer.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-footer", "@uswds/uswds/js/usa-skipnav"],
   "default": {
     "variant": "big",

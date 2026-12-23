@@ -1,7 +1,8 @@
 {
   "name": "pagination",
+  "aliases": ["pager", "page controls", "result pages"],
   "template": "pagination/pagination.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@solexllc/usx/js/pagination"],
   "required": [],
   "default": {

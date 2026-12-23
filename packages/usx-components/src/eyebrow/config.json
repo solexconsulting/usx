@@ -1,7 +1,8 @@
 {
   "name": "eyebrow",
+  "aliases": ["overline", "kicker", "preheading"],
   "template": "eyebrow/eyebrow.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "children": "Page Title"

@@ -1,7 +1,8 @@
 {
   "name": "radio-buttons",
+  "aliases": ["radio group", "radio button", "single choice", "radio options"],
   "template": "radio-buttons/radio-buttons.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "required": ["options", "name"],
   "default": {

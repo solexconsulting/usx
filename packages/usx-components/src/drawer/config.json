@@ -1,7 +1,8 @@
 {
   "name": "drawer",
+  "aliases": ["side sheet", "slide-out panel", "offcanvas", "side drawer"],
   "template": "drawer/drawer.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@solexllc/usx/js/drawer"],
   "required": ["id", "trigger", "heading", "children"],
   "default": {

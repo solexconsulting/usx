@@ -1,7 +1,8 @@
 {
   "name": "memorable-date",
+  "aliases": ["date of birth", "birthday", "DOB", "segmented date input"],
   "template": "memorable-date/memorable-date.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "required": ["id", "legend"],
   "default": {

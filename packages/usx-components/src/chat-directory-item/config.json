@@ -1,7 +1,8 @@
 {
   "name": "chat-directory-item",
+  "aliases": ["conversation preview", "contact row", "conversation list item"],
   "template": "chat-directory-item/chat-directory-item.django.html",
-  "version": 2,
+  "version": 3,
   "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "required": ["title"],
   "kind": "subcomponent",

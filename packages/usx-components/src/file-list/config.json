@@ -1,7 +1,8 @@
 {
   "name": "file-list",
+  "aliases": ["uploaded files", "selected files", "file attachments"],
   "template": "file-list/file-list.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "files": [

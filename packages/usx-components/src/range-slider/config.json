@@ -1,7 +1,8 @@
 {
   "name": "range-slider",
+  "aliases": ["slider", "range input", "value slider"],
   "template": "range-slider/range-slider.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@uswds/uswds/js/usa-range"],
   "required": ["id"],
   "default": {

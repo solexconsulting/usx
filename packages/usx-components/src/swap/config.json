@@ -1,7 +1,8 @@
 {
   "name": "swap",
+  "aliases": ["icon swap", "content toggle", "state toggle"],
   "template": "swap/swap.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@solexllc/usx/js/swap"],
   "default": {
     "className": "",

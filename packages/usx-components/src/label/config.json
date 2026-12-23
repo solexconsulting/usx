@@ -1,7 +1,8 @@
 {
   "name": "label",
+  "aliases": ["field label", "form label", "input label"],
   "template": "label/label.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "default": {
     "children": "Label Text"

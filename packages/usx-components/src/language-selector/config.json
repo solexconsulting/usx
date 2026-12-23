@@ -1,7 +1,8 @@
 {
   "name": "language-selector",
+  "aliases": ["language switcher", "language picker", "locale selector"],
   "template": "language-selector/language-selector.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-button", "@uswds/uswds/js/usa-language-selector"],
   "required": ["languages"],
   "default": {

@@ -1,7 +1,8 @@
 {
   "name": "in-page-nav",
+  "aliases": ["table of contents", "TOC", "on this page", "jump links"],
   "template": "in-page-nav/in-page-nav.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": ["@uswds/uswds/js/usa-in-page-navigation"],
   "required": ["id"],
   "default": {

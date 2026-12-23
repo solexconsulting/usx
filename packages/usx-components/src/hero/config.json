@@ -1,7 +1,8 @@
 {
   "name": "hero",
+  "aliases": ["hero banner", "hero section", "jumbotron"],
   "template": "hero/hero.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "default": {
     "title": "The hero heading",

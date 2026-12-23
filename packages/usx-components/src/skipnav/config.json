@@ -1,7 +1,8 @@
 {
   "name": "skipnav",
+  "aliases": ["skip link", "skip navigation", "skip to main content"],
   "template": "skipnav/skipnav.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-skipnav"],
   "default": {
     "target": "#custom-target-1"

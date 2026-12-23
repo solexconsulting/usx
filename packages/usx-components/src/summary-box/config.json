@@ -1,7 +1,8 @@
 {
   "name": "summary-box",
+  "aliases": ["key takeaways", "key points", "highlights box"],
   "template": "summary-box/summary-box.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "required": ["heading", "id"],
   "default": {

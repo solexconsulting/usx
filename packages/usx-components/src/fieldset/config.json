@@ -1,7 +1,8 @@
 {
   "name": "fieldset",
+  "aliases": ["field set", "form field group", "control group"],
   "template": "fieldset/fieldset.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "legend": "Fieldset Legend",

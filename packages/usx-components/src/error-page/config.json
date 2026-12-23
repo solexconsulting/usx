@@ -1,7 +1,8 @@
 {
   "name": "error-page",
+  "aliases": ["404 page", "page not found", "server error page"],
   "template": "error-page/error-page.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": [],
   "required": ["title"],
   "default": {

@@ -1,7 +1,8 @@
 {
   "name": "link",
+  "aliases": ["hyperlink", "anchor", "text link"],
   "template": "link/link.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "required": [
     "href"

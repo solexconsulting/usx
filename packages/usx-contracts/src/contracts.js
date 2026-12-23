@@ -8,6 +8,7 @@ Shape: { library, schemaVersion, packages, components: { [componentName]: contra
 "schemaVersion" is this manifest's own format version — distinct from each
 contract's "version" (that component's config.json version).
 "packages" records the npm/PyPI releases tested together in this snapshot.
+"aliases" lists alternative names for search. Only canonical names are keys.
 "enhancements" lists direct modules in initialization order ([] means none,
 omission means unknown). Prop "documentId" marks definitions and references.
 Each contract includes exact renderer bindings. "examples.default" is sample
@@ -53,7 +54,12 @@ export const componentContracts = {
   "components": {
     "accordion": {
       "component": "accordion",
-      "version": 7,
+      "aliases": [
+        "collapsible panels",
+        "expandable sections",
+        "disclosure group"
+      ],
+      "version": 8,
       "kind": "component",
       "subcomponents": [
         "accordion-item"
@@ -173,7 +179,12 @@ export const componentContracts = {
     },
     "accordion-item": {
       "component": "accordion-item",
-      "version": 4,
+      "aliases": [
+        "accordion panel",
+        "collapsible section",
+        "disclosure panel"
+      ],
+      "version": 5,
       "kind": "subcomponent",
       "parents": [
         "accordion"
@@ -260,7 +271,12 @@ export const componentContracts = {
     },
     "alert": {
       "component": "alert",
-      "version": 4,
+      "aliases": [
+        "notification",
+        "inline notice",
+        "feedback message"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -362,7 +378,12 @@ export const componentContracts = {
     },
     "attribution": {
       "component": "attribution",
-      "version": 3,
+      "aliases": [
+        "byline",
+        "author credit",
+        "contributor credit"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -416,7 +437,12 @@ export const componentContracts = {
     },
     "avatar": {
       "component": "avatar",
-      "version": 4,
+      "aliases": [
+        "profile picture",
+        "user icon",
+        "profile image"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -523,7 +549,12 @@ export const componentContracts = {
     },
     "avatar-group": {
       "component": "avatar-group",
-      "version": 3,
+      "aliases": [
+        "avatar stack",
+        "profile group",
+        "participant avatars"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -607,7 +638,12 @@ export const componentContracts = {
     },
     "back-to-top": {
       "component": "back-to-top",
-      "version": 4,
+      "aliases": [
+        "scroll to top",
+        "return to top",
+        "jump to top"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-button"
@@ -711,7 +747,12 @@ export const componentContracts = {
     },
     "banner": {
       "component": "banner",
-      "version": 3,
+      "aliases": [
+        "government banner",
+        "official website banner",
+        "gov banner"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-banner"
@@ -794,7 +835,12 @@ export const componentContracts = {
     },
     "breadcrumb": {
       "component": "breadcrumb",
-      "version": 4,
+      "aliases": [
+        "breadcrumbs",
+        "breadcrumb trail",
+        "navigation path"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -890,7 +936,12 @@ export const componentContracts = {
     },
     "button": {
       "component": "button",
-      "version": 5,
+      "aliases": [
+        "action button",
+        "call to action",
+        "CTA"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-button"
@@ -1035,7 +1086,12 @@ export const componentContracts = {
     },
     "button-group": {
       "component": "button-group",
-      "version": 4,
+      "aliases": [
+        "action group",
+        "button bar",
+        "segmented buttons"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -1105,7 +1161,12 @@ export const componentContracts = {
     },
     "calendar-date": {
       "component": "calendar-date",
-      "version": 2,
+      "aliases": [
+        "date badge",
+        "date block",
+        "event date"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -1145,7 +1206,12 @@ export const componentContracts = {
     },
     "callout": {
       "component": "callout",
-      "version": 4,
+      "aliases": [
+        "aside",
+        "highlighted note",
+        "inset text"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -1236,7 +1302,12 @@ export const componentContracts = {
     },
     "card": {
       "component": "card",
-      "version": 7,
+      "aliases": [
+        "content tile",
+        "preview card",
+        "content card"
+      ],
+      "version": 8,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/carousel"
@@ -1389,7 +1460,12 @@ export const componentContracts = {
     },
     "card-group": {
       "component": "card-group",
-      "version": 3,
+      "aliases": [
+        "card grid",
+        "card list",
+        "tile group"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -1508,7 +1584,12 @@ export const componentContracts = {
     },
     "carousel": {
       "component": "carousel",
-      "version": 5,
+      "aliases": [
+        "slideshow",
+        "content slider",
+        "image gallery"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/carousel"
@@ -1608,7 +1689,12 @@ export const componentContracts = {
     },
     "character-count": {
       "component": "character-count",
-      "version": 5,
+      "aliases": [
+        "character counter",
+        "character limit",
+        "remaining characters"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-character-count"
@@ -1728,7 +1814,12 @@ export const componentContracts = {
     },
     "chat": {
       "component": "chat",
-      "version": 5,
+      "aliases": [
+        "conversation",
+        "messaging",
+        "live chat"
+      ],
+      "version": 6,
       "kind": "component",
       "subcomponents": [
         "chat-composer",
@@ -3050,7 +3141,12 @@ export const componentContracts = {
     },
     "chat-attachment": {
       "component": "chat-attachment",
-      "version": 2,
+      "aliases": [
+        "message attachment",
+        "shared file",
+        "chat file"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat-attachments"
@@ -3103,7 +3199,12 @@ export const componentContracts = {
     },
     "chat-attachments": {
       "component": "chat-attachments",
-      "version": 2,
+      "aliases": [
+        "message attachments",
+        "attachment list",
+        "shared files"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat-bubble"
@@ -3153,7 +3254,12 @@ export const componentContracts = {
     },
     "chat-bubble": {
       "component": "chat-bubble",
-      "version": 3,
+      "aliases": [
+        "message bubble",
+        "speech bubble",
+        "message body"
+      ],
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "chat-message"
@@ -3251,7 +3357,12 @@ export const componentContracts = {
     },
     "chat-composer": {
       "component": "chat-composer",
-      "version": 3,
+      "aliases": [
+        "message input",
+        "reply box",
+        "message editor"
+      ],
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3418,7 +3529,12 @@ export const componentContracts = {
     },
     "chat-context": {
       "component": "chat-context",
-      "version": 2,
+      "aliases": [
+        "conversation context",
+        "topic card",
+        "conversation subject"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3479,7 +3595,12 @@ export const componentContracts = {
     },
     "chat-controls": {
       "component": "chat-controls",
-      "version": 2,
+      "aliases": [
+        "quick replies",
+        "suggested questions",
+        "reply options"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3570,7 +3691,12 @@ export const componentContracts = {
     },
     "chat-directory": {
       "component": "chat-directory",
-      "version": 3,
+      "aliases": [
+        "conversation list",
+        "contact list",
+        "recipient picker"
+      ],
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3845,7 +3971,12 @@ export const componentContracts = {
     },
     "chat-directory-item": {
       "component": "chat-directory-item",
-      "version": 2,
+      "aliases": [
+        "conversation preview",
+        "contact row",
+        "conversation list item"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat-directory"
@@ -3977,7 +4108,12 @@ export const componentContracts = {
     },
     "chat-history": {
       "component": "chat-history",
-      "version": 2,
+      "aliases": [
+        "message history",
+        "load older messages",
+        "previous messages"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -4025,7 +4161,12 @@ export const componentContracts = {
     },
     "chat-message": {
       "component": "chat-message",
-      "version": 3,
+      "aliases": [
+        "conversation entry",
+        "message row",
+        "chat reply"
+      ],
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -4350,7 +4491,12 @@ export const componentContracts = {
     },
     "chat-message-actions": {
       "component": "chat-message-actions",
-      "version": 2,
+      "aliases": [
+        "message menu",
+        "reaction picker",
+        "message options"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat-message"
@@ -4500,7 +4646,12 @@ export const componentContracts = {
     },
     "chat-window": {
       "component": "chat-window",
-      "version": 2,
+      "aliases": [
+        "chat widget",
+        "chat panel",
+        "conversation window"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -4651,7 +4802,11 @@ export const componentContracts = {
     },
     "checkbox": {
       "component": "checkbox",
-      "version": 5,
+      "aliases": [
+        "check box",
+        "tick box"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -4777,7 +4932,12 @@ export const componentContracts = {
     },
     "checkbox-group": {
       "component": "checkbox-group",
-      "version": 6,
+      "aliases": [
+        "checkboxes",
+        "checklist",
+        "multiple choice group"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -4877,7 +5037,12 @@ export const componentContracts = {
     },
     "clickable": {
       "component": "clickable",
-      "version": 3,
+      "aliases": [
+        "clickable area",
+        "link wrapper",
+        "button wrapper"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -4928,7 +5093,12 @@ export const componentContracts = {
     },
     "code": {
       "component": "code",
-      "version": 2,
+      "aliases": [
+        "code block",
+        "code snippet",
+        "preformatted code"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/copy-to-clipboard"
@@ -5018,7 +5188,12 @@ export const componentContracts = {
     },
     "collection": {
       "component": "collection",
-      "version": 3,
+      "aliases": [
+        "resource list",
+        "article list",
+        "linked summaries"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -5146,7 +5321,14 @@ export const componentContracts = {
     },
     "combobox": {
       "component": "combobox",
-      "version": 5,
+      "aliases": [
+        "combo box",
+        "autocomplete",
+        "typeahead",
+        "searchable select",
+        "searchable dropdown"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-combo-box"
@@ -5539,7 +5721,12 @@ export const componentContracts = {
     },
     "container": {
       "component": "container",
-      "version": 4,
+      "aliases": [
+        "wrapper",
+        "flex container",
+        "grid container"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -5844,7 +6031,12 @@ export const componentContracts = {
     },
     "copy-to-clipboard": {
       "component": "copy-to-clipboard",
-      "version": 2,
+      "aliases": [
+        "copy button",
+        "copy text",
+        "clipboard button"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/copy-to-clipboard"
@@ -5908,7 +6100,13 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 6,
+      "aliases": [
+        "data grid",
+        "interactive table",
+        "filterable table",
+        "datagrid"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/data-table"
@@ -6388,7 +6586,12 @@ export const componentContracts = {
     },
     "date-picker": {
       "component": "date-picker",
-      "version": 6,
+      "aliases": [
+        "datepicker",
+        "calendar picker",
+        "date input"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-date-picker"
@@ -6503,7 +6706,12 @@ export const componentContracts = {
     },
     "date-range-picker": {
       "component": "date-range-picker",
-      "version": 6,
+      "aliases": [
+        "date range",
+        "start and end dates",
+        "date interval picker"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-date-picker",
@@ -6640,7 +6848,12 @@ export const componentContracts = {
     },
     "details": {
       "component": "details",
-      "version": 6,
+      "aliases": [
+        "disclosure",
+        "expandable content",
+        "collapsible panel"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -6720,7 +6933,13 @@ export const componentContracts = {
     },
     "drawer": {
       "component": "drawer",
-      "version": 4,
+      "aliases": [
+        "side sheet",
+        "slide-out panel",
+        "offcanvas",
+        "side drawer"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/drawer"
@@ -6851,7 +7070,12 @@ export const componentContracts = {
     },
     "error-message": {
       "component": "error-message",
-      "version": 3,
+      "aliases": [
+        "validation message",
+        "field error",
+        "inline error"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -6893,7 +7117,12 @@ export const componentContracts = {
     },
     "error-page": {
       "component": "error-page",
-      "version": 5,
+      "aliases": [
+        "404 page",
+        "page not found",
+        "server error page"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -7072,7 +7301,12 @@ export const componentContracts = {
     },
     "eyebrow": {
       "component": "eyebrow",
-      "version": 3,
+      "aliases": [
+        "overline",
+        "kicker",
+        "preheading"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -7108,7 +7342,12 @@ export const componentContracts = {
     },
     "fieldset": {
       "component": "fieldset",
-      "version": 3,
+      "aliases": [
+        "field set",
+        "form field group",
+        "control group"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -7184,7 +7423,12 @@ export const componentContracts = {
     },
     "file-input": {
       "component": "file-input",
-      "version": 5,
+      "aliases": [
+        "file upload",
+        "file picker",
+        "file chooser"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-file-input",
@@ -7309,7 +7553,12 @@ export const componentContracts = {
     },
     "file-list": {
       "component": "file-list",
-      "version": 3,
+      "aliases": [
+        "uploaded files",
+        "selected files",
+        "file attachments"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -7375,7 +7624,12 @@ export const componentContracts = {
     },
     "footer": {
       "component": "footer",
-      "version": 4,
+      "aliases": [
+        "page footer",
+        "site footer",
+        "footer navigation"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-footer",
@@ -7667,7 +7921,12 @@ export const componentContracts = {
     },
     "form-group": {
       "component": "form-group",
-      "version": 3,
+      "aliases": [
+        "form field",
+        "field wrapper",
+        "input group"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -7710,7 +7969,13 @@ export const componentContracts = {
     },
     "header": {
       "component": "header",
-      "version": 2,
+      "aliases": [
+        "site header",
+        "masthead",
+        "navigation bar",
+        "navbar"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-accordion",
@@ -7879,7 +8144,12 @@ export const componentContracts = {
     },
     "hero": {
       "component": "hero",
-      "version": 5,
+      "aliases": [
+        "hero banner",
+        "hero section",
+        "jumbotron"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8022,7 +8292,12 @@ export const componentContracts = {
     },
     "hint": {
       "component": "hint",
-      "version": 3,
+      "aliases": [
+        "help text",
+        "helper text",
+        "field instructions"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8064,7 +8339,12 @@ export const componentContracts = {
     },
     "icon": {
       "component": "icon",
-      "version": 4,
+      "aliases": [
+        "symbol",
+        "glyph",
+        "pictogram"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8161,7 +8441,12 @@ export const componentContracts = {
     },
     "icon-list": {
       "component": "icon-list",
-      "version": 3,
+      "aliases": [
+        "list with icons",
+        "icon bullets",
+        "illustrated list"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8272,7 +8557,12 @@ export const componentContracts = {
     },
     "identifier": {
       "component": "identifier",
-      "version": 3,
+      "aliases": [
+        "agency identifier",
+        "government identifier",
+        "agency footer"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -8453,7 +8743,12 @@ export const componentContracts = {
     },
     "image": {
       "component": "image",
-      "version": 3,
+      "aliases": [
+        "picture",
+        "photo",
+        "illustration"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -8557,7 +8852,13 @@ export const componentContracts = {
     },
     "in-page-nav": {
       "component": "in-page-nav",
-      "version": 6,
+      "aliases": [
+        "table of contents",
+        "TOC",
+        "on this page",
+        "jump links"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-in-page-navigation"
@@ -8651,7 +8952,12 @@ export const componentContracts = {
     },
     "indicator": {
       "component": "indicator",
-      "version": 3,
+      "aliases": [
+        "notification badge",
+        "badge overlay",
+        "corner badge"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8696,7 +9002,13 @@ export const componentContracts = {
     },
     "input": {
       "component": "input",
-      "version": 7,
+      "aliases": [
+        "text field",
+        "text input",
+        "textbox",
+        "single-line input"
+      ],
+      "version": 8,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -8825,7 +9137,12 @@ export const componentContracts = {
     },
     "label": {
       "component": "label",
-      "version": 5,
+      "aliases": [
+        "field label",
+        "form label",
+        "input label"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -8887,7 +9204,12 @@ export const componentContracts = {
     },
     "language-selector": {
       "component": "language-selector",
-      "version": 4,
+      "aliases": [
+        "language switcher",
+        "language picker",
+        "locale selector"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-button",
@@ -9017,7 +9339,12 @@ export const componentContracts = {
     },
     "layout": {
       "component": "layout",
-      "version": 4,
+      "aliases": [
+        "page layout",
+        "sidebar layout",
+        "column layout"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/layout"
@@ -9095,7 +9422,12 @@ export const componentContracts = {
     },
     "legend": {
       "component": "legend",
-      "version": 4,
+      "aliases": [
+        "fieldset title",
+        "group label",
+        "question heading"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -9139,7 +9471,12 @@ export const componentContracts = {
     },
     "link": {
       "component": "link",
-      "version": 4,
+      "aliases": [
+        "hyperlink",
+        "anchor",
+        "text link"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -9198,7 +9535,13 @@ export const componentContracts = {
     },
     "list": {
       "component": "list",
-      "version": 3,
+      "aliases": [
+        "bulleted list",
+        "numbered list",
+        "ordered list",
+        "unordered list"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -9252,7 +9595,13 @@ export const componentContracts = {
     },
     "memorable-date": {
       "component": "memorable-date",
-      "version": 6,
+      "aliases": [
+        "date of birth",
+        "birthday",
+        "DOB",
+        "segmented date input"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -9400,7 +9749,12 @@ export const componentContracts = {
     },
     "misc-banner": {
       "component": "misc-banner",
-      "version": 6,
+      "aliases": [
+        "environment banner",
+        "preview banner",
+        "test site banner"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -9494,7 +9848,13 @@ export const componentContracts = {
     },
     "modal": {
       "component": "modal",
-      "version": 5,
+      "aliases": [
+        "dialog",
+        "modal dialog",
+        "popup",
+        "lightbox"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-modal"
@@ -9604,7 +9964,12 @@ export const componentContracts = {
     },
     "page": {
       "component": "page",
-      "version": 9,
+      "aliases": [
+        "page wrapper",
+        "main content",
+        "page container"
+      ],
+      "version": 10,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -9731,7 +10096,12 @@ export const componentContracts = {
     },
     "pagination": {
       "component": "pagination",
-      "version": 5,
+      "aliases": [
+        "pager",
+        "page controls",
+        "result pages"
+      ],
+      "version": 6,
       "kind": "component",
       "subcomponents": [
         "pagination-navigation",
@@ -9891,7 +10261,12 @@ export const componentContracts = {
     },
     "pagination-navigation": {
       "component": "pagination-navigation",
-      "version": 3,
+      "aliases": [
+        "page navigation",
+        "page numbers",
+        "previous and next buttons"
+      ],
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "pagination"
@@ -10033,7 +10408,12 @@ export const componentContracts = {
     },
     "pagination-step-options": {
       "component": "pagination-step-options",
-      "version": 4,
+      "aliases": [
+        "page size selector",
+        "items per page",
+        "rows per page"
+      ],
+      "version": 5,
       "kind": "subcomponent",
       "parents": [
         "pagination"
@@ -10103,7 +10483,12 @@ export const componentContracts = {
     },
     "pagination-summary": {
       "component": "pagination-summary",
-      "version": 2,
+      "aliases": [
+        "result count",
+        "page range",
+        "results summary"
+      ],
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "pagination"
@@ -10182,7 +10567,12 @@ export const componentContracts = {
     },
     "popover": {
       "component": "popover",
-      "version": 8,
+      "aliases": [
+        "popup panel",
+        "flyout",
+        "dropdown menu"
+      ],
+      "version": 9,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/popover"
@@ -10412,7 +10802,12 @@ export const componentContracts = {
     },
     "process-list": {
       "component": "process-list",
-      "version": 6,
+      "aliases": [
+        "step list",
+        "process steps",
+        "step-by-step instructions"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -10499,7 +10894,12 @@ export const componentContracts = {
     },
     "prose": {
       "component": "prose",
-      "version": 5,
+      "aliases": [
+        "rich text",
+        "body copy",
+        "formatted text"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -10548,7 +10948,12 @@ export const componentContracts = {
     },
     "quote": {
       "component": "quote",
-      "version": 6,
+      "aliases": [
+        "blockquote",
+        "quotation",
+        "pull quote"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -10614,7 +11019,13 @@ export const componentContracts = {
     },
     "radio-buttons": {
       "component": "radio-buttons",
-      "version": 6,
+      "aliases": [
+        "radio group",
+        "radio button",
+        "single choice",
+        "radio options"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -10780,7 +11191,12 @@ export const componentContracts = {
     },
     "range-slider": {
       "component": "range-slider",
-      "version": 5,
+      "aliases": [
+        "slider",
+        "range input",
+        "value slider"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-range"
@@ -10909,7 +11325,12 @@ export const componentContracts = {
     },
     "required": {
       "component": "required",
-      "version": 4,
+      "aliases": [
+        "required marker",
+        "required indicator",
+        "asterisk"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -10950,7 +11371,13 @@ export const componentContracts = {
     },
     "search": {
       "component": "search",
-      "version": 6,
+      "aliases": [
+        "search box",
+        "search bar",
+        "search field",
+        "search form"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -11055,7 +11482,12 @@ export const componentContracts = {
     },
     "section": {
       "component": "section",
-      "version": 7,
+      "aliases": [
+        "content section",
+        "page section",
+        "content block"
+      ],
+      "version": 8,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -11133,7 +11565,13 @@ export const componentContracts = {
     },
     "select": {
       "component": "select",
-      "version": 5,
+      "aliases": [
+        "dropdown",
+        "drop-down list",
+        "select menu",
+        "select box"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -11271,7 +11709,13 @@ export const componentContracts = {
     },
     "sidenav": {
       "component": "sidenav",
-      "version": 2,
+      "aliases": [
+        "side navigation",
+        "sidebar navigation",
+        "side menu",
+        "vertical navigation"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -11350,7 +11794,12 @@ export const componentContracts = {
     },
     "site-alert": {
       "component": "site-alert",
-      "version": 6,
+      "aliases": [
+        "sitewide alert",
+        "global notification",
+        "announcement banner"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -11445,7 +11894,12 @@ export const componentContracts = {
     },
     "skipnav": {
       "component": "skipnav",
-      "version": 4,
+      "aliases": [
+        "skip link",
+        "skip navigation",
+        "skip to main content"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-skipnav"
@@ -11494,7 +11948,12 @@ export const componentContracts = {
     },
     "spinner": {
       "component": "spinner",
-      "version": 2,
+      "aliases": [
+        "loader",
+        "loading indicator",
+        "progress spinner"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -11567,7 +12026,12 @@ export const componentContracts = {
     },
     "status": {
       "component": "status",
-      "version": 2,
+      "aliases": [
+        "status dot",
+        "status indicator",
+        "presence indicator"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -11633,7 +12097,12 @@ export const componentContracts = {
     },
     "step-indicator": {
       "component": "step-indicator",
-      "version": 3,
+      "aliases": [
+        "stepper",
+        "progress tracker",
+        "progress steps"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -11724,7 +12193,12 @@ export const componentContracts = {
     },
     "summary": {
       "component": "summary",
-      "version": 4,
+      "aliases": [
+        "disclosure trigger",
+        "expandable heading",
+        "details summary"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -11798,7 +12272,12 @@ export const componentContracts = {
     },
     "summary-box": {
       "component": "summary-box",
-      "version": 5,
+      "aliases": [
+        "key takeaways",
+        "key points",
+        "highlights box"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -11848,7 +12327,12 @@ export const componentContracts = {
     },
     "swap": {
       "component": "swap",
-      "version": 5,
+      "aliases": [
+        "icon swap",
+        "content toggle",
+        "state toggle"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/swap"
@@ -11978,7 +12462,12 @@ export const componentContracts = {
     },
     "switch": {
       "component": "switch",
-      "version": 6,
+      "aliases": [
+        "toggle switch",
+        "on/off switch",
+        "binary switch"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -12108,7 +12597,12 @@ export const componentContracts = {
     },
     "table": {
       "component": "table",
-      "version": 4,
+      "aliases": [
+        "HTML table",
+        "tabular data",
+        "simple table"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-table"
@@ -12243,7 +12737,12 @@ export const componentContracts = {
     },
     "tabs": {
       "component": "tabs",
-      "version": 2,
+      "aliases": [
+        "tab bar",
+        "tabbed navigation",
+        "tab panels"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/tabs"
@@ -12355,7 +12854,12 @@ export const componentContracts = {
     },
     "tag": {
       "component": "tag",
-      "version": 5,
+      "aliases": [
+        "badge",
+        "chip",
+        "category label"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -12450,7 +12954,12 @@ export const componentContracts = {
     },
     "tag-group": {
       "component": "tag-group",
-      "version": 4,
+      "aliases": [
+        "tag list",
+        "chip group",
+        "filter chips"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [],
@@ -12520,7 +13029,12 @@ export const componentContracts = {
     },
     "task-list": {
       "component": "task-list",
-      "version": 3,
+      "aliases": [
+        "to-do list",
+        "task checklist",
+        "task tracker"
+      ],
+      "version": 4,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -12611,7 +13125,12 @@ export const componentContracts = {
     },
     "text-area": {
       "component": "text-area",
-      "version": 5,
+      "aliases": [
+        "textarea",
+        "multiline input",
+        "multiline text field"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -12729,7 +13248,12 @@ export const componentContracts = {
     },
     "theme-picker": {
       "component": "theme-picker",
-      "version": 8,
+      "aliases": [
+        "theme selector",
+        "theme switcher",
+        "color scheme picker"
+      ],
+      "version": 9,
       "kind": "component",
       "enhancements": [
         "@solexllc/usx/js/theme-picker",
@@ -12874,7 +13398,12 @@ export const componentContracts = {
     },
     "time-picker": {
       "component": "time-picker",
-      "version": 6,
+      "aliases": [
+        "timepicker",
+        "time input",
+        "time selector"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-combo-box",
@@ -12995,7 +13524,12 @@ export const componentContracts = {
     },
     "toggle": {
       "component": "toggle",
-      "version": 6,
+      "aliases": [
+        "segmented control",
+        "toggle button group",
+        "mode selector"
+      ],
+      "version": 7,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -13169,7 +13703,12 @@ export const componentContracts = {
     },
     "tooltip": {
       "component": "tooltip",
-      "version": 4,
+      "aliases": [
+        "tool tip",
+        "hover text",
+        "hover hint"
+      ],
+      "version": 5,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -13231,7 +13770,13 @@ export const componentContracts = {
     },
     "tree": {
       "component": "tree",
-      "version": 5,
+      "aliases": [
+        "tree view",
+        "treeview",
+        "hierarchical list",
+        "navigation tree"
+      ],
+      "version": 6,
       "kind": "component",
       "enhancements": [],
       "required": [
@@ -13364,7 +13909,12 @@ export const componentContracts = {
     },
     "villain": {
       "component": "villain",
-      "version": 2,
+      "aliases": [
+        "USWDS hero",
+        "hero callout",
+        "landing page banner"
+      ],
+      "version": 3,
       "kind": "component",
       "enhancements": [
         "@uswds/uswds/js/usa-button"

@@ -1,7 +1,8 @@
 {
   "name": "button",
+  "aliases": ["action button", "call to action", "CTA"],
   "template": "button/button.django.html",
-  "version": 5,
+  "version": 6,
   "enhancements": ["@uswds/uswds/js/usa-button"],
   "default": {
     "children": "Default",

@@ -1,7 +1,8 @@
 {
   "name": "required",
+  "aliases": ["required marker", "required indicator", "asterisk"],
   "template": "required/required.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "children": "This field is required"

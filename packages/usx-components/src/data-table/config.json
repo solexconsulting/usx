@@ -1,7 +1,8 @@
 {
   "name": "data-table",
+  "aliases": ["data grid", "interactive table", "filterable table", "datagrid"],
   "template": "data-table/data-table.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": ["@solexllc/usx/js/data-table"],
   "required": [
     "columns",

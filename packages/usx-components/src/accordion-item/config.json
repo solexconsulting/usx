@@ -1,7 +1,8 @@
 {
   "name": "accordion-item",
+  "aliases": ["accordion panel", "collapsible section", "disclosure panel"],
   "template": "accordion-item/accordion-item.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-accordion"],
   "kind": "subcomponent",
   "parents": ["accordion"],

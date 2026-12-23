@@ -1,7 +1,8 @@
 {
   "name": "misc-banner",
+  "aliases": ["environment banner", "preview banner", "test site banner"],
   "template": "misc-banner/misc-banner.django.html",
-  "version": 6,
+  "version": 7,
   "enhancements": [],
   "default": {
     "id": "misc-banner-misc",

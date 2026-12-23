@@ -30,6 +30,7 @@ Shape: { library, schemaVersion, packages, components: { [componentName]: contra
 "schemaVersion" is this manifest's own format version — distinct from each
 contract's "version" (that component's config.json version).
 "packages" records the npm/PyPI releases tested together in this snapshot.
+"aliases" lists alternative names for search. Only canonical names are keys.
 "enhancements" lists direct modules in initialization order ([] means none,
 omission means unknown). Prop "documentId" marks definitions and references.
 Each contract includes exact renderer bindings. "examples.default" is sample

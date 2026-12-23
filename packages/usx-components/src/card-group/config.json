@@ -1,7 +1,8 @@
 {
   "name": "card-group",
+  "aliases": ["card grid", "card list", "tile group"],
   "template": "card-group/card-group.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "cardProps": [

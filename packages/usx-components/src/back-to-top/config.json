@@ -1,7 +1,8 @@
 {
   "name": "back-to-top",
+  "aliases": ["scroll to top", "return to top", "jump to top"],
   "template": "back-to-top/back-to-top.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": ["@uswds/uswds/js/usa-button"],
   "default": {
     "label": "Back to top",

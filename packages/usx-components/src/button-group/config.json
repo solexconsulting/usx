@@ -1,7 +1,8 @@
 {
   "name": "button-group",
+  "aliases": ["action group", "button bar", "segmented buttons"],
   "template": "button-group/button-group.django.html",
-  "version": 4,
+  "version": 5,
   "enhancements": [],
   "default": {
     "buttonProps": [

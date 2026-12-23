@@ -1,7 +1,8 @@
 {
   "name": "list",
+  "aliases": ["bulleted list", "numbered list", "ordered list", "unordered list"],
   "template": "list/list.django.html",
-  "version": 3,
+  "version": 4,
   "enhancements": [],
   "default": {
     "items": [
