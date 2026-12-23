@@ -1,7 +1,8 @@
 {
   "name": "pagination-step-options",
   "template": "pagination-step-options/pagination-step-options.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@solexllc/usx/js/pagination"],
   "kind": "subcomponent",
   "parents": [
     "pagination"
@@ -14,6 +15,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "ID of the page-size select."
     },
     "label": {

@@ -1,7 +1,8 @@
 {
   "name": "prose",
   "template": "prose/prose.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "default": {
     "as": "div",
     "children": "Prose content."

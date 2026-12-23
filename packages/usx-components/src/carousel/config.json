@@ -1,7 +1,8 @@
 {
   "name": "carousel",
   "template": "carousel/carousel.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@solexllc/usx/js/carousel"],
   "required": ["ariaLabel"],
   "default": {
     "ariaLabel": "Featured content",
@@ -20,6 +21,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Optional ID for the carousel region"
     },
     "slides": {

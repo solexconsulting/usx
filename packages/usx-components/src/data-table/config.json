@@ -1,7 +1,8 @@
 {
   "name": "data-table",
   "template": "data-table/data-table.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": ["@solexllc/usx/js/data-table"],
   "required": [
     "columns",
     "data"
@@ -55,7 +56,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "ID for the <table> element. Required for accessibility when using sticky headers or scrollable tables."
+      "documentId": "definition",
+      "description": "Table ID and base for search, page size, selection, row details and group controls. React generates a base when omitted. Supply one in Django for these controls."
     },
     "columns": {
       "type": "array",

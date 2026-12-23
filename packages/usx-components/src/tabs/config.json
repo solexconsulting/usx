@@ -1,7 +1,8 @@
 {
   "name": "tabs",
   "template": "tabs/tabs.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/tabs"],
   "required": ["ariaLabel", "items"],
   "default": {
     "ariaLabel": "Program information",
@@ -20,7 +21,7 @@
         "type": "object",
         "description": "One tab and its panel.",
         "properties": {
-          "id": { "type": "string", "description": "Page-wide unique panel ID and URL fragment." },
+          "id": { "type": "string", "documentId": "definition", "description": "Page-wide unique panel ID and URL fragment." },
           "label": { "type": "string", "description": "Tab label and panel heading." },
           "children": { "type": "slot", "description": "Panel content." }
         }
@@ -39,7 +40,7 @@
       "description": "Stack tabs when they do not fit, or keep them in a horizontally scrollable row."
     },
     "extraAttributes": { "type": "object", "description": "Additional attributes on the Tabs container." },
-    "id": { "type": "string", "description": "Optional ID of the Tabs container." },
+    "id": { "type": "string", "documentId": "definition", "description": "Optional ID of the Tabs container." },
     "className": { "type": "string", "description": "Additional classes on the Tabs container." }
   }
 }

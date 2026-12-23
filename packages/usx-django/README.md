@@ -54,6 +54,11 @@ html = render_component("label", {"htmlFor": "email", "children": "Email address
 label_contract = get_contracts()["components"]["label"]
 ```
 
+The bundled [contracts](../usx-contracts/README.md) include tested package
+versions, ordered JavaScript enhancements, and document ID roles. For example,
+`get_contracts()["components"]["file-input"]["enhancements"]` lists USWDS
+before the USX managed-file behavior. Load those modules in the browser.
+
 The Python renderer applies contract defaults and rejects unknown props. Block
 tags also apply defaults, but do not validate props.
 

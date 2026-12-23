@@ -1,17 +1,20 @@
 {
   "name": "label",
   "template": "label/label.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "default": {
     "children": "Label Text"
   },
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "ID of the label element"
     },
     "htmlFor": {
       "type": "string",
+      "documentId": "reference",
       "description": "ID of the form element this label is associated with"
     },
     "required": {

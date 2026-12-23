@@ -1,13 +1,15 @@
 {
   "name": "tag",
   "template": "tag/tag.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "default": {
     "children": "message"
   },
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique identifier for the tag"
     },
     "big": {

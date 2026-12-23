@@ -1,7 +1,8 @@
 {
   "name": "header",
   "template": "header/header.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@uswds/uswds/js/usa-accordion", "@uswds/uswds/js/usa-header"],
   "default": {
     "projectUrl": "https://example.com",
     "useMenuIcon": true,
@@ -83,6 +84,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "default": "header",
       "description": "Unique identifier for the header component"
     },

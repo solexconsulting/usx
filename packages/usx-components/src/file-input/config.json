@@ -1,7 +1,8 @@
 {
   "name": "file-input",
   "template": "file-input/file-input.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-file-input", "@solexllc/usx/js/file-input"],
   "required": ["id"],
   "default": {
     "id": "file-input-single",
@@ -20,6 +21,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {

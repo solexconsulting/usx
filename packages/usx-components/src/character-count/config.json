@@ -1,8 +1,9 @@
 {
   "name": "character-count",
   "template": "character-count/character-count.django.html",
-  "version": 4,
-  "required": ["id"],
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-character-count"],
+  "required": ["id", "max"],
   "default": {
     "id": "cc-1",
     "label": "Text input",
@@ -19,6 +20,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "default": null,
       "description": "ID for the input/textarea field. Used to wire label, hint, message, and error/success spans."
     },
@@ -30,7 +32,7 @@
     "max": {
       "type": "number",
       "default": null,
-      "description": "Maximum number of characters allowed. Rendered as the field's maxlength attribute and referenced in the fallback message; USWDS JS moves it to data-maxlength and manages the live count/over-limit state at runtime."
+      "description": "Positive character limit for the field and fallback message. USWDS uses maxlength to initialize the live counter."
     },
     "hint": {
       "type": "string",

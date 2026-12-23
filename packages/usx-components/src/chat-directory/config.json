@@ -1,7 +1,8 @@
 {
   "name": "chat-directory",
   "template": "chat-directory/chat-directory.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "required": ["id", "currentUserId"],
   "kind": "subcomponent",
   "parents": ["chat"],
@@ -225,6 +226,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page."
     },
     "selectable": {
@@ -234,6 +236,7 @@
     },
     "formId": {
       "type": "string",
+      "documentId": "reference",
       "description": "Composer form ID associated with the recipient checkboxes, usually <chat-id>-composer."
     },
     "disabled": {

@@ -1,7 +1,8 @@
 {
   "name": "clickable",
   "template": "clickable/clickable.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "href": "https://google.com",
     "className": "display-flex flex-column padding-2 border",
@@ -18,6 +19,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Optional id attribute for the root element."
     },
     "children": {

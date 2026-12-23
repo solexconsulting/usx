@@ -1,7 +1,8 @@
 {
   "name": "chat-controls",
   "template": "chat-controls/chat-controls.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/chat"],
   "kind": "subcomponent",
   "parents": ["chat"],
   "default": {

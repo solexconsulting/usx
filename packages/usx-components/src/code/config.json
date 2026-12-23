@@ -1,7 +1,8 @@
 {
   "name": "code",
   "template": "code/code.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/copy-to-clipboard"],
   "required": [
     "lines"
   ],

@@ -1,7 +1,8 @@
 {
   "name": "identifier",
   "template": "identifier/identifier.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "required": ["domain"],
   "default": {
     "domain": "domain.gov",

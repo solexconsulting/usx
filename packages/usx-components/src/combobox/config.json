@@ -1,7 +1,9 @@
 {
   "name": "combobox",
   "template": "combobox/combobox.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-combo-box"],
+  "required": ["id"],
   "default": {
     "id": "fruit",
     "name": "fruit",
@@ -285,15 +287,16 @@
     },
     "id": {
       "type": "string",
-      "description": "id attribute for the select"
+      "documentId": "definition",
+      "description": "Select ID. USWDS transfers this ID to the enhanced input."
     },
     "name": {
       "type": "string",
-      "description": "name attribute for the select"
+      "description": "Select name for form submission. Required by the React prop type."
     },
     "label": {
       "type": "slot",
-      "description": "Label text for the combobox"
+      "description": "Supply a label here or provide an external label whose for attribute matches the select ID before USWDS initialization. An aria-label alone is insufficient."
     },
     "disabled": {
       "type": "boolean",

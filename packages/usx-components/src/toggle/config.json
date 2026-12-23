@@ -1,7 +1,8 @@
 {
   "name": "toggle",
   "template": "toggle/toggle.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "required": [
     "options"
   ],
@@ -29,7 +30,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "ID for the control (used as prefix for option IDs). Supply a unique ID in Django."
+      "documentId": "definition",
+      "description": "Control ID and base for option IDs. React generates it when omitted. Supply a unique ID in Django."
     },
     "options": {
       "type": "array",

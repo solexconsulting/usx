@@ -1,7 +1,8 @@
 {
   "name": "collection",
   "template": "collection/collection.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "items": [
       {

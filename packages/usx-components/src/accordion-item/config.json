@@ -1,7 +1,8 @@
 {
   "name": "accordion-item",
   "template": "accordion-item/accordion-item.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-accordion"],
   "kind": "subcomponent",
   "parents": ["accordion"],
   "required": ["id", "title"],
@@ -13,11 +14,12 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "Unique base ID for the heading and content."
+      "documentId": "definition",
+      "description": "Base for the heading and content IDs. Required standalone. Accordion supplies it for items that omit it."
     },
     "title": {
       "type": "slot",
-      "description": "Content of the accordion heading button."
+      "description": "Heading button content. USWDS interaction requires an enclosing accordion."
     },
     "children": {
       "type": "slot",

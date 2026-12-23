@@ -1,7 +1,8 @@
 {
   "name": "time-picker",
   "template": "time-picker/time-picker.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": ["@uswds/uswds/js/usa-combo-box", "@uswds/uswds/js/usa-time-picker"],
   "required": ["id"],
   "default": {
     "id": "appointment-time",
@@ -25,6 +26,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {
@@ -33,7 +35,7 @@
     },
     "label": {
       "type": "slot",
-      "description": "Label text for the field."
+      "description": "Supply a label here or provide an external label whose for attribute matches the input ID before USWDS initializes the time picker as a combo box."
     },
     "hint": {
       "type": "slot",

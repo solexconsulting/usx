@@ -1,7 +1,8 @@
 {
   "name": "site-alert",
   "template": "site-alert/site-alert.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "default": {
     "variant": "info"
   },
@@ -67,6 +68,7 @@
     },
     "ariaLabelledby": {
       "type": "string",
+      "documentId": "reference",
       "description": "Aria-labelledby target for section (preferred over ariaLabel)"
     }
   }

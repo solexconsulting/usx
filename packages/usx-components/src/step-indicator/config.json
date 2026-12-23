@@ -1,7 +1,8 @@
 {
   "name": "step-indicator",
   "template": "step-indicator/step-indicator.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "required": [
     "steps"
   ],

@@ -1,7 +1,8 @@
 {
   "name": "section",
   "template": "section/section.django.html",
-  "version": 6,
+  "version": 7,
+  "enhancements": [],
   "default": {
     "title": "Program details",
     "children": "<p>Review eligibility, required documents, and next steps before applying.</p>"
@@ -45,6 +46,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Optional section element ID."
     },
     "style": {

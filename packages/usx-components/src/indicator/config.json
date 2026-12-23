@@ -1,7 +1,8 @@
 {
   "name": "indicator",
   "template": "indicator/indicator.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "items": [
       {

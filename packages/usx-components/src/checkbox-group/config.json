@@ -1,8 +1,9 @@
 {
   "name": "checkbox-group",
   "template": "checkbox-group/checkbox-group.django.html",
-  "version": 5,
-  "required": ["name"],
+  "version": 6,
+  "enhancements": [],
+  "required": ["checkboxProps"],
   "default": {
     "id": "historical-figures",
     "name": "historical-figures",
@@ -30,7 +31,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "Base ID for the checkbox group. Each checkbox's ID will be this base plus the option's value or index."
+      "documentId": "definition",
+      "description": "Fieldset ID and base for generated checkbox IDs. Individual IDs take precedence. The group name is the fallback base."
     },
     "tile": {
       "type": "boolean",
@@ -61,7 +63,7 @@
     },
     "name": {
       "type": "string",
-      "description": "Name attribute shared by the checkbox inputs"
+      "description": "Shared name for form submission. Items can override it. Supply a group ID or name when items omit IDs. React types require name."
     },
     "checkboxProps": {
       "type": "array",

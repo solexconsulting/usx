@@ -1,7 +1,8 @@
 {
   "name": "required",
   "template": "required/required.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "children": "This field is required"
   },

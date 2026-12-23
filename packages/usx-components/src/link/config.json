@@ -1,7 +1,8 @@
 {
   "name": "link",
   "template": "link/link.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "required": [
     "href"
   ],

@@ -1,7 +1,8 @@
 {
   "name": "select",
   "template": "select/select.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "required": [
     "options"
   ],
@@ -35,7 +36,8 @@
     },
     "id": {
       "type": "string",
-      "description": "Unique identifier for the select input, used for accessibility and form submission"
+      "documentId": "definition",
+      "description": "Select element ID. React generates one when omitted. Supply one in Django when associating a label, hint or error."
     },
     "name": {
       "type": "string",

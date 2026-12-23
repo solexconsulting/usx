@@ -23,7 +23,7 @@
     "version-packages": "changeset version && node scripts/release/version-django.mjs && pnpm generate:contracts",
     "release": "pnpm build && changeset publish",
     "test:parity": "pnpm --filter @solexllc/usx run stage && node scripts/tests/renderer-parity.mjs && node scripts/snapshots/cli.ts check",
-    "test:contracts": "node --test scripts/tests/component-contracts.test.js",
+    "test:contracts": "pnpm --filter @solexllc/usx run stage && node packages/usx-contracts/scripts/build-contracts.mjs && node --test scripts/tests/component-contracts.test.js",
     "test:enhancer": "pnpm --filter @solexllc/usx run stage && node --test scripts/tests/data-table-enhancer.test.mjs",
     "test:snapshot-tooling": "node --test \"scripts/snapshots/**/*.test.ts\"",
     "typecheck:snapshots": "tsc -p scripts/snapshots/tsconfig.json",

@@ -1,7 +1,8 @@
 {
   "name": "input",
   "template": "input/input.django.html",
-  "version": 6,
+  "version": 7,
+  "enhancements": [],
   "required": ["id"],
   "default": {
     "id": "example-input-1",
@@ -20,6 +21,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "default": null,
       "description": "A unique identifier for the input field, which can be used to associate the label with the input element and for accessibility purposes."
     },

@@ -1,7 +1,8 @@
 {
   "name": "quote",
   "template": "quote/quote.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "default": {
     "children": "The time is always right to do what is right."
   },

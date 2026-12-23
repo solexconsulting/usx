@@ -1,7 +1,8 @@
 {
   "name": "summary-box",
   "template": "summary-box/summary-box.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "required": ["heading", "id"],
   "default": {
     "id": "summary-box-executive-summary",
@@ -11,6 +12,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Heading id used by aria-labelledby"
     },
     "heading": {

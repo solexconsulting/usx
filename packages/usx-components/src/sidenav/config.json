@@ -1,7 +1,8 @@
 {
   "name": "sidenav",
   "template": "sidenav/sidenav.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": [],
   "required": [
     "items"
   ],

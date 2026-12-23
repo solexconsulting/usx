@@ -17,11 +17,17 @@
       "uniqueItems": true,
       "description": "Parent component names for a subcomponent. The generated contract gives each parent a corresponding subcomponents list."
     },
+    "enhancements": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(@uswds/uswds/js/usa-|@solexllc/usx/js/)[a-z0-9-]+$" },
+      "uniqueItems": true,
+      "description": "Ordered public modules for direct JavaScript behavior across renderers and variants. An empty list declares no enhancements. Omit when unknown."
+    },
     "default": { "type": "object" },
     "required": {
       "type": "array",
       "items": { "type": "string" },
-      "description": "Prop names that must be supplied by a consumer (e.g. a CMS) for the component to render meaningfully."
+      "description": "Unconditional prerequisites for standalone rendering. Describe conditional requirements on the relevant props."
     },
     "props": {
       "type": "object",
@@ -66,6 +72,10 @@
           ]
         },
         "description": { "type": "string" },
+        "documentId": {
+          "enum": ["definition", "reference"],
+          "description": "A definition supplies an HTML element ID or a base for document-unique IDs. A reference points to an existing element. Omit for unrelated data."
+        },
         "renderers": {
           "type": "object",
           "description": "Differences in this prop between rendering implementations. Describes library behavior; consumers decide how to expose it.",
@@ -101,6 +111,10 @@
       },
       "additionalProperties": false,
       "allOf": [
+        {
+          "if": { "required": ["documentId"] },
+          "then": { "properties": { "type": { "const": "string" } } }
+        },
         {
           "if": { "properties": { "type": { "const": "select" } } },
           "then": { "required": ["options"] }

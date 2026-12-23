@@ -1,7 +1,8 @@
 {
   "name": "eyebrow",
   "template": "eyebrow/eyebrow.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "children": "Page Title"
   },

@@ -1,7 +1,8 @@
 {
   "name": "chat-history",
   "template": "chat-history/chat-history.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/chat"],
   "kind": "subcomponent",
   "parents": ["chat"],
   "default": {

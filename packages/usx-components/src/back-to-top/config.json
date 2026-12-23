@@ -1,7 +1,8 @@
 {
   "name": "back-to-top",
   "template": "back-to-top/back-to-top.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-button"],
   "default": {
     "label": "Back to top",
     "iconPosition": "right",

@@ -1,7 +1,8 @@
 {
   "name": "copy-to-clipboard",
   "template": "copy-to-clipboard/copy-to-clipboard.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/copy-to-clipboard"],
   "required": [
     "copyText"
   ],

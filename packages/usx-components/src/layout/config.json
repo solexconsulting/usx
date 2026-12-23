@@ -1,7 +1,8 @@
 {
   "name": "layout",
   "template": "layout/layout.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@solexllc/usx/js/layout"],
   "default": {
     "variant": "single-column",
     "children": "<div class=\"bg-blue\"><h2>Single Column Layout</h2><p>This content is centered with responsive gutters.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>"

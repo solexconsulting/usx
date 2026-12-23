@@ -4,6 +4,7 @@
 // manifest shape — so those concerns aren't re-implemented per script.
 import fs from 'node:fs';
 import path from 'node:path';
+import { findPackageJSON } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 
@@ -159,8 +160,8 @@ export function loadComponentConfigs() {
 
 // Package versions identify the concrete library release that supplied this
 // manifest. They are separate from format and individual component versions.
-function readPackageIdentity(relativePath) {
-  const { name, version } = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relativePath), 'utf8'));
+function readPackageIdentity(file) {
+  const { name, version } = JSON.parse(fs.readFileSync(path.resolve(REPO_ROOT, file), 'utf8'));
   return { name, version };
 }
 
@@ -187,9 +188,13 @@ export function buildContractManifest(configs) {
   const contractsPackage = readPackageIdentity('packages/usx-contracts/package.json');
   const reactPackage = readPackageIdentity('packages/usx-react/package.json');
   const stylesPackage = readPackageIdentity('packages/usx/package.json');
+  const themePackage = readPackageIdentity('packages/usx-theme/package.json');
+  // Read the installed release selected by the frozen lockfile, not the
+  // semver range in devDependencies. USWDS doesn't export its package.json.
+  const uswdsPackage = readPackageIdentity(findPackageJSON('@uswds/uswds', import.meta.url));
   const djangoPackage = readDjangoIdentity();
   const packages = Object.fromEntries([
-    ...[contractsPackage, reactPackage, stylesPackage].map(({ name, version }) => [name, { registry: 'npm', version }]),
+    ...[contractsPackage, reactPackage, stylesPackage, uswdsPackage, themePackage].map(({ name, version }) => [name, { registry: 'npm', version }]),
     [djangoPackage.name, { registry: 'pypi', version: djangoPackage.version }],
   ]);
   const childrenByParent = new Map([...configs.keys()].map((name) => [name, []]));
@@ -215,6 +220,7 @@ export function buildContractManifest(configs) {
       kind: config.kind || 'component',
       ...(config.parents ? { parents: config.parents } : {}),
       ...(childrenByParent.get(name)?.length ? { subcomponents: childrenByParent.get(name).sort() } : {}),
+      ...(config.enhancements !== undefined ? { enhancements: config.enhancements } : {}),
       required: config.required || [],
       props: config.props || {},
       renderers: {

@@ -1,7 +1,8 @@
 {
   "name": "hint",
   "template": "hint/hint.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "id": "hint-1",
     "children": "Enter your full legal name."
@@ -9,6 +10,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Element id, referenced by the associated field's aria-describedby"
     },
     "children": {

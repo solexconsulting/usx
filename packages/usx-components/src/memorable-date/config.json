@@ -1,9 +1,11 @@
 {
   "name": "memorable-date",
   "template": "memorable-date/memorable-date.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "required": ["id", "legend"],
   "default": {
+    "legend": "Date of birth",
     "id": "memorable-date"
   },
   "props": {
@@ -18,6 +20,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."
     },
     "legend": {

@@ -1,7 +1,8 @@
 {
   "name": "hero",
   "template": "hero/hero.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "default": {
     "title": "The hero heading",
     "callout": "A callout heading",

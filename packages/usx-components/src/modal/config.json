@@ -1,7 +1,8 @@
 {
   "name": "modal",
   "template": "modal/modal.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-modal"],
   "required": ["id", "heading"],
   "default": {
     "id": "example-modal-default",
@@ -30,7 +31,8 @@
     "extraAttributes": { "type": "object", "description": "Additional attributes on the USWDS enhancement target." },
     "id": {
       "type": "string",
-      "description": "Unique ID for the modal, used to link the trigger button and the modal panel via aria-controls and href."
+      "documentId": "definition",
+      "description": "Modal ID and base for its heading and description IDs. To open it with USWDS, provide an external trigger with data-open-modal and aria-controls set to this ID."
     },
     "heading": {
       "type": "string",
@@ -65,7 +67,7 @@
     "forceAction": {
       "type": "boolean",
       "default": false,
-      "description": "When true, prevents closing the modal via the overlay or Escape key, and hides the close button. Used for required-action flows."
+      "description": "When true, prevents closing the modal via the overlay or Escape key, and hides the close button. Provide a way to complete the action, such as a footer button with data-close-modal."
     },
     "children": {
       "type": "slot",

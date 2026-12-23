@@ -1,7 +1,8 @@
 {
   "name": "alert",
   "template": "alert/alert.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "heading": "Default alert",
     "children": "System status and notification updates appear here."
@@ -66,6 +67,7 @@
     },
     "ariaLabelledby": {
       "type": "string",
+      "documentId": "reference",
       "description": "ID reference to a labeling element. Takes precedence over ariaLabel."
     },
     "onDismiss": {

@@ -1,7 +1,8 @@
 {
   "name": "icon-list",
   "template": "icon-list/icon-list.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "items": [
       {

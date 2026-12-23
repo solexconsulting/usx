@@ -1,7 +1,8 @@
 {
   "name": "search",
   "template": "search/search.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "required": ["id"],
   "default": {
     "id": "search-default"
@@ -18,6 +19,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique identifier for the search input, used for accessibility and form submission"
     },
     "ariaLabel": {

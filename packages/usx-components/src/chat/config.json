@@ -1,7 +1,8 @@
 {
   "name": "chat",
   "template": "chat/chat.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "required": ["id", "currentUserId"],
   "default": {
     "id": "chat-default",
@@ -42,6 +43,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique Popover panel ID and prefix for chat controls."
     },
     "title": {

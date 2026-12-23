@@ -1,4 +1,5 @@
 import unittest
+from importlib.metadata import version
 from importlib.resources import files
 
 import django
@@ -31,12 +32,35 @@ class InstalledPackageTests(SimpleTestCase):
         manifest = get_contracts()
         self.assertEqual(manifest["library"], "usx")
         self.assertEqual(manifest["schemaVersion"], 2)
+        self.assertEqual(manifest["packages"]["solex-usx-django"]["version"], version("solex-usx-django"))
+        for name in ["@uswds/uswds", "@solexllc/usx-theme"]:
+            self.assertEqual(manifest["packages"][name]["registry"], "npm")
+            self.assertTrue(manifest["packages"][name]["version"])
         self.assertIn("label", manifest["components"])
         self.assertEqual(set(manifest["components"]), set(get_all_components()))
         for name, component in get_all_components().items():
             with self.subTest(component=name):
                 self.assertEqual(component.load_props(), manifest["components"][name]["props"])
                 self.assertTrue(name.replace("-", "_") in register.tags, f"Missing tag: {name}")
+
+    def test_contract_enhancements_and_ids(self):
+        contracts = get_contracts()["components"]
+        self.assertEqual(contracts["alert"]["enhancements"], [])
+        self.assertEqual(contracts["file-input"]["enhancements"], [
+            "@uswds/uswds/js/usa-file-input", "@solexllc/usx/js/file-input",
+        ])
+        self.assertEqual(contracts["label"]["props"]["htmlFor"]["documentId"], "reference")
+        self.assertEqual(contracts["combobox"]["props"]["id"]["documentId"], "definition")
+        self.assertEqual(contracts["combobox"]["required"], ["id"])
+        html = render_component("combobox", {"id": "fruit", "label": "Fruit"})
+        self.assertIn('for="fruit"', html)
+        self.assertIn('id="fruit"', html)
+        external = render_component("combobox", {"id": "fruit"})
+        self.assertNotIn("<label", external)
+        self.assertIn('id="fruit"', external)
+        accordion = render_component("accordion", {"id": "faq", "items": [{"title": "Question"}]})
+        self.assertIn('id="faq-0-content"', accordion)
+        self.assertIn('aria-controls="faq-0-content"', accordion)
 
     def test_all_templates_compile(self):
         template_root = files("usx_django").joinpath("templates")

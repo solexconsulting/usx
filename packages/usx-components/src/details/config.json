@@ -1,7 +1,8 @@
 {
   "name": "details",
   "template": "details/details.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "default": {
     "summaryProps": {
       "children": "Help finding your reference number"

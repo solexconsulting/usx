@@ -1,7 +1,8 @@
 {
   "name": "radio-buttons",
   "template": "radio-buttons/radio-buttons.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "required": ["options", "name"],
   "default": {
     "id": "historical-figures",
@@ -38,7 +39,8 @@
     },
     "id": {
       "type": "string",
-      "description": "Base ID for the radio group. Each radio's ID will be this base plus the option's id or index."
+      "documentId": "definition",
+      "description": "Fieldset ID and base for generated radio IDs. Individual IDs take precedence. The group name is the fallback base."
     },
     "tile": {
       "type": "boolean",
@@ -100,7 +102,42 @@
     },
     "options": {
       "type": "array",
-      "description": "Array of option objects {id, value, label, ariaLabel, description, defaultChecked, disabled}. An option's defaultChecked only seeds the initial selection."
+      "description": "Radio options. Each needs a value and an accessible label.",
+      "items": {
+        "type": "object",
+        "description": "One radio button.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Radio input ID. Defaults to the group ID or name plus the index.",
+            "documentId": "definition"
+          },
+          "value": {
+            "type": "string",
+            "description": "Submitted value."
+          },
+          "label": {
+            "type": "slot",
+            "description": "Option label."
+          },
+          "ariaLabel": {
+            "type": "string",
+            "description": "Accessible name."
+          },
+          "description": {
+            "type": "slot",
+            "description": "Additional option description."
+          },
+          "defaultChecked": {
+            "type": "boolean",
+            "description": "Initial selection for uncontrolled radios."
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "Disable this option."
+          }
+        }
+      }
     },
     "className": {
       "type": "string",

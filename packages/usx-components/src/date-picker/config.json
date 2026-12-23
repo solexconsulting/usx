@@ -1,7 +1,8 @@
 {
   "name": "date-picker",
   "template": "date-picker/date-picker.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": ["@uswds/uswds/js/usa-date-picker"],
   "required": ["id"],
   "default": {
     "id": "appointment-date",
@@ -25,6 +26,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the input. Label and hint ids are derived from this."
     },
     "name": {

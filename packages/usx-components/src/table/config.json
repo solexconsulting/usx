@@ -1,8 +1,9 @@
 {
   "name": "table",
   "template": "table/table.django.html",
-  "version": 3,
-  "required": ["columns", "data", "caption"],
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-table"],
+  "required": [],
   "default": {
     "columns": [
       { "key": "title", "header": "Document title", "primary": true },
@@ -33,18 +34,18 @@
       "type": "object",
       "description": "Additional attributes on the USWDS enhancement target."
     },
-    "id": { "type": "string", "description": "Optional table ID." },
+    "id": { "type": "string", "documentId": "definition", "description": "Optional table ID." },
     "columns": {
       "type": "array",
-      "description": "Column definitions: key, header, primary (row header), sortable (USWDS sorting)."
+      "description": "Supply column definitions (key, header, primary, sortable) with data unless using custom React children."
     },
     "data": {
       "type": "array",
-      "description": "Array of records displayed in the same order provided."
+      "description": "Supply records with columns unless using custom React children. An empty array represents no rows."
     },
     "caption": {
       "type": "slot",
-      "description": "Accessible table title. Required for sortable tables."
+      "description": "Accessible title for generated tables. Defaults to Data table. Include a caption in custom sortable markup."
     },
     "striped": { "type": "boolean", "default": false, "description": "Alternating row shading." },
     "borderless": {

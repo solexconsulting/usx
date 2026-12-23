@@ -1,13 +1,15 @@
 {
   "name": "skipnav",
   "template": "skipnav/skipnav.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-skipnav"],
   "default": {
     "target": "#custom-target-1"
   },
   "props": {
     "target": {
       "type": "string",
+      "documentId": "reference",
       "default": "#main-content",
       "description": "Preferred: the ID (with or without '#') of the element to skip to. The component will normalize and add the leading '#'."
     },

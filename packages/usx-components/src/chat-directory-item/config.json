@@ -1,7 +1,9 @@
 {
   "name": "chat-directory-item",
   "template": "chat-directory-item/chat-directory-item.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
+  "required": ["title"],
   "kind": "subcomponent",
   "parents": ["chat-directory"],
   "default": {
@@ -14,7 +16,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "Unique row ID, used for the recipient checkbox and action menu."
+      "documentId": "definition",
+      "description": "Supply a unique row ID for a selectable recipient or an action menu. ChatDirectory supplies it for its rows. React types require id."
     },
     "title": {
       "type": "string",
@@ -46,6 +49,7 @@
     },
     "formId": {
       "type": "string",
+      "documentId": "reference",
       "description": "Form associated with the recipient checkbox."
     },
     "avatarProps": {

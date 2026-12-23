@@ -1,7 +1,8 @@
 {
   "name": "tooltip",
   "template": "tooltip/tooltip.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "required": ["label"],
   "default": {
     "label": "Helpful info",

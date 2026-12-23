@@ -1,8 +1,9 @@
 {
   "name": "date-range-picker",
   "template": "date-range-picker/date-range-picker.django.html",
-  "version": 5,
-  "required": ["startId", "endId", "startLabel", "endLabel"],
+  "version": 6,
+  "enhancements": ["@uswds/uswds/js/usa-date-picker", "@uswds/uswds/js/usa-date-range-picker"],
+  "required": ["startId", "endId"],
   "default": {
     "startId": "event-date-start",
     "endId": "event-date-end",
@@ -27,10 +28,12 @@
     },
     "startId": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the start date input. Label and hint ids are derived from this."
     },
     "endId": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the end date input. Label and hint ids are derived from this."
     },
     "startName": {
@@ -43,11 +46,11 @@
     },
     "startLabel": {
       "type": "slot",
-      "description": "Label text for the start date field."
+      "description": "Label for the start field. Provide an external label targeting startId if omitted. React types require this prop."
     },
     "endLabel": {
       "type": "slot",
-      "description": "Label text for the end date field."
+      "description": "Label for the end field. Provide an external label targeting endId if omitted. React types require this prop."
     },
     "startHint": {
       "type": "slot",

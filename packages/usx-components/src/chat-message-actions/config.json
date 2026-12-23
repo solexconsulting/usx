@@ -1,7 +1,9 @@
 {
   "name": "chat-message-actions",
   "template": "chat-message-actions/chat-message-actions.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
+  "required": ["messageId", "senderName"],
   "kind": "subcomponent",
   "parents": ["chat-message"],
   "default": {
@@ -14,7 +16,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "Chat instance ID, used to namespace menu IDs."
+      "documentId": "definition",
+      "description": "Chat ID prefix required for reaction and overflow menus. Combined with messageId to form each menu ID. React types require id."
     },
     "messageId": {
       "type": "string",

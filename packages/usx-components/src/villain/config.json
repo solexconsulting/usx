@@ -1,7 +1,8 @@
 {
   "name": "villain",
   "template": "villain/villain.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": ["@uswds/uswds/js/usa-button"],
   "required": [
     "title"
   ],

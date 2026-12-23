@@ -1,7 +1,8 @@
 {
   "name": "callout",
   "template": "callout/callout.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "children": "Related information goes here."
   },

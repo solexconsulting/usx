@@ -1,7 +1,8 @@
 {
   "name": "pagination-navigation",
   "template": "pagination-navigation/pagination-navigation.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": ["@solexllc/usx/js/pagination"],
   "kind": "subcomponent",
   "parents": [
     "pagination"

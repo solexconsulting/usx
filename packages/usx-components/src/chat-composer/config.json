@@ -1,7 +1,8 @@
 {
   "name": "chat-composer",
   "template": "chat-composer/chat-composer.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": ["@solexllc/usx/js/popover", "@solexllc/usx/js/chat"],
   "kind": "subcomponent",
   "parents": ["chat"],
   "required": [
@@ -31,6 +32,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique prefix for the textarea, formatting panel, and emoji picker IDs."
     },
     "value": {

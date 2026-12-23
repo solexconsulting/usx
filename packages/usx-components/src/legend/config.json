@@ -1,7 +1,8 @@
 {
   "name": "legend",
   "template": "legend/legend.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "children": "Legend Text"
   },

@@ -1,7 +1,8 @@
 {
   "name": "footer",
   "template": "footer/footer.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-footer", "@uswds/uswds/js/usa-skipnav"],
   "default": {
     "variant": "big",
     "navColumns": [
@@ -200,7 +201,30 @@
     },
     "signUp": {
       "type": "object",
-      "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId, buttonText?, action? }. Supply a unique emailId for the input."
+      "description": "Optional email sign-up form for the big footer.",
+      "properties": {
+        "emailId": {
+          "type": "string",
+          "description": "Required when rendering the sign-up input.",
+          "documentId": "definition"
+        },
+        "emailLabel": {
+          "type": "string",
+          "description": "Email input label."
+        },
+        "heading": {
+          "type": "string",
+          "description": "Sign-up heading."
+        },
+        "buttonText": {
+          "type": "string",
+          "description": "Submit button text."
+        },
+        "action": {
+          "type": "string",
+          "description": "Form submission URL."
+        }
+      }
     },
     "branding": {
       "type": "object",

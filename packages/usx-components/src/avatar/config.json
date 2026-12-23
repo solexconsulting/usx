@@ -1,7 +1,8 @@
 {
   "name": "avatar",
   "template": "avatar/avatar.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "href": "https://google.com/search?q=Statue+of+Liberty",
     "variant": "initials",

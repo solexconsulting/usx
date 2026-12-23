@@ -1,8 +1,9 @@
 {
   "name": "language-selector",
   "template": "language-selector/language-selector.django.html",
-  "version": 3,
-  "required": ["id"],
+  "version": 4,
+  "enhancements": ["@uswds/uswds/js/usa-button", "@uswds/uswds/js/usa-language-selector"],
+  "required": ["languages"],
   "default": {
     "variant": "menu",
     "id": "language-options-default",
@@ -89,7 +90,8 @@
     },
     "id": {
       "type": "string",
-      "description": "id of the submenu, referenced by the trigger's aria-controls"
+      "documentId": "definition",
+      "description": "Submenu ID required for the menu variant, including automatic selection for more than two languages. The two-language variant has no submenu. React types require id."
     },
     "navAriaLabel": {
       "type": "string",

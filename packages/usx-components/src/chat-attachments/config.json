@@ -1,7 +1,8 @@
 {
   "name": "chat-attachments",
   "template": "chat-attachments/chat-attachments.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": [],
   "kind": "subcomponent",
   "parents": ["chat-bubble"],
   "default": {

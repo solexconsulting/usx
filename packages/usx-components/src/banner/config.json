@@ -1,7 +1,8 @@
 {
   "name": "banner",
   "template": "banner/banner.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": ["@uswds/uswds/js/usa-banner"],
   "default": {
     "id": "gov-banner-default"
   },
@@ -13,7 +14,8 @@
     },
     "id": {
       "type": "string",
-      "description": "The unique ID for the banner, used for aria-controls and element targeting."
+      "documentId": "definition",
+      "description": "Banner ID and base for the accordion and content IDs. Defaults to gov-banner. Override when rendering multiple banners."
     },
     "ariaLabel": {
       "type": "string",

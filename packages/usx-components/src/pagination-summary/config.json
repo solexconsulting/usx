@@ -1,7 +1,8 @@
 {
   "name": "pagination-summary",
   "template": "pagination-summary/pagination-summary.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": [],
   "kind": "subcomponent",
   "parents": [
     "pagination"

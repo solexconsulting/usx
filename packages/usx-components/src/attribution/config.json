@@ -1,7 +1,8 @@
 {
   "name": "attribution",
   "template": "attribution/attribution.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "primary": "George Washington",
     "secondary": "First President of the United States"

@@ -1,7 +1,8 @@
 {
   "name": "swap",
   "template": "swap/swap.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@solexllc/usx/js/swap"],
   "default": {
     "className": "",
     "variant": "default",
@@ -54,7 +55,13 @@
     },
     "inputId": {
       "type": "string",
-      "description": "ID applied to the generated checkbox"
+      "documentId": "definition",
+      "description": "Django checkbox ID. Use inputProps.id in React. Supply only one ID.",
+      "renderers": {
+        "react": {
+          "supported": false
+        }
+      }
     },
     "inputClassName": {
       "type": "string",
@@ -72,7 +79,14 @@
     },
     "inputProps": {
       "type": "object",
-      "description": "Additional attributes applied to the generated checkbox"
+      "description": "Additional attributes applied to the generated checkbox",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Checkbox ID. Omit when using inputId.",
+          "documentId": "definition"
+        }
+      }
     },
     "onClassName": {
       "type": "string",

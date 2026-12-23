@@ -1,7 +1,8 @@
 {
   "name": "misc-banner",
   "template": "misc-banner/misc-banner.django.html",
-  "version": 5,
+  "version": 6,
+  "enhancements": [],
   "default": {
     "id": "misc-banner-misc",
     "color": "base",
@@ -18,7 +19,8 @@
   "props": {
     "id": {
       "type": "string",
-      "description": "Id for the banner's root element. The dropdown toggle and menu ids derive from it as `<id>-dropdown-toggle` and `<id>-dropdown`. React generates one when omitted."
+      "documentId": "definition",
+      "description": "Id for the banner's root element. The dropdown toggle and menu ids derive from it as `<id>-dropdown-toggle` and `<id>-dropdown`. React generates a base when omitted. Django uses misc-banner as the fallback base, so supply distinct IDs for multiple dropdowns."
     },
     "children": {
       "type": "slot",

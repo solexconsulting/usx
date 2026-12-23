@@ -1,7 +1,8 @@
 {
   "name": "task-list",
   "template": "task-list/task-list.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "required": [
     "tasks"
   ],

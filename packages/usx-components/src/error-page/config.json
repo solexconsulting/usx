@@ -1,7 +1,8 @@
 {
   "name": "error-page",
   "template": "error-page/error-page.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "required": ["title"],
   "default": {
     "id": "main-content",
@@ -34,6 +35,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "default": "main-content",
       "description": "ID for the Page root and its heading reference. The default supports a standard skip link; override it when another element already uses main-content."
     },

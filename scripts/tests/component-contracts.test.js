@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import Ajv from 'ajv';
 import { componentContracts } from '../../packages/usx-contracts/src/contracts.js';
@@ -28,13 +29,118 @@ test('the existing manifest describes every component and each real renderer bin
 });
 
 test('release identities are explicit and separate from component versions', () => {
-  for (const name of ['usx-contracts', 'usx-react', 'usx']) {
+  for (const name of ['usx-contracts', 'usx-react', 'usx', 'usx-theme']) {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, `packages/${name}/package.json`), 'utf8'));
     assert.deepEqual(manifest.packages[pkg.name], { registry: 'npm', version: pkg.version });
   }
+  const uswds = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'node_modules/@uswds/uswds/package.json'), 'utf8'));
+  assert.deepEqual(manifest.packages[uswds.name], { registry: 'npm', version: uswds.version });
   assert.equal(manifest.packages['solex-usx-django'].registry, 'pypi');
   assert.ok(manifest.packages['solex-usx-django'].version);
   assert.equal(manifest.schemaVersion, 2);
+});
+
+test('the public JSON export and the JavaScript manifest describe the same release', () => {
+  const requireContracts = createRequire(path.join(REPO_ROOT, 'packages/usx-contracts/package.json'));
+  assert.deepEqual(requireContracts('@solexllc/usx-contracts/contracts.json'), manifest);
+});
+
+test('direct enhancements resolve through public exports, including independently staged USX modules', async () => {
+  const resolve = createRequire(path.join(REPO_ROOT, 'packages/usx/package.json')).resolve;
+  const modules = new Set();
+  for (const [name, config] of configs) {
+    const { enhancements } = manifest.components[name];
+    assert.deepEqual(enhancements, config.enhancements, name);
+    for (const specifier of enhancements ?? []) modules.add(specifier);
+  }
+  for (const specifier of modules) {
+    const file = resolve(specifier);
+    assert.ok(fs.existsSync(file), specifier);
+    if (specifier.startsWith('@solexllc/usx/')) {
+      const { default: behavior } = await import(file);
+      for (const method of ['on', 'off', 'init']) assert.equal(typeof behavior[method], 'function', specifier);
+    }
+  }
+});
+
+test('enhancements preserve ordering, internal behavior and the distinction between none and unknown', () => {
+  const { components } = manifest;
+  assert.deepEqual(components.alert.enhancements, []);
+  const changed = new Map(configs);
+  const alert = { ...configs.get('alert') };
+  delete alert.enhancements;
+  changed.set('alert', alert);
+  assert.equal(Object.hasOwn(buildContractManifest(changed).components.alert, 'enhancements'), false);
+  assert.deepEqual(components.combobox.enhancements, ['@uswds/uswds/js/usa-combo-box']);
+  assert.deepEqual(components.popover.enhancements, ['@solexllc/usx/js/popover']);
+  assert.deepEqual(components['file-input'].enhancements, [
+    '@uswds/uswds/js/usa-file-input', '@solexllc/usx/js/file-input',
+  ]);
+  assert.deepEqual(components['date-range-picker'].enhancements, [
+    '@uswds/uswds/js/usa-date-picker', '@uswds/uswds/js/usa-date-range-picker',
+  ]);
+  assert.deepEqual(components['time-picker'].enhancements, [
+    '@uswds/uswds/js/usa-combo-box', '@uswds/uswds/js/usa-time-picker',
+  ]);
+  assert.deepEqual(components['data-table'].enhancements, ['@solexllc/usx/js/data-table']);
+  assert.deepEqual(components.card.enhancements, components.carousel.enhancements);
+  assert.deepEqual(components['card-group'].enhancements, []);
+  assert.deepEqual(components['chat-composer'].enhancements, ['@solexllc/usx/js/popover', '@solexllc/usx/js/chat']);
+  assert.deepEqual(components.tooltip.enhancements, []);
+});
+
+test('document ID definitions include nested panels and exclude references, group names and application keys', () => {
+  const c = manifest.components;
+  for (const prop of [
+    c.accordion.props.id, c['accordion-item'].props.id, c.modal.props.id, c.popover.props.id,
+    c.popover.props.panelHeadingId, c.popover.props.menuItems.items.properties.id,
+    c.tabs.props.items.items.properties.id, c['radio-buttons'].props.options.items.properties.id,
+    c.footer.props.signUp.properties.emailId, c.page.props.titleId, c.fieldset.props.hintId,
+  ]) assert.equal(prop.documentId, 'definition');
+  for (const prop of [c.label.props.htmlFor, c.page.props.ariaLabelledby, c.skipnav.props.target,
+    c['chat-directory'].props.formId]) assert.equal(prop.documentId, 'reference');
+  for (const prop of [c.popover.props.name, c['radio-buttons'].props.name, c['error-page'].props.referenceId,
+    c.chat.props.messages.items.properties.id, c.chat.props.currentUserId, c['data-table'].props.primaryKey]) {
+    assert.equal(prop.documentId, undefined);
+  }
+});
+
+test('metadata schema rejects malformed enhancements and identifier roles', () => {
+  const validate = new Ajv().compile(JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8')));
+  const config = structuredClone(configs.get('popover'));
+  for (const enhancements of [null, 'popover', ['../popover.mjs'], ['', 1], [...config.enhancements, ...config.enhancements]]) {
+    assert.equal(validate({ ...config, enhancements }), false);
+  }
+  const id = config.props.menuItems.items.properties.id;
+  id.documentId = 'unique';
+  assert.equal(validate(config), false);
+  id.documentId = 'definition';
+  id.type = 'number';
+  assert.equal(validate(config), false);
+});
+
+test('standalone prerequisites allow external labels, generated values and custom markup', () => {
+  const c = manifest.components;
+  for (const [name, contract] of Object.entries(c)) {
+    if (!contract.examples?.default) continue;
+    for (const key of contract.required) assert.ok(contract.examples.default[key] != null, name + '.' + key);
+  }
+  for (const name of ['combobox', 'time-picker']) {
+    assert.deepEqual(c[name].required, ['id']);
+    assert.match(c[name].props.label.description, /external label/);
+  }
+  assert.deepEqual(c['character-count'].required, ['id', 'max']);
+  assert.deepEqual(c['date-range-picker'].required, ['startId', 'endId']);
+  assert.deepEqual(c.checkbox.required, ['id']);
+  assert.deepEqual(c.switch.required, ['id']);
+  assert.deepEqual(c['calendar-date'].required, ['datetime']);
+  assert.deepEqual(c['chat-message'].required, ['message']);
+  assert.deepEqual(c.table.required, []);
+  assert.deepEqual(c.pagination.required, []);
+  assert.deepEqual(c['pagination-step-options'].required, ['pageSize', 'id']);
+  for (const name of ['accordion', 'checkbox-group', 'select', 'toggle', 'data-table']) {
+    assert.ok(!c[name].required.includes('id'), name);
+  }
 });
 
 test('subcomponent relationships are explicit and distinct from composition', () => {
@@ -115,21 +221,21 @@ test('corrected contracts describe composition and actual renderer differences',
   const { button, layout, alert, icon } = manifest.components;
   const siteAlert = manifest.components['site-alert'];
   const modal = manifest.components.modal;
-  assert.equal(button.version, 4);
-  assert.equal(layout.version, 3);
-  assert.equal(alert.version, 3);
+  assert.equal(button.version, 5);
+  assert.equal(layout.version, 4);
+  assert.equal(alert.version, 4);
   assert.deepEqual(alert.props.textAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(alert.props, 'text'), false);
-  assert.equal(siteAlert.version, 5);
+  assert.equal(siteAlert.version, 6);
   assert.equal(siteAlert.props.sticky.default, false);
   assert.deepEqual(siteAlert.props.alertTextAs.options, ['p', 'div']);
   assert.equal(siteAlert.props.children.type, 'slot');
   assert.equal(Object.hasOwn(siteAlert.props, 'alertText'), false);
   assert.equal(Object.hasOwn(siteAlert.props, 'alertContent'), false);
-  assert.equal(modal.version, 4);
+  assert.equal(modal.version, 5);
   assert.deepEqual(modal.props.descriptionAs.options, ['p', 'div']);
   assert.equal(Object.hasOwn(modal.props, 'description'), false);
-  assert.equal(icon.version, 3);
+  assert.equal(icon.version, 4);
   assert.ok(button.props.variant.options.includes('unstyled'));
   assert.equal(button.props.tighten.default, false);
   assert.equal(button.props.children.type, 'slot');

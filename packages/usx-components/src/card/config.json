@@ -1,7 +1,8 @@
 {
   "name": "card",
   "template": "card/card.django.html",
-  "version": 6,
+  "version": 7,
+  "enhancements": ["@solexllc/usx/js/carousel"],
   "default": {
     "title": "Card Title",
     "description": "This is the main content of the card. It can contain text, links, or other elements.",
@@ -20,6 +21,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Card element ID."
     },
     "title": {

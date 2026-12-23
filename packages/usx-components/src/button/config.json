@@ -1,7 +1,8 @@
 {
   "name": "button",
   "template": "button/button.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-button"],
   "default": {
     "children": "Default",
     "variant": "primary"

@@ -1,7 +1,8 @@
 {
   "name": "icon",
   "template": "icon/icon.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": [],
   "default": {
     "name": "accessibility_new",
     "size": 2
@@ -14,7 +15,7 @@
     "name": {
       "type": "string",
       "default": "accessibility_new",
-      "description": "The name of the icon to be displayed, which corresponds to the icon's identifier in the sprite sheet or icon library being used."
+      "description": "Sprite icon name. Supply it in React. Django applies the declared default."
     },
     "source": {
       "type": "select",

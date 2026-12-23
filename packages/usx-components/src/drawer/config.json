@@ -1,7 +1,8 @@
 {
   "name": "drawer",
   "template": "drawer/drawer.django.html",
-  "version": 3,
+  "version": 4,
+  "enhancements": ["@solexllc/usx/js/drawer"],
   "required": ["id", "trigger", "heading", "children"],
   "default": {
     "id": "drawer-default",
@@ -14,6 +15,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique dialog ID used by the native opener and close button."
     },
     "heading": {

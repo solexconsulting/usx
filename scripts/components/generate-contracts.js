@@ -29,7 +29,9 @@ To regenerate: pnpm generate:contracts
 Shape: { library, schemaVersion, packages, components: { [componentName]: contract } }.
 "schemaVersion" is this manifest's own format version — distinct from each
 contract's "version" (that component's config.json version).
-"packages" identifies the npm/PyPI releases described by this snapshot.
+"packages" records the npm/PyPI releases tested together in this snapshot.
+"enhancements" lists direct modules in initialization order ([] means none,
+omission means unknown). Prop "documentId" marks definitions and references.
 Each contract includes exact renderer bindings. "examples.default" is sample
 content from config.default, NOT a runtime default; declared defaults remain
 on props. Optional prop.renderers records implementation-specific differences.

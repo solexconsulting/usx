@@ -1,7 +1,8 @@
 {
   "name": "range-slider",
   "template": "range-slider/range-slider.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": ["@uswds/uswds/js/usa-range"],
   "required": ["id"],
   "default": {
     "id": "range-slider-default",
@@ -25,6 +26,7 @@
     "extraAttributes": { "type": "object", "description": "Additional attributes on the USWDS enhancement target." },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "id for the input. Label/hint/error ids are derived from this."
     },
     "name": {

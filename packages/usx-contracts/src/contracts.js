@@ -7,7 +7,9 @@ To regenerate: pnpm generate:contracts
 Shape: { library, schemaVersion, packages, components: { [componentName]: contract } }.
 "schemaVersion" is this manifest's own format version — distinct from each
 contract's "version" (that component's config.json version).
-"packages" identifies the npm/PyPI releases described by this snapshot.
+"packages" records the npm/PyPI releases tested together in this snapshot.
+"enhancements" lists direct modules in initialization order ([] means none,
+omission means unknown). Prop "documentId" marks definitions and references.
 Each contract includes exact renderer bindings. "examples.default" is sample
 content from config.default, NOT a runtime default; declared defaults remain
 on props. Optional prop.renderers records implementation-specific differences.
@@ -35,6 +37,14 @@ export const componentContracts = {
       "registry": "npm",
       "version": "2.1.1"
     },
+    "@uswds/uswds": {
+      "registry": "npm",
+      "version": "3.14.0"
+    },
+    "@solexllc/usx-theme": {
+      "registry": "npm",
+      "version": "1.0.0"
+    },
     "solex-usx-django": {
       "registry": "pypi",
       "version": "5.2.0"
@@ -43,10 +53,13 @@ export const componentContracts = {
   "components": {
     "accordion": {
       "component": "accordion",
-      "version": 6,
+      "version": 7,
       "kind": "component",
       "subcomponents": [
         "accordion-item"
+      ],
+      "enhancements": [
+        "@uswds/uswds/js/usa-accordion"
       ],
       "required": [],
       "props": {
@@ -56,7 +69,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Base ID for the accordion. Items without their own id get this base plus the item's index."
+          "documentId": "definition",
+          "description": "Accordion element ID. Supply a unique base when items omit their own IDs. Each omitted ID uses the base and item index."
         },
         "bordered": {
           "type": "boolean",
@@ -159,10 +173,13 @@ export const componentContracts = {
     },
     "accordion-item": {
       "component": "accordion-item",
-      "version": 3,
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "accordion"
+      ],
+      "enhancements": [
+        "@uswds/uswds/js/usa-accordion"
       ],
       "required": [
         "id",
@@ -171,11 +188,12 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
-          "description": "Unique base ID for the heading and content."
+          "documentId": "definition",
+          "description": "Base for the heading and content IDs. Required standalone. Accordion supplies it for items that omit it."
         },
         "title": {
           "type": "slot",
-          "description": "Content of the accordion heading button."
+          "description": "Heading button content. USWDS interaction requires an enclosing accordion."
         },
         "children": {
           "type": "slot",
@@ -242,8 +260,9 @@ export const componentContracts = {
     },
     "alert": {
       "component": "alert",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "staticBaseUrl": {
@@ -308,6 +327,7 @@ export const componentContracts = {
         },
         "ariaLabelledby": {
           "type": "string",
+          "documentId": "reference",
           "description": "ID reference to a labeling element. Takes precedence over ariaLabel."
         },
         "onDismiss": {
@@ -342,8 +362,9 @@ export const componentContracts = {
     },
     "attribution": {
       "component": "attribution",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "avatarProps": {
@@ -395,8 +416,9 @@ export const componentContracts = {
     },
     "avatar": {
       "component": "avatar",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "href": {
@@ -501,8 +523,9 @@ export const componentContracts = {
     },
     "avatar-group": {
       "component": "avatar-group",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "avatarProps": {
@@ -584,8 +607,11 @@ export const componentContracts = {
     },
     "back-to-top": {
       "component": "back-to-top",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-button"
+      ],
       "required": [],
       "props": {
         "label": {
@@ -685,8 +711,11 @@ export const componentContracts = {
     },
     "banner": {
       "component": "banner",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-banner"
+      ],
       "required": [],
       "props": {
         "extraAttributes": {
@@ -699,7 +728,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "The unique ID for the banner, used for aria-controls and element targeting."
+          "documentId": "definition",
+          "description": "Banner ID and base for the accordion and content IDs. Defaults to gov-banner. Override when rendering multiple banners."
         },
         "ariaLabel": {
           "type": "string",
@@ -764,8 +794,9 @@ export const componentContracts = {
     },
     "breadcrumb": {
       "component": "breadcrumb",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -859,8 +890,11 @@ export const componentContracts = {
     },
     "button": {
       "component": "button",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-button"
+      ],
       "required": [],
       "props": {
         "variant": {
@@ -1001,8 +1035,9 @@ export const componentContracts = {
     },
     "button-group": {
       "component": "button-group",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "buttonProps": {
@@ -1070,9 +1105,12 @@ export const componentContracts = {
     },
     "calendar-date": {
       "component": "calendar-date",
-      "version": 1,
+      "version": 2,
       "kind": "component",
-      "required": [],
+      "enhancements": [],
+      "required": [
+        "datetime"
+      ],
       "props": {
         "datetime": {
           "type": "string",
@@ -1107,8 +1145,9 @@ export const componentContracts = {
     },
     "callout": {
       "component": "callout",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "className": {
@@ -1197,12 +1236,16 @@ export const componentContracts = {
     },
     "card": {
       "component": "card",
-      "version": 6,
+      "version": 7,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/carousel"
+      ],
       "required": [],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Card element ID."
         },
         "title": {
@@ -1346,8 +1389,9 @@ export const componentContracts = {
     },
     "card-group": {
       "component": "card-group",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "cardProps": {
@@ -1464,14 +1508,18 @@ export const componentContracts = {
     },
     "carousel": {
       "component": "carousel",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/carousel"
+      ],
       "required": [
         "ariaLabel"
       ],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional ID for the carousel region"
         },
         "slides": {
@@ -1560,10 +1608,14 @@ export const componentContracts = {
     },
     "character-count": {
       "component": "character-count",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-character-count"
+      ],
       "required": [
-        "id"
+        "id",
+        "max"
       ],
       "props": {
         "labelClassName": {
@@ -1576,6 +1628,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "default": null,
           "description": "ID for the input/textarea field. Used to wire label, hint, message, and error/success spans."
         },
@@ -1587,7 +1640,7 @@ export const componentContracts = {
         "max": {
           "type": "number",
           "default": null,
-          "description": "Maximum number of characters allowed. Rendered as the field's maxlength attribute and referenced in the fallback message; USWDS JS moves it to data-maxlength and manages the live count/over-limit state at runtime."
+          "description": "Positive character limit for the field and fallback message. USWDS uses maxlength to initialize the live counter."
         },
         "hint": {
           "type": "string",
@@ -1675,7 +1728,7 @@ export const componentContracts = {
     },
     "chat": {
       "component": "chat",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "subcomponents": [
         "chat-composer",
@@ -1686,6 +1739,10 @@ export const componentContracts = {
         "chat-message",
         "chat-window"
       ],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
+      ],
       "required": [
         "id",
         "currentUserId"
@@ -1693,6 +1750,7 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique Popover panel ID and prefix for chat controls."
         },
         "title": {
@@ -2992,12 +3050,17 @@ export const componentContracts = {
     },
     "chat-attachment": {
       "component": "chat-attachment",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat-attachments"
       ],
-      "required": [],
+      "enhancements": [
+        "@uswds/uswds/js/usa-button"
+      ],
+      "required": [
+        "name"
+      ],
       "props": {
         "name": {
           "type": "string",
@@ -3040,7 +3103,7 @@ export const componentContracts = {
     },
     "chat-attachments": {
       "component": "chat-attachments",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat-bubble"
@@ -3048,6 +3111,7 @@ export const componentContracts = {
       "subcomponents": [
         "chat-attachment"
       ],
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -3089,13 +3153,16 @@ export const componentContracts = {
     },
     "chat-bubble": {
       "component": "chat-bubble",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat-message"
       ],
       "subcomponents": [
         "chat-attachments"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/chat"
       ],
       "required": [],
       "props": {
@@ -3184,10 +3251,14 @@ export const componentContracts = {
     },
     "chat-composer": {
       "component": "chat-composer",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
       ],
       "required": [
         "id"
@@ -3195,6 +3266,7 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique prefix for the textarea, formatting panel, and emoji picker IDs."
         },
         "value": {
@@ -3346,12 +3418,16 @@ export const componentContracts = {
     },
     "chat-context": {
       "component": "chat-context",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
       ],
-      "required": [],
+      "enhancements": [],
+      "required": [
+        "label",
+        "title"
+      ],
       "props": {
         "label": {
           "type": "string",
@@ -3403,10 +3479,13 @@ export const componentContracts = {
     },
     "chat-controls": {
       "component": "chat-controls",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/chat"
       ],
       "required": [],
       "props": {
@@ -3491,13 +3570,17 @@ export const componentContracts = {
     },
     "chat-directory": {
       "component": "chat-directory",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
       ],
       "subcomponents": [
         "chat-directory-item"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
       ],
       "required": [
         "id",
@@ -3717,6 +3800,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique prefix for directory action menus. Supply a distinct value for each directory on a page."
         },
         "selectable": {
@@ -3726,6 +3810,7 @@ export const componentContracts = {
         },
         "formId": {
           "type": "string",
+          "documentId": "reference",
           "description": "Composer form ID associated with the recipient checkboxes, usually <chat-id>-composer."
         },
         "disabled": {
@@ -3760,16 +3845,23 @@ export const componentContracts = {
     },
     "chat-directory-item": {
       "component": "chat-directory-item",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat-directory"
       ],
-      "required": [],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
+      ],
+      "required": [
+        "title"
+      ],
       "props": {
         "id": {
           "type": "string",
-          "description": "Unique row ID, used for the recipient checkbox and action menu."
+          "documentId": "definition",
+          "description": "Supply a unique row ID for a selectable recipient or an action menu. ChatDirectory supplies it for its rows. React types require id."
         },
         "title": {
           "type": "string",
@@ -3801,6 +3893,7 @@ export const componentContracts = {
         },
         "formId": {
           "type": "string",
+          "documentId": "reference",
           "description": "Form associated with the recipient checkbox."
         },
         "avatarProps": {
@@ -3884,10 +3977,13 @@ export const componentContracts = {
     },
     "chat-history": {
       "component": "chat-history",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/chat"
       ],
       "required": [],
       "props": {
@@ -3929,7 +4025,7 @@ export const componentContracts = {
     },
     "chat-message": {
       "component": "chat-message",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "chat"
@@ -3938,11 +4034,18 @@ export const componentContracts = {
         "chat-bubble",
         "chat-message-actions"
       ],
-      "required": [],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
+      ],
+      "required": [
+        "message"
+      ],
       "props": {
         "id": {
           "type": "string",
-          "description": "Chat instance ID for action menus."
+          "documentId": "definition",
+          "description": "Chat ID prefix required for reaction and overflow menus, including the default copy action. Chat supplies it with each message. React types require id."
         },
         "message": {
           "type": "object",
@@ -4247,16 +4350,24 @@ export const componentContracts = {
     },
     "chat-message-actions": {
       "component": "chat-message-actions",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat-message"
       ],
-      "required": [],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
+      ],
+      "required": [
+        "messageId",
+        "senderName"
+      ],
       "props": {
         "id": {
           "type": "string",
-          "description": "Chat instance ID, used to namespace menu IDs."
+          "documentId": "definition",
+          "description": "Chat ID prefix required for reaction and overflow menus. Combined with messageId to form each menu ID. React types require id."
         },
         "messageId": {
           "type": "string",
@@ -4389,15 +4500,22 @@ export const componentContracts = {
     },
     "chat-window": {
       "component": "chat-window",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "chat"
       ],
-      "required": [],
+      "enhancements": [
+        "@solexllc/usx/js/popover",
+        "@solexllc/usx/js/chat"
+      ],
+      "required": [
+        "id"
+      ],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique Popover panel ID and prefix for chat controls."
         },
         "title": {
@@ -4533,9 +4651,12 @@ export const componentContracts = {
     },
     "checkbox": {
       "component": "checkbox",
-      "version": 4,
+      "version": 5,
       "kind": "component",
-      "required": [],
+      "enhancements": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "labelClassName": {
           "type": "string",
@@ -4548,7 +4669,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Unique identifier for the checkbox input"
+          "documentId": "definition",
+          "description": "Checkbox input ID for the label. CheckboxGroup supplies it for items that omit it."
         },
         "name": {
           "type": "string",
@@ -4655,15 +4777,17 @@ export const componentContracts = {
     },
     "checkbox-group": {
       "component": "checkbox-group",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [
-        "name"
+        "checkboxProps"
       ],
       "props": {
         "id": {
           "type": "string",
-          "description": "Base ID for the checkbox group. Each checkbox's ID will be this base plus the option's value or index."
+          "documentId": "definition",
+          "description": "Fieldset ID and base for generated checkbox IDs. Individual IDs take precedence. The group name is the fallback base."
         },
         "tile": {
           "type": "boolean",
@@ -4694,7 +4818,7 @@ export const componentContracts = {
         },
         "name": {
           "type": "string",
-          "description": "Name attribute shared by the checkbox inputs"
+          "description": "Shared name for form submission. Items can override it. Supply a group ID or name when items omit IDs. React types require name."
         },
         "checkboxProps": {
           "type": "array",
@@ -4753,8 +4877,9 @@ export const componentContracts = {
     },
     "clickable": {
       "component": "clickable",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "href": {
@@ -4767,6 +4892,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional id attribute for the root element."
         },
         "children": {
@@ -4802,8 +4928,11 @@ export const componentContracts = {
     },
     "code": {
       "component": "code",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/copy-to-clipboard"
+      ],
       "required": [
         "lines"
       ],
@@ -4889,8 +5018,9 @@ export const componentContracts = {
     },
     "collection": {
       "component": "collection",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -5016,9 +5146,14 @@ export const componentContracts = {
     },
     "combobox": {
       "component": "combobox",
-      "version": 4,
+      "version": 5,
       "kind": "component",
-      "required": [],
+      "enhancements": [
+        "@uswds/uswds/js/usa-combo-box"
+      ],
+      "required": [
+        "id"
+      ],
       "props": {
         "labelClassName": {
           "type": "string",
@@ -5035,15 +5170,16 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "id attribute for the select"
+          "documentId": "definition",
+          "description": "Select ID. USWDS transfers this ID to the enhanced input."
         },
         "name": {
           "type": "string",
-          "description": "name attribute for the select"
+          "description": "Select name for form submission. Required by the React prop type."
         },
         "label": {
           "type": "slot",
-          "description": "Label text for the combobox"
+          "description": "Supply a label here or provide an external label whose for attribute matches the select ID before USWDS initialization. An aria-label alone is insufficient."
         },
         "disabled": {
           "type": "boolean",
@@ -5403,8 +5539,9 @@ export const componentContracts = {
     },
     "container": {
       "component": "container",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "as": {
@@ -5667,6 +5804,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "HTML identifier for links and accessible references."
         },
         "role": {
@@ -5679,6 +5817,7 @@ export const componentContracts = {
         },
         "ariaLabelledby": {
           "type": "string",
+          "documentId": "reference",
           "description": "ID of the visible heading or label that names this container."
         }
       },
@@ -5705,8 +5844,11 @@ export const componentContracts = {
     },
     "copy-to-clipboard": {
       "component": "copy-to-clipboard",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/copy-to-clipboard"
+      ],
       "required": [
         "copyText"
       ],
@@ -5766,8 +5908,11 @@ export const componentContracts = {
     },
     "data-table": {
       "component": "data-table",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/data-table"
+      ],
       "required": [
         "columns",
         "data"
@@ -5775,7 +5920,8 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
-          "description": "ID for the <table> element. Required for accessibility when using sticky headers or scrollable tables."
+          "documentId": "definition",
+          "description": "Table ID and base for search, page size, selection, row details and group controls. React generates a base when omitted. Supply one in Django for these controls."
         },
         "columns": {
           "type": "array",
@@ -6242,8 +6388,11 @@ export const componentContracts = {
     },
     "date-picker": {
       "component": "date-picker",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-date-picker"
+      ],
       "required": [
         "id"
       ],
@@ -6263,6 +6412,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -6353,13 +6503,15 @@ export const componentContracts = {
     },
     "date-range-picker": {
       "component": "date-range-picker",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-date-picker",
+        "@uswds/uswds/js/usa-date-range-picker"
+      ],
       "required": [
         "startId",
-        "endId",
-        "startLabel",
-        "endLabel"
+        "endId"
       ],
       "props": {
         "labelClassName": {
@@ -6377,10 +6529,12 @@ export const componentContracts = {
         },
         "startId": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the start date input. Label and hint ids are derived from this."
         },
         "endId": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the end date input. Label and hint ids are derived from this."
         },
         "startName": {
@@ -6393,11 +6547,11 @@ export const componentContracts = {
         },
         "startLabel": {
           "type": "slot",
-          "description": "Label text for the start date field."
+          "description": "Label for the start field. Provide an external label targeting startId if omitted. React types require this prop."
         },
         "endLabel": {
           "type": "slot",
-          "description": "Label text for the end date field."
+          "description": "Label for the end field. Provide an external label targeting endId if omitted. React types require this prop."
         },
         "startHint": {
           "type": "slot",
@@ -6486,8 +6640,9 @@ export const componentContracts = {
     },
     "details": {
       "component": "details",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "summaryProps": {
@@ -6565,8 +6720,11 @@ export const componentContracts = {
     },
     "drawer": {
       "component": "drawer",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/drawer"
+      ],
       "required": [
         "id",
         "trigger",
@@ -6576,6 +6734,7 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique dialog ID used by the native opener and close button."
         },
         "heading": {
@@ -6692,12 +6851,14 @@ export const componentContracts = {
     },
     "error-message": {
       "component": "error-message",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Element id, referenced by the associated field's aria-describedby"
         },
         "children": {
@@ -6732,14 +6893,16 @@ export const componentContracts = {
     },
     "error-page": {
       "component": "error-page",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "title"
       ],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "default": "main-content",
           "description": "ID for the Page root and its heading reference. The default supports a standard skip link; override it when another element already uses main-content."
         },
@@ -6909,8 +7072,9 @@ export const componentContracts = {
     },
     "eyebrow": {
       "component": "eyebrow",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "children": {
@@ -6944,10 +7108,16 @@ export const componentContracts = {
     },
     "fieldset": {
       "component": "fieldset",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
+        "id": {
+          "type": "string",
+          "documentId": "definition",
+          "description": "Optional fieldset element ID."
+        },
         "legend": {
           "type": "slot",
           "description": "Text for the fieldset legend"
@@ -6974,10 +7144,12 @@ export const componentContracts = {
         },
         "hintId": {
           "type": "string",
+          "documentId": "definition",
           "description": "Element id for the hint span"
         },
         "errorId": {
           "type": "string",
+          "documentId": "definition",
           "description": "Element id for the error message span"
         },
         "children": {
@@ -7012,8 +7184,12 @@ export const componentContracts = {
     },
     "file-input": {
       "component": "file-input",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-file-input",
+        "@solexllc/usx/js/file-input"
+      ],
       "required": [
         "id"
       ],
@@ -7029,6 +7205,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -7132,8 +7309,9 @@ export const componentContracts = {
     },
     "file-list": {
       "component": "file-list",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "files": {
@@ -7197,8 +7375,12 @@ export const componentContracts = {
     },
     "footer": {
       "component": "footer",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-footer",
+        "@uswds/uswds/js/usa-skipnav"
+      ],
       "required": [],
       "props": {
         "staticBaseUrl": {
@@ -7245,7 +7427,30 @@ export const componentContracts = {
         },
         "signUp": {
           "type": "object",
-          "description": "(big variant, optional) Email sign-up config: { heading?, emailLabel?, emailId, buttonText?, action? }. Supply a unique emailId for the input."
+          "description": "Optional email sign-up form for the big footer.",
+          "properties": {
+            "emailId": {
+              "type": "string",
+              "description": "Required when rendering the sign-up input.",
+              "documentId": "definition"
+            },
+            "emailLabel": {
+              "type": "string",
+              "description": "Email input label."
+            },
+            "heading": {
+              "type": "string",
+              "description": "Sign-up heading."
+            },
+            "buttonText": {
+              "type": "string",
+              "description": "Submit button text."
+            },
+            "action": {
+              "type": "string",
+              "description": "Form submission URL."
+            }
+          }
         },
         "branding": {
           "type": "object",
@@ -7462,8 +7667,9 @@ export const componentContracts = {
     },
     "form-group": {
       "component": "form-group",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "children": {
@@ -7504,8 +7710,12 @@ export const componentContracts = {
     },
     "header": {
       "component": "header",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-accordion",
+        "@uswds/uswds/js/usa-header"
+      ],
       "required": [],
       "props": {
         "extraAttributes": {
@@ -7518,6 +7728,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "default": "header",
           "description": "Unique identifier for the header component"
         },
@@ -7668,8 +7879,9 @@ export const componentContracts = {
     },
     "hero": {
       "component": "hero",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "title": {
@@ -7810,12 +8022,14 @@ export const componentContracts = {
     },
     "hint": {
       "component": "hint",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Element id, referenced by the associated field's aria-describedby"
         },
         "children": {
@@ -7850,8 +8064,9 @@ export const componentContracts = {
     },
     "icon": {
       "component": "icon",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "staticBaseUrl": {
@@ -7861,7 +8076,7 @@ export const componentContracts = {
         "name": {
           "type": "string",
           "default": "accessibility_new",
-          "description": "The name of the icon to be displayed, which corresponds to the icon's identifier in the sprite sheet or icon library being used."
+          "description": "Sprite icon name. Supply it in React. Django applies the declared default."
         },
         "source": {
           "type": "select",
@@ -7946,8 +8161,9 @@ export const componentContracts = {
     },
     "icon-list": {
       "component": "icon-list",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -8056,8 +8272,9 @@ export const componentContracts = {
     },
     "identifier": {
       "component": "identifier",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "domain"
       ],
@@ -8236,8 +8453,9 @@ export const componentContracts = {
     },
     "image": {
       "component": "image",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "src"
       ],
@@ -8339,8 +8557,11 @@ export const componentContracts = {
     },
     "in-page-nav": {
       "component": "in-page-nav",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-in-page-navigation"
+      ],
       "required": [
         "id"
       ],
@@ -8351,6 +8572,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the aside element. The observed content container id is derived from this (<id>-content) unless mainContentSelector is set."
         },
         "headingElements": {
@@ -8429,8 +8651,9 @@ export const componentContracts = {
     },
     "indicator": {
       "component": "indicator",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -8473,8 +8696,9 @@ export const componentContracts = {
     },
     "input": {
       "component": "input",
-      "version": 6,
+      "version": 7,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "id"
       ],
@@ -8490,6 +8714,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "default": null,
           "description": "A unique identifier for the input field, which can be used to associate the label with the input element and for accessibility purposes."
         },
@@ -8600,16 +8825,19 @@ export const componentContracts = {
     },
     "label": {
       "component": "label",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "ID of the label element"
         },
         "htmlFor": {
           "type": "string",
+          "documentId": "reference",
           "description": "ID of the form element this label is associated with"
         },
         "required": {
@@ -8659,10 +8887,14 @@ export const componentContracts = {
     },
     "language-selector": {
       "component": "language-selector",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-button",
+        "@uswds/uswds/js/usa-language-selector"
+      ],
       "required": [
-        "id"
+        "languages"
       ],
       "props": {
         "extraAttributes": {
@@ -8728,7 +8960,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "id of the submenu, referenced by the trigger's aria-controls"
+          "documentId": "definition",
+          "description": "Submenu ID required for the menu variant, including automatic selection for more than two languages. The two-language variant has no submenu. React types require id."
         },
         "navAriaLabel": {
           "type": "string",
@@ -8784,8 +9017,11 @@ export const componentContracts = {
     },
     "layout": {
       "component": "layout",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/layout"
+      ],
       "required": [],
       "props": {
         "variant": {
@@ -8859,8 +9095,9 @@ export const componentContracts = {
     },
     "legend": {
       "component": "legend",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "required": {
@@ -8902,8 +9139,9 @@ export const componentContracts = {
     },
     "link": {
       "component": "link",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "href"
       ],
@@ -8960,8 +9198,9 @@ export const componentContracts = {
     },
     "list": {
       "component": "list",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -9013,8 +9252,9 @@ export const componentContracts = {
     },
     "memorable-date": {
       "component": "memorable-date",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "id",
         "legend"
@@ -9031,6 +9271,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Base id for the component. Month/day/year field ids and hint ids are derived from this."
         },
         "legend": {
@@ -9152,19 +9393,22 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
+          "legend": "Date of birth",
           "id": "memorable-date"
         }
       }
     },
     "misc-banner": {
       "component": "misc-banner",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "id": {
           "type": "string",
-          "description": "Id for the banner's root element. The dropdown toggle and menu ids derive from it as `<id>-dropdown-toggle` and `<id>-dropdown`. React generates one when omitted."
+          "documentId": "definition",
+          "description": "Id for the banner's root element. The dropdown toggle and menu ids derive from it as `<id>-dropdown-toggle` and `<id>-dropdown`. React generates a base when omitted. Django uses misc-banner as the fallback base, so supply distinct IDs for multiple dropdowns."
         },
         "children": {
           "type": "slot",
@@ -9250,8 +9494,11 @@ export const componentContracts = {
     },
     "modal": {
       "component": "modal",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-modal"
+      ],
       "required": [
         "id",
         "heading"
@@ -9263,7 +9510,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Unique ID for the modal, used to link the trigger button and the modal panel via aria-controls and href."
+          "documentId": "definition",
+          "description": "Modal ID and base for its heading and description IDs. To open it with USWDS, provide an external trigger with data-open-modal and aria-controls set to this ID."
         },
         "heading": {
           "type": "string",
@@ -9301,7 +9549,7 @@ export const componentContracts = {
         "forceAction": {
           "type": "boolean",
           "default": false,
-          "description": "When true, prevents closing the modal via the overlay or Escape key, and hides the close button. Used for required-action flows."
+          "description": "When true, prevents closing the modal via the overlay or Escape key, and hides the close button. Provide a way to complete the action, such as a footer button with data-close-modal."
         },
         "children": {
           "type": "slot",
@@ -9356,8 +9604,9 @@ export const componentContracts = {
     },
     "page": {
       "component": "page",
-      "version": 8,
+      "version": 9,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "title"
       ],
@@ -9375,10 +9624,12 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional id attribute applied to the root element."
         },
         "titleId": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional id for the h1. Also labels the root element unless ariaLabelledby is provided."
         },
         "tabIndex": {
@@ -9387,6 +9638,7 @@ export const componentContracts = {
         },
         "ariaLabelledby": {
           "type": "string",
+          "documentId": "reference",
           "description": "Optional id reference that labels the root element. Takes precedence over titleId."
         },
         "title": {
@@ -9472,22 +9724,24 @@ export const componentContracts = {
       },
       "examples": {
         "default": {
+          "title": "Page title",
           "children": "<p>This page wrapper provides consistent spacing between a site header and footer.</p><p>Use this region for page-specific content.</p>"
         }
       }
     },
     "pagination": {
       "component": "pagination",
-      "version": 4,
+      "version": 5,
       "kind": "component",
       "subcomponents": [
         "pagination-navigation",
         "pagination-step-options",
         "pagination-summary"
       ],
-      "required": [
-        "stepOptionsId"
+      "enhancements": [
+        "@solexllc/usx/js/pagination"
       ],
+      "required": [],
       "props": {
         "initialPage": {
           "type": "number",
@@ -9601,7 +9855,8 @@ export const componentContracts = {
         },
         "stepOptionsId": {
           "type": "string",
-          "description": "HTML id for the step options select element"
+          "documentId": "definition",
+          "description": "ID for the page-size select. Supply when step options are displayed. React types require this prop even when hidden."
         },
         "className": {
           "type": "string",
@@ -9636,10 +9891,13 @@ export const componentContracts = {
     },
     "pagination-navigation": {
       "component": "pagination-navigation",
-      "version": 2,
+      "version": 3,
       "kind": "subcomponent",
       "parents": [
         "pagination"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/pagination"
       ],
       "required": [
         "currentPage"
@@ -9775,10 +10033,13 @@ export const componentContracts = {
     },
     "pagination-step-options": {
       "component": "pagination-step-options",
-      "version": 3,
+      "version": 4,
       "kind": "subcomponent",
       "parents": [
         "pagination"
+      ],
+      "enhancements": [
+        "@solexllc/usx/js/pagination"
       ],
       "required": [
         "pageSize",
@@ -9787,6 +10048,7 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "ID of the page-size select."
         },
         "label": {
@@ -9841,11 +10103,12 @@ export const componentContracts = {
     },
     "pagination-summary": {
       "component": "pagination-summary",
-      "version": 1,
+      "version": 2,
       "kind": "subcomponent",
       "parents": [
         "pagination"
       ],
+      "enhancements": [],
       "required": [
         "currentPage",
         "pageSize",
@@ -9919,14 +10182,18 @@ export const componentContracts = {
     },
     "popover": {
       "component": "popover",
-      "version": 7,
+      "version": 8,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/popover"
+      ],
       "required": [
         "id"
       ],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique ID for the panel. Close controls target this ID."
         },
         "summaryProps": {
@@ -9955,6 +10222,7 @@ export const componentContracts = {
               },
               "id": {
                 "type": "string",
+                "documentId": "definition",
                 "description": "Unique ID for a details row's panel. Defaults to the parent ID plus the row index."
               },
               "text": {
@@ -10079,7 +10347,8 @@ export const componentContracts = {
         },
         "panelHeadingId": {
           "type": "string",
-          "description": "Optional heading ID for labeling panel content and restoring focus after a view change. Makes the heading programmatically focusable."
+          "documentId": "definition",
+          "description": "ID applied when panelHeading is rendered. It makes the heading programmatically focusable for focus restoration."
         },
         "headingAs": {
           "type": "select",
@@ -10143,8 +10412,9 @@ export const componentContracts = {
     },
     "process-list": {
       "component": "process-list",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "items": {
@@ -10229,8 +10499,9 @@ export const componentContracts = {
     },
     "prose": {
       "component": "prose",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "as": {
@@ -10277,8 +10548,9 @@ export const componentContracts = {
     },
     "quote": {
       "component": "quote",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "className": {
@@ -10342,8 +10614,9 @@ export const componentContracts = {
     },
     "radio-buttons": {
       "component": "radio-buttons",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "options",
         "name"
@@ -10360,7 +10633,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Base ID for the radio group. Each radio's ID will be this base plus the option's id or index."
+          "documentId": "definition",
+          "description": "Fieldset ID and base for generated radio IDs. Individual IDs take precedence. The group name is the fallback base."
         },
         "tile": {
           "type": "boolean",
@@ -10422,7 +10696,42 @@ export const componentContracts = {
         },
         "options": {
           "type": "array",
-          "description": "Array of option objects {id, value, label, ariaLabel, description, defaultChecked, disabled}. An option's defaultChecked only seeds the initial selection."
+          "description": "Radio options. Each needs a value and an accessible label.",
+          "items": {
+            "type": "object",
+            "description": "One radio button.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Radio input ID. Defaults to the group ID or name plus the index.",
+                "documentId": "definition"
+              },
+              "value": {
+                "type": "string",
+                "description": "Submitted value."
+              },
+              "label": {
+                "type": "slot",
+                "description": "Option label."
+              },
+              "ariaLabel": {
+                "type": "string",
+                "description": "Accessible name."
+              },
+              "description": {
+                "type": "slot",
+                "description": "Additional option description."
+              },
+              "defaultChecked": {
+                "type": "boolean",
+                "description": "Initial selection for uncontrolled radios."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "Disable this option."
+              }
+            }
+          }
         },
         "className": {
           "type": "string",
@@ -10471,8 +10780,11 @@ export const componentContracts = {
     },
     "range-slider": {
       "component": "range-slider",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-range"
+      ],
       "required": [
         "id"
       ],
@@ -10492,6 +10804,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the input. Label/hint/error ids are derived from this."
         },
         "name": {
@@ -10596,8 +10909,9 @@ export const componentContracts = {
     },
     "required": {
       "component": "required",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "title": {
@@ -10636,8 +10950,9 @@ export const componentContracts = {
     },
     "search": {
       "component": "search",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "id"
       ],
@@ -10653,6 +10968,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique identifier for the search input, used for accessibility and form submission"
         },
         "ariaLabel": {
@@ -10739,8 +11055,9 @@ export const componentContracts = {
     },
     "section": {
       "component": "section",
-      "version": 6,
+      "version": 7,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "title": {
@@ -10785,6 +11102,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional section element ID."
         },
         "style": {
@@ -10815,8 +11133,9 @@ export const componentContracts = {
     },
     "select": {
       "component": "select",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "options"
       ],
@@ -10832,7 +11151,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Unique identifier for the select input, used for accessibility and form submission"
+          "documentId": "definition",
+          "description": "Select element ID. React generates one when omitted. Supply one in Django when associating a label, hint or error."
         },
         "name": {
           "type": "string",
@@ -10951,8 +11271,9 @@ export const componentContracts = {
     },
     "sidenav": {
       "component": "sidenav",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "items"
       ],
@@ -11029,8 +11350,9 @@ export const componentContracts = {
     },
     "site-alert": {
       "component": "site-alert",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "className": {
@@ -11097,6 +11419,7 @@ export const componentContracts = {
         },
         "ariaLabelledby": {
           "type": "string",
+          "documentId": "reference",
           "description": "Aria-labelledby target for section (preferred over ariaLabel)"
         }
       },
@@ -11122,12 +11445,16 @@ export const componentContracts = {
     },
     "skipnav": {
       "component": "skipnav",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-skipnav"
+      ],
       "required": [],
       "props": {
         "target": {
           "type": "string",
+          "documentId": "reference",
           "default": "#main-content",
           "description": "Preferred: the ID (with or without '#') of the element to skip to. The component will normalize and add the leading '#'."
         },
@@ -11167,8 +11494,9 @@ export const componentContracts = {
     },
     "spinner": {
       "component": "spinner",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "staticBaseUrl": {
@@ -11239,8 +11567,9 @@ export const componentContracts = {
     },
     "status": {
       "component": "status",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "color": {
@@ -11304,8 +11633,9 @@ export const componentContracts = {
     },
     "step-indicator": {
       "component": "step-indicator",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "steps"
       ],
@@ -11394,8 +11724,9 @@ export const componentContracts = {
     },
     "summary": {
       "component": "summary",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "children": {
@@ -11467,8 +11798,9 @@ export const componentContracts = {
     },
     "summary-box": {
       "component": "summary-box",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "heading",
         "id"
@@ -11476,6 +11808,7 @@ export const componentContracts = {
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Heading id used by aria-labelledby"
         },
         "heading": {
@@ -11515,8 +11848,11 @@ export const componentContracts = {
     },
     "swap": {
       "component": "swap",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/swap"
+      ],
       "required": [],
       "props": {
         "children": {
@@ -11567,7 +11903,13 @@ export const componentContracts = {
         },
         "inputId": {
           "type": "string",
-          "description": "ID applied to the generated checkbox"
+          "documentId": "definition",
+          "description": "Django checkbox ID. Use inputProps.id in React. Supply only one ID.",
+          "renderers": {
+            "react": {
+              "supported": false
+            }
+          }
         },
         "inputClassName": {
           "type": "string",
@@ -11585,7 +11927,14 @@ export const componentContracts = {
         },
         "inputProps": {
           "type": "object",
-          "description": "Additional attributes applied to the generated checkbox"
+          "description": "Additional attributes applied to the generated checkbox",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Checkbox ID. Omit when using inputId.",
+              "documentId": "definition"
+            }
+          }
         },
         "onClassName": {
           "type": "string",
@@ -11629,9 +11978,12 @@ export const componentContracts = {
     },
     "switch": {
       "component": "switch",
-      "version": 5,
+      "version": 6,
       "kind": "component",
-      "required": [],
+      "enhancements": [],
+      "required": [
+        "id"
+      ],
       "props": {
         "labelClassName": {
           "type": "string",
@@ -11644,6 +11996,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique identifier for the switch input"
         },
         "name": {
@@ -11755,13 +12108,12 @@ export const componentContracts = {
     },
     "table": {
       "component": "table",
-      "version": 3,
+      "version": 4,
       "kind": "component",
-      "required": [
-        "columns",
-        "data",
-        "caption"
+      "enhancements": [
+        "@uswds/uswds/js/usa-table"
       ],
+      "required": [],
       "props": {
         "extraAttributes": {
           "type": "object",
@@ -11769,19 +12121,20 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional table ID."
         },
         "columns": {
           "type": "array",
-          "description": "Column definitions: key, header, primary (row header), sortable (USWDS sorting)."
+          "description": "Supply column definitions (key, header, primary, sortable) with data unless using custom React children."
         },
         "data": {
           "type": "array",
-          "description": "Array of records displayed in the same order provided."
+          "description": "Supply records with columns unless using custom React children. An empty array represents no rows."
         },
         "caption": {
           "type": "slot",
-          "description": "Accessible table title. Required for sortable tables."
+          "description": "Accessible title for generated tables. Defaults to Data table. Include a caption in custom sortable markup."
         },
         "striped": {
           "type": "boolean",
@@ -11890,8 +12243,11 @@ export const componentContracts = {
     },
     "tabs": {
       "component": "tabs",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/tabs"
+      ],
       "required": [
         "ariaLabel",
         "items"
@@ -11910,6 +12266,7 @@ export const componentContracts = {
             "properties": {
               "id": {
                 "type": "string",
+                "documentId": "definition",
                 "description": "Page-wide unique panel ID and URL fragment."
               },
               "label": {
@@ -11951,6 +12308,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Optional ID of the Tabs container."
         },
         "className": {
@@ -11997,12 +12355,14 @@ export const componentContracts = {
     },
     "tag": {
       "component": "tag",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "Unique identifier for the tag"
         },
         "big": {
@@ -12090,8 +12450,9 @@ export const componentContracts = {
     },
     "tag-group": {
       "component": "tag-group",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [],
       "props": {
         "tagProps": {
@@ -12159,8 +12520,9 @@ export const componentContracts = {
     },
     "task-list": {
       "component": "task-list",
-      "version": 2,
+      "version": 3,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "tasks"
       ],
@@ -12249,8 +12611,9 @@ export const componentContracts = {
     },
     "text-area": {
       "component": "text-area",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "id"
       ],
@@ -12266,6 +12629,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "default": null,
           "description": "A unique identifier for the textarea, used to associate the label and for accessibility."
         },
@@ -12365,8 +12729,12 @@ export const componentContracts = {
     },
     "theme-picker": {
       "component": "theme-picker",
-      "version": 7,
+      "version": 8,
       "kind": "component",
+      "enhancements": [
+        "@solexllc/usx/js/theme-picker",
+        "@solexllc/usx/js/popover"
+      ],
       "required": [
         "themes"
       ],
@@ -12382,7 +12750,8 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
-          "description": "Element id for the value field"
+          "documentId": "definition",
+          "description": "Value field ID and panel ID base. Defaults to theme-picker. Override when rendering multiple instances."
         },
         "name": {
           "type": "string",
@@ -12505,8 +12874,12 @@ export const componentContracts = {
     },
     "time-picker": {
       "component": "time-picker",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-combo-box",
+        "@uswds/uswds/js/usa-time-picker"
+      ],
       "required": [
         "id"
       ],
@@ -12526,6 +12899,7 @@ export const componentContracts = {
         },
         "id": {
           "type": "string",
+          "documentId": "definition",
           "description": "id for the input. Label and hint ids are derived from this."
         },
         "name": {
@@ -12534,7 +12908,7 @@ export const componentContracts = {
         },
         "label": {
           "type": "slot",
-          "description": "Label text for the field."
+          "description": "Supply a label here or provide an external label whose for attribute matches the input ID before USWDS initializes the time picker as a combo box."
         },
         "hint": {
           "type": "slot",
@@ -12621,15 +12995,17 @@ export const componentContracts = {
     },
     "toggle": {
       "component": "toggle",
-      "version": 5,
+      "version": 6,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "options"
       ],
       "props": {
         "id": {
           "type": "string",
-          "description": "ID for the control (used as prefix for option IDs). Supply a unique ID in Django."
+          "documentId": "definition",
+          "description": "Control ID and base for option IDs. React generates it when omitted. Supply a unique ID in Django."
         },
         "options": {
           "type": "array",
@@ -12793,8 +13169,9 @@ export const componentContracts = {
     },
     "tooltip": {
       "component": "tooltip",
-      "version": 3,
+      "version": 4,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "label"
       ],
@@ -12854,8 +13231,9 @@ export const componentContracts = {
     },
     "tree": {
       "component": "tree",
-      "version": 4,
+      "version": 5,
       "kind": "component",
+      "enhancements": [],
       "required": [
         "items"
       ],
@@ -12986,8 +13364,11 @@ export const componentContracts = {
     },
     "villain": {
       "component": "villain",
-      "version": 1,
+      "version": 2,
       "kind": "component",
+      "enhancements": [
+        "@uswds/uswds/js/usa-button"
+      ],
       "required": [
         "title"
       ],

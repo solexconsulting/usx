@@ -1,7 +1,8 @@
 {
   "name": "file-list",
   "template": "file-list/file-list.django.html",
-  "version": 2,
+  "version": 3,
+  "enhancements": [],
   "default": {
     "files": [
       {

@@ -1,7 +1,9 @@
 {
   "name": "chat-context",
   "template": "chat-context/chat-context.django.html",
-  "version": 1,
+  "version": 2,
+  "enhancements": [],
+  "required": ["label", "title"],
   "kind": "subcomponent",
   "parents": ["chat"],
   "default": {

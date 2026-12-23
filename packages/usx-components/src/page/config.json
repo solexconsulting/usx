@@ -1,11 +1,13 @@
 {
   "name": "page",
   "template": "page/page.django.html",
-  "version": 8,
+  "version": 9,
+  "enhancements": [],
   "required": [
     "title"
   ],
   "default": {
+    "title": "Page title",
     "children": "<p>This page wrapper provides consistent spacing between a site header and footer.</p><p>Use this region for page-specific content.</p>"
   },
   "props": {
@@ -17,10 +19,12 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Optional id attribute applied to the root element."
     },
     "titleId": {
       "type": "string",
+      "documentId": "definition",
       "description": "Optional id for the h1. Also labels the root element unless ariaLabelledby is provided."
     },
     "tabIndex": {
@@ -29,6 +33,7 @@
     },
     "ariaLabelledby": {
       "type": "string",
+      "documentId": "reference",
       "description": "Optional id reference that labels the root element. Takes precedence over titleId."
     },
     "title": {

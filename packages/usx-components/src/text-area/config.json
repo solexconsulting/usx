@@ -1,7 +1,8 @@
 {
   "name": "text-area",
   "template": "text-area/text-area.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "required": ["id"],
   "default": {
     "id": "text-area-default",
@@ -20,6 +21,7 @@
     },
     "id": {
       "type": "string",
+      "documentId": "definition",
       "default": null,
       "description": "A unique identifier for the textarea, used to associate the label and for accessibility."
     },

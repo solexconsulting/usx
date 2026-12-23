@@ -1,7 +1,8 @@
 {
   "name": "tree",
   "template": "tree/tree.django.html",
-  "version": 4,
+  "version": 5,
+  "enhancements": [],
   "required": ["items"],
   "default": {
     "items": [

@@ -1,7 +1,8 @@
 {
   "name": "popover",
   "template": "popover/popover.django.html",
-  "version": 7,
+  "version": 8,
+  "enhancements": ["@solexllc/usx/js/popover"],
   "required": [
     "id"
   ],
@@ -16,6 +17,7 @@
   "props": {
     "id": {
       "type": "string",
+      "documentId": "definition",
       "description": "Unique ID for the panel. Close controls target this ID."
     },
     "summaryProps": {
@@ -44,6 +46,7 @@
           },
           "id": {
             "type": "string",
+            "documentId": "definition",
             "description": "Unique ID for a details row's panel. Defaults to the parent ID plus the row index."
           },
           "text": {
@@ -168,7 +171,8 @@
     },
     "panelHeadingId": {
       "type": "string",
-      "description": "Optional heading ID for labeling panel content and restoring focus after a view change. Makes the heading programmatically focusable."
+      "documentId": "definition",
+      "description": "ID applied when panelHeading is rendered. It makes the heading programmatically focusable for focus restoration."
     },
     "headingAs": {
       "type": "select",

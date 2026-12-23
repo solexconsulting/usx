@@ -1,8 +1,9 @@
 {
   "name": "pagination",
   "template": "pagination/pagination.django.html",
-  "version": 4,
-  "required": ["stepOptionsId"],
+  "version": 5,
+  "enhancements": ["@solexllc/usx/js/pagination"],
+  "required": [],
   "default": {
     "totalItems": 240,
     "initialPage": 10,
@@ -111,7 +112,8 @@
     },
     "stepOptionsId": {
       "type": "string",
-      "description": "HTML id for the step options select element"
+      "documentId": "definition",
+      "description": "ID for the page-size select. Supply when step options are displayed. React types require this prop even when hidden."
     },
     "className": {
       "type": "string",
