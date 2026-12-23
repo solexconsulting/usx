@@ -27,7 +27,7 @@ export const componentContracts = {
   "packages": {
     "@solexllc/usx-contracts": {
       "registry": "npm",
-      "version": "6.0.0"
+      "version": "6.1.0"
     },
     "@solexllc/usx-react": {
       "registry": "npm",

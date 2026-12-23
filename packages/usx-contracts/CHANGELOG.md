@@ -1,5 +1,11 @@
 # @solexllc/usx-contracts
 
+## 6.1.0
+
+### Minor Changes
+
+- [`a0c821d`](https://github.com/solexconsulting/usx/commit/a0c821d4c4ebe4014265143313c44ed3f5abd273) Thanks [@olsonap](https://github.com/olsonap)! - Add optional imports for component design guidance, its JSON schema and shared design principles. Existing component contracts and renderer requirements are unchanged.
+
 ## 6.0.0
 
 ### Major Changes
