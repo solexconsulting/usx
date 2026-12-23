@@ -1,38 +1,30 @@
 # USX
 
-USX builds on the U.S. Web Design System. It provides theme tokens, styles, React components and Django templates. Applications supply their own USWDS stylesheets.
+USX adds themed components, browser behavior and charts to the U.S. Web Design System (USWDS). Applications load USWDS CSS before USX styles.
 
-## Get running
+## Use USX
 
-Use the Node version in `.nvmrc` and the pnpm version in `package.json`.
+| Task | Guide |
+| --- | --- |
+| Render components | [React](packages/usx-react/README.md) · [Django](packages/usx-django/README.md) · [State and events](docs/component-state.md) |
+| Style and initialize markup | [Sass, JavaScript and icons](packages/usx/README.md) · [Themes](packages/usx-theme/README.md) · [USWDS fixes](packages/usx-uswds-fixes/README.md) |
+| Build a CMS or dynamic renderer | [Component contracts](packages/usx-contracts/README.md) |
+| Visualize data | [Charts](packages/usx-viz/README.md) · [Accessibility audit](packages/usx-viz/ACCESSIBILITY.md) |
+
+## Develop locally
+
+Use the Node version in [`.nvmrc`](.nvmrc) and the `packageManager` version in [package.json](package.json). Run commands from the repository root unless a guide specifies another directory.
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [Storybook](http://localhost:6006). For Django previews and renderer parity tests, also [set up the Django app](apps/storybook-django/README.md).
+Open [Storybook](http://localhost:6006). [Set up Django](apps/storybook-django/README.md) for Django previews and parity tests. Only live previews and snapshot generation need the Django server.
 
-## Working on a component?
+## Change the library
 
-Start in [packages/usx-components](packages/usx-components/README.md). Each folder holds the React implementation, templates, config, snapshots and any component styles, enhancers, docs and stories. [Search](packages/usx-components/src/search) is a small example.
-
-```sh
-pnpm new-component MyComponent
-pnpm generate:exports
-pnpm generate:contracts
-pnpm generate:django
-pnpm validate:configs
-pnpm test
-pnpm build
-```
-
-Commit the generated React exports and contract manifest when they change. Edit Sass and enhancers in the component folder. The build and dev watcher copy them into `packages/usx/src/generated/`.
-
-## Find your way around
-
-- [Storybook](apps/storybook/README.md) hosts the catalog. [usx-stories](packages/usx-stories/src) holds guides, patterns, pages, charts, workshop tools and shared helpers.
-- [React](packages/usx-react/README.md), [Django](packages/usx-django/README.md) and [CMS contracts](packages/usx-contracts/README.md) use the shared component source.
-- [Styles and JavaScript](packages/usx/README.md), [themes](packages/usx-theme/README.md), [USWDS fixes](packages/usx-uswds-fixes/README.md) and [charts](packages/usx-viz/README.md) each have their own package.
-- [Component state](docs/component-state.md) and [asset URLs](packages/usx-react/README.md#asset-urls-and-subpath-deployment) cover integration details.
-- [Snapshots and parity](docs/snapshots.md), [releases](docs/releases.md) and [deployment](deploy/README.md) cover testing and shipping.
+- Start with the [component workflow](packages/usx-components/README.md) for source locations, generators and targeted checks.
+- Use the [Storybook host guide](apps/storybook/README.md) for focused development and [snapshot guide](docs/snapshots.md) for parity and browser checks.
+- Run `pnpm test` for the full suite and `pnpm build` for workspace builds.
+- Follow [package releases](docs/releases.md) for npm and PyPI or [deployment](deploy/README.md) for the two application images.

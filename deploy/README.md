@@ -1,57 +1,24 @@
-Docker build/deploy config for the two runnable apps in [`apps/`](../apps):
-`storybook` (React Storybook, served by nginx) and `storybook-django` (Django
-render server, served by Gunicorn).
+# Deploy the preview apps
 
-## Structure
+Run from the repository root. [Compose](docker-compose.yml) uses the repository as the build context for both images.
 
-- `docker-compose.yml` — builds and runs both images together
-- `storybook/Dockerfile` — builds static Storybook (`pnpm storybook:build`) and serves it with nginx
-- `storybook/entrypoint.sh` — writes `USX_DJANGO_URL` into `env-config.js` at container start, so the browser knows where to reach Django without rebuilding the image
-- `storybook/nginx.conf` — static file serving config (no SPA fallback)
-- `storybook-django/Dockerfile` — installs `requirements.txt` and runs the Django app with Gunicorn
-- `storybook-django/gunicorn.conf.py` — Gunicorn settings (port 9090, unlimited request line, trusts `X-Forwarded-Proto`)
-
-Both Dockerfiles use the repo root as their build context (they need
-`packages/` and, for storybook, the pnpm workspace files), so always build via
-`docker compose -f deploy/docker-compose.yml ...` or `docker build -f
-deploy/<app>/Dockerfile ..` from `deploy/`, not from inside the app's own
-directory.
-
-## Configuration
-
-Compose reads env vars from `deploy/.env` automatically when run from the
-`deploy/` directory. Copy the example and fill in real values (gitignored,
-never commit real secrets):
-
-```bash
+```sh
 cd deploy
-cp .env.example .env
+cp -n .env.example .env
 ```
 
-See `.env.example` for what each variable does.
+Edit [the example settings](.env.example) in your local `.env`. Keep secrets out of Git. Set `USX_DJANGO_URL` to an address the browser can reach. Match Django's allowed hosts and CORS origins to the deployment. For a proxy subpath, configure `DJANGO_FORCE_SCRIPT_NAME` and `DJANGO_STATIC_URL` separately.
 
-## Build and run
+From `deploy/`, build and run both services.
 
-```bash
-cd deploy
+```sh
 docker compose build
 docker compose up
 ```
 
-- Storybook: `http://localhost:${STORYBOOK_PORT:-6006}`
-- Django render server: `http://localhost:${DJANGO_PORT:-9090}/health/`
+| Service | Default URL | Runtime |
+| --- | --- | --- |
+| `storybook` | [Catalog](http://localhost:6006) | nginx serves the static build. The [entrypoint](storybook/entrypoint.sh) writes the Django URL to `env-config.js` at startup. |
+| `storybook-django` | [Health check](http://localhost:9090/health/) | [Gunicorn](storybook-django/gunicorn.conf.py) runs the renderer. |
 
-## Pushing to the registry
-
-`docker compose build` only builds and tags images locally — it does not push
-them. Push separately once the build succeeds:
-
-```bash
-cd deploy
-docker compose build
-docker compose push
-```
-
-`docker compose push` pushes each service's `image:` (e.g.
-`${REGISTRY}/usx-storybook:${TAG}`) to `REGISTRY`. To push a single service,
-pass its name (e.g. `docker compose push storybook`).
+Override host ports with `STORYBOOK_PORT` and `DJANGO_PORT`. The build tags images locally with `REGISTRY` and `TAG`. When ready to publish, run `docker compose push` from `deploy/` or append a single service name.

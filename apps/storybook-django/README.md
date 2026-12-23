@@ -1,29 +1,17 @@
-Django server for Storybook’s Django renderer. It renders the canonical
-templates in `packages/usx-components/src/`.
+# Django preview server
 
-## Run
+Use Python 3.12+ to install the [requirements](requirements.txt). The default virtual environment also supplies the interpreter for [renderer parity](../../docs/snapshots.md).
 
-```bash
+```sh
 cd apps/storybook-django
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python manage.py runserver 0.0.0.0:9090
 ```
 
-Storybook connects to `http://<current-hostname>:9090` by default. Set
-`window.USX_DJANGO_URL` to use another address.
+Storybook connects to `http://<current-hostname>:9090`. Set `window.USX_DJANGO_URL` for another address. [Container deployments](../../deploy/README.md) set it via `env-config.js`.
 
-## Stories
+Paired stories share React `storyDefs`. The preview and **Show code** use the same Django template and current controls. Use **Workshop → Django Workbench** to try props, nested components or multiline template tags in isolation.
 
-Paired stories share React `storyDefs`. Django story children can mix text, HTML,
-and nested components. The same Django template supplies the preview and
-**Show code**, using the current Storybook controls.
-
-Use **Workshop → Django Workbench** in Storybook to choose a
-component or write a template, edit props, and preview it in isolation. Component
-tags may span lines, as they do in the Django stories' **Show code** blocks.
-
-For use outside Storybook, see the [Django package guide](../../packages/usx-django/README.md).
-After changing templates or shared component code, run `pnpm generate:django`
-before building that package.
+Edit templates in [component source](../../packages/usx-components/README.md). For application use, install [USX Django](../../packages/usx-django/README.md).

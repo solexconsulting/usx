@@ -1,6 +1,6 @@
 # Avatar size
 
-Use `size` in React and Django to apply one of the standard Avatar sizes.
+Set `size` on Avatar or on each entry in AvatarGroup’s `avatarProps`. Images, initials and icons default to `md`.
 
 | Size | Width and height |
 | --- | --- |
@@ -9,16 +9,11 @@ Use `size` in React and Django to apply one of the standard Avatar sizes.
 | `lg` | 4 rem |
 | `xl` | 5 rem |
 
-An avatar uses the medium size by default. Each size works with images,
-initials, and icons.
-
 ```tsx
-<Avatar variant="initials" value="AB" alt="Alex Brown" size="lg" />
-
 <AvatarGroup
   avatarProps={[
-    { initials: 'AB', alt: 'Alex Brown', size: 'sm' },
-    { initials: 'ML', alt: 'Morgan Lee', size: 'lg' },
+    { variant: 'initials', value: 'AB', alt: 'Alex Brown', size: 'sm' },
+    { variant: 'initials', value: 'ML', alt: 'Morgan Lee', size: 'lg' },
   ]}
 />
 ```

@@ -1,14 +1,8 @@
-Runnable applications in this monorepo. Shared, publishable code lives in
-[`packages/`](../packages) instead — these apps mostly consume it.
+# Development apps
 
-## [storybook](./storybook)
+| App | Purpose | Default port |
+| --- | --- | --- |
+| [Storybook](storybook/README.md) | Browse the catalog and run browser checks | 6006 |
+| [Django renderer](storybook-django/README.md) | Render templates for previews and snapshots | 9090 |
 
-The Storybook host that documents USX components, rendering each one as
-React, Django, and static HTML variants. See
-[storybook/README.md](./storybook/README.md).
-
-## [storybook-django](./storybook-django)
-
-A small Django app that server-renders components for the Django-flavored
-stories in `storybook`. See
-[storybook-django/README.md](./storybook-django/README.md).
+For container builds, see [deployment](../deploy/README.md).

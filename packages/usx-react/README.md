@@ -1,418 +1,101 @@
-React component library for USX.
+# @solexllc/usx-react
 
-This package builds React entry points from the shared [component source](../usx-components/src).
+Render USX components in a React application. Both the root export and the optional Chat entry support ESM and CommonJS.
 
-USWDS is treated as an external foundation. This package does not bundle USWDS assets; consuming applications should load USWDS styles in their own application bundle.
-
-## JavaScript Enhancement
-
-The host application loads behavior separately from React markup. The
-`uswds.min.js` bundle enhances USWDS components present when it runs. Call
-the relevant USWDS module's `init(root)` after a React component mounts or
-is replaced later. Load the bundle once; do not call `on()` again for
-the same behavior.
-
-USX components with JavaScript behavior use the matching module from
-`@solexllc/usx/js/*`. Call its `init(root)` after a client-side mount, or
-load `@solexllc/usx/js/start` once for server-rendered markup. DataTable's
-module also observes newly inserted tables. Enhanced components receive
-`data-enhanced="true"`. Use `extraAttributes={{ 'usx-data-enhanced': 'true' }}`
-to preview their no-JavaScript fallback. See the Storybook
-**Behavior → JavaScript Enhancement** page for examples.
-
-## Accordion items
-
-`Accordion` renders its `items` using the exported `AccordionItem`
-subcomponent. Each item accepts `id`, `title`, `children`, `expanded`, and a
-React `handleToggle` callback. When an item has no `id`, Accordion derives one
-from its own `id` and the item index; provide a unique Accordion ID. The
-Accordion's `headingAs`, `headingClassName`, and `contentClassName` apply to
-all items and override those item-level values.
-
-`AccordionItem` still needs an Accordion or an `usa-accordion` container.
-When used directly inside that container, its ID is required and its own heading
-level and classes apply. Load or initialize the USWDS accordion enhancement
-on the container as described above.
-
-## Pagination parts
-
-`PaginationNavigation`, `PaginationStepOptions`, and `PaginationSummary` are
-exported subcomponents of `Pagination`. They can be rendered directly when an
-application needs to arrange the parts itself. Django exposes the matching
-`pagination_navigation`, `pagination_step_options`, and `pagination_summary`
-template tags.
-
-## Optional Chat
-
-Chat and all its parts are available through a separate entry point in this
-package. They are excluded from the root import:
-
-```jsx
-import { Button } from '@solexllc/usx-react';
-import { Chat, ChatComposer } from '@solexllc/usx-react/chat';
+```sh
+pnpm add @solexllc/usx-react @solexllc/usx @uswds/uswds
 ```
 
-Include the optional Chat stylesheet and initialize its enhancement explicitly;
-the default USX styles and `js/start` omit Chat. See
-[Chat asset setup](../usx/README.md#optional-chat) and the
-[Chat integration guide](../usx-components/src/chat/README.md). Both entry points
-support ESM and CommonJS. The React components remain markup-only.
-
-## Asset URLs And Subpath Deployment
-
-`usxBaseUrl` means the **static asset root**, not the application's routing
-base. USX does not own routing. An app at `/application-root/` can serve its
-assets at `/application-root/`, `/static/usx/`, or a separate static host.
-It does not affect your router/framework's application base.
-
-### Browser Configuration
-
-No configuration is needed when assets use the default root paths, such as
-`/img/sprite.svg`. For assets hosted elsewhere, `window.usxBaseUrl` is an
-optional prefix override. For example, assets under `/application-root/`
-could use:
-
-```html
-<script>window.usxBaseUrl = '/application-root/';</script>
-```
-
-Banner, Icon, and Spinner then load `/application-root/img/us_flag_small.png`,
-`/application-root/img/sprite.svg#check`, and
-`/application-root/img/usx-sprite.svg#spinner`. Alert and copy-button icons use
-the same base, as do icons nested in other components. The example path is not
-a required deployment layout: the value reflects wherever your assets are
-already served, independently of the page URL.
-
-### Per-Component Overrides
-
-Banner, Icon, Spinner, Alert, Code, CopyToClipboard, Image, Header, and Footer accept an optional
-`staticBaseUrl` string. Their built-in asset URLs resolve automatically:
-
-1. A non-empty `staticBaseUrl` prop.
-2. A non-empty `window.usxBaseUrl`.
-3. `/`.
-
-For example, these two props keep the filename separate from its base:
-
 ```jsx
-<Banner flagSrc="flags/agency.png" staticBaseUrl="/other-assets/" />
-<Icon name="check" staticBaseUrl="/other-assets/" />
-```
+import { Button, Container } from '@solexllc/usx-react';
 
-The flag becomes `/other-assets/flags/agency.png`; the icon uses
-`/other-assets/img/sprite.svg#check`. Banner's other images and nested lock icon
-use its override too. No helper call or manual concatenation is needed.
-Trailing slashes on the base and leading slashes on asset paths are normalized.
-An empty override falls back to the global; `staticBaseUrl="/"` explicitly
-selects root even when the global points elsewhere. Fully qualified asset
-URLs pass through unchanged. Icon/Spinner's legacy `staticUrlPrefix` remains
-a full sprite-URL escape hatch; it bypasses base resolution.
-
-Internal asset resolution reads the global during rendering, with no subscriptions or automatic
-rerendering. When using a global override, define it before rendering. USX does not
-infer an asset root from the current route.
-
-Without `window`, `staticBaseUrl` still works and the default remains `/`.
-For SSR, the same component prop on the server and client keeps asset URLs
-consistent during hydration. No process-global configuration is needed.
-
-### Image And Branding Assets
-
-Image resolves its source, responsive fallback, and every source-set candidate
-against the asset base. Header and Footer resolve branding logos, inverse artwork,
-and symbols internally; Footer also resolves social-image paths. Supply filenames
-without looking up or concatenating the base:
-
-```jsx
-import { Image } from '@solexllc/usx-react';
-
-function AgencyLogo() {
-	return <Image src="img/agency-logo.svg" alt="Agency" />;
+export function Actions() {
+  return (
+    <Container display="flex" gap="2" direction="column"
+      responsive={{ tablet: { direction: 'row', wrap: 'wrap' } }}>
+      <Button variant="primary">Save changes</Button>
+      <Button variant="secondary">Cancel</Button>
+    </Container>
+  );
 }
 ```
 
-Asset resolution is internal to USX; no URL helper is exported from the package.
-Image, Header, Footer, and direct Branding usage accept `staticBaseUrl` overrides.
-Fully qualified and data URLs remain unchanged, as do navigation and image-link
-destinations. Already-prefixed root-relative image paths should be replaced with
-asset-relative paths to avoid adding the base twice.
-Use root-relative or fully qualified bases for reliable deep-link behavior;
-relative bases resolve against the document URL and are usually unsuitable.
+Load USWDS CSS and [USX styles](../usx/README.md) in that order. See [component state](../../docs/component-state.md) for controlled fields and [contracts](../usx-contracts/README.md) for prop definitions and export names.
 
-### Asset Publishing
+## JavaScript enhancement
 
-How files reach those URLs is up to your application and deployment tools.
-USX generates URLs but does not copy files or serve them. Its default component
-paths expect USWDS images under `img/`, alongside the USX sprite supplied as
-`@solexllc/usx/src/img/usx-sprite.svg`, relative to the asset base.
+The host owns [browser behavior](../usx/README.md#javascript-enhancement). After React mounts or replaces markup, call the relevant module's `init(root)` where available. If a global bundle owns the listeners, avoid attaching them a second time. The [contract manifest](../usx-contracts/README.md#javascript-enhancements) lists direct imports in order.
 
-The asset base does **not** rewrite CSS `url(...)`, stylesheet/script imports,
-router links, or supplied HTML. Precompiled USWDS CSS references sibling
-`img/` and `fonts/` directories; bundlers may instead resolve and emit those
-assets using their own public/base URL. This setting does not change either
-approach or require vendor Sass recompilation.
+## Accordion items
 
-A fully qualified asset base can point to a static host, but browsers generally
-block cross-origin external SVG `<use>` sprites, even with CORS headers.
-Serve `sprite.svg` and `usx-sprite.svg` through the application's origin (for
-example, a reverse proxy). The safest shared base is same-origin; use explicit
-image URLs for CDN images, or `staticUrlPrefix` to override individual Icon and
-Spinner sprites. A CDN-only base cannot make every default icon work.
+Pass a unique `id` to Accordion when items omit IDs. It derives each missing ID from that base and the index. Items take `title`, `children`, `defaultExpanded` and an optional `handleToggle` callback. Accordion supplies the heading level and heading/content classes.
 
-### Django And Static HTML
+For custom markup, render `AccordionItem` inside a `usa-accordion` container. Supply each item's `id` and initialize `@uswds/uswds/js/usa-accordion` on the container.
 
-Django uses `STATIC_URL` instead of the browser global. The same six components
-accept `staticBaseUrl`; without an override their `asset_url` template tag
-delegates to Django's static-file resolver. The tag lives in the included
-`components` tag library. For example:
+## Pagination parts
 
-```django
-{% banner flagSrc="flags/agency.png" staticBaseUrl="/other-assets/" %}{% endbanner %}
-```
+Arrange `PaginationNavigation`, `PaginationStepOptions` and `PaginationSummary` independently or use `Pagination`. See [paging events](../usx-components/src/pagination/README.md).
 
-`STATIC_URL` is independent of `FORCE_SCRIPT_NAME` or URL routing. An example
-static-file configuration is:
+## Optional Chat
 
-```python
-STATIC_URL = '/application-root/static/usx/'
-STATICFILES_DIRS = [
-		BASE_DIR / 'node_modules/@uswds/uswds/dist',
-		('img', BASE_DIR / 'node_modules/@solexllc/usx/src/img'),
-]
-```
+Import `Chat` and its parts from `@solexllc/usx-react/chat`. Include [Chat styles and behavior](../usx/README.md#optional-chat) and connect [host state and events](../usx-components/src/chat/README.md).
 
-Run `collectstatic` into your configured `STATIC_ROOT` and serve its output at
-`STATIC_URL`. Preserve the `css/`, `img/`, and `fonts/` layout. The Storybook Django deployment exposes
-this setting as `DJANGO_STATIC_URL`; its app mount is `DJANGO_FORCE_SCRIPT_NAME`.
+## Asset URLs and subpath deployment
 
-Canonical `.html` files are reference markup, not a runtime URL resolver.
-Replace their sample `/img/...` and `/assets/img/...` URLs with your deployed
-asset paths when using that markup directly, or render the Django templates.
-A browser global alone cannot rewrite literal URLs in static HTML.
+Publish USWDS images and the [USX sprite](../usx/README.md#icons) under `img/` at your static root. Preserve the sibling `css/`, `fonts/` and `img/` directories for precompiled USWDS CSS unless your bundler rewrites those paths. Serve external SVG sprites from the application's origin.
 
-## Structure
-
-Edit components, styles, templates and stories in [usx-components](../usx-components/src).
-Run `pnpm generate:exports` to refresh the core and Chat entries in `src/`.
-Vite builds the public React entry points in `dist/`. The [contracts package](../usx-contracts/README.md)
-uses the same configs. Run `pnpm validate:configs` to check both outputs.
-
-## Token usage
-
-### Generic Container
-
-`Container` groups arbitrary content in one element. Its default `div` has only
-the passive `usx-container` hook: no padding, width, display override, or child
-wrappers. Empty children and zero are preserved. It is available in React, Django, the
-CMS contract, and the React/Django/HTML Storybook catalogs.
+Set `window.usxBaseUrl` before rendering to change the root from `/`. A nonempty `staticBaseUrl` prop takes priority. For server rendering, pass the same prop on the server and client to keep hydration consistent.
 
 ```jsx
-import { Container, Button } from '@solexllc/usx-react';
+import { Banner, Icon } from '@solexllc/usx-react';
 
-<Container
-  display="flex"
-  direction="column"
-  gap="2"
-  responsive={{ tablet: { direction: 'row', wrap: 'wrap', align: 'center' } }}
->
-  <Button variant="primary">Save changes</Button>
-  <Button variant="secondary">Cancel</Button>
-</Container>
+<>
+  <Banner flagSrc="flags/agency.png" staticBaseUrl="/assets/" />
+  <Icon name="check" staticBaseUrl="/assets/" />
+</>
 ```
 
-Top-level layout props apply at every width. `responsive` overrides individual
-fields at `mobileLg` (30em), `tablet` (40em), and `desktop` (64em), continuing
-upward until overridden again. At a 16px browser default these are 480, 640,
-and 1024px. Missing fields inherit the smaller-screen setting; use an explicit
-value to reset it, such as `gap: '0'`, `offset: 'none'`, or `direction: 'row'`.
-Keys are processed in breakpoint order, regardless of JSON insertion order.
-`mobileLg` emits the USWDS `mobile-lg:` class prefix.
-Values are string tokens; unsupported tokens and breakpoint names are ignored.
+These resolve to `/assets/flags/agency.png` and `/assets/img/sprite.svg#check`. Supply asset-relative filenames once, including responsive Image sources and Header or Footer branding. Absolute URLs and data URLs pass through. An empty override falls back to the global. Use `/` to select the root explicitly. Icon and Spinner also accept a full `staticUrlPrefix` to bypass resolution.
 
-| Control | Purpose |
+Changing the base leaves routing, CSS URLs, module imports and literal HTML untouched. Update static HTML paths directly. See [Django asset setup](../usx-django/README.md#styles-and-assets) for templates.
+
+## Generic Container
+
+`Container` defaults to a plain `div`. Use `as` for a semantic root and `ariaLabel` or `ariaLabelledby` for accessible names. Both renderers use the [explicit prop set](../usx-components/src/container/config.json). Use `className` for custom styles.
+
+Layout values are string tokens. `responsive` overrides individual settings from `mobileLg` (30em), `tablet` (40em) or `desktop` (64em) upward. Fields inherit until explicitly reset, such as `gap: '0'` or `offset: 'none'`. Unsupported tokens are ignored. Breakpoints follow the precompiled USWDS grid.
+
+| Task | Props |
 | --- | --- |
-| `display` | Normal flow, flex, inline flex, hidden, or `flow-root` for containing floats. |
-| `direction`, `wrap`, `justify`, `align` | Arrange children of a flex container. Set `display="flex"` or `"inline-flex"` to enable flex layout. |
-| `alignSelf`, `flex` | Control this container as a child of a flex parent. Use `column` instead of `flex` for USWDS grid columns. |
-| `gap` | Space between flex children. Spacing tokens include `0`, `2px`, `05`, and `1`–`6`; `2` is 1rem. |
-| `column`, `offset` | USWDS column width (`1`–`12`, `auto`, `fill`) and offset (`none`, `1`–`12`). |
-| `gutters` | Horizontal USWDS grid gutters, including `sm`, `md`, `lg`, and spacing tokens. Requires `gridRow`. |
-| `float` | Float this container within surrounding text. Has no effect on a flex child. |
-
-These controls all accept breakpoint overrides. `gridContainer` and `gridRow`
-are structural options set on the container itself:
+| Arrange children | `display`, `direction`, `wrap`, `justify`, `align` and `gap`. Enable `flex` or `inline-flex` for flex layout. |
+| Position a child | `alignSelf` and `flex` inside flex layouts, `float` in normal flow. |
+| Build a grid | Nest a `gridRow` inside `gridContainer`. Put `column` and `offset` on its direct children. Use `gutters` on rows to avoid adding gaps to percentage widths. |
 
 ```jsx
 <Container gridContainer="default">
-  <Container gridRow gutters="2" responsive={{ desktop: { gutters: '4' } }}>
-    <Container column="12" responsive={{ tablet: { column: '4' } }}>
-      Sidebar content
-    </Container>
-    <Container column="12" responsive={{ tablet: { column: '8' } }}>
-      Main content
-    </Container>
+  <Container gridRow gutters="2">
+    <Container column="12" responsive={{ tablet: { column: '4' } }}>Sidebar</Container>
+    <Container column="12" responsive={{ tablet: { column: '8' } }}>Main</Container>
   </Container>
 </Container>
 ```
 
-Nest columns directly inside rows. Use `gutters` for rows and `gap` for ordinary
-flex groups: adding CSS gap to percentage-width grid columns can cause unwanted
-wrapping. Gutters add child padding and negative row margins, so nest the row
-inside a padded parent, usually `gridContainer`. Keep page containers, rows, and
-columns as separate nested elements when combining their behaviors. Widths and
-gutters remain opt-in; children are never cloned, wrapped, or reordered.
+Keep source order meaningful for keyboard and screen-reader users even if a flex direction reverses the visual order.
 
-`gridContainer="default"` uses the existing USX-themed `grid-container` width
-and side padding. Named sizes, such as `gridContainer="widescreen"`, use the
-corresponding USWDS class. Load precompiled USWDS CSS followed by USX styles.
-Container supplies its own flex/display/gap/float classes because upstream
-precompiled CSS omits some responsive variants. Its breakpoints deliberately
-match the upstream grid, independently of USX page-layout theme settings.
+## Responsive Layout
 
-Django uses the same props and nesting:
+[Layout](../usx-components/src/layout/_layout.scss) supplies outer padding. Avoid wrapping it in another padded grid container unless you want nested gutters. CSS measures the container's available width after padding. Supplied sidebars appear together when the main column and all sidebar tracks fit. Provide essential sidebar actions elsewhere on narrow screens.
 
-```django
-{% load usx_components %}
-{% container display="flex" direction="column" gap="2" responsive=layout_overrides %}
-  {% button %}Save changes{% endbutton %}
-  {% button variant="secondary" %}Cancel{% endbutton %}
-{% endcontainer %}
-```
+| Sass setting | Default | Use |
+| --- | --- | --- |
+| `$usx-layout-max-width` | `64rem` | Normal content cap including gutters |
+| `$usx-layout-expanded-max-width` | `100rem` | Expanded cap |
+| `$usx-layout-sidebar-width` | `16rem` | Each sidebar including its inner gap |
+| `$usx-layout-content-min-width` | `32rem` | Minimum unpadded main column |
+| `$usx-layout-breakpoint` | `1024px` | USX desktop transitions and outer gutters |
 
-Here `layout_overrides` is a context dictionary such as
-`{"tablet": {"direction": "row", "wrap": "wrap"}}`. CMS integrations discover
-all options in `container/config.json`; responsive objects reference the same
-contract with non-layout fields omitted.
+With these defaults, one sidebar needs `48rem` of available width and two need `64rem`. Expansion preserves the sidebar threshold. The enhanced expansion button appears when expansion gains more than one pixel.
 
-Use `as` for semantic roots (`section`, `article`, `aside`, `nav`, `ul`,
-`ol`, or `li`), with `id`, `role`, `ariaLabel`, or `ariaLabelledby` as needed.
-The ARIA props render as `aria-label` and `aria-labelledby` in both frameworks.
-React and Django use the same explicit prop contract; Container does not forward
-arbitrary HTML props or inline styles. Use `className` for additional styling.
-The Django renderer uses the existing component tags and a reusable template
-fragment for layout classes; it has no Container-specific Python helper.
-Native element styling still applies. Reverse directions affect visual order
-only, so preserve a sensible reading and keyboard order in the source.
+[Themed styles](../usx-theme/README.md) use `--usx-layout-gutter-mobile` below the desktop breakpoint and `--usx-layout-gutter` above it. The desktop gutter also sets the sidebar gap. Match the lengths in `layout.sizing()` when changing gutters because container-query thresholds are compiled.
 
-### Responsive Layout
-
-`.usx-layout` owns the responsive outer padding: 12px (1.5 units)
-below desktop and 32px (4 units) at desktop. `SingleColumnLayout` and the grid's
-main content have no padding. The left sidebar has 32px of right padding, and
-the right sidebar has 32px of left padding, keeping the inner gap large at
-every width where sidebars are visible. These gaps are included in the sidebar
-widths. Expanded sidebars extend into the outer gutter without removing the
-inner gap. CSS container queries show supplied sidebars when
-their combined widths fit alongside the minimum main-column width, capped by
-the normal content maximum. Both sidebars appear together when both are supplied.
-This works for expandable and non-expandable layouts and does not change when
-expansion is toggled. Each sidebar adds 16rem outside
-the configured 64rem content maximum. The unpadded main-column cap subtracts
-twice the current outer gutter from that maximum, preserving the previous
-readable width. The same subtraction applies to the expanded maximum.
-A grid without sidebars matches the
-single-column layout at every width. Expansion changes the content maximum to
-100rem without changing gutters or sidebar visibility.
-
-The main content, rather than the combined content-and-sidebar group, centers
-when there is enough space on both sides. With default widths, all variants
-align at 96rem of outer width (64rem configured content width plus room for a
-16rem sidebar on either side).
-Before that point, visible columns fill the available width until they reach
-their caps; absent sidebars do not reserve tracks. A one-sidebar layout may
-remain off-center while there is insufficient space to center its capped main
-column without overlapping the sidebar. Expanded content aligns at 132rem of
-outer width.
-
-With the themed stylesheet and generated theme CSS loaded, these runtime tokens
-can be set on a layout or an ancestor:
-
-| Token | Default |
-| --- | --- |
-| `--usx-layout-gutter-mobile` | `0.75rem` |
-| `--usx-layout-gutter` | `2rem` |
-
-The desktop gutter token also supplies the fixed inner sidebar gap. Widths and
-their container-query thresholds are configured together at Sass compile time:
-
-| Sass variable | Default |
-| --- | --- |
-| `$usx-layout-max-width` | `64rem` |
-| `$usx-layout-expanded-max-width` | `100rem` |
-| `$usx-layout-sidebar-width` | `16rem` |
-| `$usx-layout-content-min-width` | `32rem` |
-
-The minimum main-column width is unpadded content space. Set it to match
-the reading or control space your content needs. Default sidebar thresholds
-are 48rem with one sidebar and 64rem with both. A narrow theme with 12rem
-sidebars needs 44rem with one and 56rem with both. Measurements use the parent
-layout's content-box width after outer padding, not the viewport, so embedded
-layouts behave the same way. With default 16px root text and gutter values,
-sidebars appear at outer widths of 792px (one) and 1088px (both).
-Use nonnegative length values; percentage widths are not supported for these
-grid sizing tokens. Sidebar detection uses CSS `:has()` with direct children.
-Hidden sidebar content is also unavailable to assistive technology: provide
-essential navigation or actions elsewhere on small screens.
-
-For a static Sass build, configure the matching `$usx-layout-*` variables before
-loading component styles. Existing `$max-layout-width` and `$max-sidebar-width`
-remain the static defaults when the new width settings are unset. Runtime gutter
-hooks take precedence in the themed build. `$usx-layout-breakpoint` defaults to
-`$breakpoint-desktop` (1024px) and accepts a CSS length such as `880px`.
-It controls outer gutters and USX-owned desktop transitions, including Hero,
-MiscBanner, Pagination, and `at-media('desktop')`, not sidebar visibility. Configure it at
-compile time, since CSS custom properties cannot set media-query thresholds.
-
-CSS container queries show the expand/contract button only when the two widths
-differ by more than one pixel, accounting for visible sidebar tracks. React
-only manages the expanded state; there are no JavaScript size measurements.
-The expanded state is preserved when resizing temporarily removes the difference.
-Django and static HTML use the same sizing and visibility rules.
-
-The `layout.sizing()` mixin accepts `$gutter-mobile` and `$gutter` lengths
-(defaults: `$usx-layout-gutter-mobile-default`, 12px, and
-`$usx-layout-gutter-default`, 32px). It uses these for static padding and subtracts them
-from the expansion thresholds at the corresponding viewport breakpoint.
-For custom gutters, pass the same lengths used by your runtime gutter tokens
-or static Sass overrides. CSS size queries cannot read custom properties, so
-changing runtime gutters alone does not update the compiled button threshold.
-The compact comparison uses `$gutter-mobile: 1rem` and `$gutter: 2.5rem`.
-
-The custom grid does not require `grid-row`, `grid-col`, or `grid-gap`. Shared
-`grid-container`, Banner, Header, Hero, MiscBanner, and Identifier containers use
-the same maximum and responsive gutters. Hero's horizontal tablet padding now
-matches Layout rather than adding a separate intermediate gutter. Do not add a
-second padded `grid-container` around Layout unless nested gutters are intended.
-
-Use `@include layout-container` for new page-shell containers, or
-`@include layout-gutters` for padding alone. `at-media('desktop', 'max')` emits
-an exclusive below-desktop query; `at-media('tablet')` reads
-`$breakpoint-tablet`. The legacy `at-media('mobile')` means below tablet.
-Legacy width and breakpoint variables remain default aliases, but new styles
-should consume the `$usx-layout-*` settings and media helpers.
-
-Load USWDS's precompiled CSS unchanged, then load USX as an overlay. No USWDS Sass
-configuration or compilation is required. USX settings do not redefine upstream
-`desktop:*` or `tablet:*` utilities. Header's mobile drawer and desktop structure
-remain controlled by upstream CSS; use `at-media('uswds-header')` for appearance
-overrides that must follow that transition. Its shared 64em compatibility value
-is not a USWDS customization. Header container widths and gutters still use USX
-layout settings. Use USX-owned selectors and media helpers when custom responsive
-behavior is needed rather than changing the meaning of upstream utility classes.
-
-Layout stories use fullscreen previews. `ResponsiveComparison` and
-`ThemedComparison` cover no, left, right, and both sidebars. When checking
-expansion, expand at desktop width and resize without reloading the story.
-
-### Component Tokens
-
-Component `.scss` files consume design token variables published by
-`@solexllc/usx-theme` (for example `$usx-color-primary`, `$usx-spacing-md`,
-`$usx-radius-md`). These compile to `var(--usx-*, <default>)` by default, so
-every token is runtime-themeable — see
-[packages/usx-theme/README.md](../usx-theme/README.md) for the full theming guide.
-
-Load `@solexllc/usx`'s compiled CSS (or `src/index.scss`, per that package's
-build) so tokens and component styles are available together.
-
-All `usx-*` classes are passive override hooks by default. They are intentionally no-op until a consuming application provides custom overrides.
+USX breakpoints leave USWDS utilities and Header's 64em navigation transition unchanged. For new Sass, use `layout-container` or `layout-gutters`, `at-media('desktop')` for USX transitions and `at-media('uswds-header')` for vendor navigation.
