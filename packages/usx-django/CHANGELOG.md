@@ -1,5 +1,11 @@
 # @solexllc/usx-django
 
+## 6.1.0
+
+### Minor Changes
+
+- [`a560925`](https://github.com/solexconsulting/usx/commit/a560925691bdc55bfe8168981ad71e3f2be72649) Thanks [@olsonap](https://github.com/olsonap)! - Add search aliases to every component and subcomponent contract. Canonical names, renderer bindings and rendering behavior remain unchanged.
+
 ## 6.0.0
 
 ### Major Changes
