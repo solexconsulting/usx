@@ -1,5 +1,11 @@
 # @solexllc/usx-contracts
 
+## 6.0.0
+
+### Major Changes
+
+- [`dc2edaa`](https://github.com/solexconsulting/usx/commit/dc2edaaab3ba149efce9b77cfcdefc8638d9b968) Thanks [@olsonap](https://github.com/olsonap)! - Expose ordered JavaScript enhancements, tested USWDS and theme versions, and HTML ID definitions and references in all component contracts. Review stored content before enforcing the updated standalone requirements, especially Combobox IDs, CharacterCount limits, checkbox controls, language options and Chat parts. See the contracts README for migration details and conditional requirements. Renderer behavior and JavaScript lifecycle APIs are unchanged.
+
 ## 5.2.0
 
 ### Minor Changes
