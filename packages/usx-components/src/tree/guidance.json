@@ -1,0 +1,22 @@
+{
+  "overview": "A tree presents nested lists with expandable branches and links.",
+  "whenToUse": ["Readers browse a hierarchy and need to reveal selected branches in place."],
+  "alternatives": [
+    {
+      "component": "sidenav",
+      "when": "People navigate a section of a site with a current page."
+    },
+    {
+      "component": "list",
+      "when": "The items form a flat set."
+    },
+    {
+      "component": "accordion",
+      "when": "Only one level of sections is needed."
+    }
+  ],
+  "do": ["Use recognizable branch labels and keep related children under a predictable parent."],
+  "dont": ["Create deep nesting when people can reach the same items with a simpler grouping."],
+  "accessibility": ["Test the native disclosures and links in Tab order. Avoid promising desktop tree-view keyboard shortcuts."],
+  "responsive": ["Limit indentation so deep labels remain readable."]
+}

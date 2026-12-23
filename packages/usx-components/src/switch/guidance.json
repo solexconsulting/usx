@@ -1,0 +1,17 @@
+{
+  "overview": "A switch represents a setting that is on or off.",
+  "whenToUse": ["People expect a preference change to take effect immediately."],
+  "alternatives": [
+    {
+      "component": "checkbox",
+      "when": "A selection is collected for later submission."
+    },
+    {
+      "component": "toggle",
+      "when": "People choose between named modes rather than on and off."
+    }
+  ],
+  "do": ["Keep the label stable, such as “Email notifications”, and have the application save the change immediately."],
+  "dont": ["Leave the switch looking enabled when saving fails."],
+  "accessibility": ["Expose the current state independently of track color and thumb position."]
+}

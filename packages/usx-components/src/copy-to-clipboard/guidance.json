@@ -1,0 +1,17 @@
+{
+  "overview": "A copy control transfers a specific value for use elsewhere.",
+  "whenToUse": ["People repeatedly reuse a reference number, command or URL."],
+  "alternatives": [
+    {
+      "component": "link",
+      "when": "The intended next step is opening the destination."
+    },
+    {
+      "component": "code",
+      "when": "People need to study several lines of syntax with a copy option."
+    }
+  ],
+  "do": ["Show exactly what will be copied and leave it selectable if copying fails."],
+  "dont": ["Report success before the clipboard operation completes or include hidden prompt characters."],
+  "accessibility": ["Name the copied value in the control and announce success without moving focus."]
+}

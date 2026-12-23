@@ -1,0 +1,17 @@
+{
+  "overview": "An avatar group summarizes who is involved in a shared activity.",
+  "whenToUse": ["A compact preview of collaborators is enough to orient readers."],
+  "alternatives": [
+    {
+      "component": "list",
+      "when": "Every participant must be identifiable by name."
+    },
+    {
+      "component": "avatar",
+      "when": "Only one person is involved."
+    }
+  ],
+  "do": ["Keep the order meaningful and provide a route to the full roster when needed."],
+  "dont": ["Overlap faces so much that individual participants cannot be recognized or selected."],
+  "accessibility": ["Check that each linked avatar has a visible focus indicator and a distinct name."]
+}

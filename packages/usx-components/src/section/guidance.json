@@ -1,0 +1,18 @@
+{
+  "overview": "A section groups one topic and its associated actions within a page.",
+  "whenToUse": ["Readers benefit from a named region they can scan or return to."],
+  "alternatives": [
+    {
+      "component": "fieldset",
+      "when": "The group is a set of form inputs with a shared question."
+    },
+    {
+      "component": "card",
+      "when": "The content is a standalone preview in a set."
+    }
+  ],
+  "do": ["Use a heading that describes the topic and put only actions that affect this region beside it."],
+  "dont": ["Repeat a heading when the content already provides a suitable one."],
+  "accessibility": ["Choose a heading level that follows the surrounding outline."],
+  "responsive": ["Let heading actions wrap below a long title."]
+}

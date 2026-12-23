@@ -1,0 +1,16 @@
+{
+  "overview": "An attribution connects content with its author or contributor.",
+  "whenToUse": ["Readers benefit from knowing who wrote a statement or supplied an example."],
+  "alternatives": [
+    {
+      "component": "avatar",
+      "when": "A compact identity cue accompanies an existing name."
+    },
+    {
+      "component": "quote",
+      "when": "The passage itself needs quotation and source treatment."
+    }
+  ],
+  "do": ["Lead with the name and add the role or organization when it explains the source."],
+  "dont": ["Rely on a portrait alone to establish authorship."]
+}

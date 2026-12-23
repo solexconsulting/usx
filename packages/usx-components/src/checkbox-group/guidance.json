@@ -1,0 +1,24 @@
+{
+  "overview": "A checkbox group presents several independent answers to one question.",
+  "whenToUse": ["People can choose more than one option, such as services they receive."],
+  "alternatives": [
+    {
+      "component": "radio-buttons",
+      "when": "Only one answer is valid."
+    },
+    {
+      "component": "checkbox",
+      "when": "There is a single opt-in."
+    }
+  ],
+  "do": ["Put the question and selection rule in the legend, such as “Which days work? Select all that apply.”"],
+  "dont": ["Allow “None of these” to coexist with contradictory selections."],
+  "accessibility": ["Explain group errors once and make them discoverable from the choices."],
+  "responsive": ["Stack long labels in one column so the box stays beside its text."],
+  "references": [
+    {
+      "title": "USWDS Checkbox",
+      "url": "https://designsystem.digital.gov/components/checkbox/"
+    }
+  ]
+}

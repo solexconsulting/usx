@@ -1,0 +1,23 @@
+{
+  "overview": "A card group presents a set of peer items in a common layout.",
+  "whenToUse": ["People browse several resources of similar importance at their own pace."],
+  "alternatives": [
+    {
+      "component": "collection",
+      "when": "A dense list will be easier to skim."
+    },
+    {
+      "component": "table",
+      "when": "People need aligned values for comparison."
+    }
+  ],
+  "do": ["Use a consistent order for headings, summaries and actions in every card."],
+  "dont": ["Pad short descriptions with filler to equalize card heights."],
+  "responsive": ["Check that the reading order makes sense when cards stack in one column."],
+  "references": [
+    {
+      "title": "USWDS Card",
+      "url": "https://designsystem.digital.gov/components/card/"
+    }
+  ]
+}

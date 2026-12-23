@@ -1,0 +1,24 @@
+{
+  "overview": "A legend names the question shared by controls in a fieldset.",
+  "whenToUse": ["The individual options only make sense when read with their group question."],
+  "alternatives": [
+    {
+      "component": "label",
+      "when": "One control needs its own name."
+    },
+    {
+      "component": "section",
+      "when": "Content needs a heading outside a form group."
+    }
+  ],
+  "do": ["Write a prompt that makes sense with every answer, such as “How should we contact you?”"],
+  "dont": ["Repeat the entire group question in every option."],
+  "accessibility": ["Place the legend first inside its fieldset and keep lengthy instructions separate."],
+  "related": ["fieldset"],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

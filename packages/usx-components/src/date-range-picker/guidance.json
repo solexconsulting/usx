@@ -1,0 +1,24 @@
+{
+  "overview": "A date range picker connects the start and end of one period.",
+  "whenToUse": ["People are reserving a stay or filtering records between two dates."],
+  "alternatives": [
+    {
+      "component": "date-picker",
+      "when": "Only one date is needed or the two dates describe unrelated events."
+    },
+    {
+      "component": "select",
+      "when": "People can choose a named period such as the previous quarter."
+    }
+  ],
+  "do": ["Label both endpoints and explain whether the last date is included."],
+  "dont": ["Silently reverse the dates when the end precedes the start."],
+  "accessibility": ["Connect an ordering error to the affected fields and explain how to correct it."],
+  "responsive": ["Keep the start date first when the fields stack."],
+  "references": [
+    {
+      "title": "USWDS Date range picker",
+      "url": "https://designsystem.digital.gov/components/date-range-picker/"
+    }
+  ]
+}

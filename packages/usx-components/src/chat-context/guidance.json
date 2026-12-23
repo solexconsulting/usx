@@ -1,0 +1,17 @@
+{
+  "overview": "A context panel identifies the subject of a conversation.",
+  "whenToUse": ["A thread relates to a specific listing, application or support case."],
+  "alternatives": [
+    {
+      "component": "chat-message",
+      "when": "The information is a point in the conversation timeline."
+    },
+    {
+      "component": "card",
+      "when": "Readers need to browse a collection of independent items."
+    }
+  ],
+  "do": ["Show just enough detail to distinguish similar cases and link to the record when available."],
+  "dont": ["Repeat a long record description above every reply."],
+  "content": ["Use a recognizable title and limit sensitive details in previews."]
+}

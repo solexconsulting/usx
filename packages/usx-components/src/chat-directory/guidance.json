@@ -1,0 +1,13 @@
+{
+  "overview": "A directory lets people find conversations or select recipients.",
+  "whenToUse": ["People move between an inbox, existing conversations and new contacts."],
+  "alternatives": [
+    {
+      "component": "chat",
+      "when": "People arrive in one ongoing conversation with a known recipient."
+    }
+  ],
+  "do": ["Distinguish opening a thread from selecting someone for a new message."],
+  "dont": ["Discard selected recipients or draft text when people return to the directory."],
+  "accessibility": ["Announce selection and unread state in words and preserve the return position."]
+}

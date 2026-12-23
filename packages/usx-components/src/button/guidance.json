@@ -1,0 +1,28 @@
+{
+  "overview": "A button gives an action a clear place on the page.",
+  "whenToUse": ["People want to perform an action, such as copying text, opening a dialog or saving changes."],
+  "alternatives": [
+    {
+      "component": "link",
+      "when": "The main purpose is to visit another page or download a document."
+    },
+    {
+      "component": "switch",
+      "when": "A setting takes effect immediately and its state should stay visible."
+    }
+  ],
+  "do": [
+    "Give the most important action visual priority.",
+    "Keep the label visible while a request is pending and prevent repeat submission."
+  ],
+  "dont": ["Give Save and Delete equal prominence side by side."],
+  "content": ["Name the outcome. “Save changes” and “Publish changes” set different expectations about who can see the result."],
+  "accessibility": ["Give an icon-only action a name that identifies its target, such as “Remove budget.pdf”."],
+  "related": ["button-group"],
+  "references": [
+    {
+      "title": "USWDS Button",
+      "url": "https://designsystem.digital.gov/components/button/"
+    }
+  ]
+}

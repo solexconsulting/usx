@@ -1,0 +1,23 @@
+{
+  "overview": "A required marker signals that an answer is necessary.",
+  "whenToUse": ["A form mixes mandatory and optional fields and uses an asterisk consistently."],
+  "alternatives": [
+    {
+      "component": "hint",
+      "when": "The answer becomes necessary only under a condition that needs explanation."
+    },
+    {
+      "component": "label",
+      "when": "Plain wording such as “Phone (optional)” is clearer for the few exceptions."
+    }
+  ],
+  "do": ["Explain the symbol in text before the first marked field."],
+  "dont": ["Use an asterisk alone to enforce validation or mark every choice in a required group."],
+  "accessibility": ["Expose the required state on the appropriate control and check that it agrees with the marker."],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

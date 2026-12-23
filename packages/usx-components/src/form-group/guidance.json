@@ -1,0 +1,23 @@
+{
+  "overview": "A form group keeps one control with its label, instructions and feedback.",
+  "whenToUse": ["A custom field needs the same spacing and error treatment as nearby fields."],
+  "alternatives": [
+    {
+      "component": "fieldset",
+      "when": "Several controls share a question."
+    },
+    {
+      "component": "input",
+      "when": "A standard text field already includes the needed label and feedback."
+    }
+  ],
+  "do": ["Keep the label, hint, error and control together in reading order."],
+  "dont": ["Wrap a field that already supplies a group just to add more spacing."],
+  "accessibility": ["Wire descriptions to the control. Visual grouping alone does not create an accessible relationship."],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

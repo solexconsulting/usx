@@ -1,0 +1,24 @@
+{
+  "overview": "Search submits a query to find resources within a defined scope.",
+  "whenToUse": ["People know a useful term but may not know where the content lives."],
+  "alternatives": [
+    {
+      "component": "combobox",
+      "when": "The person needs to select one known value."
+    },
+    {
+      "component": "data-table",
+      "when": "Filtering applies only to the currently displayed dataset."
+    }
+  ],
+  "do": ["Name the search scope and keep the submitted terms available for editing on the results page."],
+  "dont": ["Make users start over after a query returns no matches."],
+  "content": ["Distinguish “Search this site” from “Search applications” when both appear."],
+  "accessibility": ["Give each search region a distinct accessible name and provide a named submit control."],
+  "references": [
+    {
+      "title": "USWDS Search",
+      "url": "https://designsystem.digital.gov/components/search/"
+    }
+  ]
+}

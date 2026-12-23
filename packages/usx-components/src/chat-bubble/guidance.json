@@ -1,0 +1,13 @@
+{
+  "overview": "A bubble holds the body, attachments and reactions for one message.",
+  "whenToUse": ["A custom message layout already provides the sender, time and delivery context."],
+  "alternatives": [
+    {
+      "component": "chat-message",
+      "when": "The transcript needs a complete message including identity and actions."
+    }
+  ],
+  "do": ["Keep related attachments with their text and preserve intentional line breaks."],
+  "dont": ["Rely on the color or side of the bubble to identify the sender."],
+  "responsive": ["Test wrapping of long links and unbroken reference numbers."]
+}

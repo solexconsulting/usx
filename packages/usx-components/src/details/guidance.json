@@ -1,0 +1,22 @@
+{
+  "overview": "A disclosure expands optional information in the reading flow.",
+  "whenToUse": ["A single question or explanation helps only some readers."],
+  "alternatives": [
+    {
+      "component": "accordion",
+      "when": "Several related topics need a consistent set of headings."
+    },
+    {
+      "component": "hint",
+      "when": "Everyone needs the instruction before answering."
+    },
+    {
+      "component": "popover",
+      "when": "Brief context should open beside the trigger."
+    }
+  ],
+  "do": ["Name the hidden information, such as “Where to find your case number”."],
+  "dont": ["Hide a required step or a validation error behind a closed summary."],
+  "accessibility": ["Keep the summary keyboard operable and avoid nesting controls inside it."],
+  "related": ["summary"]
+}

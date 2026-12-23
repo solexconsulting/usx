@@ -1,0 +1,23 @@
+{
+  "overview": "One item pairs a heading button with its panel inside an accordion.",
+  "whenToUse": ["A question or topic has a self-contained answer within a set."],
+  "alternatives": [
+    {
+      "component": "details",
+      "when": "An isolated disclosure should work on its own."
+    },
+    {
+      "component": "section",
+      "when": "The information should always be visible."
+    }
+  ],
+  "do": ["Give each heading a distinct subject, such as “Documents for renewal”."],
+  "dont": ["Put links or other controls inside the heading button."],
+  "accessibility": ["Keep the heading and panel identifiers unique across the page."],
+  "references": [
+    {
+      "title": "USWDS Accordion",
+      "url": "https://designsystem.digital.gov/components/accordion/"
+    }
+  ]
+}

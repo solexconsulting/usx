@@ -1,0 +1,24 @@
+{
+  "overview": "A table aligns related values in rows and columns.",
+  "whenToUse": ["People compare records across consistent attributes with little interaction beyond sorting."],
+  "alternatives": [
+    {
+      "component": "data-table",
+      "when": "People need filtering, selection, grouping or paging controls."
+    },
+    {
+      "component": "list",
+      "when": "Each entry is a single independent fact."
+    }
+  ],
+  "do": ["Give the table a descriptive caption and put units in the column headings."],
+  "dont": ["Use a table to position unrelated content or encode missing values as zero."],
+  "accessibility": ["Identify row and column headers and check announcement of any sortable state."],
+  "responsive": ["Choose stacking for reading one record at a time and horizontal scrolling when alignment is essential."],
+  "references": [
+    {
+      "title": "USWDS Table",
+      "url": "https://designsystem.digital.gov/components/table/"
+    }
+  ]
+}

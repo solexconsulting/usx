@@ -1,0 +1,38 @@
+[data-guidance] .usx-guidance-advice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+
+.usx-guidance-advice > div {
+  border-inline-start: 0.25rem solid #70c998;
+  padding-inline: 1rem;
+}
+
+.usx-guidance-advice > div + div {
+  border-color: #f6a98d;
+}
+
+.sbdocs [data-guidance] .usx-guidance-advice :is(h3, h4) {
+  margin-top: 0;
+}
+
+.sbdocs [data-guidance] .usx-guidance-advice ul {
+  margin-bottom: 0;
+}
+
+[data-guidance] > details > summary {
+  color: #c9cdd3;
+  cursor: pointer;
+  padding-block: 0.65rem;
+  font-weight: bold;
+}
+
+[data-guidance] > details {
+  border-block-start: 1px solid #ffffff26;
+}
+
+[data-guidance] > details > summary:focus-visible {
+  outline: 2px solid currentcolor;
+}

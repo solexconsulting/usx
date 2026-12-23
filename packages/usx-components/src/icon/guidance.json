@@ -1,0 +1,23 @@
+{
+  "overview": "An icon reinforces a familiar meaning in a small space.",
+  "whenToUse": ["A symbol helps people scan repeated actions or categories."],
+  "alternatives": [
+    {
+      "component": "image",
+      "when": "A detailed illustration carries the message."
+    },
+    {
+      "component": "button",
+      "when": "An action needs its own named target."
+    }
+  ],
+  "do": ["Use the same symbol for the same action and pair unfamiliar icons with text."],
+  "dont": ["Expect people to distinguish similar actions by color or subtle shape changes alone."],
+  "accessibility": ["Hide decorative icons from assistive technology and name the enclosing control when an icon stands alone."],
+  "references": [
+    {
+      "title": "USWDS Icon",
+      "url": "https://designsystem.digital.gov/components/icon/"
+    }
+  ]
+}

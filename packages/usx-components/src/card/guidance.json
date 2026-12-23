@@ -1,0 +1,25 @@
+{
+  "overview": "A card previews one subject with an optional action.",
+  "whenToUse": ["People browse independent resources and need enough information to decide which to open."],
+  "alternatives": [
+    {
+      "component": "collection",
+      "when": "Titles and metadata are enough to scan many results."
+    },
+    {
+      "component": "table",
+      "when": "People compare the same attributes across records."
+    }
+  ],
+  "do": ["Give each card a distinguishing heading and one clear next step."],
+  "dont": ["Pack unrelated destinations or a complete multi-step process into one card."],
+  "accessibility": ["Use the heading level of the surrounding section and distinguish repeated action names."],
+  "responsive": ["Check that a long heading or missing image leaves the action reachable."],
+  "related": ["card-group"],
+  "references": [
+    {
+      "title": "USWDS Card",
+      "url": "https://designsystem.digital.gov/components/card/"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "overview": "In-page navigation links to headings within a long document.",
+  "whenToUse": ["People jump directly to named topics on the same page and may return to others."],
+  "alternatives": [
+    {
+      "component": "sidenav",
+      "when": "Destinations are separate pages."
+    },
+    {
+      "component": "back-to-top",
+      "when": "Readers only need a route to the beginning."
+    }
+  ],
+  "do": ["Use distinctive headings and scope the generated list to the main article."],
+  "dont": ["Include every minor heading or create links to sections that are hidden on arrival."],
+  "accessibility": ["Test each destination by keyboard and check that a sticky header leaves the targeted heading visible."],
+  "responsive": ["Ensure the article still makes sense when the navigation moves or is hidden."],
+  "references": [
+    {
+      "title": "USWDS In-page navigation",
+      "url": "https://designsystem.digital.gov/components/in-page-navigation/"
+    }
+  ]
+}

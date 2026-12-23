@@ -1,0 +1,23 @@
+{
+  "overview": "A memorable date separates month, day and year for a known date.",
+  "whenToUse": ["People can recall or transcribe a date, such as a date of birth."],
+  "alternatives": [
+    {
+      "component": "date-picker",
+      "when": "People need a calendar to choose an upcoming day."
+    },
+    {
+      "component": "input",
+      "when": "Only a year is needed."
+    }
+  ],
+  "do": ["Explain which date is requested and show the expected year format."],
+  "dont": ["Require a day or month when the service only uses the year."],
+  "accessibility": ["Use a group legend and label all three parts. Identify the part that needs correction."],
+  "references": [
+    {
+      "title": "USWDS Memorable date",
+      "url": "https://designsystem.digital.gov/components/memorable-date/"
+    }
+  ]
+}

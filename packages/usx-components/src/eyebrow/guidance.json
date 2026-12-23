@@ -1,0 +1,17 @@
+{
+  "overview": "An eyebrow adds a short context label above a title.",
+  "whenToUse": ["A title benefits from a series or category name, such as “Grant program” above “Rural broadband”."],
+  "alternatives": [
+    {
+      "component": "tag",
+      "when": "Readers need a distinct status such as “Closed”."
+    },
+    {
+      "component": "breadcrumb",
+      "when": "Readers need a path back up the site hierarchy."
+    }
+  ],
+  "do": ["Keep the title meaningful when read on its own."],
+  "dont": ["Put a long description or a second headline above the title."],
+  "accessibility": ["Read the combined heading aloud. Page includes its eyebrow in the heading name."]
+}

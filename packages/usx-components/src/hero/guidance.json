@@ -1,0 +1,18 @@
+{
+  "overview": "A hero gives a landing page a prominent introduction and a primary way to begin.",
+  "whenToUse": ["People need a clear starting point for a service, such as a program search."],
+  "alternatives": [
+    {
+      "component": "page",
+      "when": "People have already started a task and need a compact title."
+    },
+    {
+      "component": "villain",
+      "when": "A simple USWDS hero with a top-level heading and link is sufficient."
+    }
+  ],
+  "do": ["Choose one primary action or search and keep the invitation specific."],
+  "dont": ["Put essential information in a background image."],
+  "accessibility": ["Coordinate the heading level with Page and test text contrast over the full image."],
+  "responsive": ["Check the crop and reading order of secondary content on a phone."]
+}

@@ -1,0 +1,23 @@
+{
+  "overview": "The identifier connects a site to its parent organization and official resources.",
+  "whenToUse": ["A public service needs consistent agency identification and policy links at the end of its pages."],
+  "alternatives": [
+    {
+      "component": "footer",
+      "when": "People need service links, contact details or local navigation."
+    },
+    {
+      "component": "banner",
+      "when": "Visitors need to verify the site at the top of the page."
+    }
+  ],
+  "do": ["Verify the domain, agency names and link destinations with the service owner."],
+  "dont": ["Publish sample agency names, placeholder URLs or affiliations that do not apply."],
+  "accessibility": ["Ensure each agency is identified in text even when a logo is present."],
+  "references": [
+    {
+      "title": "USWDS Identifier",
+      "url": "https://designsystem.digital.gov/components/identifier/"
+    }
+  ]
+}

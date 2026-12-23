@@ -1,0 +1,22 @@
+{
+  "overview": "A popover reveals a small panel next to the control that opens it.",
+  "whenToUse": ["People need a short explanation or a few contextual actions without leaving their current position."],
+  "alternatives": [
+    {
+      "component": "tooltip",
+      "when": "A brief optional reminder needs no interaction."
+    },
+    {
+      "component": "details",
+      "when": "Readers benefit from expanded content staying in the flow."
+    },
+    {
+      "component": "modal",
+      "when": "People must resolve a decision before continuing."
+    }
+  ],
+  "do": ["Label the trigger by its purpose and keep the panel close to it."],
+  "dont": ["Put a long workflow in a panel that can disappear on outside interaction."],
+  "accessibility": ["Check keyboard access to the panel and return to the trigger after dismissal."],
+  "responsive": ["Test triggers near every viewport edge and verify no action is clipped."]
+}

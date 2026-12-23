@@ -1,0 +1,27 @@
+{
+  "overview": "A summary box highlights the most useful points from a longer page.",
+  "whenToUse": ["Readers need key facts or next steps before deciding how much detail to read."],
+  "alternatives": [
+    {
+      "component": "callout",
+      "when": "One note qualifies a nearby passage."
+    },
+    {
+      "component": "alert",
+      "when": "An event needs prompt attention."
+    },
+    {
+      "component": "summary",
+      "when": "A short label should open a disclosure."
+    }
+  ],
+  "do": ["Choose a meaningful heading and put the most actionable point first."],
+  "dont": ["Duplicate the full article or add competing summary boxes to each section."],
+  "content": ["Use short bullets and link to details where a qualification matters."],
+  "references": [
+    {
+      "title": "USWDS Summary box",
+      "url": "https://designsystem.digital.gov/components/summary-box/"
+    }
+  ]
+}

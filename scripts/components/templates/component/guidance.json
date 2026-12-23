@@ -1,0 +1,7 @@
+{
+  "overview": "TODO Explain what {{Name}} does.",
+  "whenToUse": ["TODO Describe a specific task."],
+  "alternatives": [{ "component": "TODO", "when": "TODO Explain when to choose this alternative." }],
+  "do": ["TODO Recommend a concrete practice."],
+  "dont": ["TODO Identify a common mistake."]
+}

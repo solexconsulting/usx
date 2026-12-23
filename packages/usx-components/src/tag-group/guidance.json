@@ -1,0 +1,24 @@
+{
+  "overview": "A tag group keeps several labels or applied filters together.",
+  "whenToUse": ["People need to see which categories or filters apply to the current item or results."],
+  "alternatives": [
+    {
+      "component": "checkbox-group",
+      "when": "People need to choose from all possible filters."
+    },
+    {
+      "component": "tag",
+      "when": "There is only one label."
+    }
+  ],
+  "do": ["Show a predictable order and update the results when someone removes a filter."],
+  "dont": ["Show duplicate labels that appear to remove the same condition."],
+  "accessibility": ["Keep focus on a logical remaining control after dismissal."],
+  "responsive": ["Let tags wrap without separating a label from its remove button."],
+  "references": [
+    {
+      "title": "USWDS Tag",
+      "url": "https://designsystem.digital.gov/components/tag/"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "overview": "An alert highlights a change or problem relevant to the current task.",
+  "whenToUse": ["People need to know a submission succeeded, failed or requires attention."],
+  "alternatives": [
+    {
+      "component": "error-message",
+      "when": "A single field needs correction."
+    },
+    {
+      "component": "site-alert",
+      "when": "The message affects visitors across the site."
+    },
+    {
+      "component": "modal",
+      "when": "Work must pause for a decision."
+    }
+  ],
+  "do": ["Lead with what happened and give a concrete next step near the affected content."],
+  "dont": ["Show several competing alerts or remove a message before people can act."],
+  "accessibility": ["Reserve urgent announcements for time-sensitive interruptions and avoid announcing the same error twice."],
+  "references": [
+    {
+      "title": "USWDS Alert",
+      "url": "https://designsystem.digital.gov/components/alert/"
+    }
+  ]
+}

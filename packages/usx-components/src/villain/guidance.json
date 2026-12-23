@@ -1,0 +1,16 @@
+{
+  "overview": "Villain presents a USWDS hero callout with a top-level heading and optional link.",
+  "whenToUse": ["A landing page uses the standard USWDS hero layout as its main introduction."],
+  "alternatives": [
+    {
+      "component": "hero",
+      "when": "The introduction needs a search field, secondary content or a different heading level."
+    },
+    {
+      "component": "page",
+      "when": "The page needs a plain task heading."
+    }
+  ],
+  "do": ["Keep the introduction short and name the destination of the call to action."],
+  "dont": ["Pair it with another primary heading or repeat it on every step of a form."]
+}

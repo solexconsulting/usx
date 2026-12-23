@@ -1,0 +1,17 @@
+{
+  "overview": "A single attachment represents a file shared in a message.",
+  "whenToUse": ["A transcript needs a file item with a name and optional preview or download."],
+  "alternatives": [
+    {
+      "component": "chat-attachments",
+      "when": "A message includes a set of files."
+    },
+    {
+      "component": "file-input",
+      "when": "People need to choose a local file for upload."
+    }
+  ],
+  "do": ["Show a recognizable filename and indicate when a download is still pending."],
+  "dont": ["Make an unavailable attachment look like an active download."],
+  "accessibility": ["Describe useful information in a preview and avoid repeating an adjacent filename."]
+}

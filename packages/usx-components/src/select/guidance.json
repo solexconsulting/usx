@@ -1,0 +1,28 @@
+{
+  "overview": "A select offers one choice from a compact native menu.",
+  "whenToUse": ["People can scan a familiar list in limited space without needing to compare all choices at once."],
+  "alternatives": [
+    {
+      "component": "radio-buttons",
+      "when": "A few answers benefit from being visible together."
+    },
+    {
+      "component": "combobox",
+      "when": "Typing would narrow a long list."
+    },
+    {
+      "component": "checkbox-group",
+      "when": "Multiple selections are allowed."
+    }
+  ],
+  "do": ["Provide a neutral prompt when the person needs to make an explicit choice."],
+  "dont": ["Let the first real option silently become an answer by default."],
+  "content": ["Sort choices in an order people expect, such as calendar order for months."],
+  "accessibility": ["Use a persistent label and test native keyboard selection."],
+  "references": [
+    {
+      "title": "USWDS Select",
+      "url": "https://designsystem.digital.gov/components/select/"
+    }
+  ]
+}

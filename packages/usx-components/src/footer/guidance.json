@@ -1,0 +1,23 @@
+{
+  "overview": "The footer offers important destinations at the end of a page.",
+  "whenToUse": ["Visitors who reach the end may need contact options, policies or other services."],
+  "alternatives": [
+    {
+      "component": "identifier",
+      "when": "The goal is to identify a parent agency and its official links."
+    },
+    {
+      "component": "header",
+      "when": "Primary navigation needs to be easy to find on entry."
+    }
+  ],
+  "do": ["Group links by recognizable tasks and keep support routes consistent across pages."],
+  "dont": ["Make the footer the only place to find the next step of a task."],
+  "responsive": ["Check that collapsed groups can be opened and followed on a phone."],
+  "references": [
+    {
+      "title": "USWDS Footer",
+      "url": "https://designsystem.digital.gov/components/footer/"
+    }
+  ]
+}

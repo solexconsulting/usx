@@ -2,6 +2,7 @@
 // Compiles src/contracts.js (the canonical CMS contract manifest) into a
 // plain dist/component-contracts.json for non-JS consumers (e.g. the SOLEX
 // CMS). Mirrors packages/usx-theme/build.js's theme-manifest.json emission.
+import { guidanceSchema, loadGuidance } from '../../../scripts/lib/design-guidance.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -12,11 +13,15 @@ const contractsPath = path.join(__dirname, '..', 'src', 'contracts.js');
 
 const { componentContracts } = await import(contractsPath);
 
+const { components: guidance, shared } = loadGuidance(Object.keys(componentContracts.components));
 fs.mkdirSync(distDir, { recursive: true });
-fs.writeFileSync(
-  path.join(distDir, 'component-contracts.json'),
-  JSON.stringify(componentContracts, null, 2) + '\n',
-  'utf8'
-);
+function writeJSON(name, value) {
+  fs.writeFileSync(path.join(distDir, name), JSON.stringify(value, null, 2) + '\n');
+}
 
-console.log(`Wrote ${Object.keys(componentContracts.components).length} component contracts to dist/component-contracts.json`);
+writeJSON('component-contracts.json', componentContracts);
+writeJSON('guidance.json', guidance);
+writeJSON('guidance.schema.json', guidanceSchema);
+writeJSON('design-guidance.json', shared);
+fs.writeFileSync(path.join(distDir, 'guidance.js'), `export default ${JSON.stringify(guidance)};\n`);
+console.log(`Wrote contracts and design guidance for ${Object.keys(guidance).length} components`);

@@ -1,0 +1,23 @@
+{
+  "overview": "A pagination summary reports the visible range and total number of results.",
+  "whenToUse": ["People need to understand where the displayed records fall within a known total."],
+  "alternatives": [
+    {
+      "component": "pagination-navigation",
+      "when": "People need controls to move between pages."
+    },
+    {
+      "component": "pagination",
+      "when": "A range and controls should be presented together."
+    }
+  ],
+  "do": ["Use a concrete unit such as “21–40 of 96 applications” and update the total when filters change."],
+  "dont": ["Show a range starting at 1 when no records match."],
+  "accessibility": ["Announce one concise update when results change, even if the range appears twice."],
+  "references": [
+    {
+      "title": "USWDS Pagination",
+      "url": "https://designsystem.digital.gov/components/pagination/"
+    }
+  ]
+}

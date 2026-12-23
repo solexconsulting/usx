@@ -1,0 +1,18 @@
+{
+  "overview": "An image communicates a visual detail or illustrates nearby content.",
+  "whenToUse": ["A photo or diagram helps people recognize something or understand a step."],
+  "alternatives": [
+    {
+      "component": "icon",
+      "when": "A simple symbol is enough."
+    },
+    {
+      "component": "avatar",
+      "when": "The purpose is to represent a participant."
+    }
+  ],
+  "do": ["Choose a crop that preserves the subject and put essential wording in page text."],
+  "dont": ["Embed instructions only inside an image."],
+  "accessibility": ["Describe the information the image adds. Use empty alternative text for decoration and name a linked image by its destination."],
+  "responsive": ["Inspect the smallest crop and provide appropriately sized sources."]
+}

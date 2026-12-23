@@ -1,0 +1,23 @@
+{
+  "overview": "A slider adjusts a value along a bounded scale.",
+  "whenToUse": ["People can judge an approximate setting by its effect, such as preview size."],
+  "alternatives": [
+    {
+      "component": "input",
+      "when": "An exact number matters."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "Only a few named levels are meaningful."
+    }
+  ],
+  "do": ["Show both endpoints, units and the current value. Preview the effect as the value changes."],
+  "dont": ["Make a precise monetary amount depend on pointer placement."],
+  "accessibility": ["Check keyboard increments and how the current value and units are announced."],
+  "references": [
+    {
+      "title": "USWDS Range slider",
+      "url": "https://designsystem.digital.gov/components/range-slider/"
+    }
+  ]
+}

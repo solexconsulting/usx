@@ -1,0 +1,24 @@
+{
+  "overview": "A text area gives people space for a multiline response.",
+  "whenToUse": ["People need to describe a situation or paste several lines of text."],
+  "alternatives": [
+    {
+      "component": "input",
+      "when": "The answer fits on one line."
+    },
+    {
+      "component": "character-count",
+      "when": "People need feedback about a hard length limit."
+    }
+  ],
+  "do": ["Size the initial area for a typical answer and retain line breaks on review."],
+  "dont": ["Ask for several independently validated values in one large box."],
+  "content": ["Explain the useful level of detail and flag information to leave out."],
+  "responsive": ["Check that editing the last line remains possible with a software keyboard open."],
+  "references": [
+    {
+      "title": "USWDS Text input",
+      "url": "https://designsystem.digital.gov/components/text-input/"
+    }
+  ]
+}

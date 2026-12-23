@@ -1,0 +1,23 @@
+{
+  "overview": "Breadcrumbs show the current location in a site hierarchy.",
+  "whenToUse": ["People arrive deep in a site and need a route to broader categories."],
+  "alternatives": [
+    {
+      "component": "step-indicator",
+      "when": "People are following an ordered workflow."
+    },
+    {
+      "component": "sidenav",
+      "when": "People need to move among sibling pages."
+    }
+  ],
+  "do": ["Use concise ancestor page titles in order from broadest to most specific."],
+  "dont": ["Reconstruct the visitor’s browsing history or make the current page link to itself."],
+  "responsive": ["If space is tight, retain a clear way to reach the parent."],
+  "references": [
+    {
+      "title": "USWDS Breadcrumb",
+      "url": "https://designsystem.digital.gov/components/breadcrumb/"
+    }
+  ]
+}

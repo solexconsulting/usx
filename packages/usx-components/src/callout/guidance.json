@@ -1,0 +1,20 @@
+{
+  "overview": "A callout separates a supporting note from surrounding content.",
+  "whenToUse": ["A short example, exception or explanation deserves emphasis within a topic."],
+  "alternatives": [
+    {
+      "component": "alert",
+      "when": "The message reports a change that needs attention."
+    },
+    {
+      "component": "summary-box",
+      "when": "Several key points summarize a longer page."
+    },
+    {
+      "component": "quote",
+      "when": "The text is a direct quotation."
+    }
+  ],
+  "do": ["Keep the note beside the passage it explains and identify why it matters."],
+  "dont": ["Style every paragraph as an exception or use border color as the only signal."]
+}

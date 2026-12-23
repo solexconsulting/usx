@@ -1,0 +1,27 @@
+{
+  "overview": "A hint gives brief instructions before someone answers.",
+  "whenToUse": ["A field needs an example, a format or an explanation of why information is requested."],
+  "alternatives": [
+    {
+      "component": "label",
+      "when": "The words identify the field itself."
+    },
+    {
+      "component": "error-message",
+      "when": "Someone has already entered an invalid response."
+    },
+    {
+      "component": "details",
+      "when": "Only a few people need a longer explanation."
+    }
+  ],
+  "do": ["Show an example in the expected format, such as “Use a four-digit year, like 2028.”"],
+  "dont": ["Put essential guidance in a placeholder that disappears while typing."],
+  "accessibility": ["Associate the hint with its control so it is announced alongside the label."],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

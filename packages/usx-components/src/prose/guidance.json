@@ -1,0 +1,23 @@
+{
+  "overview": "Prose applies consistent typography to a block of reading content.",
+  "whenToUse": ["An article or help section combines paragraphs, headings, links and lists."],
+  "alternatives": [
+    {
+      "component": "section",
+      "when": "A topic needs its own heading and actions."
+    },
+    {
+      "component": "summary-box",
+      "when": "A short set of takeaways should stand out."
+    }
+  ],
+  "do": ["Use semantic headings and lists and keep paragraphs focused on one idea."],
+  "dont": ["Wrap a whole application in article styles that alter forms and navigation."],
+  "responsive": ["Check line length on wide screens and wrapping of long URLs on small screens."],
+  "references": [
+    {
+      "title": "USWDS Prose",
+      "url": "https://designsystem.digital.gov/components/prose/"
+    }
+  ]
+}

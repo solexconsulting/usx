@@ -1,0 +1,28 @@
+{
+  "overview": "A step indicator shows progress through a sequence of pages.",
+  "whenToUse": ["People complete a predictable series of stages and benefit from knowing what remains."],
+  "alternatives": [
+    {
+      "component": "process-list",
+      "when": "People are reviewing the steps before starting."
+    },
+    {
+      "component": "task-list",
+      "when": "Tasks can be completed independently."
+    },
+    {
+      "component": "pagination",
+      "when": "People move through pages of equivalent results."
+    }
+  ],
+  "do": ["Keep step names stable and repeat the current task in a clear heading."],
+  "dont": ["Rely on the indicator as the only way to move forward or back."],
+  "accessibility": ["Communicate the current step in words as well as visually."],
+  "responsive": ["Preserve the current label and position when other step labels no longer fit."],
+  "references": [
+    {
+      "title": "USWDS Step indicator",
+      "url": "https://designsystem.digital.gov/components/step-indicator/"
+    }
+  ]
+}

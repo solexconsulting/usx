@@ -1,0 +1,26 @@
+{
+  "overview": "A process list explains the ordered stages of a task.",
+  "whenToUse": ["People need to understand what will happen before starting a multi-stage process."],
+  "alternatives": [
+    {
+      "component": "step-indicator",
+      "when": "People are already moving through a sequence."
+    },
+    {
+      "component": "task-list",
+      "when": "People can return to individual tasks and see their status."
+    },
+    {
+      "component": "list",
+      "when": "The sequence only needs short instructions."
+    }
+  ],
+  "do": ["Start each heading with an action and identify what people need to finish that stage."],
+  "dont": ["Imply that a step has been completed when the list only describes the process."],
+  "references": [
+    {
+      "title": "USWDS Process list",
+      "url": "https://designsystem.digital.gov/components/process-list/"
+    }
+  ]
+}

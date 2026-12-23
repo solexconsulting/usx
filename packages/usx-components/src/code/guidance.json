@@ -1,0 +1,17 @@
+{
+  "overview": "A code block preserves the formatting of a command or example.",
+  "whenToUse": ["Spacing, punctuation and separate lines matter for reading or reuse."],
+  "alternatives": [
+    {
+      "component": "copy-to-clipboard",
+      "when": "People only need to reuse a single value."
+    },
+    {
+      "component": "prose",
+      "when": "The example fits naturally in a sentence."
+    }
+  ],
+  "do": ["Identify the language or shell and verify that copied text runs as shown."],
+  "dont": ["Copy line numbers, shell prompts or example output into the command."],
+  "responsive": ["Keep long lines scrollable within the example so they do not widen the entire page."]
+}

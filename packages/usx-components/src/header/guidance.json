@@ -1,0 +1,25 @@
+{
+  "overview": "The site header provides identity and access to major destinations.",
+  "whenToUse": ["People moving between pages need a consistent starting point for navigation or search."],
+  "alternatives": [
+    {
+      "component": "page",
+      "when": "Only the title and introduction for this destination are needed."
+    },
+    {
+      "component": "sidenav",
+      "when": "Navigation applies to one section of the site."
+    }
+  ],
+  "do": ["Prioritize frequent tasks and make the home destination recognizable."],
+  "dont": ["Mirror internal department names when visitors look for services."],
+  "accessibility": ["Give multiple navigation regions distinct names and test opening and closing the menu by keyboard."],
+  "responsive": ["Check access to search and language choices in the collapsed header."],
+  "related": ["banner"],
+  "references": [
+    {
+      "title": "USWDS Header",
+      "url": "https://designsystem.digital.gov/components/header/"
+    }
+  ]
+}

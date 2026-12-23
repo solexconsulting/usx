@@ -1,0 +1,24 @@
+{
+  "overview": "A time picker supports entry or selection of a time of day.",
+  "whenToUse": ["People are scheduling within a day using predictable time intervals."],
+  "alternatives": [
+    {
+      "component": "input",
+      "when": "People are recording an exact historical time or a duration."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "Only a few appointment slots remain."
+    }
+  ],
+  "do": ["State the time zone and show how morning and afternoon are distinguished."],
+  "dont": ["Offer a list of unavailable times without explaining the scheduling limits."],
+  "accessibility": ["Check both typing and keyboard selection and provide a valid example after an error."],
+  "related": ["date-picker"],
+  "references": [
+    {
+      "title": "USWDS Time picker",
+      "url": "https://designsystem.digital.gov/components/time-picker/"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "overview": "A text input captures a single line of information.",
+  "whenToUse": ["People can supply a short free-form value such as a street name or account reference."],
+  "alternatives": [
+    {
+      "component": "text-area",
+      "when": "An answer may span several lines."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "There are a few fixed answers."
+    },
+    {
+      "component": "combobox",
+      "when": "The value must match an item in a long list."
+    }
+  ],
+  "do": [
+    "Match the field width and keyboard to the expected answer.",
+    "Preserve leading zeros in identifiers such as postal codes."
+  ],
+  "dont": ["Block paste or force people to retype a value already available to the service."],
+  "accessibility": ["Keep the label visible and support relevant autocomplete values."],
+  "related": [
+    "hint",
+    "error-message"
+  ],
+  "references": [
+    {
+      "title": "USWDS Text input",
+      "url": "https://designsystem.digital.gov/components/text-input/"
+    }
+  ]
+}

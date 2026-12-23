@@ -1,0 +1,20 @@
+{
+  "overview": "Pagination navigation supplies the controls for moving between result pages.",
+  "whenToUse": ["A custom results layout already provides its own count or page size selector."],
+  "alternatives": [
+    {
+      "component": "pagination",
+      "when": "A coordinated set of controls, count and page size options is needed."
+    }
+  ],
+  "do": ["Keep previous and next in a consistent order and show the current page distinctly."],
+  "dont": ["Offer navigation past a known last page."],
+  "accessibility": ["Give icon-only controls descriptive names and distinguish multiple navigation regions."],
+  "related": ["pagination-summary"],
+  "references": [
+    {
+      "title": "USWDS Pagination",
+      "url": "https://designsystem.digital.gov/components/pagination/"
+    }
+  ]
+}

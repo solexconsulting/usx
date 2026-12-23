@@ -1,0 +1,22 @@
+{
+  "overview": "A toggle presents mutually exclusive options as a compact group of radio controls.",
+  "whenToUse": ["People frequently switch among a few named modes, such as list and grid."],
+  "alternatives": [
+    {
+      "component": "switch",
+      "when": "There is one on or off preference."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "Options need longer descriptions."
+    },
+    {
+      "component": "tabs",
+      "when": "Each choice opens a distinct section of content."
+    }
+  ],
+  "do": ["Keep a clear selected state and label the group by what changes."],
+  "dont": ["Put unrelated commands or independent options in the same toggle."],
+  "accessibility": ["Verify arrow-key selection and provide a group name even when the visible context seems clear."],
+  "responsive": ["Check label fit at high zoom and switch to a vertical radio group if space runs out."]
+}

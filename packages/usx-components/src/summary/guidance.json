@@ -1,0 +1,17 @@
+{
+  "overview": "A summary provides the visible trigger for a disclosure.",
+  "whenToUse": ["People need a clear label for a Details or Popover panel."],
+  "alternatives": [
+    {
+      "component": "summary-box",
+      "when": "The goal is a visible synopsis of a longer document."
+    },
+    {
+      "component": "button",
+      "when": "The action is independent of a disclosure."
+    }
+  ],
+  "do": ["Make the text predict the hidden content, such as “How we calculate the fee”."],
+  "dont": ["Use a standalone summary outside its disclosure or place a second action inside it."],
+  "accessibility": ["Keep an obvious disclosure cue and verify the expanded state is announced."]
+}

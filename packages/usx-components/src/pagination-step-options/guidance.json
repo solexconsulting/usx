@@ -1,0 +1,23 @@
+{
+  "overview": "A page size selector lets readers choose how many results to see at once.",
+  "whenToUse": ["Some people scan many records while others need shorter pages."],
+  "alternatives": [
+    {
+      "component": "pagination",
+      "when": "A complete paging control should manage the result range as well."
+    },
+    {
+      "component": "pagination-navigation",
+      "when": "The page size is fixed."
+    }
+  ],
+  "do": ["Label the unit, such as “Rows per page”, and offer a small set of useful sizes."],
+  "dont": ["Offer a size the service cannot load or leave the reader on an empty page after a change."],
+  "accessibility": ["Communicate the new range after the size changes."],
+  "references": [
+    {
+      "title": "USWDS Pagination",
+      "url": "https://designsystem.digital.gov/components/pagination/"
+    }
+  ]
+}

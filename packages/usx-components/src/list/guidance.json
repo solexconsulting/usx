@@ -1,0 +1,27 @@
+{
+  "overview": "A list groups related items in a predictable reading order.",
+  "whenToUse": ["People scan distinct points or follow a short sequence."],
+  "alternatives": [
+    {
+      "component": "process-list",
+      "when": "Each step needs a heading and explanation."
+    },
+    {
+      "component": "collection",
+      "when": "Each item is a linked resource with metadata."
+    },
+    {
+      "component": "table",
+      "when": "Values need alignment across items."
+    }
+  ],
+  "do": ["Use an ordered list when changing the sequence would change the meaning."],
+  "dont": ["Simulate a list by typing bullet characters and line breaks into a paragraph."],
+  "content": ["Use parallel phrasing so readers can compare items quickly."],
+  "references": [
+    {
+      "title": "USWDS List",
+      "url": "https://designsystem.digital.gov/components/list/"
+    }
+  ]
+}

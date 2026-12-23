@@ -44,6 +44,8 @@ function withThemePreset(Story, context) {
   return React.createElement(ThemePreset, { Story, context });
 }
 
+const ComponentDocs = React.lazy(() => import('./ComponentDocs.jsx'));
+
 const preview = {
   decorators: [withThemePreset],
   parameters: {
@@ -52,7 +54,7 @@ const preview = {
         order: [
           'Start here', ['Overview', 'USX', 'USX React', 'USX Django', '*', 'Release Notes'],
           'Foundations', ['Getting Started', '*'],
-          'Design guidance', ['Page Anatomy', 'Research', ['Index', '*']],
+          'Design guidance', ['Essentials', ['Overview', 'Principles', 'Choosing components', '*'], 'Page Anatomy', 'Research', ['Index', '*']],
           'Components', 'Patterns', 'Pages', 'Charts', ['Getting Started', '*'],
           'Behavior', ['JavaScript Enhancement', 'Controlled Form Inputs', 'Unenhanced'],
           'Workshop',
@@ -68,6 +70,7 @@ const preview = {
       }
     },
     docs: {
+      page: () => React.createElement(React.Suspense, { fallback: null }, React.createElement(ComponentDocs)),
       theme: solexTheme,
       toc: {
         title: 'On this page',

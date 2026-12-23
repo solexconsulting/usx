@@ -1,0 +1,42 @@
+{
+  "overview": "A combobox filters a fixed list as people type and accepts one selection.",
+  "whenToUse": ["People recognize the item they want in a long list, such as a city or agency."],
+  "alternatives": [
+    {
+      "component": "radio-buttons",
+      "when": "People need to compare a handful of choices."
+    },
+    {
+      "component": "select",
+      "when": "The list is short enough to scan in a menu."
+    },
+    {
+      "component": "input",
+      "when": "An answer outside the list is valid."
+    },
+    {
+      "component": "checkbox-group",
+      "when": "People can choose several answers."
+    },
+    {
+      "component": "search",
+      "when": "The goal is to find matching resources."
+    }
+  ],
+  "do": [
+    "Test with realistic names, abbreviations and duplicate place names.",
+    "Keep the native list usable before search loads."
+  ],
+  "dont": [
+    "Require people to know internal codes to find an option.",
+    "Treat a typed search fragment as a confirmed selection."
+  ],
+  "content": ["Distinguish similar options with context, such as “Springfield, Illinois”."],
+  "accessibility": ["Associate a persistent label with the select ID. Check filtering, selection and clearing with a keyboard and a screen reader."],
+  "references": [
+    {
+      "title": "USWDS Combo box",
+      "url": "https://designsystem.digital.gov/components/combo-box/"
+    }
+  ]
+}

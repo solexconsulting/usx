@@ -1,0 +1,21 @@
+{
+  "overview": "The composer lets people prepare a message before sending it.",
+  "whenToUse": ["The recipient and conversation are already clear or can be selected before sending."],
+  "alternatives": [
+    {
+      "component": "text-area",
+      "when": "A form collects a single response."
+    },
+    {
+      "component": "chat",
+      "when": "The experience also needs a transcript and navigation."
+    }
+  ],
+  "do": [
+    "Preserve the draft and attachments when delivery fails.",
+    "Keep the intended recipient visible when switching threads."
+  ],
+  "dont": ["Send an unfinished draft when someone picks a suggestion or adds a file."],
+  "accessibility": ["Provide a named send control and explain how to insert a line break."],
+  "responsive": ["Check that the last typed line stays visible above the software keyboard."]
+}

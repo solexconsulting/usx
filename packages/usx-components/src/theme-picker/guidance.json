@@ -1,0 +1,17 @@
+{
+  "overview": "A theme picker lets people choose a visual preset.",
+  "whenToUse": ["A site offers different appearance preferences that people can preview."],
+  "alternatives": [
+    {
+      "component": "switch",
+      "when": "There is just one binary preference."
+    },
+    {
+      "component": "select",
+      "when": "People choose a nonvisual setting from a list."
+    }
+  ],
+  "do": ["Name each preset and let people return to the default appearance."],
+  "dont": ["Use an unlabeled color swatch as the only way to distinguish themes."],
+  "accessibility": ["Check control labels, focus indicators and feedback contrast in every selectable theme."]
+}

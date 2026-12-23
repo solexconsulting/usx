@@ -17,6 +17,10 @@
     ".": {
       "default": "./src/contracts.js"
     },
+    "./guidance": "./dist/guidance.js",
+    "./guidance.json": "./dist/guidance.json",
+    "./guidance.schema.json": "./dist/guidance.schema.json",
+    "./design-guidance.json": "./dist/design-guidance.json",
     "./contracts.json": "./dist/component-contracts.json"
   },
   "files": [

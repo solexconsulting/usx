@@ -1,0 +1,21 @@
+{
+  "overview": "Clickable gives a custom surface one native link or button target.",
+  "whenToUse": ["An entire visual item has one clear action or destination."],
+  "alternatives": [
+    {
+      "component": "link",
+      "when": "An inline text destination is enough."
+    },
+    {
+      "component": "button",
+      "when": "A standard action label fits."
+    },
+    {
+      "component": "card",
+      "when": "The item contains multiple independent actions."
+    }
+  ],
+  "do": ["Make the active surface apparent before hover and show focus around the target."],
+  "dont": ["Nest links, buttons or inputs inside the clickable surface."],
+  "accessibility": ["Keep the accessible name concise even when the surface includes supporting text."]
+}

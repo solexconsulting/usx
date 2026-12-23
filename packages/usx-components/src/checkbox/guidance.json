@@ -1,0 +1,24 @@
+{
+  "overview": "A checkbox records one independent choice.",
+  "whenToUse": ["People can opt in or leave an option unchecked before submitting a form."],
+  "alternatives": [
+    {
+      "component": "switch",
+      "when": "Changing a preference takes effect immediately."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "People must explicitly answer yes or no."
+    }
+  ],
+  "do": ["Phrase the label so its meaning is clear when checked, such as “Email me a receipt”."],
+  "dont": ["Preselect consent or use a double negative that makes opting out ambiguous."],
+  "accessibility": ["Check that clicking the full label changes the checked state."],
+  "related": ["checkbox-group"],
+  "references": [
+    {
+      "title": "USWDS Checkbox",
+      "url": "https://designsystem.digital.gov/components/checkbox/"
+    }
+  ]
+}

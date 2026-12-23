@@ -1,0 +1,23 @@
+{
+  "overview": "A field error helps a person repair an invalid response.",
+  "whenToUse": ["A particular answer is missing, invalid or inconsistent with another answer."],
+  "alternatives": [
+    {
+      "component": "hint",
+      "when": "People can avoid the problem with advance instructions."
+    },
+    {
+      "component": "alert",
+      "when": "A failure affects the whole submission."
+    }
+  ],
+  "do": ["Name the problem and offer a correction, such as “Enter a year with four digits.”"],
+  "dont": ["Blame the person or show only an internal error code."],
+  "accessibility": ["Associate the error with its field and expose the invalid state. Keep the original label available."],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

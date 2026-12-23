@@ -1,0 +1,23 @@
+{
+  "overview": "Side navigation shows the pages within a section of a site.",
+  "whenToUse": ["People need to move among related pages and see where the current one belongs."],
+  "alternatives": [
+    {
+      "component": "in-page-nav",
+      "when": "The destinations are headings on this page."
+    },
+    {
+      "component": "breadcrumb",
+      "when": "Only a path to ancestors is needed."
+    }
+  ],
+  "do": ["Mark the current destination and expose the surrounding branch."],
+  "dont": ["Repeat the entire site map beside every article."],
+  "responsive": ["Provide a reachable route to sibling pages when the sidebar collapses."],
+  "references": [
+    {
+      "title": "USWDS Side navigation",
+      "url": "https://designsystem.digital.gov/components/side-navigation/"
+    }
+  ]
+}

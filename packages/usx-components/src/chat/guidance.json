@@ -1,0 +1,22 @@
+{
+  "overview": "Chat brings messages, participants and replies together in a conversation.",
+  "whenToUse": ["People need an ongoing exchange with support, a group or an automated assistant."],
+  "alternatives": [
+    {
+      "component": "details",
+      "when": "One predictable question has a stable answer."
+    },
+    {
+      "component": "text-area",
+      "when": "People only need to send a single request for later review."
+    }
+  ],
+  "do": [
+    "Identify the recipient and expected response time before the first message.",
+    "Preserve drafts and provide a retry path after failed delivery."
+  ],
+  "dont": ["Mark a message as delivered before the service confirms it or pull readers away from older messages."],
+  "content": ["Identify automated replies and explain how to reach a person when available."],
+  "accessibility": ["Keep senders and thread context in reading order. Announce new activity without rereading the transcript."],
+  "responsive": ["Check that the composer and close control stay reachable with the phone keyboard open."]
+}

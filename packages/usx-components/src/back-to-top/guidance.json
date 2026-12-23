@@ -1,0 +1,17 @@
+{
+  "overview": "A back-to-top link returns readers to the start of a long page.",
+  "whenToUse": ["People often need the header or initial controls again after scrolling through results."],
+  "alternatives": [
+    {
+      "component": "in-page-nav",
+      "when": "People need shortcuts to several named sections."
+    },
+    {
+      "component": "skipnav",
+      "when": "Keyboard users need to bypass repeated navigation at the start."
+    }
+  ],
+  "do": ["Point to a stable target near the start and make the direction explicit."],
+  "dont": ["Cover actions near the bottom of a narrow viewport with a floating link."],
+  "accessibility": ["Verify where the next Tab lands after using the link."]
+}

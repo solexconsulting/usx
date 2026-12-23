@@ -1,0 +1,26 @@
+{
+  "overview": "The government banner explains how to recognize an official US government website.",
+  "whenToUse": ["The site belongs to a qualifying government organization and its domain and connection match the explanation."],
+  "alternatives": [
+    {
+      "component": "misc-banner",
+      "when": "A short environment or preview notice is needed."
+    },
+    {
+      "component": "site-alert",
+      "when": "A sitewide disruption needs attention."
+    }
+  ],
+  "do": ["Place the banner consistently at the top and verify the domain wording for the site."],
+  "dont": ["Reuse government identity cues on a demonstration that could be mistaken for a live service."],
+  "related": [
+    "header",
+    "identifier"
+  ],
+  "references": [
+    {
+      "title": "USWDS Banner",
+      "url": "https://designsystem.digital.gov/components/banner/"
+    }
+  ]
+}

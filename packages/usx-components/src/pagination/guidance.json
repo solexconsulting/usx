@@ -1,0 +1,31 @@
+{
+  "overview": "Pagination breaks a long result set into navigable pages.",
+  "whenToUse": ["People need manageable groups of results and a way to revisit a specific group."],
+  "alternatives": [
+    {
+      "component": "list",
+      "when": "All items fit comfortably in one scan."
+    },
+    {
+      "component": "step-indicator",
+      "when": "The sequence represents progress through a task."
+    },
+    {
+      "component": "pagination-navigation",
+      "when": "Only the page controls are needed in a custom layout."
+    }
+  ],
+  "do": [
+    "Keep the search query, filters and sort order when moving between pages.",
+    "Use a stable ordering so records stay findable."
+  ],
+  "dont": ["Show a last page or exact total when the service only knows whether another page exists."],
+  "accessibility": ["Identify the current page and announce the new result range after updates."],
+  "responsive": ["Prioritize previous and next controls on narrow screens."],
+  "references": [
+    {
+      "title": "USWDS Pagination",
+      "url": "https://designsystem.digital.gov/components/pagination/"
+    }
+  ]
+}

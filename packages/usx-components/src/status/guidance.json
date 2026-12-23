@@ -1,0 +1,21 @@
+{
+  "overview": "A status dot provides a compact visual cue beside a named state.",
+  "whenToUse": ["A repeated presence or availability signal complements nearby text."],
+  "alternatives": [
+    {
+      "component": "tag",
+      "when": "Readers need an explicit status word."
+    },
+    {
+      "component": "spinner",
+      "when": "An operation is in progress."
+    },
+    {
+      "component": "indicator",
+      "when": "A badge needs to sit on another element."
+    }
+  ],
+  "do": ["Pair the dot with a word such as “Available” and keep color meanings consistent."],
+  "dont": ["Use color or a pulsing animation as the only indication that something changed."],
+  "accessibility": ["Keep the meaning available when animation is reduced or colors are overridden."]
+}

@@ -1,0 +1,17 @@
+{
+  "overview": "A container aligns or wraps a group of elements within a region.",
+  "whenToUse": ["A local row or grid needs shared spacing and alignment."],
+  "alternatives": [
+    {
+      "component": "layout",
+      "when": "Width and sidebars apply to the page as a whole."
+    },
+    {
+      "component": "section",
+      "when": "A group of content has a distinct topic."
+    }
+  ],
+  "do": ["Let items wrap in reading order and use shared spacing values."],
+  "dont": ["Use visual positioning to reverse the logical order of controls."],
+  "responsive": ["Try the longest label at a narrow width before fixing column sizes."]
+}

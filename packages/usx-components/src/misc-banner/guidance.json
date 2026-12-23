@@ -1,0 +1,17 @@
+{
+  "overview": "A miscellaneous banner gives context about the current site or environment.",
+  "whenToUse": ["Visitors need a persistent reminder that they are using a preview or test environment."],
+  "alternatives": [
+    {
+      "component": "banner",
+      "when": "The purpose is official government site identification."
+    },
+    {
+      "component": "site-alert",
+      "when": "An urgent disruption affects everyone."
+    }
+  ],
+  "do": ["Name the environment and explain any consequence, such as “Practice site. Entries will be discarded.”"],
+  "dont": ["Style a routine announcement like an emergency or an official verification notice."],
+  "responsive": ["Keep the essential message visible when optional details collapse."]
+}

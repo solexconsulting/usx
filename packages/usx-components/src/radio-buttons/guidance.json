@@ -1,0 +1,28 @@
+{
+  "overview": "Radio buttons expose mutually exclusive answers together.",
+  "whenToUse": ["People need to compare a small set and choose one answer."],
+  "alternatives": [
+    {
+      "component": "checkbox-group",
+      "when": "Several answers may apply."
+    },
+    {
+      "component": "select",
+      "when": "Space is tight and the choices are familiar."
+    },
+    {
+      "component": "toggle",
+      "when": "Short labels switch between compact views."
+    }
+  ],
+  "do": ["Ask one question in the legend and give each option a distinct meaning."],
+  "dont": ["Preselect an answer when the person must make an explicit declaration."],
+  "content": ["Include “None of these” when the listed options may all be wrong."],
+  "accessibility": ["Test that the group has one shared name and arrow keys move between options."],
+  "references": [
+    {
+      "title": "USWDS Radio buttons",
+      "url": "https://designsystem.digital.gov/components/radio-buttons/"
+    }
+  ]
+}

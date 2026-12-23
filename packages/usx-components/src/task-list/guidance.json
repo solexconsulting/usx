@@ -1,0 +1,17 @@
+{
+  "overview": "A task list connects work items to their completion state and destination.",
+  "whenToUse": ["People can finish tasks in different orders and need to see what remains when they return."],
+  "alternatives": [
+    {
+      "component": "step-indicator",
+      "when": "Everyone follows a single fixed sequence."
+    },
+    {
+      "component": "process-list",
+      "when": "Readers only need an overview of the process."
+    }
+  ],
+  "do": ["Name each task with an action and update its status when progress is saved."],
+  "dont": ["Mark a task complete because someone visited it or leave prerequisites unexplained."],
+  "accessibility": ["Keep each status associated with its task in reading order."]
+}

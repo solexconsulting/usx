@@ -1,0 +1,16 @@
+{
+  "overview": "A quote distinguishes a person’s original words and credits the source.",
+  "whenToUse": ["The exact words of a speaker or publication matter to readers."],
+  "alternatives": [
+    {
+      "component": "callout",
+      "when": "An editorial note needs emphasis."
+    },
+    {
+      "component": "attribution",
+      "when": "Only the author or contributor needs to be credited."
+    }
+  ],
+  "do": ["Preserve context and give the speaker and source close to the passage."],
+  "dont": ["Present a paraphrase as a direct quotation or omit a qualification that changes its meaning."]
+}

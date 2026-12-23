@@ -1,0 +1,24 @@
+{
+  "overview": "A fieldset gives related controls a shared question or context.",
+  "whenToUse": ["Several inputs make up one answer, such as a mailing address."],
+  "alternatives": [
+    {
+      "component": "form-group",
+      "when": "One label, control and error form a single unit."
+    },
+    {
+      "component": "section",
+      "when": "A page region needs a heading and includes more than form controls."
+    }
+  ],
+  "do": ["Give the group a concise legend and each input a specific label."],
+  "dont": ["Wrap unrelated questions together just to draw a border."],
+  "accessibility": ["Listen to the legend with each field label and remove repetition."],
+  "related": ["legend"],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

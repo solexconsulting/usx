@@ -11,6 +11,26 @@ const { kind, version, props, required, enhancements, renderers } = button;
 
 For plain JSON, use `@solexllc/usx-contracts/contracts.json`. In Python, use `usx_django.get_contracts()`.
 
+## Design guidance
+
+Import recommendations separately in an editor or component picker. The same keys identify components in both manifests.
+
+```js
+import guidance from '@solexllc/usx-contracts/guidance';
+
+const { overview, whenToUse, alternatives, do: practices, dont: mistakes } = guidance.combobox;
+const choices = alternatives.map(({ component, when }) => ({
+  component,
+  when,
+  summary: guidance[component].overview,
+}));
+```
+
+- `@solexllc/usx-contracts/guidance.json` contains the same lookup, including subcomponents. Each entry may also supply `content`, `accessibility`, `responsive`, `related` component keys and `references`. See the [entry schema](../usx-components/guidance.schema.json), also exported as `./guidance.schema.json`.
+- `@solexllc/usx-contracts/design-guidance.json` includes shared topics with a title, introduction (`intro`), named sections and optional references. Its `comparisons` maps tasks to component keys. Read each component’s `whenToUse` for the comparison text.
+
+These are editorial recommendations. Use the contract manifest for validation and renderer requirements. Guidance may change independently of component versions. Pin the contracts package version to reproduce a particular edition. Older releases may lack these exports.
+
 ## Manifest structure
 
 The root contains `library` (`usx`), `schemaVersion`, `packages` and `components`. Look up a component by name, then use these fields.
@@ -175,4 +195,4 @@ Keep the complete manifest with saved content. To reproduce it, pin those releas
 
 Edit each component's [source config](../usx-components/README.md#edit-and-verify). Omit `kind` for reusable components. Declare `"kind": "subcomponent"` and nonempty `parents` for parts. Generation derives the reverse links and renderer bindings. Review the scaffold's empty enhancement list whenever adding behavior.
 
-Use a frozen pnpm install. The generator reads installed USWDS metadata, workspace package versions and Django project metadata. Run `pnpm --filter @solexllc/usx-contracts build` to regenerate `src/contracts.js` and emit `dist/component-contracts.json`. Run `pnpm generate:django` to embed the same manifest in Python.
+Use a frozen pnpm install. The generator reads installed USWDS metadata, workspace package versions and Django project metadata. Run `pnpm --filter @solexllc/usx-contracts build` to regenerate `src/contracts.js` and emit `dist/component-contracts.json` and the guidance exports. Run `pnpm generate:django` to embed the same manifest in Python.

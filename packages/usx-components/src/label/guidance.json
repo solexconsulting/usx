@@ -1,0 +1,23 @@
+{
+  "overview": "A label names one form control.",
+  "whenToUse": ["A field needs a persistent name that explains what to enter or select."],
+  "alternatives": [
+    {
+      "component": "legend",
+      "when": "A group of controls shares a question."
+    },
+    {
+      "component": "hint",
+      "when": "The text explains the format of the answer."
+    }
+  ],
+  "do": ["Use a short, specific name such as “Mailing address” and place it close to the field."],
+  "dont": ["Use placeholder text or a standalone icon as the only name."],
+  "accessibility": ["Match the label target to a unique control ID and verify activation by clicking the label."],
+  "references": [
+    {
+      "title": "USWDS Form",
+      "url": "https://designsystem.digital.gov/components/form/"
+    }
+  ]
+}

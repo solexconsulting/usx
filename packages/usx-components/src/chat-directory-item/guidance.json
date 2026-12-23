@@ -1,0 +1,17 @@
+{
+  "overview": "A directory item identifies one conversation or contact in a list.",
+  "whenToUse": ["A row needs a name, preview, activity time or selection state."],
+  "alternatives": [
+    {
+      "component": "chat-message",
+      "when": "A reader needs the full message and its delivery status."
+    },
+    {
+      "component": "attribution",
+      "when": "Only a name and role are needed."
+    }
+  ],
+  "do": ["Lead with the distinguishing name and reserve secondary text for useful context."],
+  "dont": ["Make a secondary row action accidentally open the conversation."],
+  "accessibility": ["Make the row destination and its action menu separately reachable and clearly named."]
+}

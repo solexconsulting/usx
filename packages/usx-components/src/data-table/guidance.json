@@ -1,0 +1,23 @@
+{
+  "overview": "A data table lets people explore records and act on rows.",
+  "whenToUse": ["People need to search, sort, page through or select records within a dataset."],
+  "alternatives": [
+    {
+      "component": "table",
+      "when": "Readers primarily compare values across a small set of columns."
+    },
+    {
+      "component": "collection",
+      "when": "Each result is a destination with a title and short description."
+    }
+  ],
+  "do": [
+    "Lead with a column that identifies each record.",
+    "Distinguish an empty dataset from a filter with no matches and offer a way to clear filters."
+  ],
+  "dont": ["Leave people guessing whether a bulk action affects this page or all matching records."],
+  "content": ["Include units in headers and use a caption that identifies the dataset and period."],
+  "accessibility": ["Verify sort direction, selection and result changes with a screen reader. Preserve focus when rows refresh."],
+  "responsive": ["Try stacked rows for reading one record at a time. Preserve column alignment when comparing values across records matters."],
+  "related": ["pagination"]
+}

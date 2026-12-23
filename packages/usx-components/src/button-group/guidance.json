@@ -1,0 +1,23 @@
+{
+  "overview": "A button group keeps related actions together.",
+  "whenToUse": ["People choose how to proceed at the same point, such as saving or canceling an edit."],
+  "alternatives": [
+    {
+      "component": "toggle",
+      "when": "One persistent option represents the selected mode."
+    },
+    {
+      "component": "button",
+      "when": "Only one action applies."
+    }
+  ],
+  "do": ["Put the primary action in a predictable position and use distinct labels."],
+  "dont": ["Place destructive actions immediately beside frequent safe actions."],
+  "responsive": ["Allow actions to stack in the same reading order when labels grow."],
+  "references": [
+    {
+      "title": "USWDS Button group",
+      "url": "https://designsystem.digital.gov/components/button-group/"
+    }
+  ]
+}

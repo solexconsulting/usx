@@ -1,0 +1,17 @@
+{
+  "overview": "An indicator positions a small badge relative to another element.",
+  "whenToUse": ["A count or cue belongs to a specific object, such as unread messages on an inbox icon."],
+  "alternatives": [
+    {
+      "component": "tag",
+      "when": "A visible label belongs in the text flow."
+    },
+    {
+      "component": "status",
+      "when": "A simple dot accompanies an existing state description."
+    }
+  ],
+  "do": ["Keep the badge close to its subject and update the count when the underlying state changes."],
+  "dont": ["Cover the target label or focus outline with a badge."],
+  "accessibility": ["Give a number context, such as “3 unread messages”, in the accessible text."]
+}

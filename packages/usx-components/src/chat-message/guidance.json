@@ -1,0 +1,17 @@
+{
+  "overview": "A message connects a sender, content and delivery state in the transcript.",
+  "whenToUse": ["People need to identify who said what, in which thread and whether it arrived."],
+  "alternatives": [
+    {
+      "component": "chat-bubble",
+      "when": "The surrounding layout already supplies identity and status."
+    },
+    {
+      "component": "alert",
+      "when": "The service itself needs to report a problem outside the conversation."
+    }
+  ],
+  "do": ["Keep replies connected to the original message and make failed delivery actionable."],
+  "dont": ["Group messages from different senders under one name or timestamp."],
+  "accessibility": ["Keep sender, message and delivery information in a meaningful reading order."]
+}

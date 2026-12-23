@@ -1,0 +1,23 @@
+{
+  "overview": "A live count shows how much room remains in a response.",
+  "whenToUse": ["A real character limit affects how someone drafts a title, description or answer."],
+  "alternatives": [
+    {
+      "component": "text-area",
+      "when": "People can write several lines without a hard limit."
+    },
+    {
+      "component": "input",
+      "when": "A short answer only needs a format example."
+    }
+  ],
+  "do": ["State the limit up front and let people edit a pasted answer down to size."],
+  "dont": ["Set an arbitrary maximum to make the page look tidy."],
+  "accessibility": ["Associate a label with the field and check announcements as the answer approaches and exceeds the limit."],
+  "references": [
+    {
+      "title": "USWDS Character count",
+      "url": "https://designsystem.digital.gov/components/character-count/"
+    }
+  ]
+}

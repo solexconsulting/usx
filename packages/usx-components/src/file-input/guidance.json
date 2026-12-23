@@ -1,0 +1,27 @@
+{
+  "overview": "A file input lets people choose local files to attach.",
+  "whenToUse": ["The service needs a document or image that people already have."],
+  "alternatives": [
+    {
+      "component": "text-area",
+      "when": "People can supply the same information directly in a short response."
+    },
+    {
+      "component": "file-list",
+      "when": "People only need to review files already selected."
+    }
+  ],
+  "do": [
+    "State accepted formats, size limits and file count before selection.",
+    "Offer a way to replace a rejected file without clearing valid ones."
+  ],
+  "dont": ["Describe choosing a file as a completed upload before transfer succeeds."],
+  "accessibility": ["Keep the file chooser usable without dragging and associate rejection messages with the control."],
+  "responsive": ["Try selecting a file from a phone and check that long filenames fit."],
+  "references": [
+    {
+      "title": "USWDS File input",
+      "url": "https://designsystem.digital.gov/components/file-input/"
+    }
+  ]
+}

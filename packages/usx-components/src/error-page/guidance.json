@@ -1,0 +1,17 @@
+{
+  "overview": "An error page gives people a way forward when a destination cannot be used.",
+  "whenToUse": ["A requested page is missing or a service failure prevents the entire task."],
+  "alternatives": [
+    {
+      "component": "alert",
+      "when": "People can recover while remaining on the current page."
+    },
+    {
+      "component": "error-message",
+      "when": "One answer needs correction."
+    }
+  ],
+  "do": ["Explain the situation in plain language and offer working routes back, search or support."],
+  "dont": ["Leave a dead end with only a status code or suggest retrying an action that could create duplicates."],
+  "content": ["Say whether work was saved when the service can confirm it."]
+}

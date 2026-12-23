@@ -1,0 +1,144 @@
+{
+  "principles": {
+    "title": "Design principles",
+    "intro": "Use these principles to decide what belongs on a page, how its parts work together and how to tell whether the design helps people.",
+    "sections": {
+      "Start with what people need to do": "Describe the goal in words someone using the interface would recognize. People may be trying to understand a topic, compare options, change a setting or find their way back. Each goal suggests a different design. Ask what someone should know or be able to do when they leave.",
+      "Make priorities clear": "Use order, headings, spacing and visual emphasis to show which information belongs together and what matters most. Give the main content a clear starting point. A reading page may need a strong heading and no prominent action at all. When several controls compete for attention, decide which one people need first.",
+      "Keep essential information in view": "Show what people need to make a decision at the point where they make it. Move occasional explanations into a disclosure when that makes the main content easier to scan. If people must open several panels to compare facts, put those facts together in the open.",
+      "Use familiar patterns consistently": "Use the same words, placement and behavior for the same purpose across pages. Start with existing USX components and shared theme values. A familiar control creates an expectation about what happens next. If the behavior changes, give people a visible clue before they act.",
+      "Give people control over changes": "Make the current state clear and distinguish actions that take effect immediately from changes that wait for confirmation. Let people go back, revise a choice or dismiss a panel without losing their place. Prefer an easy way to undo a reversible change. Explain lasting consequences before a hard-to-reverse action.",
+      "Support different ways to interact": "Consider how the same information and actions work with a keyboard, touch, speech, a screen reader or enlarged text. Preserve the order and meaning of content as the layout changes. Check that the task still works without color cues, hover or precise gestures.",
+      "Check the experience as a whole": "Try the design with real content, including very little content, long text and unavailable information. Ask people to pursue a goal without naming the control to use. Watch where they hesitate, backtrack or misunderstand a result. Use those observations to revise the words, order or behavior, then try the task again."
+    },
+    "references": [
+      {
+        "title": "USWDS design principles",
+        "url": "https://designsystem.digital.gov/design-principles/"
+      }
+    ]
+  },
+  "content": {
+    "title": "Content and plain language",
+    "intro": "Help people recognize what they need, understand their choices and predict what will happen next.",
+    "sections": {
+      "Answer the reader’s first question": "Lead with the information that determines what someone can do. Put a condition, limit or consequence before the choice it affects. Keep background and exceptions close enough to find when needed. If readers routinely miss a sentence, check its position before making the text bigger or bolder.",
+      "Write headings that work on their own": "Use the words people look for when scanning. A heading like “Who can see your profile” tells readers more than “Additional information”. Read just the page title and headings in sequence. A reader should be able to predict the contents of each section and skip directly to the right one.",
+      "Use one name for one thing": "Choose a familiar term and carry it through navigation, labels, hints and feedback. Switching between “favorites”, “saved items” and “bookmarks” can suggest three different features. Explain an unfamiliar term when it first matters and use the same term afterward.",
+      "Name the outcome of an action": "Start action labels with a verb and include the object when several actions are possible. “Remove from list” and “Delete file” have very different consequences. For links, name the destination or resource so the text makes sense when read apart from the surrounding paragraph.",
+      "Help people correct mistakes": "Describe the problem in terms people can act on. “Choose an end date after the start date” gives a way forward. “Invalid range” leaves the reader to infer the rule. Keep the message close to the relevant choice and say what happened to any work already done.",
+      "Leave room for other languages": "Keep sentences intact so translators can change word order and agreement. Account for singular, plural and empty states. Test long translated labels, different name orders, date formats and right-to-left text. Check that the most useful words remain visible when space is tight."
+    }
+  },
+  "accessibility": {
+    "title": "Accessibility",
+    "intro": "Review whether people can perceive, understand and operate the complete interface with the tools and settings they use.",
+    "sections": {
+      "Start with the reading order": "Read from the top of the page in document order. The purpose of the page, its major regions and the relationships between labels, instructions and controls should make sense without the visual layout. Inspect the heading list and landmarks with a screen reader. Give similar regions distinct names when they serve different purposes.",
+      "Give controls recognizable names": "Choose native controls that match the action. Keep the visible label in the accessible name so someone can speak the words they see. Distinguish repeated actions by their target. For example, a visible “Remove” button in a list can have the accessible name “Remove Blue from favorites”.",
+      "Follow focus through a complete task": "Set the pointer aside. Use Tab and Shift+Tab to move both ways, then operate each control with its expected keys. Watch where focus goes after opening a dialog, removing an item or correcting an error. Make sure the focused control stays visible beneath sticky regions and there is a keyboard route out of every panel.",
+      "Communicate state and change": "Pair color and icons with text or another recognizable cue. Check that assistive technology can identify which option is selected, whether a section is expanded and when an operation finishes. Listen for duplicated messages and interruptions while typing. Keep routine updates brief and leave focus with the person doing the work.",
+      "Check different display settings": "Review text, icons, boundaries and focus indicators in every supported theme, including selected and error states. Try enlarged text, high zoom and forced colors. With reduced motion enabled, verify that a change is still apparent when an animation is shortened or removed.",
+      "Combine automated and manual checks": "Use automated checks to catch recurring markup and contrast problems. Then try a complete path with the keyboard and a screen reader, including a mistake and recovery. Ask people who use assistive technology to try the design. Record the specific task, environment and point of difficulty so the team can reproduce it."
+    },
+    "references": [
+      {
+        "title": "W3C WCAG quick reference",
+        "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+      },
+      {
+        "title": "WAI-ARIA Authoring Practices patterns",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+      }
+    ]
+  },
+  "responsive": {
+    "title": "Responsive design",
+    "intro": "Adapt the layout to the available space while keeping the same information, actions and sense of place.",
+    "sections": {
+      "Choose the reading order first": "Arrange content in one column and decide what someone needs before they can understand the next item. Start with that document order. Add columns where simultaneous visibility helps people work, such as comparing results with filters. Check that keyboard focus still follows a sensible path when the columns appear.",
+      "Let the content determine when to change": "Resize the containing region gradually. Watch for the first place a label becomes ambiguous, a control collides with another or lines become hard to follow. Use shared breakpoints and spacing where they fit. Test components inside a narrow sidebar or drawer as well as on a narrow screen.",
+      "Decide what can move or collapse": "Keep the current selection, primary action and important feedback visible. Secondary options can move into a clearly named panel. If filters collapse, show whether any are active and offer a way to review them. Preserve choices when the screen rotates or a sidebar opens.",
+      "Protect comparisons and long values": "Stack fields when people read one item at a time. Keep columns aligned when they compare the same value across several items. Let a wide table or code sample scroll within its own region and make the overflow discoverable. Check that long names and identifiers remain distinguishable.",
+      "Test the space left for interaction": "Open the on-screen keyboard in portrait and landscape. Try the last field, its error message and the action that follows. Check that fixed headers, launchers and footers leave enough room to see the active control. Repeat with enlarged text and with a pointer that cannot hover."
+    }
+  },
+  "interaction": {
+    "title": "Interaction and behavior",
+    "intro": "Match each control to the effect it has and make changes in state, focus and location predictable.",
+    "sections": {
+      "Choose the behavior before the appearance": "Use a link for a destination people may want to bookmark or open in another tab. Use a button for a command such as opening a dialog or copying text. Use a selection control when the choice itself should remain visible. Two elements can look equally prominent and still need different behavior.",
+      "Distinguish focus, selection and activation": "Focus shows where the next keyboard action will go. Selection shows a current choice. Activation carries out an action. In USX Tabs, arrow keys move focus so people can inspect the labels before selecting a panel with Enter or Space. Make both the focused tab and the selected tab easy to identify.",
+      "Decide when a change takes effect": "Immediate updates work well for reversible preferences and previews. An explicit Apply action helps when people coordinate several settings or an update takes time. Keep the pending choices visible and explain what Cancel restores. Avoid moving someone to a new page just because they explored an option.",
+      "Match the interruption to the decision": "Keep supporting information in the page when people need to consult it while working. Use a dialog when the surrounding task genuinely needs to pause. Give the panel a clear purpose, a way to finish and a way to leave. On close, return focus to the opener or the next logical control.",
+      "Provide more than one way to reach an action": "Make actions discoverable without hover. Offer a visible alternative to dragging, swiping or holding a pointer in place. Test repeated activation while an update is pending and make sure it cannot create an unintended second result.",
+      "Plan for delayed or unavailable scripts": "Inspect the initial markup before enhancements load. A native select can still offer choices before Combobox adds filtering. Identify which other tasks remain possible and where the interface depends on a script. Give people a usable alternative or a clear recovery path if an essential control cannot start."
+    }
+  },
+  "forms": {
+    "title": "Forms and validation",
+    "intro": "Make each question easy to understand, answer and correct without losing progress.",
+    "sections": {
+      "Decide which questions belong together": "For each field, identify how the answer will be used and whether it is already available. Remove unnecessary questions. Group related inputs under a shared heading or legend, and order them so people can answer from top to bottom. Keep a short, closely related set together when people benefit from reviewing the answers at once.",
+      "Match the control to the answer": "A few visible options help people compare choices. A searchable list helps them locate a familiar value among many. A text field gives room for an answer you cannot predict. Consider whether people know the answer by heart, need to look it up or need to weigh alternatives.",
+      "Put instructions where people need them": "Give each field a persistent label. Use a hint for a format, example or reason for asking. Make required and optional fields clear before entry. When a choice reveals another question, place it immediately after the choice and explain what happens to that answer if the person changes their mind.",
+      "Accept reasonable ways of answering": "Allow pasting and common variations in spacing or punctuation where the meaning is clear. Preserve significant characters such as leading zeros in identifiers. If two interpretations are plausible, ask for clarification or show the interpreted value for review before committing it.",
+      "Choose when to validate": "Give useful feedback while someone types when it helps them adjust, such as a remaining character count. Wait to flag an incomplete answer until the person has had a chance to finish it. Recheck constraints when the form is submitted and make sure the final rules match the instructions people saw.",
+      "Make corrections easy to find": "Keep entered values available for editing. Place a specific correction beside each affected control and associate it with the field. After an unsuccessful submission with several errors, provide a summary that links to the fields in reading order. Follow each link by keyboard and verify that the person can resume editing immediately."
+    },
+    "references": [
+      {
+        "title": "W3C forms tutorial",
+        "url": "https://www.w3.org/WAI/tutorials/forms/"
+      }
+    ]
+  },
+  "feedback": {
+    "title": "Feedback and system states",
+    "intro": "Show what changed, what remains uncertain and what people can do next.",
+    "sections": {
+      "Choose how much attention to ask for": "Put feedback next to the action or content it concerns. A change to one field belongs near that field. A problem affecting a whole page deserves a visible notice near the start. Interrupt with a dialog only when a decision is needed before work can continue.",
+      "Show that work is in progress": "Acknowledge the action promptly and prevent unintended repeats. Name the operation when the surrounding context is unclear. Use a progress value only when it reflects actual work completed. If the wait may be long, explain whether people can continue elsewhere, leave or cancel.",
+      "Distinguish different kinds of empty states": "An empty list on a first visit can explain what will appear there and how to add the first item. An empty search should preserve the query and offer a way to adjust it. If the list could not be loaded, say so and offer a retry. Showing a count of zero would suggest the load succeeded.",
+      "Confirm the result where it matters": "For a small, reversible change, an updated label or count may be enough. For a change with lasting consequences, give a clear confirmation that names the affected item and explains what follows. Leave important details available long enough to read, copy or revisit.",
+      "Handle partial and uncertain outcomes": "If only some items changed, identify which succeeded and let people retry the rest. When a connection drops before confirmation, the outcome may still be unknown. Offer a way to check the current state before repeating an action that could happen twice.",
+      "Keep updates understandable over time": "Replace stale messages when the state changes. Keep routine updates from stealing focus and announce meaningful changes once. Try a slow response followed by a fast one. Check that an older response cannot replace newer results or leave a misleading success message on screen."
+    }
+  },
+  "data": {
+    "title": "Data presentation",
+    "intro": "Choose a display based on what people need to find, compare, understand or act on.",
+    "sections": {
+      "Start with the question": "If someone needs one value, state it with its unit and context. Use a list to scan names and summaries, a table to compare exact values across items and a chart to reveal a pattern over time or across groups. When people need both a pattern and exact values, pair a short explanation with a table they can reach.",
+      "Explain what the values represent": "Name the population, period, source and units wherever they affect interpretation. Give percentages a clear denominator. A change from 20% to 25% is an increase of 5 percentage points, or 25% relative to the starting value. Choose the description that answers the reader’s question and label it explicitly.",
+      "Make comparisons fair": "Put comparable values in the same column and use consistent precision and units. Keep category order and chart scales consistent across related views when people compare them. If the scale, time period or population changes, call attention to the difference before readers draw a conclusion.",
+      "Distinguish missing values from zero": "A zero can be a measured result. A blank may mean the value is unknown, unavailable, withheld or irrelevant. Use clear labels for the distinctions that matter and explain any shorthand. Check how missing values affect totals, sorting and charts.",
+      "Keep the current view understandable": "Make active filters, sorting and the number of matching items easy to find. Explain whether a total describes all items or only the visible subset. When a display updates, preserve the reader’s position where possible and give them a clear way back to the full set.",
+      "Clarify what a bulk action affects": "Distinguish selecting the current page from selecting every match. Show the selected count near the action and explain whether selections persist across pages or filter changes. Before a consequential action, let people review the affected items, including those outside the current view."
+    }
+  },
+  "navigation": {
+    "title": "Navigation",
+    "intro": "Help people recognize where they are, choose a destination and return to a useful place.",
+    "sections": {
+      "Organize around recognizable destinations": "Group related content using terms visitors know. Put frequent destinations where people can find them quickly. To check a proposed structure, show only the navigation labels and ask where someone would go for a particular piece of information. Repeated hesitation between two labels suggests that their meanings overlap.",
+      "Choose the right scope": "Use site navigation for major areas and side navigation for neighboring pages within one area. Breadcrumbs show the path to broader categories. In-page navigation jumps to headings in a long document. Give each region a distinct purpose and name so people can tell which part of the site it controls.",
+      "Make the current location clear": "Use a page title and heading that match the destination people chose. Mark the current item in navigation visually and programmatically. Open a direct link in a fresh session and check whether a visitor can identify the topic, find related material and reach a broader section without relying on browser history.",
+      "Decide what deserves a destination": "Give content a stable address when people need to share it, bookmark it or return to it later. Use a section link when the surrounding document gives important context. Tabs suit a few related views on the same page. Check that opening a link to a particular section makes that section visible.",
+      "Preserve the route back": "After someone follows a result and comes back, restore the query, filters, result page and reading position where possible. Test Back and Forward from several points in the journey. Keep a route to the parent section available even when someone arrived from another site.",
+      "Keep navigation usable when space changes": "When a menu collapses, give the opener a recognizable label and show whether the menu is open. Make the current location and key destinations available in both layouts. Open the menu by keyboard, move through its links, dismiss it and check that focus returns to a useful place."
+    }
+  },
+  "comparisons": {
+    "Start an action or visit a destination": ["button", "link", "clickable", "button-group"],
+    "Choose from a set": ["radio-buttons", "select", "combobox", "toggle", "checkbox-group"],
+    "Set a preference": ["checkbox", "switch", "swap"],
+    "Enter a date or time": ["memorable-date", "date-picker", "date-range-picker", "time-picker"],
+    "Explain or reveal information": ["hint", "tooltip", "details", "accordion", "popover"],
+    "Report a change or request a decision": ["error-message", "alert", "site-alert", "modal", "drawer", "error-page"],
+    "Organize a page": ["layout", "page", "section", "tabs", "summary-box"],
+    "Display a set of records": ["list", "collection", "card-group", "table", "data-table"],
+    "Show work and progress": ["spinner", "process-list", "step-indicator", "task-list"],
+    "Find a destination": ["breadcrumb", "sidenav", "in-page-nav", "pagination", "search"]
+  }
+}

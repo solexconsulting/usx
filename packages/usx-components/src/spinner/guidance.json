@@ -1,0 +1,17 @@
+{
+  "overview": "A spinner communicates activity while a result is pending.",
+  "whenToUse": ["An operation takes noticeable time and its completion percentage is unknown."],
+  "alternatives": [
+    {
+      "component": "status",
+      "when": "A stable presence state is being shown."
+    },
+    {
+      "component": "alert",
+      "when": "The operation has finished or needs an explanation of failure."
+    }
+  ],
+  "do": ["Say what is happening, such as “Loading applications”, and replace the spinner on completion or failure."],
+  "dont": ["Leave people waiting indefinitely without a recovery path."],
+  "accessibility": ["Expose a text status and avoid repeatedly announcing animation frames."]
+}

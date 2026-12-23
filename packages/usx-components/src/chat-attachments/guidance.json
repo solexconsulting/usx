@@ -1,0 +1,13 @@
+{
+  "overview": "An attachment list groups the files that belong to one message.",
+  "whenToUse": ["A reader needs to distinguish files sent together from files in earlier messages."],
+  "alternatives": [
+    {
+      "component": "file-list",
+      "when": "People are reviewing or removing files before sending."
+    }
+  ],
+  "do": ["Keep files in the message that introduced them and preserve their order."],
+  "dont": ["Let a preview push the file name and download out of reach."],
+  "responsive": ["Test a mix of portrait images and long filenames in a narrow bubble."]
+}

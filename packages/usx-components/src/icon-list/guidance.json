@@ -1,0 +1,23 @@
+{
+  "overview": "An icon list gives each item a visual cue.",
+  "whenToUse": ["Repeated symbols help distinguish categories, benefits or instructions."],
+  "alternatives": [
+    {
+      "component": "list",
+      "when": "The icons add no useful information."
+    },
+    {
+      "component": "process-list",
+      "when": "The order of substantial steps matters."
+    }
+  ],
+  "do": ["Use a small, consistent icon vocabulary and align each symbol with its text."],
+  "dont": ["Replace the words “Included” or “Excluded” with unexplained checkmarks and crosses."],
+  "accessibility": ["Read the list without the icons and verify that each item still makes sense."],
+  "references": [
+    {
+      "title": "USWDS Icon list",
+      "url": "https://designsystem.digital.gov/components/icon-list/"
+    }
+  ]
+}

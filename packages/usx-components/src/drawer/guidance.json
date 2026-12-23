@@ -1,0 +1,22 @@
+{
+  "overview": "A drawer opens a temporary dialog at the edge of the viewport.",
+  "whenToUse": ["People need room for a focused secondary task, such as editing result filters."],
+  "alternatives": [
+    {
+      "component": "modal",
+      "when": "A brief decision must interrupt the task."
+    },
+    {
+      "component": "section",
+      "when": "People must interact with the surrounding page while editing."
+    },
+    {
+      "component": "page",
+      "when": "The task needs several steps or a link of its own."
+    }
+  ],
+  "do": ["Keep the title and route back clear. Explain what applying or canceling will change."],
+  "dont": ["Require an action without providing an accessible way to finish or leave."],
+  "accessibility": ["Test initial focus, dismissal and return to the opener in supported browsers."],
+  "responsive": ["Check that the footer leaves enough scrollable space at high zoom."]
+}

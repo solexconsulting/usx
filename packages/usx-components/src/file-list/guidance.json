@@ -1,0 +1,18 @@
+{
+  "overview": "A file list shows which files are in the current set.",
+  "whenToUse": ["People need to check attachments and remove a mistaken selection."],
+  "alternatives": [
+    {
+      "component": "file-input",
+      "when": "People still need to browse for a file."
+    },
+    {
+      "component": "collection",
+      "when": "People are browsing published resources with descriptions."
+    }
+  ],
+  "do": ["Show distinguishing filenames and sizes before submission."],
+  "dont": ["Offer removal for a file the person cannot change."],
+  "accessibility": ["Include the filename in each remove action and check focus after removing the last item."],
+  "responsive": ["Preserve the extension when wrapping a long name."]
+}

@@ -1,0 +1,24 @@
+{
+  "overview": "A site alert draws attention to a disruption across a service.",
+  "whenToUse": ["Most visitors need to know about an outage, closure or time-sensitive change."],
+  "alternatives": [
+    {
+      "component": "alert",
+      "when": "Only the current task is affected."
+    },
+    {
+      "component": "misc-banner",
+      "when": "An ongoing environment label needs no urgent response."
+    }
+  ],
+  "do": ["State the affected service, relevant times and available alternatives. Remove the notice when resolved."],
+  "dont": ["Use the most prominent alert area for routine promotions or stack duplicate notices."],
+  "accessibility": ["Avoid interrupting readers with an unchanged announcement on every update."],
+  "responsive": ["Check that a sticky notice leaves room for content and focused controls at high zoom."],
+  "references": [
+    {
+      "title": "USWDS Site alert",
+      "url": "https://designsystem.digital.gov/components/site-alert/"
+    }
+  ]
+}

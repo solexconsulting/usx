@@ -1,0 +1,18 @@
+{
+  "overview": "The chat window provides a launcher, heading and controls around custom conversation content.",
+  "whenToUse": ["An application needs the chat shell but supplies its own transcript or directory."],
+  "alternatives": [
+    {
+      "component": "chat",
+      "when": "People need the integrated composer, history and messaging behavior."
+    },
+    {
+      "component": "drawer",
+      "when": "A temporary panel contains a separate task unrelated to conversation."
+    }
+  ],
+  "do": ["Identify the conversation in the heading and keep a clear route back from a thread."],
+  "dont": ["Let a floating launcher obscure a submit button or an error message."],
+  "accessibility": ["Name icon-only launchers and verify keyboard return on close."],
+  "responsive": ["Check the full-screen view with a long title and the keyboard open."]
+}

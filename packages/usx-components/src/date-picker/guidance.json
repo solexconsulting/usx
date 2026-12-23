@@ -1,0 +1,23 @@
+{
+  "overview": "A date picker combines typed entry with a calendar for one date.",
+  "whenToUse": ["The weekday or nearby dates matter when scheduling an appointment."],
+  "alternatives": [
+    {
+      "component": "memorable-date",
+      "when": "People know a date by heart, such as a birth date."
+    },
+    {
+      "component": "date-range-picker",
+      "when": "The task needs a start and an end."
+    }
+  ],
+  "do": ["Show a format example and explain unavailable dates before selection."],
+  "dont": ["Make people page through years of calendars to enter a known date."],
+  "accessibility": ["Verify typing, opening the calendar, selecting a date and returning to the field with the keyboard."],
+  "references": [
+    {
+      "title": "USWDS Date picker",
+      "url": "https://designsystem.digital.gov/components/date-picker/"
+    }
+  ]
+}

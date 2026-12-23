@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "USX component design guidance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overview", "whenToUse", "alternatives", "do", "dont"],
+  "properties": {
+    "overview": { "$ref": "#/definitions/text" },
+    "whenToUse": { "$ref": "#/definitions/list" },
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["component", "when"],
+        "additionalProperties": false,
+        "properties": {
+          "component": { "$ref": "#/definitions/text" },
+          "when": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "do": { "$ref": "#/definitions/list" },
+    "dont": { "$ref": "#/definitions/list" },
+    "content": { "$ref": "#/definitions/list" },
+    "accessibility": { "$ref": "#/definitions/list" },
+    "responsive": { "$ref": "#/definitions/list" },
+    "related": { "$ref": "#/definitions/list" },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["title", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "$ref": "#/definitions/text" },
+          "url": { "type": "string", "pattern": "^https://[^\\s/]+/\\S*$" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "text": { "type": "string", "pattern": "^(?!TODO)\\S" },
+    "list": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/text" }
+    }
+  }
+}

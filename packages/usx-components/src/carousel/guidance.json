@@ -1,0 +1,18 @@
+{
+  "overview": "A carousel lets people advance through a sequence of items in one space.",
+  "whenToUse": ["People choose to browse several related views, such as photos of one place."],
+  "alternatives": [
+    {
+      "component": "card-group",
+      "when": "Every item deserves immediate visibility."
+    },
+    {
+      "component": "image",
+      "when": "One image communicates the idea."
+    }
+  ],
+  "do": ["Give the set a useful name and make the position and direction controls clear."],
+  "dont": ["Hide the only route to an important service on a later slide or force automatic movement."],
+  "accessibility": ["Check slide changes by keyboard, including the announced position and the focus order of offscreen content."],
+  "responsive": ["Keep visible controls available alongside any swipe interaction."]
+}

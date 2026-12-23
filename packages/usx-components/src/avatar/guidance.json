@@ -1,0 +1,18 @@
+{
+  "overview": "An avatar gives a person or organization a compact visual identity.",
+  "whenToUse": ["People scan repeated names in a conversation or directory."],
+  "alternatives": [
+    {
+      "component": "attribution",
+      "when": "The name and role should be the main content."
+    },
+    {
+      "component": "image",
+      "when": "The picture itself is the subject."
+    }
+  ],
+  "do": ["Provide a recognizable fallback such as initials for missing photos."],
+  "dont": ["Rely on initials alone to distinguish people with the same name."],
+  "accessibility": ["Name a linked avatar by its destination. Avoid repeating a name already spoken as part of the same link."],
+  "related": ["avatar-group"]
+}

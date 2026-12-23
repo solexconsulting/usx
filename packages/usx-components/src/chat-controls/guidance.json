@@ -1,0 +1,17 @@
+{
+  "overview": "Conversation controls offer suggested questions or a small set of replies.",
+  "whenToUse": ["Predictable next steps can save typing during an exchange."],
+  "alternatives": [
+    {
+      "component": "chat-composer",
+      "when": "People need to describe their situation freely."
+    },
+    {
+      "component": "radio-buttons",
+      "when": "A formal answer needs review before submission."
+    }
+  ],
+  "do": ["Distinguish a suggested question from an answer to a prompt and show what happens after selection."],
+  "dont": ["Force people into a suggested path when none of the answers apply."],
+  "responsive": ["Let options wrap while keeping each label readable."]
+}

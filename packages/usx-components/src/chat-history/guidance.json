@@ -1,0 +1,13 @@
+{
+  "overview": "History controls help readers retrieve earlier messages without losing their place.",
+  "whenToUse": ["A transcript loads in batches or an earlier request can fail."],
+  "alternatives": [
+    {
+      "component": "chat",
+      "when": "The full history is already available and the standard transcript is sufficient."
+    }
+  ],
+  "do": ["Preserve the visible message when prepending history and leave a retry control after failure."],
+  "dont": ["Report the beginning of a conversation when loading failed."],
+  "accessibility": ["Keep a keyboard route to earlier messages even when scrolling loads them automatically."]
+}

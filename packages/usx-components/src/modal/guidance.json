@@ -1,0 +1,31 @@
+{
+  "overview": "A modal pauses work on the page for a focused decision.",
+  "whenToUse": ["Continuing without an answer risks a significant mistake, such as discarding unsaved work."],
+  "alternatives": [
+    {
+      "component": "alert",
+      "when": "People can continue after reading a message."
+    },
+    {
+      "component": "drawer",
+      "when": "A temporary panel needs room for supporting controls."
+    },
+    {
+      "component": "page",
+      "when": "The task involves several steps or needs a shareable address."
+    }
+  ],
+  "do": [
+    "Explain what will change and provide a safe way back.",
+    "Name the consequence in the action, such as “Discard draft”."
+  ],
+  "dont": ["Interrupt routine progress with repeated confirmations or stack dialogs."],
+  "accessibility": ["Check that focus enters the dialog, stays inside and returns to a logical control on close."],
+  "responsive": ["Test long translations and zoom so all actions remain reachable."],
+  "references": [
+    {
+      "title": "USWDS Modal",
+      "url": "https://designsystem.digital.gov/components/modal/"
+    }
+  ]
+}

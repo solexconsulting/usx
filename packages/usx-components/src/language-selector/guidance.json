@@ -1,0 +1,24 @@
+{
+  "overview": "A language selector takes people to an available translation.",
+  "whenToUse": ["Equivalent content is available in multiple languages and people can switch while reading."],
+  "alternatives": [
+    {
+      "component": "link",
+      "when": "Only one resource or a limited summary has been translated."
+    },
+    {
+      "component": "select",
+      "when": "Language is an account preference saved with other settings."
+    }
+  ],
+  "do": ["Use language names in their own languages and keep the selector in a consistent location."],
+  "dont": ["Represent languages only with flags or silently send everyone back to the homepage."],
+  "accessibility": ["Check pronunciation of language names and update the page language when switching."],
+  "responsive": ["Try longer names and right-to-left content in the menu."],
+  "references": [
+    {
+      "title": "USWDS Language selector",
+      "url": "https://designsystem.digital.gov/components/language-selector/"
+    }
+  ]
+}

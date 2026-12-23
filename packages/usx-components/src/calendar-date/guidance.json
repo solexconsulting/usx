@@ -1,0 +1,23 @@
+{
+  "overview": "A calendar date emphasizes a month and day in a compact block.",
+  "whenToUse": ["Readers scan a list of upcoming events by date."],
+  "alternatives": [
+    {
+      "component": "prose",
+      "when": "A sentence needs the complete date, year or time zone."
+    },
+    {
+      "component": "date-picker",
+      "when": "People need to choose a date."
+    }
+  ],
+  "do": ["Include the year, local time and time zone in adjacent event details when relevant."],
+  "dont": ["Assume a timestamp near midnight displays the same day everywhere. Check the UTC date shown by the component."],
+  "related": ["collection"],
+  "references": [
+    {
+      "title": "USWDS Collection",
+      "url": "https://designsystem.digital.gov/components/collection/"
+    }
+  ]
+}

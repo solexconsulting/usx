@@ -1,0 +1,21 @@
+{
+  "overview": "Page introduces the current task and groups its main content.",
+  "whenToUse": ["A destination needs a primary heading, optional context and a consistent start to the body."],
+  "alternatives": [
+    {
+      "component": "section",
+      "when": "The content belongs under an existing page heading."
+    },
+    {
+      "component": "hero",
+      "when": "A landing page needs a prominent invitation to start."
+    }
+  ],
+  "do": ["Lead with the task or record name and use a short description for the next step."],
+  "dont": ["Repeat the same title in the eyebrow, heading and introduction."],
+  "accessibility": ["Provide one main landmark. Choose a neutral Page wrapper when the surrounding layout already supplies main."],
+  "related": [
+    "layout",
+    "eyebrow"
+  ]
+}

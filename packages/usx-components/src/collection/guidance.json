@@ -1,0 +1,28 @@
+{
+  "overview": "A collection presents compact, linked summaries of related resources.",
+  "whenToUse": ["Readers scan articles, notices or events by title, date and context."],
+  "alternatives": [
+    {
+      "component": "list",
+      "when": "Items need only short text."
+    },
+    {
+      "component": "card-group",
+      "when": "Visual previews help distinguish a small set."
+    },
+    {
+      "component": "table",
+      "when": "Readers compare common attributes."
+    }
+  ],
+  "do": ["Put the distinguishing information first and use a predictable metadata order."],
+  "dont": ["Repeat the same introduction in every entry or hide the destination behind generic wording."],
+  "accessibility": ["Use meaningful heading links that make sense when read independently."],
+  "related": ["calendar-date"],
+  "references": [
+    {
+      "title": "USWDS Collection",
+      "url": "https://designsystem.digital.gov/components/collection/"
+    }
+  ]
+}

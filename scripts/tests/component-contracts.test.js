@@ -407,3 +407,63 @@ test('Quote source links reference Link and receive their children from sourceTi
   assert.deepEqual(props.sourceLinkProps.omit, ['children']);
   assert.equal(props.sourceTitle.type, 'slot');
 });
+
+test('design guidance exports match every authored entry without changing the runtime manifest', async () => {
+  const fromPackage = createRequire(path.join(REPO_ROOT, 'packages/usx-contracts/package.json'));
+  const guidance = fromPackage('@solexllc/usx-contracts/guidance.json');
+  const { default: js } = await import(fromPackage.resolve('@solexllc/usx-contracts/guidance'));
+  assert.deepEqual(js, guidance);
+  assert.deepEqual(Object.keys(guidance).sort(), [...configs.keys()].sort());
+  const schema = fromPackage('@solexllc/usx-contracts/guidance.schema.json');
+  const validate = new Ajv().compile(schema);
+  for (const [name, entry] of Object.entries(guidance)) {
+    const source = path.join(REPO_ROOT, 'packages/usx-components/src', name, 'guidance.json');
+    assert.deepEqual(entry, JSON.parse(fs.readFileSync(source, 'utf8')), name);
+    assert.ok(validate(entry), name);
+    assert.equal(manifest.components[name].guidance, undefined);
+  }
+  assert.ok(guidance.combobox.alternatives.some(({ component }) => component === 'select'));
+});
+
+test('guidance rejects missing advice, unfinished templates, unsafe links and invalid targets', async () => {
+  const { guidanceErrors } = await import('../lib/design-guidance.js');
+  const file = (relative) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, relative), 'utf8'));
+  const button = file('packages/usx-components/src/button/guidance.json');
+  const problems = (entry) => guidanceErrors('button', entry, configs);
+  assert.deepEqual(problems(button), []);
+  assert.ok(problems(file('scripts/components/templates/component/guidance.json')).length);
+  for (const changes of [
+    { do: [] }, { dont: [' '] }, { overview: undefined }, { extra: true },
+    { references: [{ title: 'Example', url: 'javascript:void(0)' }] },
+    { related: ['button'] }, { related: ['link'] }, { related: ['missing'] },
+    { alternatives: [{ component: 'missing', when: 'Example' }] },
+  ]) assert.ok(problems({ ...button, ...changes }).length, JSON.stringify(changes));
+});
+
+test('global guidance comparisons resolve to component use cases', () => {
+  const fromPackage = createRequire(path.join(REPO_ROOT, 'packages/usx-contracts/package.json'));
+  const topics = fromPackage('@solexllc/usx-contracts/design-guidance.json');
+  const source = path.join(REPO_ROOT, 'packages/usx-components/design-guidance.json');
+  assert.deepEqual(topics, JSON.parse(fs.readFileSync(source, 'utf8')));
+  const { comparisons, ...guides } = topics;
+  for (const [task, names] of Object.entries(comparisons)) {
+    assert.ok(names.length >= 2, task);
+    assert.equal(new Set(names).size, names.length);
+    for (const name of names) assert.ok(configs.has(name), name);
+  }
+  for (const { title, intro, sections } of Object.values(guides)) {
+    assert.ok(title && intro && Object.keys(sections).length);
+  }
+});
+
+test('shared guidance validates topic text, sources and comparison targets before packaging', async () => {
+  const { sharedGuidanceErrors } = await import('../lib/design-guidance.js');
+  const principles = { title: 'Principles', intro: 'Start here', sections: { Choices: 'Compare controls.' } };
+  const comparisons = { Actions: ['button', 'link'] };
+  const check = (changes) => sharedGuidanceErrors({ principles, comparisons, ...changes }, configs);
+  assert.deepEqual(check({}), []);
+  assert.ok(check({ principles: { ...principles, sections: { Choices: '  ' } } }).length);
+  assert.ok(check({ principles: { ...principles, references: [{ title: 'Source', url: 'javascript:void(0)' }] } }).length);
+  assert.ok(check({ comparisons: { Actions: ['link', 'link'] } }).length);
+  assert.match(check({ comparisons: { Actions: ['button', 'missing'] } })[0], /missing/);
+});

@@ -1,0 +1,24 @@
+{
+  "overview": "A tag gives an item a short category or status label.",
+  "whenToUse": ["Readers scan records for a discrete attribute such as “Draft” or “Renewal”."],
+  "alternatives": [
+    {
+      "component": "button",
+      "when": "People need a prominent command."
+    },
+    {
+      "component": "alert",
+      "when": "A change calls for an explanation and next step."
+    }
+  ],
+  "do": ["Use a small set of consistent terms and make linked or removable tags visibly distinct."],
+  "dont": ["Make static labels look actionable or assign different meanings to nearly identical colors."],
+  "accessibility": ["Name remove controls with the affected value and keep the state clear without color."],
+  "related": ["tag-group"],
+  "references": [
+    {
+      "title": "USWDS Tag",
+      "url": "https://designsystem.digital.gov/components/tag/"
+    }
+  ]
+}

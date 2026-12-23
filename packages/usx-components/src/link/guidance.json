@@ -1,0 +1,23 @@
+{
+  "overview": "A link takes people to a destination they can follow or share.",
+  "whenToUse": ["People need to open a page, file or named section."],
+  "alternatives": [
+    {
+      "component": "button",
+      "when": "The control performs an action on the current task."
+    },
+    {
+      "component": "clickable",
+      "when": "One destination needs a larger custom surface."
+    }
+  ],
+  "do": ["Name the destination, such as “Renewal instructions”, and flag unexpected downloads or new windows."],
+  "dont": ["Use a series of identical “Click here” links for different destinations."],
+  "accessibility": ["Keep links distinguishable from surrounding text without relying solely on color."],
+  "references": [
+    {
+      "title": "USWDS Link",
+      "url": "https://designsystem.digital.gov/components/link/"
+    }
+  ]
+}

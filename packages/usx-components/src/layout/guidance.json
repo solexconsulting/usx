@@ -1,0 +1,19 @@
+{
+  "overview": "Layout arranges the main column, page gutters and optional sidebars.",
+  "whenToUse": ["A page needs consistent width or a reading area alongside navigation or tools."],
+  "alternatives": [
+    {
+      "component": "container",
+      "when": "A small region needs local alignment."
+    },
+    {
+      "component": "section",
+      "when": "A related block needs a heading and vertical spacing."
+    }
+  ],
+  "do": ["Start with one column and add a sidebar only when it supports the main task."],
+  "dont": ["Stack multiple page-width wrappers that squeeze the reading area."],
+  "accessibility": ["Check the order of landmarks and keyboard focus when the columns rearrange."],
+  "responsive": ["Keep essential actions available when sidebars collapse or the main area expands."],
+  "related": ["page"]
+}

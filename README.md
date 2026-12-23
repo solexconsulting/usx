@@ -6,6 +6,7 @@ USX adds themed components, browser behavior and charts to the U.S. Web Design S
 
 | Task | Guide |
 | --- | --- |
+| Choose a component | Storybook → Design guidance → Essentials · [Guidance for editors and agents](packages/usx-contracts/README.md#design-guidance) |
 | Render components | [React](packages/usx-react/README.md) · [Django](packages/usx-django/README.md) · [State and events](docs/component-state.md) |
 | Style and initialize markup | [Sass, JavaScript and icons](packages/usx/README.md) · [Themes](packages/usx-theme/README.md) · [USWDS fixes](packages/usx-uswds-fixes/README.md) |
 | Build a CMS or dynamic renderer | [Component contracts](packages/usx-contracts/README.md) |

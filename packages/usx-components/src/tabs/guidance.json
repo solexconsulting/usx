@@ -1,0 +1,32 @@
+{
+  "overview": "Tabs switch between related sections within one page.",
+  "whenToUse": ["People revisit a few peer sections and can work with one panel at a time."],
+  "alternatives": [
+    {
+      "component": "section",
+      "when": "People need to compare content side by side or read it in sequence."
+    },
+    {
+      "component": "sidenav",
+      "when": "Each destination is a separate page."
+    },
+    {
+      "component": "toggle",
+      "when": "One selected value changes the view of the same data."
+    }
+  ],
+  "do": [
+    "Put the most useful panel first and give every section a meaningful heading.",
+    "Check direct links and browser history when selecting panels."
+  ],
+  "dont": ["Mix links to other pages with tab controls."],
+  "content": ["Use brief, parallel labels such as “Overview”, “Eligibility” and “Deadlines”."],
+  "accessibility": ["Check arrow-key movement, activation with Enter or Space and access to all headed sections before enhancement."],
+  "responsive": ["Test the longest labels at high zoom and make sure the selected tab stays in view."],
+  "references": [
+    {
+      "title": "WAI-ARIA Authoring Practices: Tabs",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+    }
+  ]
+}

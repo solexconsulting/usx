@@ -1,0 +1,17 @@
+{
+  "overview": "Message actions apply to one specific message or reply.",
+  "whenToUse": ["People need tools such as reply, copy or retry at the point of reading."],
+  "alternatives": [
+    {
+      "component": "chat-window",
+      "when": "An action affects the entire conversation."
+    },
+    {
+      "component": "chat-controls",
+      "when": "The system is offering suggested replies."
+    }
+  ],
+  "do": ["Offer only actions that apply to the message’s current delivery state and permissions."],
+  "dont": ["Hide actions behind hover or a long press as the sole way to reach them."],
+  "accessibility": ["Identify the target message and return focus to its trigger when the action menu closes."]
+}

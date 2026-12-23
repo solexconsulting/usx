@@ -5,6 +5,7 @@
 //      HTML template and config.json
 //   3. the committed packages/usx-contracts/src/contracts.js and index.js are up to date with config.json
 // Exit 1 on any error. Run: pnpm validate:configs (also part of `pnpm test`).
+import { loadGuidance } from '../lib/design-guidance.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -23,6 +24,11 @@ import {
 
 const { configs, errors } = loadComponentConfigs();
 const problems = [];
+try {
+  loadGuidance(configs.keys());
+} catch (error) {
+  problems.push(error.message);
+}
 
 // ── File presence ────────────────────────────────────────────────────────────
 for (const dir of listComponentDirs()) {
@@ -63,4 +69,4 @@ if (errors.size || problems.length) {
   );
   process.exit(1);
 }
-console.log(`All ${configs.size} components validated OK (configs, files, generated artifacts).`);
+console.log(`All ${configs.size} components validated OK (configs, guidance, files, generated artifacts).`);

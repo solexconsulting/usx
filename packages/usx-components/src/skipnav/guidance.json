@@ -1,0 +1,17 @@
+{
+  "overview": "A skip link takes keyboard users past repeated content.",
+  "whenToUse": ["A shared header, menu or tool strip precedes the main task."],
+  "alternatives": [
+    {
+      "component": "in-page-nav",
+      "when": "Readers need a set of shortcuts inside an article."
+    },
+    {
+      "component": "back-to-top",
+      "when": "The desired destination is the page start."
+    }
+  ],
+  "do": ["Place the link early in the focus order and point to a unique main content target."],
+  "dont": ["Hide the link while it has focus or point it to a missing fragment."],
+  "accessibility": ["Activate it with the keyboard and confirm that the next Tab continues in the main content."]
+}

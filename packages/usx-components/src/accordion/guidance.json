@@ -1,0 +1,31 @@
+{
+  "overview": "An accordion groups sections that readers can expand individually.",
+  "whenToUse": ["Readers need only some answers from a set of clearly named topics."],
+  "alternatives": [
+    {
+      "component": "details",
+      "when": "There is just one optional explanation."
+    },
+    {
+      "component": "section",
+      "when": "Readers need to compare sections or follow every step."
+    },
+    {
+      "component": "tabs",
+      "when": "People move frequently between a few peer views."
+    }
+  ],
+  "do": [
+    "Use headings that predict the contents of each panel.",
+    "Allow multiple panels to stay open when people may refer back to earlier answers."
+  ],
+  "dont": ["Hide deadlines or required instructions in a closed panel."],
+  "accessibility": ["Use a heading level that fits the surrounding outline. Test each heading button and its expanded state by keyboard."],
+  "responsive": ["Check that long headings wrap without covering the expansion control."],
+  "references": [
+    {
+      "title": "USWDS Accordion",
+      "url": "https://designsystem.digital.gov/components/accordion/"
+    }
+  ]
+}

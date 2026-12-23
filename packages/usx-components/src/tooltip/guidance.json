@@ -1,0 +1,23 @@
+{
+  "overview": "A tooltip offers a brief extra explanation on hover or focus.",
+  "whenToUse": ["A familiar, already named control benefits from a short reminder, such as a keyboard shortcut."],
+  "alternatives": [
+    {
+      "component": "hint",
+      "when": "Everyone needs the information to complete a field."
+    },
+    {
+      "component": "popover",
+      "when": "People need a deliberate way to open longer help or follow a link."
+    }
+  ],
+  "do": ["Keep the text short and check placement near viewport edges."],
+  "dont": ["Put required instructions, links or buttons inside a tooltip."],
+  "accessibility": ["Name the trigger independently. Verify focus behavior and ensure the task still works on touch screens without hover."],
+  "references": [
+    {
+      "title": "USWDS Tooltip",
+      "url": "https://designsystem.digital.gov/components/tooltip/"
+    }
+  ]
+}

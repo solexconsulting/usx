@@ -1,0 +1,17 @@
+{
+  "overview": "Swap exchanges two visual representations of a binary state.",
+  "whenToUse": ["A familiar control benefits from a changing icon or short state label."],
+  "alternatives": [
+    {
+      "component": "switch",
+      "when": "People change an immediate preference."
+    },
+    {
+      "component": "checkbox",
+      "when": "The value is a standard form choice."
+    }
+  ],
+  "do": ["Make both states recognizable and keep a stable name for a pressed button."],
+  "dont": ["Depend on a flip animation to explain which state is active."],
+  "accessibility": ["Check the pressed or checked state by keyboard with reduced motion enabled."]
+}
