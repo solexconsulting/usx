@@ -27,7 +27,7 @@ export const componentContracts = {
   "packages": {
     "@solexllc/usx-contracts": {
       "registry": "npm",
-      "version": "5.2.0"
+      "version": "6.0.0"
     },
     "@solexllc/usx-react": {
       "registry": "npm",
@@ -47,7 +47,7 @@ export const componentContracts = {
     },
     "solex-usx-django": {
       "registry": "pypi",
-      "version": "5.2.0"
+      "version": "6.0.0"
     }
   },
   "components": {
