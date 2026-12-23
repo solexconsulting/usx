@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { barExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Bars', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-bars', title: 'Charts/Bars', tags: ['autodocs'] };
 
 export const HorizontalBars = chartStory(
   barExamples.horizontalBar,

@@ -12,9 +12,3 @@ React, Django, and static HTML variants. See
 A small Django app that server-renders components for the Django-flavored
 stories in `storybook`. See
 [storybook-django/README.md](./storybook-django/README.md).
-
-## docs (planned)
-
-A documentation site for the design system — guides, API references,
-contribution docs, and design guidelines for designers and engineers. Not yet
-built.

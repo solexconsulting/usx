@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { dotExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Dots and Lollipops', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-dots-and-lollipops', title: 'Charts/Dots and Lollipops', tags: ['autodocs'] };
 
 export const DotPlot = chartStory(
   dotExamples.dotPlot,

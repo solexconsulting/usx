@@ -82,8 +82,7 @@ Load `@solexllc/usx/js/start` once or call `dataTable.init(root)` after
 inserting table markup. The same initializer enhances React and static HTML
 tables. USWDS components use their own JavaScript: `uswds.min.js` handles
 markup present when it runs, while HTML inserted later needs the relevant
-USWDS module's `init(root)`. See Storybook's **Documentation → USX React →
-JavaScript Enhancement** guide.
+USWDS module's `init(root)`. See Storybook's **Behavior → JavaScript Enhancement** guide.
 
 Django form props set the initial values of the rendered controls. The browser
 handles editing and submission after mounting. See the
@@ -183,7 +182,7 @@ python -m venv /tmp/usx-wheel-test
 
 The generator validates the canonical configs, copies the shared Python runtime
 from `apps/storybook-django/project/components`, and bundles every
-`*.django.html` and `config.json` from `packages/usx-react/src/components`.
+`*.django.html` and `config.json` from `packages/usx-components/src`.
 Generated package files are ignored by Git; edit those source locations and
 regenerate before every build. The source distribution is self-contained and can
 rebuild a wheel without Node.js or the original checkout. Local builds do not

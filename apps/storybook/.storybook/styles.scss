@@ -1,6 +1,6 @@
 @forward "../../../packages/usx-react/src/styles/core";
 @use "pkg:@solexllc/usx/chat/themed";
-@use "../../../packages/usx/src/components/layout";
+@use "../../../packages/usx/src/generated/layout";
 
 .usx-layout.usx-layout--compact {
     @include layout.sizing($content-max: 40rem, $expanded-max: 72rem, $sidebar-width: 12rem, $gutter-mobile: 1rem, $gutter: 2.5rem);

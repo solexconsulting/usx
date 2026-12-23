@@ -6,7 +6,7 @@ export const SOURCE_LABELS = {
   django: 'Django',
 } as const satisfies Readonly<Record<Source, string>>;
 
-/** A directory name under packages/usx-react/src/components, e.g. "time-picker". */
+/** A directory name under packages/usx-components/src, e.g. "time-picker". */
 export type ComponentName = string;
 
 /** One story's rendered markup; sections of a snapshot share a page, so titles identify them. */

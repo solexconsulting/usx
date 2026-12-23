@@ -24,6 +24,6 @@
     "dist"
   ],
   "scripts": {
-    "build": "node ../../scripts/generate-contracts.js && node scripts/build-contracts.mjs"
+    "build": "node ../../scripts/components/generate-contracts.js && node scripts/build-contracts.mjs"
   }
 }

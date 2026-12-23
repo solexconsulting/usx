@@ -1,0 +1,34 @@
+import Legend from '../Legend.tsx';
+import config from '../config.json';
+import { buildArgTypes } from '../../../../usx-stories/src/utils/storyHelpers.jsx';
+
+const generatedArgTypes = buildArgTypes(config.props || {});
+
+export default {
+  id: 'react-uswds-legend', title: 'Components/Forms/Legend',
+  component: Legend,
+  tags: ['USWDS', 'autodocs'],
+  argTypes: generatedArgTypes,
+  excludeStories: ['storyDefs'],
+};
+
+export const storyDefs = {
+  Default: config.default,
+  WithAdditionalClasses: {
+    children: 'Legend with Additional Classes',
+    className: 'text-primary',
+  },
+  WithRequired: {
+    children: 'Legend Text',
+    required: true,
+  },
+  Large: {
+    children: 'Large Legend Text',
+    large: true
+  },
+};
+
+export const Default = { args: storyDefs.Default };
+export const WithAdditionalClasses = { args: storyDefs.WithAdditionalClasses };
+export const WithRequired = { args: storyDefs.WithRequired };
+export const Large = { args: storyDefs.Large };

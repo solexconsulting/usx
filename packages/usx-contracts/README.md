@@ -132,7 +132,7 @@ applications manage historical package resolution and content migrations.
 ## Development
 
 Component contracts are authored in each component's `config.json` under
-`packages/usx-react/src/components/`. Package identities and renderer bindings are
+`packages/usx-components/src/`. Package identities and renderer bindings are
 added during generation. Do not edit generated manifest files by hand.
 Config authors omit `kind` for reusable components. A true subcomponent declares
 `"kind": "subcomponent"` and a nonempty `parents` array; generation derives each

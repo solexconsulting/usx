@@ -1,15 +1,15 @@
 import React, { useId, useState } from 'react';
-import Accordion from '../../../usx-react/src/components/accordion/Accordion.tsx';
-import CheckboxGroup from '../../../usx-react/src/components/checkbox-group/CheckboxGroup.tsx';
-import Collection from '../../../usx-react/src/components/collection/Collection.tsx';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import Input from '../../../usx-react/src/components/input/Input.tsx';
-import Layout from '../../../usx-react/src/components/layout/Layout.tsx';
-import Page from '../../../usx-react/src/components/page/Page.tsx';
-import Section from '../../../usx-react/src/components/section/Section.tsx';
-import Search from '../../../usx-react/src/components/search/Search.tsx';
-import Select from '../../../usx-react/src/components/select/Select.tsx';
-import Tag from '../../../usx-react/src/components/tag/Tag.tsx';
+import Accordion from '../../../usx-components/src/accordion/Accordion.tsx';
+import CheckboxGroup from '../../../usx-components/src/checkbox-group/CheckboxGroup.tsx';
+import Collection from '../../../usx-components/src/collection/Collection.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Input from '../../../usx-components/src/input/Input.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
+import Search from '../../../usx-components/src/search/Search.tsx';
+import Select from '../../../usx-components/src/select/Select.tsx';
+import Tag from '../../../usx-components/src/tag/Tag.tsx';
 import { EmptyState, PageState } from './Feedback.jsx';
 
 export const documentation = [

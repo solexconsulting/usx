@@ -1,8 +1,8 @@
 import React from 'react';
-import Alert from '../../../usx-react/src/components/alert/Alert.tsx';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import Icon from '../../../usx-react/src/components/icon/Icon.tsx';
-import Spinner from '../../../usx-react/src/components/spinner/Spinner.tsx';
+import Alert from '../../../usx-components/src/alert/Alert.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Icon from '../../../usx-components/src/icon/Icon.tsx';
+import Spinner from '../../../usx-components/src/spinner/Spinner.tsx';
 
 export function EmptyState({
   title = 'No applications found',

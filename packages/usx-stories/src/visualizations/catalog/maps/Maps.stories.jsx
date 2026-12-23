@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { countryValues, mapExamples, stateValues } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Maps', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-maps', title: 'Charts/Maps', tags: ['autodocs'] };
 
 export const FourRegions = chartStory(
   mapExamples.choropleth,

@@ -28,3 +28,6 @@ local-docs/*
 
 # Snapshot tooling output
 /reports/
+
+# Staged component Sass and browser modules
+/packages/usx/src/generated/

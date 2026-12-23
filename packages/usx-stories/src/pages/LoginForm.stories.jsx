@@ -1,0 +1,130 @@
+import React, { useState } from 'react';
+import Skipnav from '../../../usx-components/src/skipnav/Skipnav.tsx';
+import Banner from '../../../usx-components/src/banner/Banner.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Checkbox from '../../../usx-components/src/checkbox/Checkbox.tsx';
+import Footer from '../../../usx-components/src/footer/Footer.tsx';
+import Header from '../../../usx-components/src/header/Header.tsx';
+import Input from '../../../usx-components/src/input/Input.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
+import { headerArgs, footerArgs } from './commonArgs.js';
+
+export default {
+  id: 'examples-authentication', title: 'Pages/Authentication',
+  parameters: {
+    layout: 'fullscreen',
+  },
+};
+
+function LoginExample() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [status, setStatus] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setStatus('This example does not authenticate. No information was sent.');
+  }
+
+  function handleAccountAction(event, action) {
+    event.preventDefault();
+    setStatus(`${action} is not connected in this example.`);
+  }
+
+  return (
+    <div className="minh-viewport display-flex flex-column">
+      <Skipnav target="login-pattern-example" />
+      <Banner />
+      <Header
+        id="login-header"
+        branding={headerArgs.branding}
+        projectUrl="#login-pattern-example"
+      />
+
+      <Layout className="flex-fill">
+        <Page id="login-pattern-example" className="maxw-mobile margin-x-auto" title="Sign in">
+          <Section aria-label="Sign-in options">
+          <form className="usa-form maxw-full" onSubmit={handleSubmit}>
+            <Input
+              id="login-email"
+              name="email"
+              label="Email address"
+              type="email"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder=""
+              required
+            />
+            <Input
+              id="login-password"
+              name="password"
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder=""
+              required
+            />
+            <div className="display-flex flex-wrap flex-align-center flex-justify gap-2 margin-y-2">
+              <Checkbox
+                id="login-show-password"
+                label="Show password"
+                checked={showPassword}
+                onChange={(event) => setShowPassword(event.target.checked)}
+                formGroup={false}
+              />
+              <Button variant="unstyled" className="usa-link usx-link margin-top-105" onClick={(event) => handleAccountAction(event, 'Password recovery')}>
+                Forgot password?
+              </Button>
+            </div>
+            <Button variant="primary" type="submit" className="width-full margin-right-0">Sign in</Button>
+          </form>
+
+          <div className="display-flex flex-align-center gap-2 margin-y-3">
+            <span className="flex-fill border-top border-base-lighter margin-right-2" aria-hidden="true" />
+            <span>or</span>
+            <span className="flex-fill border-top border-base-lighter margin-left-2" aria-hidden="true" />
+          </div>
+          <div className="display-flex flex-column gap-2" role="group" aria-label="Other sign-in options">
+            <Button
+              variant="outline"
+              className="width-full margin-top-0 margin-x-0 margin-bottom-2"
+              onClick={(event) => handleAccountAction(event, 'Login.gov sign-in')}
+            >
+              Continue with Login.gov
+            </Button>
+            <Button
+              variant="outline"
+              className="width-full margin-0"
+              onClick={(event) => handleAccountAction(event, 'Organization sign-in')}
+            >
+              Use your organization&apos;s sign-in
+            </Button>
+          </div>
+          <p className="text-center margin-top-3">
+            New to SOLEX?{' '}
+            <Button variant="unstyled" className="usa-link usx-link" onClick={(event) => handleAccountAction(event, 'Account creation')}>
+              Create an account
+            </Button>
+          </p>
+          <div id="login-status" role="status" className="margin-top-2">
+            {status}
+          </div>
+          </Section>
+        </Page>
+      </Layout>
+
+      <Footer
+        variant="slim"
+        returnToTop={false}
+        branding={footerArgs.branding}
+        brandingUrl="#login-pattern-example"
+      />
+    </div>
+  );
+}
+
+export const Login = {
+  render: () => <LoginExample />,
+};

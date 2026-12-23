@@ -14,7 +14,7 @@ const cachedBrowsers = fs.existsSync(browserCache)
   : [];
 const browserPath = process.env.PLAYWRIGHT_CHROMIUM_PATH ||
   [chromium.executablePath(), ...cachedBrowsers].find((candidate) => fs.existsSync(candidate));
-const source = fs.readFileSync(path.join(root, 'packages/usx/src/js/data-table.mjs'), 'utf8')
+const source = fs.readFileSync(path.join(root, 'packages/usx/src/generated/data-table.mjs'), 'utf8')
   .replace("import { enhancementDisabled } from './enhancement.mjs';", '')
   .replace('export default dataTable;', 'window.usxDataTable = dataTable;');
 const enhancer = 'function enhancementDisabled(element) { return !!element.closest?.(\'[usx-data-enhanced="true"]\'); }\n' + source;
@@ -190,7 +190,7 @@ test('Pagination and DataTable emit one cancelable request and preserve native l
       if (!['/pagination.mjs', '/data-table.mjs', '/enhancement.mjs'].includes(pathName)) return route.abort();
       return route.fulfill({
         contentType: 'text/javascript',
-        body: fs.readFileSync(path.join(root, 'packages/usx/src/js', pathName), 'utf8'),
+        body: fs.readFileSync(path.join(root, 'packages/usx/src/generated', pathName), 'utf8'),
       });
     });
     await page.goto('http://usx.test/');

@@ -29,6 +29,13 @@ function pickBadge(tags) {
 }
 
 function renderLabel(item) {
+  // Badge the component once. Only call out variants that change classification.
+  const variant = item.type === 'story' && item.tags?.includes('USX') &&
+    item.tags.some((tag) => tag === 'USWDS' || tag === 'USWDS-Inspired');
+  // Components → purpose → component. Leave nested demos and HTML unbadged.
+  const component = item.depth === 2 && item.parent?.startsWith('components-') &&
+    (item.type === 'group' || item.type === 'component');
+  if (!variant && !component) return item.name;
   const badge = pickBadge(item.tags);
   if (!badge) return item.name;
   return React.createElement(
@@ -59,6 +66,8 @@ function renderLabel(item) {
 addons.setConfig({
   theme: solexTheme,
   sidebar: {
+    // Keep Components in view on shorter screens when Overview opens.
+    collapsedRoots: ['foundations', 'design-guidance'],
     renderLabel,
   },
 });

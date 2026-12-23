@@ -10,12 +10,12 @@ const story = (importPath: string, exportName: string, tags: string[] = []): Ind
   tags,
 });
 
-const HTML = '../../packages/usx-stories/src/components/carousel/Carousel.HTML.stories.jsx';
+const HTML = '../../packages/usx-components/src/carousel/stories/Carousel.HTML.stories.jsx';
 
 test('nested subcomponent plays do not match the parent component', () => {
   const index = [
     story(
-      '../../packages/usx-stories/src/components/chat/subcomponents/chat-composer/ChatComposer.HTML.stories.jsx',
+      '../../packages/usx-components/src/chat-composer/stories/ChatComposer.HTML.stories.jsx',
       'AllVariantsReact',
       ['play-fn']
     ),

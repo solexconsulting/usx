@@ -1,9 +1,9 @@
 import React from 'react';
-import Code from '../../../usx-react/src/components/code/Code';
-import Prose from '../../../usx-react/src/components/prose/Prose';
+import Code from '../../../usx-components/src/code/Code';
+import Prose from '../../../usx-components/src/prose/Prose';
 
 export default {
-  title: 'Visualizations/Documentation/Getting Started',
+  id: 'visualizations-documentation-getting-started', title: 'Charts/Getting Started',
   tags: ['autodocs'],
   parameters: { controls: { disable: true } },
 };
@@ -163,7 +163,7 @@ function unmountChart() {
       <p>
         Open{' '}
         <a href="./?path=/docs/visualizations-catalog-bars--docs" target="_top">
-          Visualizations → Catalog → Bars
+          Charts → Bars
         </a>{' '}
         or another family in the sidebar. Use <strong>Show code</strong> in the Docs tab to copy the
         example’s options and mount code into your own host.

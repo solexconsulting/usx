@@ -1,21 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import CharacterCount from '../../../usx-react/src/components/character-count/CharacterCount.tsx';
-import CheckboxGroup from '../../../usx-react/src/components/checkbox-group/CheckboxGroup.tsx';
-import RadioButtons from '../../../usx-react/src/components/radio-buttons/RadioButtons.tsx';
-import Combobox from '../../../usx-react/src/components/combobox/Combobox.tsx';
-import DatePicker from '../../../usx-react/src/components/date-picker/DatePicker.tsx';
-import FileInput from '../../../usx-react/src/components/file-input/FileInput.tsx';
-import Input from '../../../usx-react/src/components/input/Input.tsx';
-import Layout from '../../../usx-react/src/components/layout/Layout.tsx';
-import Page from '../../../usx-react/src/components/page/Page.tsx';
-import Section from '../../../usx-react/src/components/section/Section.tsx';
-import MemorableDate from '../../../usx-react/src/components/memorable-date/MemorableDate.tsx';
-import RangeSlider from '../../../usx-react/src/components/range-slider/RangeSlider.tsx';
-import Select from '../../../usx-react/src/components/select/Select.tsx';
-import TextArea from '../../../usx-react/src/components/text-area/TextArea.tsx';
-import TimePicker from '../../../usx-react/src/components/time-picker/TimePicker.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import CharacterCount from '../../../usx-components/src/character-count/CharacterCount.tsx';
+import CheckboxGroup from '../../../usx-components/src/checkbox-group/CheckboxGroup.tsx';
+import RadioButtons from '../../../usx-components/src/radio-buttons/RadioButtons.tsx';
+import Combobox from '../../../usx-components/src/combobox/Combobox.tsx';
+import DatePicker from '../../../usx-components/src/date-picker/DatePicker.tsx';
+import FileInput from '../../../usx-components/src/file-input/FileInput.tsx';
+import Input from '../../../usx-components/src/input/Input.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
+import MemorableDate from '../../../usx-components/src/memorable-date/MemorableDate.tsx';
+import RangeSlider from '../../../usx-components/src/range-slider/RangeSlider.tsx';
+import Select from '../../../usx-components/src/select/Select.tsx';
+import TextArea from '../../../usx-components/src/text-area/TextArea.tsx';
+import TimePicker from '../../../usx-components/src/time-picker/TimePicker.tsx';
 import { useDjangoRenderedFields } from '../utils/djangoComponent.js';
 import { componentInit } from '../utils/storyHelpers.jsx';
 
@@ -36,7 +36,7 @@ const colorOptions = [
 // which shows every form input side by side with a single toggle that puts
 // them all into their error state at once.
 export default {
-  title: 'States/Form Controls',
+  id: 'states-form-controls', title: 'Patterns/Form Controls',
   parameters: { layout: 'fullscreen' },
   argTypes: {
     error_state: {

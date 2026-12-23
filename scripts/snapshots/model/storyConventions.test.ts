@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 test('React and Django stories leave play tests to the HTML snapshots', () => {
-  const root = fileURLToPath(new URL('../../../packages/usx-stories/src/', import.meta.url));
+  const root = fileURLToPath(new URL('../../../packages/usx-components/src/', import.meta.url));
   const files = fs
     .readdirSync(root, { recursive: true })
     .map(String)

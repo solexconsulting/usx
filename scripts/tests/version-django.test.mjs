@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { versionDjango } from '../version-django.mjs';
+import { versionDjango } from '../release/version-django.mjs';
 
 function fixture(t, version) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'django-version-'));

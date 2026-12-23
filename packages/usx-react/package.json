@@ -25,11 +25,11 @@
     }
   },
   "files": [
-    "src",
+    "src/styles",
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
+    "build": "node ../usx/scripts/stage-components.mjs && vite build",
     "test": "pnpm build && node test/entry-points-check.mjs && node test/toggle-check.mjs && node test/quote-check.mjs && node test/composition-check.mjs && node test/asset-url-check.mjs && node test/container-check.mjs && node test/error-page-check.mjs && node test/chat-contract-check.mjs"
   },
   "dependencies": {

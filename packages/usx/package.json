@@ -33,20 +33,20 @@
     },
     "./js": "./src/js/index.mjs",
     "./js/start": "./src/js/start.mjs",
-    "./js/carousel": "./src/js/carousel.mjs",
-    "./js/chat": "./src/js/chat.mjs",
-    "./js/drawer": "./src/js/drawer.mjs",
-    "./js/data-table": "./src/js/data-table.mjs",
-    "./js/pagination": "./src/js/pagination.mjs",
-    "./js/file-input": "./src/js/file-input.mjs",
-    "./js/layout": "./src/js/layout.mjs",
+    "./js/carousel": "./src/generated/carousel.mjs",
+    "./js/chat": "./src/generated/chat.mjs",
+    "./js/drawer": "./src/generated/drawer.mjs",
+    "./js/data-table": "./src/generated/data-table.mjs",
+    "./js/pagination": "./src/generated/pagination.mjs",
+    "./js/file-input": "./src/generated/file-input.mjs",
+    "./js/layout": "./src/generated/layout.mjs",
     "./img/usx-sprite.svg": "./src/img/usx-sprite.svg",
     "./img/usx-icons.json": "./src/img/usx-icons.json",
-    "./js/popover": "./src/js/popover.mjs",
-    "./js/swap": "./src/js/swap.mjs",
-    "./js/tabs": "./src/js/tabs.mjs",
-    "./js/theme-picker": "./src/js/theme-picker.mjs",
-    "./js/copy-to-clipboard": "./src/js/copy-to-clipboard.mjs"
+    "./js/popover": "./src/generated/popover.mjs",
+    "./js/swap": "./src/generated/swap.mjs",
+    "./js/tabs": "./src/generated/tabs.mjs",
+    "./js/theme-picker": "./src/generated/theme-picker.mjs",
+    "./js/copy-to-clipboard": "./src/generated/copy-to-clipboard.mjs"
   },
   "files": [
     "src"
@@ -55,9 +55,11 @@
     "@solexllc/usx-theme": "workspace:*"
   },
   "scripts": {
-    "build": "node scripts/build-sprite.mjs",
-    "dev": "node scripts/build-sprite.mjs --watch",
-    "test": "node test/theme-check.mjs"
+    "build": "node scripts/stage-components.mjs && node scripts/build-sprite.mjs",
+    "dev": "node --import ./scripts/stage-components.mjs scripts/build-sprite.mjs --watch",
+    "test": "node scripts/stage-components.mjs && node test/theme-check.mjs",
+    "stage": "node scripts/stage-components.mjs",
+    "prepack": "node scripts/stage-components.mjs"
   },
   "devDependencies": {
     "sass": "^1.98.0"

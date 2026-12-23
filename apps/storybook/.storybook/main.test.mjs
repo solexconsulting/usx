@@ -14,8 +14,12 @@ test('story filters are opt-in, composable, validated, and development-only', ()
     delete process.env.STORYBOOK_TECHNOLOGY;
     const allStories = config.stories([], development);
     assert.deepEqual(config.stories([], production), allStories);
+    assert.ok(allStories.some((pattern) => pattern.includes('/usx-components/src/')));
+    assert.ok(allStories.some((pattern) => pattern.includes('/usx-stories/src/')));
+    process.env.STORYBOOK_STORY_PATH = 'pages';
+    assert.ok(config.stories([], development)[0].includes('/usx-stories/src/pages/'));
     process.env.STORYBOOK_STORY_PATH = 'components/footer';
-    assert.ok(config.stories([], development)[0].includes('/components/footer/'));
+    assert.ok(config.stories([], development)[0].includes('/usx-components/src/footer/'));
     process.env.STORYBOOK_TECHNOLOGY = 'React';
     const patterns = config.stories([], development);
     assert.equal(patterns.length, 2);
@@ -23,7 +27,7 @@ test('story filters are opt-in, composable, validated, and development-only', ()
     assert.ok(patterns[1].includes('!(*.React|*.Django|*.HTML)'));
     assert.deepEqual(config.stories([], production), allStories);
     delete process.env.STORYBOOK_STORY_PATH;
-    assert.ok(!config.stories([], development)[0].includes('/components/footer/'));
+    assert.ok(!config.stories([], development)[0].includes('/usx-components/src/footer/'));
     process.env.STORYBOOK_TECHNOLOGY = 'Typo';
     assert.throws(() => config.stories([], development), /STORYBOOK_TECHNOLOGY/);
     process.env.STORYBOOK_TECHNOLOGY = 'React';
@@ -35,6 +39,11 @@ test('story filters are opt-in, composable, validated, and development-only', ()
     if (originalTechnology === undefined) delete process.env.STORYBOOK_TECHNOLOGY;
     else process.env.STORYBOOK_TECHNOLOGY = originalTechnology;
   }
+});
+
+test('Storybook preserves nested component names for Django in minified builds', () => {
+  const vite = config.viteFinal({ esbuild: { jsx: 'automatic' } });
+  assert.deepEqual(vite.esbuild, { jsx: 'automatic', keepNames: true });
 });
 
 test('Sass fallback leaves JS and runtime CSS to HMR and batches Sass reloads', (context) => {
@@ -63,9 +72,10 @@ test('Sass fallback leaves JS and runtime CSS to HMR and batches Sass reloads', 
 
   assert.ok(watched.includes(`${root}packages/usx-theme/src`));
   assert.equal(vite.server.watch.usePolling, true);
+  assert.ok(vite.server.watch.ignored.includes('**/storybook-static/**'));
   for (const file of [
-    'packages/usx-react/src/components/button/Button.tsx',
-    'packages/usx-stories/src/examples/commonArgs.js',
+    'packages/usx-components/src/button/Button.tsx',
+    'packages/usx-stories/src/pages/commonArgs.js',
     'packages/usx-theme/dist/theme.css',
     'packages/usx-theme/dist/theme-manifest.json',
     'packages/usx/src-other/unrelated.scss',
@@ -82,7 +92,7 @@ test('Sass fallback leaves JS and runtime CSS to HMR and batches Sass reloads', 
   assert.deepEqual(invalidated, [style, style, style]);
   assert.ok(sent.every((message) => message.type === 'full-reload'));
 
-  watcher.emit('all', 'change', `${root}packages/usx/src/components/_footer.scss`);
+  watcher.emit('all', 'change', `${root}packages/usx/src/generated/_footer.scss`);
   httpServer.emit('close');
   context.mock.timers.tick(500);
   assert.equal(sent.length, 3);

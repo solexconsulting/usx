@@ -6,12 +6,12 @@ import {
   DestructiveAction as Destructive,
 } from './BuildingBlocks.jsx';
 import { EmptyState as Empty } from './Feedback.jsx';
-import Alert from '../../../usx-react/src/components/alert/Alert.tsx';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import Breadcrumb from '../../../usx-react/src/components/breadcrumb/Breadcrumb.tsx';
-import Layout from '../../../usx-react/src/components/layout/Layout.tsx';
-import Page from '../../../usx-react/src/components/page/Page.tsx';
-import Section from '../../../usx-react/src/components/section/Section.tsx';
+import Alert from '../../../usx-components/src/alert/Alert.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Breadcrumb from '../../../usx-components/src/breadcrumb/Breadcrumb.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
 
 export default {
   title: 'Patterns/Building Blocks',

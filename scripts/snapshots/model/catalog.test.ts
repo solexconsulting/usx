@@ -44,10 +44,10 @@ test('storiesFile finds the single stories file of each kind', () => {
   assert.ok(grouped.some((file) => /DataTable\.Sorting\.React\.stories\.jsx$/.test(file)));
 });
 
-test('subcomponent stories resolve beneath the parent component', () => {
+test('subcomponent stories live with their own component', () => {
   for (const kind of ['React', 'Django', 'HTML'] as const)
     assert.match(
       storiesFile('chat-composer', kind),
-      /chat\/subcomponents\/chat-composer\/ChatComposer\./
+      /chat-composer\/stories\/ChatComposer\./
     );
 });

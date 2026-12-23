@@ -303,10 +303,12 @@ class BlockInclusionNode(template.Node):
 
 def _register_template_tags():
     bundled_templates = Path(__file__).resolve().parents[1] / "templates"
-    template_roots = (
-        [bundled_templates] if bundled_templates.is_dir()
-        else [Path(directory) for directory in _find_repo_component_default_paths()]
-    )
+    if bundled_templates.is_dir():
+        template_roots = [bundled_templates]
+    else:
+        # The standalone Storybook image has the component source but no workspace manifests.
+        configured = getattr(settings, "USX_COMPONENT_PATHS", ()) if settings.configured else ()
+        template_roots = [Path(directory) for directory in configured or _find_repo_component_default_paths()]
     for template_root in template_roots:
         for template_path in sorted(template_root.rglob("*.django.html")):
             if template_path.name.startswith('_'):

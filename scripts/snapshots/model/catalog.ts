@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { UserError } from '../errors.ts';
-import { COMPONENTS_DIR, STORIES_DIR } from './paths.ts';
+import { COMPONENTS_DIR } from './paths.ts';
 import type { ComponentName } from './types.ts';
 
-/** Components are the directories of packages/usx-react that carry a config.json. */
+/** Components are the directories of packages/usx-components/src that carry a config.json. */
 export function listComponents(): ComponentName[] {
   return fs
     .readdirSync(COMPONENTS_DIR, { withFileTypes: true })
@@ -39,21 +39,8 @@ export function requireComponents(requested: readonly string[]): ComponentName[]
 
 export type StoryKind = 'React' | 'Django' | 'HTML';
 
-/** Stories may live beside their component or under a parent's subcomponents folder. */
 export function storiesDirectory(component: ComponentName): string {
-  const direct = path.join(STORIES_DIR, component);
-  const candidates = [
-    direct,
-    ...fs
-      .readdirSync(STORIES_DIR, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => path.join(STORIES_DIR, entry.name, 'subcomponents', component)),
-  ].filter((directory) => fs.existsSync(directory));
-  if (candidates.length > 1)
-    throw new UserError(
-      `Multiple story directories found for ${component}: ${candidates.join(', ')}`
-    );
-  return candidates[0] ?? direct;
+  return path.join(COMPONENTS_DIR, component, 'stories');
 }
 
 /** The one stories file of a kind, named <Pascal>.<Kind>.stories.<ext>. */

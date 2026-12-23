@@ -3,7 +3,7 @@
 module.exports = {
   root: true,
   // Scaffolding templates contain {{placeholders}} and are not valid JS.
-  ignorePatterns: ['scripts/templates/**'],
+  ignorePatterns: ['scripts/components/templates/**'],
   env: {
     browser: true,
     es2021: true,

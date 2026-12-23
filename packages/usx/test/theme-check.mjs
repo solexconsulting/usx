@@ -199,7 +199,7 @@ for (const selector of [
   expectDeclaration(defaultRules, 'unconfigured placeholder color', selector, 'color', undefined);
   expectDeclaration(themedRules, 'runtime placeholder color', selector, 'color', 'var(--usx-input-placeholder)');
 }
-const selectIconSource = fs.readFileSync(path.join(pkgDir, 'src/components/_select.scss'), 'utf8');
+const selectIconSource = fs.readFileSync(path.join(pkgDir, 'src/generated/_select.scss'), 'utf8');
 const uswdsSelectIcon = fs.readFileSync(path.resolve(pkgDir, '../../node_modules/@uswds/uswds/dist/img/usa-icons/unfold_more.svg'), 'utf8');
 const uswdsSelectPath = uswdsSelectIcon.match(/<path d="([^"]+)"/)?.[1];
 if (!uswdsSelectPath || !selectIconSource.includes(uswdsSelectPath)) {
@@ -353,7 +353,7 @@ const tooltipRules = cssRules(sass.compileString(`
     $usx-surface-inverse: #bcd123,
     $usx-text-inverse: #234bcd,
   );
-  @use '../src/components/tooltip';
+  @use '../src/generated/tooltip';
   @use '../src/utilities';
 `, {
   url: new URL('file://' + path.join(pkgDir, 'test', 'inline.scss')),
@@ -476,7 +476,7 @@ const compileStepIndicator = (extra = '') => cssRules(sass.compileString(`
     $usx-color-primary-dark: ${stepPalette.current},
     ${extra}
   );
-  @use '../src/components/step-indicator';
+  @use '../src/generated/step-indicator';
 `, {
   url: new URL('file://' + path.join(pkgDir, 'test', 'inline.scss')),
   importers: [new sass.NodePackageImporter(pkgDir)],

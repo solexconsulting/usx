@@ -1,30 +1,33 @@
+import { workbenchScripts } from './workbench.js';
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 import { NodePackageImporter } from "sass";
 
-// reports/ is gitignored and only exists after `pnpm snapshots report`; mounting a missing folder fails.
-const reportsDir = fileURLToPath(new URL('../../../reports', import.meta.url));
-const reportStaticDirs = existsSync(reportsDir) ? [{ from: reportsDir, to: '/reports' }] : [];
+// Publish only the report consumed by Workshop. Other local results stay private.
+const report = fileURLToPath(new URL('../../../reports/snapshot-report.json', import.meta.url));
+const reportStaticDirs = existsSync(report) ? [{ from: report, to: '/reports/snapshot-report.json' }] : [];
 export default {
   stories: (existingStories, { configType } = {}) => {
     const root = '../../../packages/usx-stories/src';
+    const components = '../../../packages/usx-components/src';
     const extensions = '@(js|jsx|mjs|ts|tsx)';
-    if (configType !== 'DEVELOPMENT') return [`${root}/**/*stories.${extensions}`];
-
-    const storyPath = process.env.STORYBOOK_STORY_PATH || '';
-    const technology = process.env.STORYBOOK_TECHNOLOGY || '';
+    const dev = configType === 'DEVELOPMENT';
+    const storyPath = dev ? process.env.STORYBOOK_STORY_PATH || '' : '';
+    const technology = dev ? process.env.STORYBOOK_TECHNOLOGY || '' : '';
     if (storyPath && !/^[\w-]+(?:\/[\w-]+)*$/.test(storyPath)) {
-      throw new Error('STORYBOOK_STORY_PATH must be a relative folder under packages/usx-stories/src, e.g. components/footer');
+      throw new Error('STORYBOOK_STORY_PATH must be a relative folder, e.g. components/footer or pages');
     }
     if (technology && !['React', 'Django', 'HTML'].includes(technology)) {
       throw new Error('STORYBOOK_TECHNOLOGY must be React, Django, or HTML');
     }
-    const directory = storyPath ? `${root}/${storyPath}` : root;
-    return technology ? [
+    const directories = !storyPath ? [root, components]
+      : /^components(\/|$)/.test(storyPath) ? [storyPath.replace(/^components/, components)]
+      : [`${root}/${storyPath}`];
+    return directories.flatMap((directory) => technology ? [
       `${directory}/**/*.${technology}.stories.${extensions}`,
       `${directory}/**/!(*.React|*.Django|*.HTML).stories.${extensions}`,
-    ] : [`${directory}/**/*stories.${extensions}`];
+    ] : [`${directory}/**/*.stories.${extensions}`]);
   },
 
   framework: {
@@ -47,6 +50,8 @@ export default {
   // behind any subpath proxy without a build-time configuration.
   viteFinal: (config) => {
     config.base = './';
+    // Nested Django stories use React component names to look up template tags.
+    config.esbuild = { ...config.esbuild, keepNames: true };
     config.css ??= {};
     config.css.preprocessorOptions ??= {};
     config.css.preprocessorOptions.scss ??= {};
@@ -80,10 +85,12 @@ export default {
     config.server.watch ??= {};
     config.server.watch.usePolling = true;
     config.server.watch.interval = 300;
+    config.server.watch.ignored = [config.server.watch.ignored ?? [], '**/storybook-static/**'].flat();
 
     // Sass's pkg: importer hides some dependencies from Vite. Watch source
     // partials and generated Sass directly, but leave JS and runtime CSS to HMR.
     config.plugins ??= [];
+    config.plugins.push(workbenchScripts());
     config.plugins.push({
       name: 'usx-sass-watch-reload',
       configureServer(server) {

@@ -131,7 +131,7 @@ for (const [desktop, tablet, width, gutter] of [
     }
   }
   assert(rulesFor('.usx-footer').every((rule) => !rule.nodes.some((decl) => /overflow/.test(decl.prop) && /hidden|clip/.test(decl.value))), 'Footer must not hide overflow or clip focus outlines');
-  assert(!readFileSync(new URL('../../../packages/usx/src/components/_layout.scss', import.meta.url), 'utf8').includes('footer'), 'Footer sizing must live in its owning stylesheet');
+  assert(!readFileSync(new URL('../../../packages/usx-components/src/layout/_layout.scss', import.meta.url), 'utf8').includes('footer'), 'Footer sizing must live in its owning stylesheet');
   assert(rulesFor('.usx-hero--has-overlay').some((rule) => rule.nodes.some((decl) => decl.prop === 'box-shadow' && decl.value.startsWith('inset '))));
   assert(rulesFor('.usx-hero--has-overlay.usx-hero--custom-overlay').some((rule) => rule.nodes.some((decl) => decl.prop === 'box-shadow' && decl.value.includes('var(--hero-overlay-opacity)'))));
   assert(!result.css.includes('.usx-hero--has-overlay::before'));

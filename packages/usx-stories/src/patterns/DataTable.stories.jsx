@@ -1,6 +1,6 @@
 import React from 'react';
-import Layout from '../../../usx-react/src/components/layout/Layout.tsx';
-import Page from '../../../usx-react/src/components/page/Page.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
 import { DataTablePattern } from './DataTable.jsx';
 
 export default {

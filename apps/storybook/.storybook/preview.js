@@ -47,6 +47,19 @@ function withThemePreset(Story, context) {
 const preview = {
   decorators: [withThemePreset],
   parameters: {
+    options: {
+      storySort: {
+        order: [
+          'Start here', ['Overview', 'USX', 'USX React', 'USX Django', '*', 'Release Notes'],
+          'Foundations', ['Getting Started', '*'],
+          'Design guidance', ['Page Anatomy', 'Research', ['Index', '*']],
+          'Components', 'Patterns', 'Pages', 'Charts', ['Getting Started', '*'],
+          'Behavior', ['JavaScript Enhancement', 'Controlled Form Inputs', 'Unenhanced'],
+          'Workshop',
+        ],
+        method: 'alphabetical',
+      },
+    },
     actions: { argTypesRegex: '^on[A-Z].*' },
     controls: {
       matchers: {
@@ -62,13 +75,13 @@ const preview = {
     }
   },
   // Declared so the manager tracks/persists the value written by the
-  // "Filter by technology" tool (see .storybook/technologyToggle.jsx).
+  // "Render as" tool (see .storybook/technologyToggle.jsx).
   // No `toolbar` — the addon renders its own control.
   globalTypes: {
     technology: {
       name: 'Technology',
-      description: 'Which technology board to show',
-      defaultValue: 'all',
+      description: 'Preferred component renderer',
+      defaultValue: 'react',
     },
     theme: {
       name: 'Theme',

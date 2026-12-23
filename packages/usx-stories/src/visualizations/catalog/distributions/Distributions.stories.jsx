@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { distributionExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Distributions', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-distributions', title: 'Charts/Distributions', tags: ['autodocs'] };
 
 export const Histogram = chartStory(
   distributionExamples.histogram,

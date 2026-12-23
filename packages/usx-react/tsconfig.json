@@ -7,17 +7,15 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "module": "esnext",
-    "moduleResolution": "node",
     "noEmit": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "esnext",
-    "baseUrl": "./src",
     "paths": {
-      "@core/*": ["components/*"]
+      "@core/*": ["../usx-components/src/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx", "../usx-stories/src/examples/commonArgs.js"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx", "../usx-components/src/**/*.tsx"],
   "exclude": ["node_modules", "dist"]
 }

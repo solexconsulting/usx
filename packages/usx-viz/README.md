@@ -22,7 +22,7 @@ pnpm add @solexllc/usx-viz @solexllc/usx-theme @uswds/uswds
 | `@solexllc/usx-viz/usx.css`    | Compiled shared USX component styles for apps that need a CSS entry point.                             |
 | `pkg:@solexllc/usx-viz/scss`   | Sass entry point for configuring USX theme variables.                                                  |
 
-See **Visualizations / Documentation / Getting Started** in Storybook for setup,
+See **Charts → Getting Started** in Storybook for setup,
 chart lifecycle, theming, and composition. Use each catalog story’s **Controls**
 panel to edit its options and data. Its source panel shows the starting example.
 
@@ -282,7 +282,7 @@ const lineOptions = {
 
 ## Catalog
 
-Open **Visualizations / Catalog** in Storybook and choose a family folder. Each
+Open **Charts** in Storybook and choose a family folder. Each
 folder starts with a simple example and builds to examples with more series,
 longer datasets, missing readings, or additional annotations. Use **Show code**
 in the Docs tab to copy an example’s JavaScript into a page with a chart host
@@ -390,4 +390,4 @@ legend, explorer, and data table. Shared SVG drawing code lives in
 
 Run `pnpm --filter @solexllc/usx-viz test` from the repository root. Browser tests
 use an installed Playwright Chromium or `PLAYWRIGHT_CHROMIUM_PATH`. Storybook
-examples are under **Visualizations / Catalog**.
+examples are under **Charts**.

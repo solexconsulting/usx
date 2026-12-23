@@ -8,7 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 spec = importlib.util.spec_from_file_location(
-    "django_release", Path(__file__).resolve().parents[1] / "check-django-release.py"
+    "django_release", Path(__file__).resolve().parents[1] / "release" / "check-django-release.py"
 )
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)

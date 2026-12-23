@@ -16,7 +16,7 @@ const snapshotHeadings = (path) =>
       .matchAll(/site-preview-heading">([^<]+)/g),
   ].map((match) => match[1]);
 
-assert.deepEqual(snapshotHeadings('../src/components/details/details.html'), [
+assert.deepEqual(snapshotHeadings('../../usx-components/src/details/details.html'), [
   'Default',
   'Open',
   'Rich Content',
@@ -35,7 +35,7 @@ assert.deepEqual(snapshotHeadings('../src/components/details/details.html'), [
   'Tough On The Eyes',
   'Nested Details',
 ]);
-assert.deepEqual(snapshotHeadings('../src/components/error-page/error-page.html'), [
+assert.deepEqual(snapshotHeadings('../../usx-components/src/error-page/error-page.html'), [
   'Default',
   'Permission Denied',
   'Session Expired',

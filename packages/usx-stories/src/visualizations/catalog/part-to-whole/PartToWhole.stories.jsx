@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { partToWholeExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Part to Whole', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-part-to-whole', title: 'Charts/Part to Whole', tags: ['autodocs'] };
 
 export const Pie = chartStory(
   partToWholeExamples.pie,

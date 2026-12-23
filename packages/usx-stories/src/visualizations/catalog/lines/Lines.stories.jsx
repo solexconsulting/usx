@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { lineExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Lines', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-lines', title: 'Charts/Lines', tags: ['autodocs'] };
 
 export const SingleTrend = chartStory(
   lineExamples.singleLine,

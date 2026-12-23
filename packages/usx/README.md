@@ -21,7 +21,7 @@ other modules use delegated listeners through `on(root)`.
 Without JavaScript, the components retain their native content and controls.
 Pass `extraAttributes={{ 'usx-data-enhanced': 'true' }}` to a component to
 preview that fallback in a JavaScript-enabled environment.
-The [JavaScript enhancement guide](../usx-stories/src/stories/Documentation.UsxReact.UswdsJsInit.stories.jsx)
+The [JavaScript enhancement guide](../usx-stories/src/behavior/JavaScriptEnhancement.stories.jsx)
 shows the lifecycle for both libraries.
 
 CopyToClipboard uses this same enhancement lifecycle in React, Django, and HTML.
@@ -55,7 +55,7 @@ All design tokens come from `@solexllc/usx-theme` and are runtime-themeable via
 build (no `var()` references), or `src/themed.scss` to enable every hook and
 pair it with `pkg:@solexllc/usx-theme/themes` for opt-in prebuilt themes.
 See `packages/usx-theme/README.md` for the full theming guide, and the Storybook
-**Documentation → Theme → Playground** to generate a theme visually.
+**Workshop → Theme Playground** to generate a theme visually.
 
 ## Optional Chat
 
@@ -84,7 +84,7 @@ chat.init(document.body);
 
 If the host already initializes Popover, retain that setup and add Chat's
 initialization. React markup is available from `@solexllc/usx-react/chat`.
-The [Chat integration guide](../usx-react/src/components/chat/README.md)
+The [Chat integration guide](../usx-components/src/chat/README.md)
 describes the events and state owned by the host.
 
 ## Icons
@@ -110,7 +110,7 @@ runs `scripts/build-sprite.mjs`, which reads every file in `src/icons/` and
 writes the combined `<symbol>` sprite to `src/img/usx-sprite.svg`. To add an
 icon: create `src/icons/<name>.svg`, add a matching `{ name, meta }` entry to
 `src/img/usx-icons.json`, then rebuild. Put alternate search terms in
-`meta`; the Documentation/Icons page searches them.
+`meta`; the Foundations/Icons page searches them.
 `pnpm --filter @solexllc/usx dev` rebuilds when icon SVGs change.
 
 ## Tests

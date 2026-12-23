@@ -26,6 +26,7 @@ export function parityInputHash(): string {
       .filter(
         (file) =>
           /\.(tsx?|jsx?|mjs|py|json|txt|yaml)$|\.django\.html$/.test(file) &&
+          !file.includes(`${path.sep}stories${path.sep}`) &&
           !/\.test\.|\/test[^/]*\.py$/.test(file)
       )
   );

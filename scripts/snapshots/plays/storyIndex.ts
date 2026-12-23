@@ -56,8 +56,8 @@ export function findPlayTarget(
   const story = index.find(
     (entry) =>
       entry.type === 'story' &&
-      entry.importPath.includes('/components/') &&
-      entry.importPath.split('/').at(-2) === component &&
+      entry.importPath.includes('/usx-components/src/') &&
+      entry.importPath.split('/').at(-3) === component &&
       /\.HTML\.stories\.[jt]sx?$/.test(entry.importPath) &&
       entry.exportName === `AllVariants${SOURCE_LABELS[source]}`
   );

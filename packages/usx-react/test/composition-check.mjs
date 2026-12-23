@@ -7,6 +7,11 @@ import * as esm from '../dist/index.js';
 const cjs = createRequire(import.meta.url)('../dist/index.cjs');
 const render = (component, props) => renderToStaticMarkup(React.createElement(component, props));
 for (const lib of [esm, cjs]) {
+  const list = render(lib.List, {
+    items: [0, React.createElement('strong', null, 'Label'), { children: ['Nested'] }],
+  });
+  assert.ok(list.includes('<li>0</li><li><strong>Label</strong></li>'));
+  assert.ok(list.includes('<li><ul class="usa-list usx-list"><li>Nested</li></ul></li>'));
   const emptySiteAlert = render(lib.SiteAlert, {});
   assert.ok(!emptySiteAlert.includes('usa-alert__heading'));
   assert.ok(!emptySiteAlert.includes('usa-alert__text'));

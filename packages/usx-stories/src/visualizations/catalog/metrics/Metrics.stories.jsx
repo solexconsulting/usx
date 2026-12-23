@@ -1,10 +1,10 @@
 import React from 'react';
-import Card from '../../../../../usx-react/src/components/card/Card';
+import Card from '../../../../../usx-components/src/card/Card';
 import { chartStory } from '../chartStory';
 import { metricExamples, metricLayouts } from './examples.js';
 
 export default {
-  title: 'Visualizations/Catalog/Metrics',
+  id: 'visualizations-catalog-metrics', title: 'Charts/Metrics',
   tags: ['autodocs'],
   decorators: [
     (Story) => (

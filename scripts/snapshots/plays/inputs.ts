@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { ComponentName, Source } from '../model/types.ts';
 import { storiesDirectory, storiesFiles } from '../model/catalog.ts';
-import { COMPONENTS_DIR, REPO_ROOT, STORIES_DIR, snapshotPath } from '../model/paths.ts';
+import { COMPONENTS_DIR, REPO_ROOT, STORY_UTILS, snapshotPath } from '../model/paths.ts';
 import { SOURCE_LABELS } from '../model/types.ts';
 
 const SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set(['node_modules', '__pycache__']);
@@ -39,19 +39,19 @@ export function hashFiles(files: readonly string[]): string {
  */
 export function playInputFiles(component: ComponentName, source: Source): string[] {
   const roots = [
-    storiesDirectory(component),
     path.join(COMPONENTS_DIR, component),
-    path.join(STORIES_DIR, '..', 'utils'),
+    STORY_UTILS,
     path.join(REPO_ROOT, 'packages', 'usx', 'src', 'js'),
+    ...listFiles(COMPONENTS_DIR).filter((file) => /\.(scss|mjs)$/.test(file)),
     // Shared rules and parent stylesheets also affect subcomponent stories.
     ...listFiles(path.join(REPO_ROOT, 'packages', 'usx', 'src')).filter((file) =>
-      file.endsWith('.scss')
+      file.endsWith('.scss') && !file.includes(`${path.sep}generated${path.sep}`)
     ),
     path.join(REPO_ROOT, 'apps', 'storybook', '.storybook'),
   ];
   const own = snapshotPath(component, source);
   return [
-    ...roots.flatMap(listFiles).filter((file) => !file.endsWith('-snapshot.html')),
+    ...new Set(roots.flatMap(listFiles).filter((file) => !file.endsWith('-snapshot.html'))),
     ...listFiles(own),
   ];
 }
@@ -71,12 +71,12 @@ export function generationInputFiles(component: ComponentName, source: Source): 
   const localModules = listFiles(storiesDirectory(component)).filter(
     (file) => !/\.stories\./.test(file) && !file.endsWith('-snapshot.html')
   );
-  const utils = path.join(STORIES_DIR, '..', 'utils');
+  const utils = STORY_UTILS;
   return [
     ...stories,
     ...localModules,
     ...listFiles(path.join(COMPONENTS_DIR, component)).filter(
-      (file) => !file.endsWith('-snapshot.html')
+      (file) => !file.includes(`${path.sep}stories${path.sep}`) && !file.endsWith('-snapshot.html')
     ),
     path.join(utils, 'storyHelpers.jsx'),
     path.join(utils, 'djangoComponent.js'),

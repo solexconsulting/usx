@@ -1,6 +1,6 @@
 {
   "extends": ["stylelint-config-standard-scss"],
-  "ignoreFiles": ["scripts/templates/**"],
+  "ignoreFiles": ["scripts/components/templates/**"],
   "rules": {
     "scss/dollar-variable-pattern": null,
     "scss/at-rule-no-unknown": null,

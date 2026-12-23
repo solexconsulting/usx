@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
-const root = fileURLToPath(new URL('../src/components/', import.meta.url));
+const root = fileURLToPath(new URL('../../usx-components/src/', import.meta.url));
 const components = [
   'chat',
   'chat-composer',

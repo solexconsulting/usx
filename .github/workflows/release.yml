@@ -68,7 +68,7 @@ jobs:
 
       - name: Check whether this Django version needs publishing
         id: pypi
-        run: python scripts/check-django-release.py
+        run: python scripts/release/check-django-release.py
 
       - uses: pnpm/action-setup@v5
         if: steps.pypi.outputs.publish == 'true'

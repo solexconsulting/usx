@@ -22,7 +22,7 @@ test('the existing manifest describes every component and each real renderer bin
     assert.equal(contract.renderers.django.module, 'usx_django');
     assert.equal(contract.renderers.django.function, 'render_component');
     assert.equal(contract.renderers.django.tag, name.replace(/-/g, '_'));
-    assert.ok(fs.existsSync(path.join(REPO_ROOT, 'packages/usx-react/src/components', contract.renderers.django.template)), name);
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, 'packages/usx-components/src', contract.renderers.django.template)), name);
   }
   assert.equal(manifest.components.sidenav.renderers.react.export, 'SideNav');
 });
@@ -200,7 +200,7 @@ test('renderable children are slots, including nested composition and scaffold m
   for (const name of ['page', 'section', 'breadcrumb', 'prose', 'table', 'data-table', 'in-page-nav']) {
     assert.equal(manifest.components[name].props.children.type, 'slot', name);
   }
-  const scaffold = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'scripts/templates/component/config.json'), 'utf8'));
+  const scaffold = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'scripts/components/templates/component/config.json'), 'utf8'));
   assert.equal(scaffold.props.children.type, 'slot');
 });
 

@@ -10,6 +10,9 @@ WORKDIR /app
 # ── Install dependencies ───────────────────────────────────────────────────
 # Every workspace manifest must be present for --frozen-lockfile to resolve.
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.json ./
+COPY packages/usx-components/package.json packages/usx-components/
+COPY packages/usx-contracts/package.json packages/usx-contracts/
+COPY packages/usx-django/package.json packages/usx-django/
 COPY packages/usx-react/package.json            packages/usx-react/
 COPY packages/usx-theme/package.json          packages/usx-theme/
 COPY packages/usx/package.json             packages/usx/
@@ -22,6 +25,8 @@ RUN pnpm install --frozen-lockfile
 
 # ── Copy source ────────────────────────────────────────────────────────────
 COPY packages/ packages/
+COPY scripts/snapshots/report/ scripts/snapshots/report/
+COPY scripts/snapshots/model/ scripts/snapshots/model/
 COPY apps/storybook/ apps/storybook/
 
 # ── Build static Storybook (builds tokens first) ───────────────────────────

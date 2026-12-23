@@ -1,0 +1,11 @@
+import { componentInit } from '../../../../usx-stories/src/utils/storyHelpers.jsx';
+import { djangoPartStory } from '../../chat/stories/ChatPartStory.jsx';
+import * as stories from './ChatDirectory.React.stories.jsx';
+export default { id: 'django-usx-chat-directory', title: 'Components/Actions & Interaction/Chat/Directory', tags: ['USX'], decorators: componentInit('popover', 'chat') };
+export const Default = djangoPartStory('chat-directory', stories.Default);
+export const People = djangoPartStory('chat-directory', stories.People);
+export const Inbox = djangoPartStory('chat-directory', stories.Inbox);
+export const WithActions = djangoPartStory('chat-directory', stories.WithActions);
+export const ContactActions = djangoPartStory('chat-directory', stories.ContactActions);
+export const RecipientPicker = djangoPartStory('chat-directory', stories.RecipientPicker);
+export const ContextualInbox = djangoPartStory('chat-directory', stories.ContextualInbox);

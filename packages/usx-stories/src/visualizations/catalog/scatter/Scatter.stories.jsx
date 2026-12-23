@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { scatterExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Scatter and Bubble', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-scatter-and-bubble', title: 'Charts/Scatter and Bubble', tags: ['autodocs'] };
 
 export const ScatterPlot = chartStory(
   scatterExamples.scatter,

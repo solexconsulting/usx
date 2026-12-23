@@ -1,10 +1,10 @@
 import React, { useId, useState } from 'react';
-import Alert from '../../../usx-react/src/components/alert/Alert.tsx';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import ButtonGroup from '../../../usx-react/src/components/button-group/ButtonGroup.tsx';
-import Fieldset from '../../../usx-react/src/components/fieldset/Fieldset.tsx';
-import Icon from '../../../usx-react/src/components/icon/Icon.tsx';
-import Input from '../../../usx-react/src/components/input/Input.tsx';
+import Alert from '../../../usx-components/src/alert/Alert.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import ButtonGroup from '../../../usx-components/src/button-group/ButtonGroup.tsx';
+import Fieldset from '../../../usx-components/src/fieldset/Fieldset.tsx';
+import Icon from '../../../usx-components/src/icon/Icon.tsx';
+import Input from '../../../usx-components/src/input/Input.tsx';
 
 export function FormSection({
   title = 'Personal information',

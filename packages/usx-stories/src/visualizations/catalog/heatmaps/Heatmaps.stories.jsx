@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { heatmapExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Heatmaps', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-heatmaps', title: 'Charts/Heatmaps', tags: ['autodocs'] };
 
 export const CategoricalMatrix = chartStory(
   heatmapExamples.matrix,

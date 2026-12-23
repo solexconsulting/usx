@@ -1,7 +1,7 @@
 import { chartStory } from '../chartStory';
 import { areaExamples } from './examples.js';
 
-export default { title: 'Visualizations/Catalog/Areas', tags: ['autodocs'] };
+export default { id: 'visualizations-catalog-areas', title: 'Charts/Areas', tags: ['autodocs'] };
 
 export const SingleArea = chartStory(
   areaExamples.area,

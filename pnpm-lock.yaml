@@ -266,6 +266,9 @@ importers:
       '@uswds/uswds':
         specifier: ^3.14.0
         version: 3.14.0
+      esbuild:
+        specifier: 0.25.12
+        version: 0.25.12
       sass:
         specifier: ^1.98.0
         version: 1.98.0
@@ -279,6 +282,33 @@ importers:
       sass:
         specifier: ^1.98.0
         version: 1.98.0
+
+  packages/usx-components:
+    dependencies:
+      '@solexllc/usx':
+        specifier: workspace:*
+        version: link:../usx
+      '@solexllc/usx-theme':
+        specifier: workspace:*
+        version: link:../usx-theme
+      '@uswds/uswds':
+        specifier: ^3.14.0
+        version: 3.14.0
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      prop-types:
+        specifier: ^15.8.1
+        version: 15.8.1
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      storybook:
+        specifier: ^10.3.6
+        version: 10.3.6(@testing-library/dom@10.4.1)(prettier@3.8.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
 
   packages/usx-contracts: {}
 

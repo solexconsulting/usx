@@ -4,14 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @solexllc/usx-theme build && storybook dev -p 6006 -h 0.0.0.0",
-    "build": "pnpm --filter @solexllc/usx-theme build && storybook build",
-    "test": "node test/layout-check.mjs"
+    "dev": "pnpm --filter @solexllc/usx run stage && pnpm --filter @solexllc/usx-theme build && storybook dev -p 6006 -h 0.0.0.0",
+    "build": "pnpm --filter @solexllc/usx run stage && pnpm --filter @solexllc/usx-theme build && storybook build",
+    "test": "pnpm --filter @solexllc/usx run stage && node --test .storybook/*.test.mjs && node test/layout-check.mjs"
   },
   "devDependencies": {
     "@solexllc/usx": "workspace:*",
     "@solexllc/usx-theme": "workspace:*",
     "@uswds/uswds": "^3.14.0",
+    "esbuild": "0.25.12",
     "sass": "^1.98.0"
   }
 }

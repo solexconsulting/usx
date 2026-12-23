@@ -1,6 +1,6 @@
 React component library for USX.
 
-This package uses a self-contained component structure where each component owns its canonical HTML, Django template, styling, and React wrapper.
+This package builds React entry points from the shared [component source](../usx-components/src).
 
 USWDS is treated as an external foundation. This package does not bundle USWDS assets; consuming applications should load USWDS styles in their own application bundle.
 
@@ -18,7 +18,7 @@ load `@solexllc/usx/js/start` once for server-rendered markup. DataTable's
 module also observes newly inserted tables. Enhanced components receive
 `data-enhanced="true"`. Use `extraAttributes={{ 'usx-data-enhanced': 'true' }}`
 to preview their no-JavaScript fallback. See the Storybook
-**Documentation → USX React → JavaScript Enhancement** page for examples.
+**Behavior → JavaScript Enhancement** page for examples.
 
 ## Accordion items
 
@@ -55,7 +55,7 @@ import { Chat, ChatComposer } from '@solexllc/usx-react/chat';
 Include the optional Chat stylesheet and initialize its enhancement explicitly;
 the default USX styles and `js/start` omit Chat. See
 [Chat asset setup](../usx/README.md#optional-chat) and the
-[Chat integration guide](src/components/chat/README.md). Both entry points
+[Chat integration guide](../usx-components/src/chat/README.md). Both entry points
 support ESM and CommonJS. The React components remain markup-only.
 
 ## Asset URLs And Subpath Deployment
@@ -192,30 +192,10 @@ A browser global alone cannot rewrite literal URLs in static HTML.
 
 ## Structure
 
-- `src/components/<component>/`
-	- `<Component>.tsx`: React component
-	- `<component>.django.html`: Django template (rendered by `apps/storybook-django` and any consuming Django app)
-	- `<component>.html`: canonical static HTML markup (used as the "HTML" Storybook reference and as a source of truth for hand-authored markup)
-	- `config.json`: prop schema — drives Storybook argTypes, Django prop validation, default args, and the CMS contract
-- `src/index.js`: generated barrel exporting every React component (`pnpm generate:exports`)
-- `src/styles/core.scss`: Sass entry pulling in `@solexllc/usx` (themed) and `@solexllc/usx-uswds-fixes`
-- `dist/`: build output (Vite library build), gitignored
-
-The generated CMS contract manifest (`pnpm generate:contracts`) lives in the separate [`@solexllc/usx-contracts`](../usx-contracts/README.md) package, not here.
-
-Component styling lives in `packages/usx/src/components/_<component>.scss`, not
-alongside the component. `pnpm validate:configs` (part of `pnpm test`) checks
-that every component has its required files and that the generated files above
-are current.
-
-Storybook stories for these components live separately in
-`packages/usx-stories/src/components/<component>/`, not alongside the
-component source.
-
-## Components
-
-See [component-implementation-status.md](../../component-implementation-status.md)
-at the repo root for the full, up-to-date list of implemented components.
+Edit components, styles, templates and stories in [usx-components](../usx-components/src).
+Run `pnpm generate:exports` to refresh the core and Chat entries in `src/`.
+Vite builds the public React entry points in `dist/`. The [contracts package](../usx-contracts/README.md)
+uses the same configs. Run `pnpm validate:configs` to check both outputs.
 
 ## Token usage
 

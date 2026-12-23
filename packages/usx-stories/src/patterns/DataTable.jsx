@@ -1,13 +1,13 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import Button from '../../../usx-react/src/components/button/Button.tsx';
-import Select from '../../../usx-react/src/components/select/Select.tsx';
-import DataTable from '../../../usx-react/src/components/data-table/DataTable.tsx';
-import Tag from '../../../usx-react/src/components/tag/Tag.tsx';
-import Alert from '../../../usx-react/src/components/alert/Alert.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Select from '../../../usx-components/src/select/Select.tsx';
+import DataTable from '../../../usx-components/src/data-table/DataTable.tsx';
+import Tag from '../../../usx-components/src/tag/Tag.tsx';
+import Alert from '../../../usx-components/src/alert/Alert.tsx';
 import { DestructiveAction } from './BuildingBlocks.jsx';
-import Section from '../../../usx-react/src/components/section/Section.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
 import { EmptyState, PageState } from './Feedback.jsx';
-import Input from '../../../usx-react/src/components/input/Input.tsx';
+import Input from '../../../usx-components/src/input/Input.tsx';
 
 const applications = [
     { id: 'APP-001', name: 'Population health study', status: 'Active', updated: '2026-09-28' },

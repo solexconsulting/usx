@@ -208,7 +208,7 @@ export const uswdsInitNote = (calls) =>
     "If your application inserts or replaces this markup after the bundle runs, " +
     "call the same `init()`. When `uswds.min.js` is loaded, it has already " +
     "called `on()` once; do not call `on()` again. " +
-    "See **Documentation/USX React → JavaScript Enhancement** for USWDS " +
+    "See **Behavior → JavaScript Enhancement** for USWDS " +
     "and USX setup.";
 
 export const buildArgTypes = (props = {}) => {

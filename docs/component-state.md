@@ -21,12 +21,12 @@ For a mounted accordion, use `show(button)` and `hide(button)` from
 ## Components driven by host state
 
 DataTable and Pagination emit DOM events so the host can supply updated props.
-[DataTable guide](../packages/usx-react/src/components/data-table/README.md) ·
-[Pagination guide](../packages/usx-react/src/components/pagination/README.md)
+[DataTable guide](../packages/usx-components/src/data-table/README.md) ·
+[Pagination guide](../packages/usx-components/src/pagination/README.md)
 
 Chat takes `view`, `activeConversationId`, and `activeThreadId` to render
 host-selected content. ChatWindow takes `view` and `conversationId` to render
-the window. [Chat guide](../packages/usx-react/src/components/chat/README.md)
+the window. [Chat guide](../packages/usx-components/src/chat/README.md)
 
 See the [component contracts](../packages/usx-contracts/README.md) for individual
 props, defaults, and renderer support.

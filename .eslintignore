@@ -1,7 +1,6 @@
 node_modules/
 venv/
-packages/usx-stories/src/stories/
-scripts/templates/
+scripts/components/templates/
 **/storybook-static/
 **/dist/
 *.cjs

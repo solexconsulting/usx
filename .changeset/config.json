@@ -12,6 +12,7 @@
   "commit": false,
   "ignore": [
     "@solexllc/usx-stories",
+    "@solexllc/usx-components",
     "@solexllc/storybook"
   ],
   "fixed": [],

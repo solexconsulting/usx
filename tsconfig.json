@@ -6,13 +6,13 @@
     "esModuleInterop": true,
     "isolatedModules": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noEmit": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "esnext"
   },
-  "include": ["packages/usx-react/src/**/*", "packages/usx-theme/src/**/*"],
+  "include": ["packages/usx-components/src/**/*", "packages/usx-react/src/**/*", "packages/usx-theme/src/**/*"],
   "exclude": ["node_modules", "dist"]
 }

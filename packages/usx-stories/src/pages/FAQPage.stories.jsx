@@ -1,0 +1,179 @@
+import React, { useState } from 'react';
+import Skipnav from '../../../usx-components/src/skipnav/Skipnav.tsx';
+import Banner from '../../../usx-components/src/banner/Banner.tsx';
+import MiscBanner from '../../../usx-components/src/misc-banner/MiscBanner.tsx';
+import Header from '../../../usx-components/src/header/Header.tsx';
+import Footer from '../../../usx-components/src/footer/Footer.tsx';
+import Accordion from '../../../usx-components/src/accordion/Accordion.tsx';
+import Alert from '../../../usx-components/src/alert/Alert.tsx';
+import Button from '../../../usx-components/src/button/Button.tsx';
+import Identifier from '../../../usx-components/src/identifier/Identifier.tsx';
+import Layout from '../../../usx-components/src/layout/Layout.tsx';
+import Page from '../../../usx-components/src/page/Page.tsx';
+import Prose from '../../../usx-components/src/prose/Prose.tsx';
+import Search from '../../../usx-components/src/search/Search.tsx';
+import Section from '../../../usx-components/src/section/Section.tsx';
+import { headerArgs, footerArgs, identifierArgs, miscBannerArgs } from './commonArgs.js';
+
+export default {
+  id: 'examples-data-display', title: 'Pages/Data Display',
+  parameters: {
+    layout: 'fullscreen',
+  },
+};
+
+function FAQExample() {
+    const [searchText, setSearchText] = useState('');
+    const [query, setQuery] = useState('');
+    const items = [
+        {
+            id: 'getting-started',
+            title: 'Getting Started',
+            searchTerms: 'account sign up profile dashboard setup',
+            children: (
+                <Prose>
+                    <p>Getting started with our platform is easy! Simply create an account, verify your email, and you&apos;ll be ready to explore all the features we offer.</p>
+                    <ul>
+                        <li>Sign up for a free account</li>
+                        <li>Complete your profile setup</li>
+                        <li>Explore the dashboard and available tools</li>
+                        <li>Connect with our community</li>
+                    </ul>
+                </Prose>
+            ),
+        },
+        {
+            id: 'pricing-plans',
+            title: 'Pricing and Plans',
+            searchTerms: 'free pro enterprise cost monthly subscription',
+            children: (
+                <Prose>
+                    <p>We offer flexible pricing plans designed to meet different needs and budgets.</p>
+                    <h4>Free Plan</h4>
+                    <p>Perfect for individuals and small projects with basic features.</p>
+                    <h4>Pro Plan - $29/month</h4>
+                    <p>Advanced features for growing businesses and teams.</p>
+                    <h4>Enterprise Plan</h4>
+                    <p>Custom solutions for large organizations with dedicated support.</p>
+                </Prose>
+            ),
+        },
+        {
+            id: 'account-security',
+            title: 'Account Security',
+            searchTerms: 'password two-factor authentication encryption sessions',
+            children: (
+                <Prose>
+                    <p>Your account security is our top priority. We use industry-standard encryption and security measures to protect your data.</p>
+                    <p><strong>Two-Factor Authentication:</strong> Enable 2FA for an extra layer of security.</p>
+                    <p><strong>Password Requirements:</strong> Use strong, unique passwords and change them regularly.</p>
+                    <p><strong>Session Management:</strong> Monitor and control active sessions from your account settings.</p>
+                </Prose>
+            ),
+        },
+        {
+            id: 'technical-support',
+            title: 'Technical Support',
+            searchTerms: 'help email live chat phone documentation',
+            children: (
+                <Prose>
+                    <p>Our technical support team is available to help you with any issues or questions.</p>
+                    <p><strong>Email Support:</strong> support@example.com (24-48 hour response)</p>
+                    <p><strong>Live Chat:</strong> Available during business hours</p>
+                    <p><strong>Phone Support:</strong> Premium plan customers only</p>
+                    <p><strong>Documentation:</strong> Comprehensive guides and tutorials in our help center</p>
+                </Prose>
+            ),
+        },
+        {
+            id: 'data-privacy',
+            title: 'Data Privacy and Compliance',
+            searchTerms: 'GDPR CCPA SOC 2 privacy policy terms',
+            children: (
+                <Prose>
+                    <p>We are committed to protecting your privacy and complying with all relevant data protection regulations.</p>
+                    <ul>
+                        <li>GDPR compliant for EU users</li>
+                        <li>CCPA compliant for California residents</li>
+                        <li>SOC 2 Type II certified</li>
+                        <li>Regular security audits and penetration testing</li>
+                    </ul>
+                    <p>Read our full <a href="#privacy-policy">Privacy Policy</a> and <a href="#terms">Terms of Service</a> for complete details.</p>
+                </Prose>
+            ),
+        },
+    ];
+    const filteredItems = items.filter((item) =>
+        `${item.title} ${item.searchTerms}`.toLowerCase().includes(query.toLowerCase())
+    );
+
+    return (
+        <>
+            <Skipnav target="faq-page-example" />
+            <Banner
+                id="example-1-banner"
+                ariaLabel="Example banner"
+            />
+            <MiscBanner {...miscBannerArgs} />
+            <Header
+                id="faq-header"
+                {...headerArgs}
+            />
+            <Layout
+                variant="single-column"
+            >
+                <Page id="faq-page-example" title="Frequently Asked Questions">
+                    <p className="text-intro margin-bottom-2">Find answers to common questions about our products and services.</p>
+
+                    <div className="margin-y-3">
+                        <Search
+                            id="faq-search"
+                            ariaLabel="Search FAQs"
+                            label="Search FAQs"
+                            placeholder="Search FAQ topics, keywords, or guides..."
+                            big={true}
+                            iconOnly={true}
+                            buttonVariant="primary"
+                            value={searchText}
+                            onChange={(event) => setSearchText(event.target.value)}
+                            onSubmit={(value) => setQuery(String(value ?? '').trim())}
+                        />
+                    </div>
+
+                    <Alert
+                        variant="info"
+                        heading="Need more help?"
+                        className="margin-bottom-4"
+                    >
+                      Can&apos;t find what you&apos;re looking for? <a href="#contact" className="usa-link usx-link">Contact our support team</a> for personalized assistance.
+                    </Alert>
+
+                    <Section title="Questions and Answers">
+                        {query && (
+                            <div className="margin-bottom-3">
+                                <p className="margin-bottom-1">
+                                    {filteredItems.length} {filteredItems.length === 1 ? 'topic' : 'topics'} found for “{query}”
+                                </p>
+                                <Button type="button" variant="primary" ghost onClick={() => { setSearchText(''); setQuery(''); }}>
+                                    Clear search
+                                </Button>
+                            </div>
+                        )}
+                        {filteredItems.length === 0 && (
+                            <p role="status">No questions match your search. Try another topic or clear the search.</p>
+                        )}
+                        <Accordion
+                            items={filteredItems}
+                        />
+                    </Section>
+                </Page>
+            </Layout>
+            <Footer {...footerArgs} signUp={{ ...footerArgs.signUp, emailId: 'footer-email-faq' }} />
+            <Identifier {...identifierArgs} />
+        </>
+    );
+}
+
+export const FAQPage = {
+    render: () => <FAQExample />,
+};

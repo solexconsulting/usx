@@ -14,7 +14,7 @@ const stored = <T>(result: T, inputHash: string): StoredResult<T> => ({
   recordedAt: '2026-01-02T00:00:00.000Z',
   result,
 });
-const HTML = '../../packages/usx-stories/src/components/tag/Tag.HTML.stories.jsx';
+const HTML = '../../packages/usx-components/src/tag/stories/Tag.HTML.stories.jsx';
 const index: IndexEntry[] = [
   {
     id: 'tag-react',
